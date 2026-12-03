@@ -6,7 +6,7 @@
 <title>CAPACITY PILE CALCULATOR | Effective stress calculator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0f1117;
@@ -1316,6 +1316,33 @@
     .kv-table td.k{color:#555!important}
     .print-footer{color:#777!important;border-top:1px solid #bbb!important}
   }
+  #waterTable:disabled{opacity:.4;cursor:not-allowed}
+  .sidebar input[type=checkbox]{padding:0!important;width:14px!important;height:14px!important;flex:none}
+
+
+  /* TH Sarabun New has no Greek letters (θ γ φ σ Γ Φ …) — borrow them from Segoe UI / Tahoma, scaled to Sarabun's size */
+  @font-face{font-family:'CTK Greek';src:local('Segoe UI'),local('Tahoma'),local('Arial');unicode-range:U+0370-03FF,U+1D00-1DBF;size-adjust:72%}
+  /* ===== Print report font: TH Sarabun New (fallback Sarabun) — sizes scaled up for this face ===== */
+  @media print{
+    #printRoot, #printRoot *{font-family:'TH Sarabun New','CTK Greek','Sarabun',sans-serif!important}
+    .print-header .ph-left{font-size:18pt!important;line-height:1.1!important}
+    .print-header .ph-left small{font-size:10pt!important;letter-spacing:.08em!important}
+    .print-header .ph-right{font-size:10.5pt!important;line-height:1.25!important}
+    .print-section-label{font-size:14pt!important;padding:2px 10px!important}
+    .ps-tag{font-size:9pt!important;padding:0 6px!important}
+    .kv-table{font-size:13pt!important}
+    .kv-table td{padding:1px 8px!important}
+    .data-table, .data-table thead th{font-size:12.5pt!important}
+    .data-table thead th, .data-table tbody td{padding:2px 6px!important}
+    .cap-box{font-size:13pt!important;line-height:1.25!important}
+    .cap-box-title{font-size:14pt!important}
+    .cap-result-big{font-size:14pt!important}
+    .ton-tag{font-size:12.5pt!important}
+    .group-info, .group-formula{font-size:13pt!important}
+    .group-eg{font-size:15pt!important}
+    .legend-row{font-size:11.5pt!important}
+    .print-footer{font-size:10.5pt!important}
+  }
 </style>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -1401,6 +1428,9 @@
         <div class="input-group">
           <label>ระดับน้ำใต้ดิน <span class="unit">depth, m</span></label>
           <input type="number" id="waterTable" value="2.0" step="0.1" min="0">
+          <label class="nowt-chk" style="display:flex;align-items:center;gap:6px;margin-top:6px;cursor:pointer;font-size:12px;">
+            <input type="checkbox" id="noWater" style="width:auto;margin:0;accent-color:#4a90d9;"> ไม่มีระดับน้ำใต้ดิน
+          </label>
         </div>
         <div class="input-group">
           <label>γ<sub>w</sub> ของน้ำ <span class="unit">kN/m³</span></label>
@@ -1451,6 +1481,10 @@
           <h3 style="font-family:'IBM Plex Sans Thai',serif; font-size:0.95rem; font-weight:600; margin-bottom:10px; color:var(--ink-dim);">
             Pile Group Configuration
           </h3>
+          <label style="display:flex;align-items:center;gap:6px;margin-bottom:10px;cursor:pointer;font-size:12px;">
+            <input type="checkbox" id="useGroup" checked style="width:auto;margin:0;accent-color:#4a90d9;"> คำนวณ Pile Group
+          </label>
+          <div id="groupInputs">
           <div class="input-row" style="grid-template-columns: 1fr 1fr 1fr;">
             <div class="input-group">
               <label>Rows (m) <span class="unit">—</span></label>
@@ -1466,6 +1500,7 @@
             </div>
           </div>
           <div id="groupSpacingInfo" style="margin-top:10px; padding:8px 12px; background:var(--bg-input); border-left:3px solid var(--accent); border-radius:3px; font-size:0.85rem;"></div>
+          </div>
         </div>
 
         <div class="pile-info" id="pileInfo"></div>
@@ -1913,6 +1948,14 @@
    - Standard pile sizes used in Thailand
    - All dimensions in meters; A in m², P in m
 ============================================ */
+/* Water-table depth (m). Returns Infinity when "ไม่มีระดับน้ำใต้ดิน" is ticked,
+   so every point is above the water table (u = 0) and no WT line is drawn. */
+function getWaterTable() {
+  const no = document.getElementById('noWater');
+  if (no && no.checked) return Infinity;
+  return parseFloat(document.getElementById('waterTable').value) || 0;
+}
+
 const PILE_CATALOG = {
   square: {
     label: 'Square (สี่เหลี่ยมตัน)',
@@ -2149,6 +2192,9 @@ function initPileSelection() {
     document.getElementById(id).addEventListener('input', () => {
       renderPileGroup();
     });
+  });
+  document.getElementById('useGroup').addEventListener('change', () => {
+    renderPileGroup();
   });
 }
 
@@ -2522,7 +2568,7 @@ function updateSuPreview(i) {
    CORE: CALCULATION
 ============================================ */
 function calculate() {
-  const wt = parseFloat(document.getElementById('waterTable').value) || 0;
+  const wt = getWaterTable();
   const gw = parseFloat(document.getElementById('gammaW').value) || 9.81;
 
   // Build interface points: top of each layer + bottom of last
@@ -2631,7 +2677,7 @@ function queryPoint() {
     return;
   }
 
-  const wt = parseFloat(document.getElementById('waterTable').value) || 0;
+  const wt = getWaterTable();
   const gw = parseFloat(document.getElementById('gammaW').value) || 9.81;
 
   let depth = 0;
@@ -3229,7 +3275,7 @@ function drawAdhesionCurve() {
 
 // ========== Helper: Get effective vertical stress at any depth ==========
 function getEffStressAtDepth(z) {
-  const wt = parseFloat(document.getElementById('waterTable').value) || 0;
+  const wt = getWaterTable();
   const gw = parseFloat(document.getElementById('gammaW').value) || 9.81;
 
   let depth = 0;
@@ -3877,7 +3923,7 @@ function drawPileSchematic() {
 
   const pile = getSelectedPileData();
   const tipDepth = selectedPile.depth;
-  const wt = parseFloat(document.getElementById('waterTable').value) || 0;
+  const wt = getWaterTable();
 
   let totalDepth = 0;
   layers.forEach(l => totalDepth += l.thickness);
@@ -4386,9 +4432,20 @@ function renderPileCapacity() {
    - Converse-Labarre group efficiency
    - Block failure check (clay tip only)
 ============================================ */
+function useGroupCalc() {
+  const el = document.getElementById('useGroup');
+  return !el || el.checked;
+}
+
 function renderPileGroup() {
   const section = document.getElementById('pileGroupSection');
   if (!section) return;
+  const inp = document.getElementById('groupInputs');
+  if (inp) inp.style.display = useGroupCalc() ? '' : 'none';
+  if (!useGroupCalc()) {
+    section.style.display = 'none';
+    return;
+  }
 
   // Need single-pile capacity to be valid first
   if (!lastSinglePileCapacity) {
@@ -4772,6 +4829,8 @@ document.getElementById('resetBtn').addEventListener('click', () => {
     { name: 'Dense Sand', soilType: 'sand', thickness: 5.0, gamma: 18.0, nspt: 35, phi: 38 }
   ];
   document.getElementById('waterTable').value = 2.0;
+  document.getElementById('noWater').checked = false;
+  document.getElementById('waterTable').disabled = false;
   document.getElementById('gammaW').value = 9.81;
   renderLayers();
   calculate();
@@ -4785,6 +4844,10 @@ document.getElementById('queryBtn').addEventListener('click', queryPoint);
   document.getElementById(id).addEventListener('input', () => {
     debouncedCalculate();
   });
+});
+document.getElementById('noWater').addEventListener('change', e => {
+  document.getElementById('waterTable').disabled = e.target.checked;
+  calculate();
 });
 
 window.addEventListener('resize', () => {
@@ -4924,7 +4987,7 @@ function buildPrintReport() {
   const pile = getSelectedPileData();
   const tipDepth = selectedPile.depth;
   const tipInfo = getPileTipLayerInfo();
-  const wt = parseFloat(document.getElementById('waterTable').value) || 0;
+  const wt = getWaterTable();
   const gw = parseFloat(document.getElementById('gammaW').value) || 9.81;
   const FS = parseFloat(document.getElementById('safetyFactor').value) || 2.5;
   const m = parseInt(document.getElementById('groupRows').value) || 1;
@@ -5116,19 +5179,19 @@ function renderPrintHtml(ctx) {
         <table class="kv-table">
           <tr>
             <td class="k">ประเภทหน้าตัด</td><td class="v">= ${sectionLabel}</td>
-            <td class="k">Rows (m)</td><td class="v">= ${m}</td>
+            <td class="k">Rows (m)</td><td class="v">= ${useGroupCalc() ? m : '—'}</td>
           </tr>
           <tr>
             <td class="k">ขนาดเสาเข็ม</td><td class="v">= ${pile.size ? pile.size.label : pile.dimText}</td>
-            <td class="k">Columns (n)</td><td class="v">= ${n}</td>
+            <td class="k">Columns (n)</td><td class="v">= ${useGroupCalc() ? n : '—'}</td>
           </tr>
           <tr>
             <td class="k">Tip Area</td><td class="v">= ${pile.area.toFixed(4)} m²</td>
-            <td class="k">Spacing (s)</td><td class="v">= ${s.toFixed(2)} m</td>
+            <td class="k">Spacing (s)</td><td class="v">= ${useGroupCalc() ? s.toFixed(2) + ' m' : '— (ไม่คำนวณ Pile Group)'}</td>
           </tr>
           <tr>
             <td class="k">Perimeter</td><td class="v">= ${pile.perimeter.toFixed(3)} m</td>
-            <td class="k">Ground water Level</td><td class="v">= ${wt.toFixed(2)} m</td>
+            <td class="k">Ground water Level</td><td class="v">= ${isFinite(wt) ? wt.toFixed(2) + ' m' : 'ไม่มีระดับน้ำใต้ดิน'}</td>
           </tr>
           <tr>
             <td class="k">Reduction Factor</td><td class="v">= ${pile.reduction.toFixed(2)}</td>
@@ -5279,7 +5342,7 @@ function renderPrintHtml(ctx) {
     <!-- ============ PAGE 4: PILE CAPACITY SUMMARY ============ -->
     <div class="print-page">
       <div class="print-header">
-        <div class="ph-left">Pile Capacity — Effective Stress<small>Pile Capacity &amp; Group Efficiency</small></div>
+        <div class="ph-left">Pile Capacity — Effective Stress<small>Pile Capacity${useGroupCalc() ? " &amp; Group Efficiency" : " Summary"}</small></div>
         <div class="ph-right">${dateStr}<br>CivilToolsKit — Automated Calculation</div>
       </div>
 
@@ -5320,6 +5383,7 @@ function renderPrintHtml(ctx) {
         </div>
       </div>
 
+${useGroupCalc() ? `
       <div class="print-section">
         <div class="print-section-label"><span class="ps-tag ps-red">GROUP</span><span class="ps-title">Pile Group Capacity — Group Efficiency (Converse-Labarre)</span></div>
 
@@ -5351,6 +5415,7 @@ function renderPrintHtml(ctx) {
         </div>
       </div>
 
+      ` : ''}
       <div class="print-footer">
         <span>Pile Capacity Report</span>
         <span>${dateStr}</span>
