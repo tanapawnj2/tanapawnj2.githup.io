@@ -1933,26 +1933,43 @@ const PILE_CATALOG = {
       perimeter: 4 * s.b,
       perimeterEff: 4 * s.b,  // no reduction
       reduction: 1.0,
+      width: s.b,
       dimText: `${(s.b*100).toFixed(0)}×${(s.b*100).toFixed(0)} cm`
     })
   },
   ishape: {
     label: 'I-Shape (ตัวไอ)',
+    // PACO prestressed concrete I-piles (paco-group.com catalogue):
+    // A = concrete cross-section area (cm²), P = estimated perimeter (cm), w = weight (kg/m)
+    // * = variant marked with an asterisk in the PACO table
     sizes: [
-      { id: 'I15', label: 'I15 (15×15 cm)', b: 0.15 },
-      { id: 'I18', label: 'I18 (18×18 cm)', b: 0.18 },
-      { id: 'I22', label: 'I22 (22×22 cm)', b: 0.22 },
-      { id: 'I26', label: 'I26 (26×26 cm)', b: 0.26 },
-      { id: 'I30', label: 'I30 (30×30 cm)', b: 0.30 },
-      { id: 'I35', label: 'I35 (35×35 cm)', b: 0.35 },
-      { id: 'I40', label: 'I40 (40×40 cm)', b: 0.40 }
+      { id: 'I18a', label: 'I-180×180 · A=216 cm² · P=89 cm', b: 0.180, A: 216, P: 89, w: 52 },
+      { id: 'I18b', label: 'I-180×180 · A=274.5 * cm² · P=89 cm', b: 0.180, A: 274.5, P: 89, w: 66 },
+      { id: 'I22a', label: 'I-220×220 · A=332 cm² · P=105 cm', b: 0.220, A: 332, P: 105, w: 80 },
+      { id: 'I22b', label: 'I-220×220 · A=363 cm² · P=105 cm', b: 0.220, A: 363, P: 105, w: 87 },
+      { id: 'I22c', label: 'I-220×220 · A=386 * cm² · P=109 cm', b: 0.220, A: 386, P: 109, w: 93 },
+      { id: 'I26a', label: 'I-260×260 · A=460 cm² · P=126 cm', b: 0.260, A: 460, P: 126, w: 110 },
+      { id: 'I26b', label: 'I-260×260 · A=485 cm² · P=124 cm', b: 0.260, A: 485, P: 124, w: 116 },
+      { id: 'I26c', label: 'I-260×260 · A=489 * cm² · P=131 cm', b: 0.260, A: 489, P: 131, w: 117 },
+      { id: 'I30a', label: 'I-300×300 · A=570 cm² · P=154 cm', b: 0.300, A: 570, P: 154, w: 137 },
+      { id: 'I30b', label: 'I-300×300 · A=660 cm² · P=143 cm', b: 0.300, A: 660, P: 143, w: 158 },
+      { id: 'I30c', label: 'I-300×300 · A=660 * cm² · P=150 cm', b: 0.300, A: 660, P: 150, w: 158 },
+      { id: 'I35a', label: 'I-350×350 · A=808 cm² · P=166 cm', b: 0.350, A: 808, P: 166, w: 194 },
+      { id: 'I35b', label: 'I-350×350 · A=880 * cm² · P=168 cm', b: 0.350, A: 880, P: 168, w: 211 },
+      { id: 'I35x37', label: 'I-350×370 · A=880 cm² · P=168 cm', dim: '350×370', b: 0.350, A: 880, P: 168, w: 211 },
+      { id: 'I40a', label: 'I-400×400 · A=1240 cm² · P=180 cm', b: 0.400, A: 1240, P: 180, w: 298 },
+      { id: 'I40b', label: 'I-400×400 · A=1240 * cm² · P=197 cm', b: 0.400, A: 1240, P: 197, w: 298 },
+      { id: 'I45a', label: 'I-450×450 · A=1455 cm² · P=219 cm', b: 0.450, A: 1455, P: 219, w: 349 },
+      { id: 'I45b', label: 'I-450×450 · A=1549 * cm² · P=222 cm', b: 0.450, A: 1549, P: 222, w: 372 },
+      { id: 'I50', label: 'I-500×500 · A=1950 cm² · P=245 cm', b: 0.500, A: 1950, P: 245, w: 468 },
     ],
     compute: (s) => ({
-      area: s.b * s.b,                    // outer bounding square for end bearing
-      perimeter: 4 * s.b,                  // outer perimeter
-      perimeterEff: 4 * s.b * 0.86,        // effective with reduction factor 0.86
-      reduction: 0.86,
-      dimText: `${(s.b*100).toFixed(0)}×${(s.b*100).toFixed(0)} cm (outer)`
+      area: s.A / 1e4,                     // concrete cross-section area (PACO)
+      perimeter: s.P / 100,                // estimated perimeter (PACO)
+      perimeterEff: s.P / 100,             // no reduction — perimeter taken from catalogue
+      reduction: 1.0,
+      width: s.b,
+      dimText: `I-${s.dim || (s.b*1000).toFixed(0)} · A=${s.A} cm² · P=${s.P} cm`
     })
   },
   spun: {
@@ -1976,6 +1993,7 @@ const PILE_CATALOG = {
       perimeter: Math.PI * s.OD,
       perimeterEff: Math.PI * s.OD,
       reduction: 1.0,
+      width: s.OD,
       dimText: `OD=${(s.OD*1000).toFixed(0)} mm, t=${(s.t*1000).toFixed(0)} mm`
     })
   },
@@ -4385,7 +4403,7 @@ function renderPileGroup() {
 
   const pile = getSelectedPileData();
   // Equivalent pile dimension d (use sqrt(area) for any shape — works for square/spun/custom)
-  const d = Math.sqrt(pile.area);
+  const d = pile.width || Math.sqrt(pile.area);
 
   // === Spacing ratio + warnings ===
   const sd = s / d;
@@ -4402,7 +4420,7 @@ function renderPileGroup() {
   } else {
     warnHtml = `<strong style="color:${warnColor}">✓ ระยะห่างเหมาะสม</strong> &mdash; s/d = ${sd.toFixed(2)} (เกณฑ์มาตรฐาน 2.5–6)`;
   }
-  warnHtml += ` · d = ${d.toFixed(3)} m (จาก √A<sub>tip</sub>)`;
+  warnHtml += ` · d = ${d.toFixed(3)} m (${pile.width ? 'ความกว้างเสาเข็ม' : 'จาก √A<sub>tip</sub>'})`;
   document.getElementById('groupSpacingInfo').innerHTML = warnHtml;
   document.getElementById('groupSpacingInfo').style.borderLeftColor = warnColor;
 
@@ -4518,7 +4536,7 @@ function renderPileGroup() {
 
   // === Calculation trace ===
   let trace = '';
-  trace += `Pile dimension d = √A_tip = √${pile.area.toFixed(4)} = ${d.toFixed(3)} m\n`;
+  trace += pile.width ? `Pile dimension d = width = ${d.toFixed(3)} m\n` : `Pile dimension d = √A_tip = √${pile.area.toFixed(4)} = ${d.toFixed(3)} m\n`;
   trace += `Spacing s = ${s.toFixed(2)} m  →  s/d = ${sd.toFixed(2)}\n`;
   trace += `Group: m × n = ${m} × ${n} = ${N} piles\n`;
   trace += `\n`;
@@ -5063,7 +5081,7 @@ function renderPrintHtml(ctx) {
   const sumFsDz = pile.perimeterEff > 0 ? (Qshaft / pile.perimeterEff) : 0;
 
   // Group calc
-  const d = Math.sqrt(pile.area);
+  const d = pile.width || Math.sqrt(pile.area);
   const N = m * n;
   let theta = 0, Eg = 1.0;
   if (N > 1 && s > 0) {
