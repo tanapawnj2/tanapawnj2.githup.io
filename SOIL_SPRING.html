@@ -93,6 +93,22 @@ sub{bottom:-.3em}sup{top:-.4em}
 .note{font-size:11px;color:rgba(255,255,255,.55);line-height:1.6;margin-top:10px}
 .warn{color:var(--orange)}
 .print-header,.print-footer{display:none}
+.print-only{display:none}
+/* table squeezed onto one A4 page (built on print; also used off-screen to measure) */
+.pt-title{display:flex;align-items:center;gap:8px;background:#e8edf4;border:1px solid #bbb;border-radius:3px;padding:2px 10px;margin-bottom:3mm;
+  font-size:14pt;font-weight:600;color:#222;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pt-title .sec-tag{font-size:9pt}
+.pt-title small{margin-left:auto;font-size:10.5pt;font-weight:400;color:#555}
+.pt-wrap{display:flex;gap:3mm;align-items:flex-start}
+.pt-wrap table{flex:1;border-collapse:collapse;font-size:11.5pt;line-height:1.15;color:#222}
+.pt-wrap th,.pt-wrap td{border:1px solid #c9d2de;padding:0 4px;text-align:right;white-space:nowrap}
+.pt-wrap th{background:#e8edf4;color:#1a365d;font-weight:600;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pt-wrap td.c{text-align:center}
+.pt-wrap tr.end td{color:#b45309;font-weight:600}
+.pt-wrap tr.zero td{color:#888}
+.pt-sum{margin-top:2mm;font-size:11.5pt;color:#1a365d}
+.pt-measure{position:absolute!important;left:-20000px!important;top:0!important;display:block!important;width:186mm;
+  font-family:'TH Sarabun New','CTK Greek','Sarabun',sans-serif}
 @media (max-width:900px){
   .layout{flex-direction:column}
   .sidebar{position:static;width:100%;min-width:0;height:auto;border-right:none;border-bottom:1px solid var(--border)}
@@ -108,6 +124,7 @@ sub{bottom:-.3em}sup{top:-.4em}
   body{background:#fff!important;color:#222!important;font-family:'TH Sarabun New','CTK Greek','Sarabun',sans-serif!important;font-size:14pt}
   .layout{display:block}.main{padding:0;max-width:none}
   .fig-one{max-width:150mm}
+  .fig-one svg{max-height:175mm}   /* long piles: whole figure still fits the first page */
   .calc-grid{grid-template-columns:1fr 1fr!important;gap:4mm}
   .sec-body{padding:3mm}
   .print-header{display:flex!important;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1a365d;padding-bottom:4px;margin-bottom:5mm}
@@ -115,7 +132,8 @@ sub{bottom:-.3em}sup{top:-.4em}
   .print-header .ph-left small{display:block;font-size:10pt;font-weight:400;color:#555;letter-spacing:.08em;text-transform:uppercase}
   .print-header .ph-right{font-size:10.5pt;color:#555;text-align:right;line-height:1.25}
   .sec-block{border-color:#bbb;background:#fff;break-inside:avoid;margin-bottom:4mm}
-  .sec-block.fill{break-inside:auto}
+  .sec-block.fill{display:none!important}
+  .print-only{display:block!important;break-before:page;page-break-before:always}
   .sec-hdr{background:#e8edf4!important;border-color:#bbb;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .sec-tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .sec-title{color:#222;font-size:13pt}.sec-ref{color:#666}
@@ -234,6 +252,8 @@ sub{bottom:-.3em}sup{top:-.4em}
       <div class="note">อ้างอิง: ดินเหนียว k<sub>s</sub> = 67·S<sub>u</sub>/B (Davisson, 1970) · ดินทราย k<sub>s</sub> = n<sub>h</sub>·z/B (Terzaghi, 1955) โดย n<sub>h</sub> คือสัมประสิทธิ์ของโมดูลัสปฏิกิริยาดินด้านข้าง (kg/m³) · สปริงปลายเสา K<sub>s</sub> = Q<sub>a</sub>·A·RF / d (A = B² สำหรับเสาเข็มสี่เหลี่ยม, πB²/4 สำหรับเสาเข็มกลม)</div>
     </div>
   </div>
+
+  <div id="printTbl" class="print-only"></div>
 
   <div class="print-footer"><span>Soil Spring Report</span><span id="pDate2"></span><span>CivilToolsKit</span></div>
 </div>
@@ -465,7 +485,46 @@ function setPrintPalette(on) {
     else if (p.dataset.s) p.setAttribute('stroke', p.dataset.s);
   });
 }
-window.addEventListener('beforeprint', () => setPrintPalette(true));
+/* ── print table: all rows on ONE A4 page ──
+   ≤ 45 rows → 1 table; longer → 2 or 3 tables side by side; then zoom so the
+   whole block fits the printable area (A4 297 mm − 24 mm margins − page title). */
+function buildPrintTable() {
+  const box = $('printTbl'), N = R.nodes;
+  const k = N.length <= 45 ? 1 : N.length <= 110 ? 2 : N.length <= 200 ? 3 : 4;
+  const per = Math.ceil(N.length / k);
+  const full = k === 1;   // 1 table → every column; side by side → the essential ones
+  const head = full
+    ? '<tr><th>No.</th><th>Type</th><th>Soil</th><th>z (m)</th><th>S<sub>u</sub> / n<sub>h</sub></th><th>k<sub>s</sub> (kg/m³)</th><th>Trib. (m)</th><th>K (kg/m)</th><th>K (t/m)</th></tr>'
+    : '<tr><th>No.</th><th>Soil</th><th>z (m)</th><th>k<sub>s</sub> (kg/m³)</th><th>K (kg/m)</th></tr>';
+  const row = n => full
+    ? `<tr class="${n.type ? 'end' : ''}${n.K > 0 ? '' : ' zero'}"><td class="c">${n.no}</td><td class="c">${n.type || '—'}</td><td class="c">${n.soil === 'clay' ? 'Clay' : 'Sand'}</td><td>${fmt(n.z, 2)}</td><td>${fmt(n.v)}</td><td>${fmt(n.ks)}</td><td>${fmt(n.trib, 3)}</td><td>${fmt(n.K)}</td><td>${fmt(n.K / 1000, 2)}</td></tr>`
+    : `<tr class="${n.type ? 'end' : ''}${n.K > 0 ? '' : ' zero'}"><td class="c">${n.no}${n.type ? ' ' + n.type : ''}</td><td class="c">${n.soil === 'clay' ? 'Clay' : 'Sand'}</td><td>${fmt(n.z, 2)}</td><td>${fmt(n.ks)}</td><td>${fmt(n.K)}</td></tr>`;
+  let tables = '';
+  for (let c = 0; c < k; c++) tables += `<table><thead>${head}</thead><tbody>${N.slice(c * per, (c + 1) * per).map(row).join('')}</tbody></table>`;
+  const Ksum = N.reduce((s, n) => s + n.K, 0);
+  box.innerHTML = `<div class="pt-in">
+    <div class="pt-title"><span class="sec-tag tag-green">Table</span>Soil Spring Stiffness ตามความลึก<small>${N.length} จุด · ΔL = ${fmt(R.dL, 2)} m · K = k<sub>s</sub>·B·ΔL</small></div>
+    <div class="pt-wrap">${tables}</div>
+    <div class="pt-sum">ΣK = ${fmt(Ksum)} kg/m · สปริงปลายเสา K<sub>s</sub> = ${fmt(R.Ks)} kg/m${full ? '' : ' · ตารางย่อ: ดูค่า S<sub>u</sub>/n<sub>h</sub> และความยาวรับแรงจากหน้าเว็บหรือ CSV'}</div>
+  </div>`;
+  // measure off-screen at print width/font and shrink until it fits one page
+  // (repeat: borders and padding do not shrink linearly at small zoom)
+  const inner = box.firstElementChild, mm = 96 / 25.4;
+  // 30 mm kept for the page footer; ×0.95 because print layout runs a few % taller than the screen measurement
+  const availH = (297 - 24 - 30) * mm * 0.95;   // the box itself is 186 mm wide while measuring
+  box.classList.add('pt-measure');
+  let z = 1; inner.style.zoom = 1;
+  for (let it = 0; it < 8; it++) {
+    const fh = availH / inner.getBoundingClientRect().height;
+    const fw = inner.scrollWidth > inner.clientWidth + 1 ? inner.clientWidth / inner.scrollWidth : 1;
+    const f = Math.min(fh, fw);
+    if (f >= 1) break;
+    z = Math.max(0.05, z * f * 0.995);
+    inner.style.zoom = z.toFixed(4);
+  }
+  box.classList.remove('pt-measure');
+}
+window.addEventListener('beforeprint', () => { setPrintPalette(true); buildPrintTable(); });
 window.addEventListener('afterprint', () => setPrintPalette(false));
 $('btn-print').addEventListener('click', () => window.print());
 
