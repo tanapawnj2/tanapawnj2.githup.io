@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Combined Footing — Multi-Column (ACI 318 Strength Design)</title>
+<title>Combined Footing: Multi-Column (ACI 318 Strength Design)</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -251,7 +251,7 @@ sub{bottom:-.3em}sup{top:-.4em}
 <!-- ════════ HEADER ════════ -->
 <div class="hdr">
   <div class="hdr-logo">ACI 318</div>
-  <div class="hdr-title">Combined Footing — Multi-Column (Strength Design)</div>
+  <div class="hdr-title">Combined Footing: Multi-Column (Strength Design)</div>
   <button class="btn-print" id="btn-print">⎙ Print</button>
   <div class="hdr-dot" style="margin-left:12px"></div>
 </div>
@@ -261,40 +261,40 @@ sub{bottom:-.3em}sup{top:-.4em}
 <!-- ════════ SIDEBAR ════════ -->
 <div class="sidebar">
   <div class="sg">
-    <div class="sg-title">Footing — ฐานรากร่วม</div>
-    <div class="inp-row"><span class="lbl">B — กว้าง (X)</span><span class="sym">=</span><input id="B" value="4.60"><span class="unit">m</span></div>
-    <div class="inp-row"><span class="lbl">L — ยาว (Y)</span><span class="sym">=</span><input id="L" value="2.40"><span class="unit">m</span></div>
-    <div class="inp-row"><span class="lbl">H — ความหนา</span><span class="sym">=</span><input id="H" value="0.60"><span class="unit">m</span></div>
+    <div class="sg-title">Footing: ฐานรากร่วม</div>
+    <div class="inp-row"><span class="lbl">B กว้าง (X)</span><span class="sym">=</span><input id="B" value="4.60"><span class="unit">m</span></div>
+    <div class="inp-row"><span class="lbl">L ยาว (Y)</span><span class="sym">=</span><input id="L" value="2.40"><span class="unit">m</span></div>
+    <div class="inp-row"><span class="lbl">H ความหนา</span><span class="sym">=</span><input id="H" value="0.60"><span class="unit">m</span></div>
     <div class="inp-row"><span class="lbl">Covering</span><span class="sym">=</span><input id="cov" value="7.5"><span class="unit">cm</span></div>
     <div class="inp-hint">พิกัดเสา (x, y) วัดจาก<b>จุดศูนย์กลางฐาน</b> x ตามแนว B และ y ตามแนว L กรอกเสาในตารางด้านบนของรายงาน</div>
   </div>
   <div class="sg">
-    <div class="sg-title">Loads — ตัวคูณน้ำหนัก</div>
+    <div class="sg-title">Loads: ตัวคูณน้ำหนัก</div>
     <div class="inp-row"><span class="lbl">Load Factor U</span><span class="sym">=</span><input id="LF" value="1.5"><span class="unit">×</span></div>
-    <div class="inp-hint">P, M<sub>x</sub>, M<sub>y</sub> ในตารางเสาเป็น<b>แรงใช้งาน (service)</b> คูณ U เป็นแรงประลัยเพื่อออกแบบคอนกรีต ส่วนแรงดันดินตรวจด้วยแรงใช้งาน</div>
+    <div class="inp-hint">P, M<sub>x</sub>, M<sub>y</sub> ในตารางเสาเป็น<b>แรงใช้งาน (service)</b> คูณ U เป็นแรงประลัยใช้ออกแบบคอนกรีต แรงดันดินตรวจด้วยแรงใช้งาน</div>
   </div>
   <div class="sg">
-    <div class="sg-title">Materials — วัสดุ</div>
+    <div class="sg-title">Materials: วัสดุ</div>
     <div class="inp-row"><span class="lbl">f'<sub>c</sub></span><span class="sym">=</span><input id="fc" value="240"><span class="unit">ksc</span></div>
     <div class="inp-row"><span class="lbl">f<sub>y</sub> (เหล็กฐานราก)</span><span class="sym">=</span><input id="fy" value="4000"><span class="unit">ksc</span></div>
     <div class="inp-row"><span class="lbl">γ<sub>concrete</sub></span><span class="sym">=</span><input id="gc" value="2.4"><span class="unit">t/m³</span></div>
   </div>
   <div class="sg">
-    <div class="sg-title">Pedestal — เสาตอม่อ (global)</div>
+    <div class="sg-title">Pedestal: เสาตอม่อ (ใช้ทุกต้น)</div>
     <div class="inp-row"><span class="lbl">K (effective)</span><span class="sym">=</span><input id="colK" value="1.0"><span class="unit"></span></div>
     <div class="inp-row"><span class="lbl">β<sub>dns</sub> (sustained)</span><span class="sym">=</span><input id="bdns" value="0.6"><span class="unit"></span></div>
     <div class="inp-hint">L<sub>u</sub> (ความสูงตอม่อ) อยู่ในกลุ่ม Soil ขนาด c<sub>x</sub>, c<sub>y</sub> และแรง P, M กรอกรายต้นในตารางเสา <b>เหล็กยืนและเหล็กปลอกกรอกในกลุ่ม Pedestal Rebar</b></div>
   </div>
   <div class="sg">
-    <div class="sg-title">Pedestal Rebar — เหล็กเสริมเสา (รายต้น)</div>
+    <div class="sg-title">Pedestal Rebar: เหล็กเสริมเสา (รายต้น)</div>
     <div id="colPedInputs"></div>
   </div>
   <div class="sg soil-group">
-    <div class="sg-title">Soil — ดิน</div>
-    <div class="inp-row"><span class="lbl">แหล่ง q<sub>allow</sub></span><span class="sym">=</span><select id="qaSource"><option value="manual">กรอกเอง (override)</option><option value="meyerhof">ใช้ Meyerhof (shape+depth)</option><option value="terzaghi">ใช้ Terzaghi (พื้นฐาน)</option></select></div>
+    <div class="sg-title">Soil: ดิน</div>
+    <div class="inp-row"><span class="lbl">แหล่ง q<sub>allow</sub></span><span class="sym">=</span><select id="qaSource"><option value="manual">กรอกเอง</option><option value="meyerhof">ใช้ Meyerhof (shape+depth)</option><option value="terzaghi">ใช้ Terzaghi (พื้นฐาน)</option></select></div>
     <div class="inp-row"><span class="lbl">FS แบกทาน</span><span class="sym">=</span><input id="bcFS" value="3"><span class="unit">×</span></div>
     <div class="inp-row"><span class="lbl">q<sub>allow</sub> (ที่ใช้)</span><span class="sym">=</span><input id="qa" value="20"><span class="unit">t/m²</span></div>
-    <div class="inp-hint">q<sub>allow,calc</sub> จาก c, φ ชั้นรับน้ำหนัก = <b id="qaCalcShow" style="color:var(--cyan)">—</b> t/m² ถ้าเลือก Meyerhof หรือ Terzaghi จะใช้ค่าคำนวณและล็อกช่องไว้ ถ้าเลือกกรอกเองจึงแก้ค่าได้</div>
+    <div class="inp-hint">q<sub>allow,calc</sub> จาก c, φ ชั้นรับน้ำหนัก = <b id="qaCalcShow" style="color:var(--cyan)">—</b> t/m² เลือก Meyerhof หรือ Terzaghi จะใช้ค่าที่คำนวณและล็อกช่อง เลือกกรอกเองจึงแก้ค่าได้</div>
     <div class="inp-row"><span class="lbl">D<sub>f</sub> ผิวดิน→ผิวบนฐาน</span><span class="sym">=</span><input id="Df" value="1.00"><span class="unit">m</span></div>
     <div class="inp-row"><span class="lbl">L<sub>u</sub> ความสูงตอม่อ</span><span class="sym">=</span><input id="Lu" value="1.00"><span class="unit">m</span></div>
     <div class="inp-row"><span class="lbl">ระดับน้ำใต้ดิน</span><span class="sym">=</span><input id="wt" value="2.0"><span class="unit">m</span></div>
@@ -304,26 +304,26 @@ sub{bottom:-.3em}sup{top:-.4em}
   </div>
   <div class="sg footing-only">
     <div class="sg-title">Reinforcement แนว X (along B)</div>
-    <div class="inp-row"><span class="lbl">ล่าง n<sub>x,b</sub> · Dia</span><span class="sym">=</span><input id="nxb" value="14" style="max-width:70px"><input id="dbxb" value="16" style="max-width:70px"><span class="unit">mm</span></div>
-    <div class="inp-row"><span class="lbl">บน n<sub>x,t</sub> · Dia</span><span class="sym">=</span><input id="nxt" value="14" style="max-width:70px"><input id="dbxt" value="16" style="max-width:70px"><span class="unit">mm</span></div>
+    <div class="inp-row"><span class="lbl">ล่าง n<sub>x,b</sub> / Dia</span><span class="sym">=</span><input id="nxb" value="14" style="max-width:70px"><input id="dbxb" value="16" style="max-width:70px"><span class="unit">mm</span></div>
+    <div class="inp-row"><span class="lbl">บน n<sub>x,t</sub> / Dia</span><span class="sym">=</span><input id="nxt" value="14" style="max-width:70px"><input id="dbxt" value="16" style="max-width:70px"><span class="unit">mm</span></div>
     <div class="inp-hint">ฐานรากร่วมรับโมเมนต์<b>ทั้งบวกและลบ</b> โมเมนต์บวกที่ปลายยื่นใช้เหล็กล่าง โมเมนต์ลบช่วงระหว่างเสาใช้เหล็กบน</div>
   </div>
   <div class="sg footing-only">
     <div class="sg-title">Reinforcement แนว Y (along L)</div>
-    <div class="inp-row"><span class="lbl">ล่าง n<sub>y,b</sub> · Dia</span><span class="sym">=</span><input id="nyb" value="25" style="max-width:70px"><input id="dbyb" value="16" style="max-width:70px"><span class="unit">mm</span></div>
-    <div class="inp-row"><span class="lbl">บน n<sub>y,t</sub> · Dia</span><span class="sym">=</span><input id="nyt" value="25" style="max-width:70px"><input id="dbyt" value="16" style="max-width:70px"><span class="unit">mm</span></div>
+    <div class="inp-row"><span class="lbl">ล่าง n<sub>y,b</sub> / Dia</span><span class="sym">=</span><input id="nyb" value="25" style="max-width:70px"><input id="dbyb" value="16" style="max-width:70px"><span class="unit">mm</span></div>
+    <div class="inp-row"><span class="lbl">บน n<sub>y,t</sub> / Dia</span><span class="sym">=</span><input id="nyt" value="25" style="max-width:70px"><input id="dbyt" value="16" style="max-width:70px"><span class="unit">mm</span></div>
   </div>
   <div class="sg footing-only">
-    <div class="sg-title">Stability — เสถียรภาพ (ACI 13.2.6.1)</div>
+    <div class="sg-title">Stability: เสถียรภาพ (ACI 13.2.6.1)</div>
     <div class="inp-row"><span class="lbl">FS พลิกคว่ำ (overturning)</span><span class="sym">=</span><input id="FSot" value="1.5"><span class="unit">×</span></div>
     <div class="inp-row"><span class="lbl">FS เลื่อนไถล (sliding)</span><span class="sym">=</span><input id="FSsl" value="1.5"><span class="unit">×</span></div>
-    <div class="inp-row"><span class="lbl">FS ถูกดึงยก (net uplift)</span><span class="sym">=</span><input id="FSup" value="1.5"><span class="unit">×</span></div>
+    <div class="inp-row"><span class="lbl">FS แรงยก (net uplift)</span><span class="sym">=</span><input id="FSup" value="1.5"><span class="unit">×</span></div>
     <div class="inp-row"><span class="lbl">h<sub>V</sub> แขนแรงเฉือน→ใต้ฐาน</span><span class="sym">=</span><input id="hV" value="0"><span class="unit">m</span></div>
     <div class="inp-row"><span class="lbl">μ แรงเสียดทานใต้ฐาน</span><span class="sym">=</span><input id="mu" value="0"><span class="unit"></span></div>
-    <div class="inp-hint">ใส่ h<sub>V</sub> = 0 จะใช้ L<sub>u</sub> + H (แรงเฉือนกระทำที่หัวตอม่อ) ใส่ μ = 0 จะใช้ tan(2φ/3) และ adhesion 2c/3 ของชั้นรับน้ำหนัก แรงเฉือน V<sub>x</sub>, V<sub>y</sub> กรอกรายต้นในตารางเสา</div>
+    <div class="inp-hint">h<sub>V</sub> = 0 ใช้ L<sub>u</sub> + H (แรงเฉือนกระทำที่หัวตอม่อ) μ = 0 ใช้ tan(2φ/3) และ adhesion 2c/3 ของชั้นรับน้ำหนัก V<sub>x</sub>, V<sub>y</sub> กรอกรายต้นในตารางเสา</div>
   </div>
   <div class="sg" style="border-bottom:none">
-    <div class="sg-title">φ Factors — ACI 318-25 (Table 21.2.1)</div>
+    <div class="sg-title">φ Factors: ACI 318-25 (Table 21.2.1)</div>
     <div class="inp-row"><span class="lbl">φ ดัด (tension-controlled)</span><span class="sym">=</span><span style="flex:1;text-align:center;font-weight:600;color:var(--cyan)">0.90</span></div>
     <div class="inp-row"><span class="lbl">φ เฉือน (shear)</span><span class="sym">=</span><span style="flex:1;text-align:center;font-weight:600;color:var(--cyan)">0.75</span></div>
     <div class="inp-row"><span class="lbl">φ แบกทาน (bearing)</span><span class="sym">=</span><span style="flex:1;text-align:center;font-weight:600;color:var(--cyan)">0.65</span></div>
@@ -345,29 +345,29 @@ sub{bottom:-.3em}sup{top:-.4em}
 
   <!-- COLUMNS INPUT -->
   <div class="sec-block">
-    <div class="sec-hdr"><span class="sec-tag tag-orange">Columns</span><span class="sec-title">เสาตอม่อ — ตำแหน่ง · ขนาด · แรงกระทำ (service)</span><span class="sec-ref">x,y วัดจากศูนย์กลางฐาน</span></div>
+    <div class="sec-hdr"><span class="sec-tag tag-orange">Columns</span><span class="sec-title">เสาตอม่อ: ตำแหน่ง ขนาด และแรงกระทำ (service)</span><span class="sec-ref">x,y วัดจากศูนย์กลางฐาน</span></div>
     <div class="rep-col-full"><div id="colInputs"></div></div>
   </div>
 
   <!-- DRAWINGS -->
   <div class="sec-block">
-    <div class="sec-hdr"><span class="sec-tag tag-blue">Drawing</span><span class="sec-title">ผังฐานรากร่วม & แผนภาพแรง</span><span class="sec-ref">Plan · SFD/BMD</span></div>
+    <div class="sec-hdr"><span class="sec-tag tag-blue">Drawing</span><span class="sec-title">ผังฐานรากร่วม & แผนภาพแรง</span><span class="sec-ref">Plan, SFD/BMD</span></div>
     <div class="rep-col-full">
       <div class="draw-grid">
         <div class="draw-box">
-          <div class="draw-cap">ผัง — Plan (เสา · แรงดันดิน · resultant) <span id="capP"></span></div>
+          <div class="draw-cap">ผังฐาน (เสา แรงดันดิน และ resultant) <span id="capP"></span></div>
           <svg id="svgPlan" viewBox="0 0 600 420"></svg>
         </div>
         <div class="draw-box">
-          <div class="draw-cap">แรงดันดินใต้ฐาน — Soil Pressure <span id="capQ"></span></div>
+          <div class="draw-cap">แรงดันดินใต้ฐาน <span id="capQ"></span></div>
           <svg id="svgPress" viewBox="0 0 600 420"></svg>
         </div>
         <div class="draw-box">
-          <div class="draw-cap">แนว X — Shear (SFD) & Moment (BMD) <span id="capBx"></span></div>
+          <div class="draw-cap">แนว X: Shear (SFD) & Moment (BMD) <span id="capBx"></span></div>
           <svg id="svgBeamX" viewBox="0 0 600 360"></svg>
         </div>
         <div class="draw-box">
-          <div class="draw-cap">แนว Y — Shear (SFD) & Moment (BMD) <span id="capBy"></span></div>
+          <div class="draw-cap">แนว Y: Shear (SFD) & Moment (BMD) <span id="capBy"></span></div>
           <svg id="svgBeamY" viewBox="0 0 600 360"></svg>
         </div>
       </div>
@@ -376,7 +376,7 @@ sub{bottom:-.3em}sup{top:-.4em}
 
   <!-- SECTIONS + 3D -->
   <div class="sec-block">
-    <div class="sec-hdr"><span class="sec-tag tag-cyan">Section</span><span class="sec-title">ภาพตัดแสดงเหล็กเสริม & มุมมอง 3 มิติ</span><span class="sec-ref">Section A-A · B-B · 3D</span></div>
+    <div class="sec-hdr"><span class="sec-tag tag-cyan">Section</span><span class="sec-title">ภาพตัดแสดงเหล็กเสริม & มุมมอง 3 มิติ</span><span class="sec-ref">Section A-A, B-B, 3D</span></div>
     <div class="rep-col-full">
       <div class="draw-grid">
         <div class="draw-box">
@@ -388,9 +388,9 @@ sub{bottom:-.3em}sup{top:-.4em}
           <svg id="svgSecY" viewBox="0 0 600 360"></svg>
         </div>
         <div class="draw-box no-print" style="grid-column:1/-1">
-          <div class="draw-cap">มุมมอง 3 มิติ — 3D View <button id="btnDae" class="no-print" title="Export COLLADA .dae (นำเข้า SketchUp ได้เลย · ขนาดจริง เมตร)" style="font-family:var(--mono);font-size:10px;background:transparent;border:1px solid #38bdf8;color:#38bdf8;border-radius:4px;padding:2px 9px;cursor:pointer">⭳ DAE</button></div>
+          <div class="draw-cap">มุมมอง 3 มิติ <button id="btnDae" class="no-print" title="Export COLLADA .dae เปิดใน SketchUp ได้ ขนาดจริง หน่วยเมตร" style="font-family:var(--mono);font-size:10px;background:transparent;border:1px solid #38bdf8;color:#38bdf8;border-radius:4px;padding:2px 9px;cursor:pointer">⭳ DAE</button></div>
           <div id="scene"></div>
-          <div class="d3-hint">🖱️ คลิกซ้าย=หมุน · คลิกขวา=เลื่อน · scroll=ซูม · เหล็กฐานแนว X=ส้ม/แนว Y=น้ำเงิน · เหล็กยืนเสา+dowel=เหลือง · ปลอก=ฟ้า · เหล็กบน=สีอ่อน</div>
+          <div class="d3-hint">คลิกซ้ายหมุน คลิกขวาเลื่อน scroll ซูม | เหล็กฐานแนว X สีส้ม แนว Y สีน้ำเงิน เหล็กยืนเสาและ dowel สีเหลือง ปลอกสีฟ้า เหล็กบนสีอ่อน</div>
         </div>
       </div>
     </div>
@@ -398,13 +398,13 @@ sub{bottom:-.3em}sup{top:-.4em}
 
   <!-- GEOMETRY + RESULTANT + BEARING (ไหลต่อจาก Section หน้าเดียวกัน — ไม่บังคับขึ้นหน้าใหม่) -->
   <div class="sec-block">
-    <div class="sec-hdr"><span class="sec-tag tag-blue">1 — Resultant</span><span class="sec-title">แรงลัพธ์ · ความเยื้องศูนย์ · กำลังแบกทานดิน</span><span class="sec-ref">Statics · ACI 318-25 13.2.6.1</span></div>
+    <div class="sec-hdr"><span class="sec-tag tag-blue">1. Resultant</span><span class="sec-title">แรงลัพธ์ ความเยื้องศูนย์ และกำลังแบกทานดิน</span><span class="sec-ref">Statics, ACI 318-25 13.2.6.1</span></div>
     <div id="bodyGeo"></div>
   </div>
 
   <!-- FLEXURE -->
   <div class="sec-block">
-    <div class="sec-hdr"><span class="sec-tag tag-orange">2 — Flexure</span><span class="sec-title">ออกแบบการดัด (วิธีคาน — เหล็กล่าง+บน)</span><span class="sec-ref">ACI 318-25 22.3 · 8.3.3.1 · 8.6.1.1</span></div>
+    <div class="sec-hdr"><span class="sec-tag tag-orange">2. Flexure</span><span class="sec-title">ออกแบบรับแรงดัด (วิธีคาน เหล็กล่างและบน)</span><span class="sec-ref">ACI 318-25 22.3, 8.3.3.1, 8.6.1.1</span></div>
     <div id="bodyFlex"></div>
   </div>
 
@@ -414,7 +414,7 @@ sub{bottom:-.3em}sup{top:-.4em}
     <div class="ph-right"><span class="print-date-repeat"></span><br>CivilToolsKit — Automated Calculation</div>
   </div>
   <div class="sec-block">
-    <div class="sec-hdr"><span class="sec-tag tag-purple">3 — Shear</span><span class="sec-title">แรงเฉือน — ทางเดียว · เจาะทะลุรายต้น · แบกทาน · ระยะฝัง</span><span class="sec-ref">ACI 318-25 13.2.6.2 · 22.6 · 8.4.4.2 · 22.8 · 25.4</span></div>
+    <div class="sec-hdr"><span class="sec-tag tag-purple">3. Shear</span><span class="sec-title">แรงเฉือนทางเดียว เฉือนทะลุรายต้น แบกทาน และระยะฝัง</span><span class="sec-ref">ACI 318-25 13.2.6.2, 22.6, 8.4.4.2, 22.8, 25.4</span></div>
     <div id="bodyShear"></div>
   </div>
 
@@ -424,7 +424,7 @@ sub{bottom:-.3em}sup{top:-.4em}
     <div class="ph-right"><span class="print-date-repeat"></span><br>CivilToolsKit — Automated Calculation</div>
   </div>
   <div class="sec-block">
-    <div class="sec-hdr"><span class="sec-tag tag-pink">4 — Settlement</span><span class="sec-title">ผลการทรุดตัว — Immediate + Consolidation</span><span class="sec-ref">2:1 method · σ' effective</span></div>
+    <div class="sec-hdr"><span class="sec-tag tag-pink">4. Settlement</span><span class="sec-title">การทรุดตัว: Immediate + Consolidation</span><span class="sec-ref">2:1 method, σ' effective</span></div>
     <div id="settleResults"></div>
   </div>
 
@@ -442,13 +442,13 @@ sub{bottom:-.3em}sup{top:-.4em}
     <div class="ph-right"><span class="print-date-repeat"></span><br>CivilToolsKit — Automated Calculation</div>
   </div>
   <div class="sec-block sec-fill">
-    <div class="sec-hdr"><span class="sec-tag tag-pink">Soil</span><span class="sec-title">ชั้นดิน</span><span class="sec-ref">วัดความลึกจากผิวดิน · σ' effective</span></div>
+    <div class="sec-hdr"><span class="sec-tag tag-pink">Soil</span><span class="sec-title">ชั้นดิน</span><span class="sec-ref">ความลึกวัดจากผิวดิน, σ' effective</span></div>
     <div class="rep-col-full" style="border-bottom:1px solid var(--border)">
-      <div class="sdiv" style="color:var(--yellow)">Soil Profile — ชั้นดิน (กรอก/เพิ่ม/ลบได้ · วัดความลึกจากผิวดิน)</div>
+      <div class="sdiv" style="color:var(--yellow)">Soil Profile: ชั้นดิน (เพิ่ม/ลบชั้นได้ ความลึกวัดจากผิวดิน)</div>
       <div id="layerInputs"></div>
     </div>
     <div class="rep-col-full" style="border-bottom:1px solid var(--border)">
-      <div class="sdiv" style="color:var(--cyan)">รูปประกอบ — ฐานราก · เสาตอม่อ · ชั้นดิน (Soil Profile)</div>
+      <div class="sdiv" style="color:var(--cyan)">รูปฐานราก เสาตอม่อ และชั้นดิน</div>
       <div class="draw-box" style="max-width:600px;margin:0 auto"><svg id="svgSoil" viewBox="0 0 640 460"></svg></div>
     </div>
   </div>
@@ -934,7 +934,7 @@ function calc(){
       </div>
     </div>
     <div class="rep-col-full" style="border-top:1px solid var(--border)">
-      ${SDIV('เสถียรภาพ — พลิกคว่ำ · เลื่อนไถล · ถูกดึงยก (ACI 13.2.6.1, แรงใช้งาน)','var(--yellow)')}
+      ${SDIV('เสถียรภาพ: พลิกคว่ำ เลื่อนไถล แรงยก (ACI 13.2.6.1, แรงใช้งาน)','var(--yellow)')}
       <div class="rep-grid" style="border-top:none">
         <div class="rep-col" style="padding-top:4px">
           ${CB("W<sub>base</sub> = γ<sub>c</sub>HA + q<sub>soil</sub>(A−A<sub>col</sub>) − U<sub>w</sub>",`U<sub>w</sub> = γ<sub>w</sub>·max(D<sub>base</sub>−z<sub>w</sub>,0)·A = ${f(U,2)} t`,f(Wbase,2),'ton')}
@@ -946,7 +946,7 @@ function calc(){
           ${CB(muSet?"R = μ·N":"R = tan(2φ/3)·N + (2c/3)·A<sub>contact</sub>",`N=${f(Nbase,2)} t · μ=${f(muBase,3)}${muSet?'':` · c<sub>a</sub>=${f(ca,2)} t/m² · A=${f(Acontact,2)} m²`}`,f(Rslide,2),'ton')}
           ${CB("H = √(ΣV<sub>x</sub>² + ΣV<sub>y</sub>²) · FS<sub>เลื่อน</sub> = R/H",`H=${f(Hres,2)} t`,FSf(FSsl),'')}
           ${GOV(`FS<sub>เลื่อน</sub> ≥ ${f(FSslReq,2)} : ${FSf(FSsl)}`,slideOK?'PASS':'FAIL','',slideOK?'green':'red')}
-          ${CB("ถูกดึงยก: FS = W<sub>down</sub>/T<sub>net</sub>",`T<sub>net</sub>=max(−ΣP,0)=${f(Tnet,2)} · W<sub>down</sub>=${f(Wdown,2)} t`,FSf(FSup),'')}
+          ${CB("แรงยก: FS = W<sub>down</sub>/T<sub>net</sub>",`T<sub>net</sub>=max(−ΣP,0)=${f(Tnet,2)} · W<sub>down</sub>=${f(Wdown,2)} t`,FSf(FSup),'')}
           ${GOV(`FS<sub>ยก</sub> ≥ ${f(FSupReq,2)} : ${FSf(FSup)}`,pullOK?'PASS':'FAIL','',pullOK?'green':'red')}
         </div>
       </div>
@@ -977,23 +977,23 @@ function calc(){
   $('bodyFlex').innerHTML=`
     <div class="rep-col-full"><div class="info-box">ชั้นเหล็ก: แนว <b>${mainDir}</b> มีโมเมนต์มากกว่า จึงวางเป็นชั้นนอกสุด (d มากสุด) · d<sub>X,ล่าง</sub>=${f(dXb,3)} · d<sub>Y,ล่าง</sub>=${f(dYb,3)} · d<sub>X,บน</sub>=${f(dXt,3)} · d<sub>Y,บน</sub>=${f(dYt,3)} m · ρ<sub>max</sub> (ε<sub>t</sub>=ε<sub>ty</sub>+0.003) = ${f(rhomax,5)} · d ≥ 150 mm (13.3.1.2): <b>${dMinOK?'OK':'NG'}</b></div></div>
     <div class="rep-grid">
-      ${flexCard(fXb,'แนว X — โมเมนต์บวก (เหล็กล่าง)','var(--orange)',`M<sup>+</sup>=${f(bmX.Mmax,2)} @ x=${f(bmX.uMax,2)} m`)}
-      ${flexCard(fXt,'แนว X — โมเมนต์ลบ (เหล็กบน)','var(--cyan)',`M<sup>−</sup>=${f(bmX.Mmin,2)} @ x=${f(bmX.uMin,2)} m`)}
+      ${flexCard(fXb,'แนว X โมเมนต์บวก (เหล็กล่าง)','var(--orange)',`M<sup>+</sup>=${f(bmX.Mmax,2)} @ x=${f(bmX.uMax,2)} m`)}
+      ${flexCard(fXt,'แนว X โมเมนต์ลบ (เหล็กบน)','var(--cyan)',`M<sup>−</sup>=${f(bmX.Mmin,2)} @ x=${f(bmX.uMin,2)} m`)}
     </div>
     <div class="rep-grid" style="border-top:1px solid var(--border)">
-      ${flexCard(fYb,'แนว Y — โมเมนต์บวก (เหล็กล่าง)','var(--purple)',`M<sup>+</sup>=${f(bmY.Mmax,2)} @ y=${f(bmY.uMax,2)} m`)}
-      ${flexCard(fYt,'แนว Y — โมเมนต์ลบ (เหล็กบน)','var(--cyan)',`M<sup>−</sup>=${f(bmY.Mmin,2)} @ y=${f(bmY.uMin,2)} m`)}
+      ${flexCard(fYb,'แนว Y โมเมนต์บวก (เหล็กล่าง)','var(--purple)',`M<sup>+</sup>=${f(bmY.Mmax,2)} @ y=${f(bmY.uMax,2)} m`)}
+      ${flexCard(fYt,'แนว Y โมเมนต์ลบ (เหล็กบน)','var(--cyan)',`M<sup>−</sup>=${f(bmY.Mmin,2)} @ y=${f(bmY.uMin,2)} m`)}
     </div>
     <div class="rep-col-full" style="border-top:1px solid var(--border)">
       ${SDIV('กรณีไม่ใส่เหล็กบน: คอนกรีตล้วนรับ M⁻ ได้หรือไม่ (ACI 318 บทที่ 14)','var(--yellow)')}
       <div class="rep-grid" style="border-top:none">
         <div class="rep-col">
           ${CB("ϕM<sub>n,plain</sub> = ϕ·0.42√f'c·b·h²/6",`แนว X: b=L=${f(L,2)} m · h=${f(hPlain,2)} m (หล่อติดดิน −50mm) · 0.42√f'c=${f(ftPlain,2)} MPa · ϕ=0.60`,f(plainX,2),'t·m')}
-          ${GOV(`แนว X: M⁻ ${f(MnegX,2)} ${noTopX?'≤':'>'} ϕM<sub>n,plain</sub> ${f(plainX,2)} t·m`,noTopX?'ตัดเหล็กบนได้ (คอนกรีตรับเอง)':'ต้องมีเหล็กบน ≥ max(A<sub>s,flex</sub>, A<sub>s,min</sub>)','',noTopX?'green':'red')}
+          ${GOV(`แนว X: M⁻ ${f(MnegX,2)} ${noTopX?'≤':'>'} ϕM<sub>n,plain</sub> ${f(plainX,2)} t·m`,noTopX?'ไม่ต้องใส่เหล็กบน (คอนกรีตรับได้)':'ต้องมีเหล็กบน ≥ max(A<sub>s,flex</sub>, A<sub>s,min</sub>)','',noTopX?'green':'red')}
         </div>
         <div class="rep-col">
           ${CB("ϕM<sub>n,plain</sub> แนว Y",`b=B=${f(B,2)} m · h=${f(hPlain,2)} m`,f(plainY,2),'t·m')}
-          ${GOV(`แนว Y: M⁻ ${f(MnegY,2)} ${noTopY?'≤':'>'} ϕM<sub>n,plain</sub> ${f(plainY,2)} t·m`,noTopY?'ตัดเหล็กบนได้ (คอนกรีตรับเอง)':'ต้องมีเหล็กบน ≥ max(A<sub>s,flex</sub>, A<sub>s,min</sub>)','',noTopY?'green':'red')}
+          ${GOV(`แนว Y: M⁻ ${f(MnegY,2)} ${noTopY?'≤':'>'} ϕM<sub>n,plain</sub> ${f(plainY,2)} t·m`,noTopY?'ไม่ต้องใส่เหล็กบน (คอนกรีตรับได้)':'ต้องมีเหล็กบน ≥ max(A<sub>s,flex</sub>, A<sub>s,min</sub>)','',noTopY?'green':'red')}
         </div>
       </div>
     </div>`;
@@ -1021,26 +1021,26 @@ function calc(){
       ${CB("V<sub>u,y</sub> = max |V(y)| จาก SFD (นอกระยะ d)",`@ y=${f(owY.u,2)} m`,f(owY.V,2),'ton')}
       ${CB("ϕV<sub>c,y</sub> = ϕ·0.53λ√f'c·B·d &nbsp;(13.2.6.2a)",`${f(phiv,2)}×0.53√${f(fc,0)}×${f(B*100,0)}×${f(dYb*100,1)}`,f(phiVcY,2),'ton')}
       ${GOV(`แนว Y : ϕV<sub>c</sub> ≥ V<sub>u</sub>`,f(phiVcY,1)+' ≥ '+f(owY.V,1),'ton',owYok?'green':'red')}
-      <div class="info-box" style="margin-top:8px">ACI 318-25 13.2.6.2: ฐานรากตื้นวางบนดิน ออกแบบแบบ rigid จึงใช้ V<sub>c</sub> = 2λ√f'c b<sub>w</sub>d (= 0.53λ√f'c ใน ksc) ได้ ไม่ต้องคูณ λ<sub>s</sub> และ ρ<sub>w</sub><sup>1/3</sup> ของ Table 22.5.5.1 · ϕ = 0.75</div>
+      <div class="info-box" style="margin-top:8px">ACI 318-25 13.2.6.2: ฐานรากตื้นวางบนดิน ออกแบบแบบ rigid จึงใช้ V<sub>c</sub> = 2λ√f'c b<sub>w</sub>d (= 0.53λ√f'c ใน ksc) ได้ ไม่ต้องคูณ λ<sub>s</sub> และ ρ<sub>w</sub><sup>1/3</sup> ของ Table 22.5.5.1 ใช้ ϕ = 0.75</div>
     </div>
-    <div class="rep-col">${SDIV('Two-way (punching) shear @ d/2 — รายต้น + โมเมนต์ถ่ายเท','var(--cyan)')}
+    <div class="rep-col">${SDIV('Two-way (punching) shear @ d/2 รายต้น รวมโมเมนต์ถ่ายเท','var(--cyan)')}
       <table class="sum-tbl" style="font-size:11px"><tr><td>เสา</td><td>ตำแหน่ง</td><td>b<sub>o</sub>(m)</td><td>V<sub>u</sub>(t)</td><td>M<sub>sc,x</sub>/M<sub>sc,y</sub>(t·m)</td><td>v<sub>u</sub>(ksc)</td><td>ϕv<sub>c</sub>(ksc)</td><td>ratio</td><td>ผล</td></tr>
       ${punchRows}</table>
       ${pG?`${CB(`${pG.name}: v<sub>u</sub> = V<sub>u</sub>/(b<sub>o</sub>d) + γ<sub>v,x</sub>M<sub>sc,x</sub>·x/J<sub>c,x</sub> + γ<sub>v,y</sub>M<sub>sc,y</sub>·y/J<sub>c,y</sub> &nbsp;(8.4.4.2)`,`v<sub>uv</sub>=${f(pG.vuv,2)} ksc · γ<sub>v</sub>=${f(pG.gvx,3)}/${f(pG.gvy,3)} · J<sub>c</sub>=${f(pG.Jx,4)}/${f(pG.Jy,4)} m⁴`,f(pG.vu,2),'ksc')}
       ${CB("ϕv<sub>c</sub> = ϕ·min[1.06, 0.53(1+2/β), 0.265(2+α<sub>s</sub>d/b<sub>o</sub>)]·λ<sub>s</sub>λ√f'c &nbsp;(Table 22.6.5.2, λ<sub>s</sub>=1.0)",`β=${f(pG.bc,2)} · α<sub>s</sub>=${pG.as} · ${f(pG.vc1,2)} / ${f(pG.vc2,2)} / ${f(pG.vc3,2)} ksc`,f(pG.phivc,2),'ksc')}`:''}
       ${GOV(`เจาะทะลุทุกต้น (v<sub>u</sub> ≤ ϕv<sub>c</sub>)`,punchOK?'PASS':'FAIL','',punchOK?'green':'red')}
-      <div class="info-box" style="margin-top:8px">V<sub>u</sub> = U·P<sub>i</sub> − q<sub>u,net</sub>·(พื้นที่ในเส้นรอบรูปวิกฤต) · M<sub>sc</sub> = U(M + V·h<sub>V</sub>) + V<sub>u</sub>·(ระยะเยื้องศูนย์ถ่วงหน้าตัดวิกฤต) · γ<sub>v</sub> = 1 − 1/(1+⅔√(b<sub>1</sub>/b<sub>2</sub>)) · เสาริมและเสามุม b<sub>o</sub> ถูกตัดที่ขอบฐาน ใช้ α<sub>s</sub> = 40/30/20</div>
+      <div class="info-box" style="margin-top:8px">V<sub>u</sub> = U·P<sub>i</sub> − q<sub>u,net</sub>·(พื้นที่ในเส้นรอบรูปวิกฤต) · M<sub>sc</sub> = U(M + V·h<sub>V</sub>) + V<sub>u</sub>·(ระยะเยื้องศูนย์ถ่วงหน้าตัดวิกฤต) · γ<sub>v</sub> = 1 − 1/(1+⅔√(b<sub>1</sub>/b<sub>2</sub>)) เสาริมและเสามุม b<sub>o</sub> ตัดที่ขอบฐาน ใช้ α<sub>s</sub> = 40/30/20</div>
     </div></div>
     <div class="rep-grid" style="border-top:1px solid var(--border)">
     <div class="rep-col">${SDIV('แบกทานใต้ตอม่อ (ACI 22.8.3.2)','var(--cyan)')}
       <table class="sum-tbl" style="font-size:11px"><tr><td>เสา</td><td>A<sub>1</sub>(m²)</td><td>√(A<sub>2</sub>/A<sub>1</sub>)</td><td>P<sub>u</sub>(t)</td><td>ϕB<sub>n</sub>(t)</td><td>ratio</td><td>ผล</td></tr>${bearRows}</table>
       ${GOV('ϕB<sub>n</sub> = 0.65·0.85f\'c·A<sub>1</sub>·√(A<sub>2</sub>/A<sub>1</sub>) ≥ P<sub>u</sub>',bearColOK?'PASS':'FAIL','',bearColOK?'green':'red')}
-      <div class="info-box" style="margin-top:8px">A<sub>2</sub> = ฐานล่างของ frustum ลาด 1:2 ที่อยู่ในฐานราก (จำกัดด้วยระยะถึงขอบฐานและความหนา H) · √(A<sub>2</sub>/A<sub>1</sub>) ≤ 2 · ถ้าไม่ผ่านให้ dowel รับส่วนที่เกิน (16.3)</div>
+      <div class="info-box" style="margin-top:8px">A<sub>2</sub> = ฐานล่างของ frustum ลาด 1:2 ที่อยู่ในฐานราก (จำกัดด้วยระยะถึงขอบฐานและความหนา H) · √(A<sub>2</sub>/A<sub>1</sub>) ≤ 2 ไม่ผ่านให้ dowel รับส่วนที่เกิน (16.3)</div>
     </div>
     <div class="rep-col">${SDIV('ระยะฝังเหล็กฐานราก (ACI 13.2.8 → 25.4.2.3 / 25.4.3.1)','var(--cyan)')}
       <table class="sum-tbl" style="font-size:11px"><tr><td>เหล็ก</td><td>มีให้(cm)</td><td>ℓ<sub>d</sub>(cm)</td><td>ℓ<sub>dh</sub>(cm)</td><td>ปลาย</td><td>ผล</td></tr>${devRow('X',devX)}${devRow('Y',devY)}</table>
       ${GOV('ระยะฝังจากหน้าเสา/จุด M⁻ สูงสุด ถึงปลายเหล็ก',devOK?'PASS':'FAIL','',devOK?'green':'red')}
-      <div class="info-box" style="margin-top:8px">ℓ<sub>d</sub> = f<sub>y</sub>ψ<sub>t</sub>ψ<sub>e</sub>ψ<sub>g</sub>/(6.63λ√f'c)·d<sub>b</sub> (≤DB19) หรือ /5.30 (≥DB20) · * ช่องว่าง &lt; 2d<sub>b</sub> คูณ 1.5 · ℓ<sub>dh</sub> = f<sub>y</sub>ψ<sub>s</sub>/(13.26λ√f'c)·d<sub>b</sub> ≥ 8d<sub>b</sub>, 15 cm (ACI 318-25, ψ<sub>cc</sub>=ψ<sub>r</sub>=1) · ψ<sub>g</sub>=${f(psiG,2)} · มีให้ = หน้าเสาถึงขอบฐาน − cover</div>
+      <div class="info-box" style="margin-top:8px">ℓ<sub>d</sub> = f<sub>y</sub>ψ<sub>t</sub>ψ<sub>e</sub>ψ<sub>g</sub>/(6.63λ√f'c)·d<sub>b</sub> (≤DB19) หรือ /5.30 (≥DB20) · * ช่องว่าง &lt; 2d<sub>b</sub> คูณ 1.5 · ℓ<sub>dh</sub> = f<sub>y</sub>ψ<sub>s</sub>/(13.26λ√f'c)·d<sub>b</sub> ≥ 8d<sub>b</sub>, 15 cm (ACI 318-25, ψ<sub>cc</sub>=ψ<sub>r</sub>=1) · ψ<sub>g</sub>=${f(psiG,2)} มีให้ = หน้าเสาถึงขอบฐาน − cover</div>
     </div></div>`;
 
   /* ── 4. SETTLEMENT ── */
@@ -1051,7 +1051,7 @@ function calc(){
     </div>
     <div class="rep-col">${SDIV('Consolidation by clay layer (Σ)','var(--cyan)')}
       <table class="sum-tbl" style="font-size:11px"><tr><td>ชั้นเหนียว</td><td>ช่วง(m)</td><td>H(m)</td><td>z<sub>mid</sub></td><td>σ'<sub>0</sub></td><td>Δσ</td><td>C<sub>c</sub></td><td>S<sub>c</sub></td></tr>
-      ${layerRows||'<tr><td colspan="8" style="color:rgba(255,255,255,.5)">— ไม่มีชั้นดินเหนียวใต้ระดับฐาน —</td></tr>'}</table>
+      ${layerRows||'<tr><td colspan="8" style="color:rgba(255,255,255,.5)">ไม่มีชั้นดินเหนียวใต้ระดับฐาน</td></tr>'}</table>
       ${GOV("S<sub>total</sub> = S<sub>e</sub> + S<sub>c</sub>",`${f(Se,1)} + ${f(Sc,1)}`,'mm','blue')}
       ${GOV(`ทรุดตัวรวม ≤ ที่ยอมให้ : ${f(St,1)} ≤ ${f(Sall,0)} mm`,settleOK?'PASS':'FAIL','',settleOK?'green':'red')}
     </div></div>`;
@@ -1060,10 +1060,10 @@ function calc(){
   const rt=(d,c)=>c>0?f(d/c,2):(d>0?'∞':'0.00');
   const fsR=(fs,req)=>isFinite(fs)?f(req/fs,2):'0.00';
   const rows=[
-    ['กำลังแบกทานดิน (Soil bearing)'+(uplift?' ฐานยกตัว':''),'13.3.1.1',(uplift?'q<sub>eff</sub> ':'q<sub>max</sub> ')+f(qGov,2),'q<sub>allow</sub> '+f(qaUse,2),rt(qGov,qaUse),bearOK],
-    ['เสถียรภาพ — พลิกคว่ำ X / Y','13.2.6.1',`FS ${FSf(otX.FS)} / ${FSf(otY.FS)}`,`≥ ${f(FSotReq,2)}`,fsR(Math.min(otX.FS,otY.FS),FSotReq),overturnOK],
-    ['เสถียรภาพ — เลื่อนไถล','13.2.6.1',`FS ${FSf(FSsl)}`,`≥ ${f(FSslReq,2)}`,fsR(FSsl,FSslReq),slideOK],
-    ['เสถียรภาพ — ถูกดึงยก','13.2.6.1',`FS ${FSf(FSup)}`,`≥ ${f(FSupReq,2)}`,fsR(FSup,FSupReq),pullOK],
+    ['กำลังแบกทานดิน'+(uplift?' ฐานยกตัว':''),'13.3.1.1',(uplift?'q<sub>eff</sub> ':'q<sub>max</sub> ')+f(qGov,2),'q<sub>allow</sub> '+f(qaUse,2),rt(qGov,qaUse),bearOK],
+    ['เสถียรภาพ: พลิกคว่ำ X / Y','13.2.6.1',`FS ${FSf(otX.FS)} / ${FSf(otY.FS)}`,`≥ ${f(FSotReq,2)}`,fsR(Math.min(otX.FS,otY.FS),FSotReq),overturnOK],
+    ['เสถียรภาพ: เลื่อนไถล','13.2.6.1',`FS ${FSf(FSsl)}`,`≥ ${f(FSslReq,2)}`,fsR(FSsl,FSslReq),slideOK],
+    ['เสถียรภาพ: แรงยก','13.2.6.1',`FS ${FSf(FSup)}`,`≥ ${f(FSupReq,2)}`,fsR(FSup,FSupReq),pullOK],
     ['ความลึกประสิทธิผล d ≥ 150 mm','13.3.1.2',`d<sub>min</sub> ${f(Math.min(dXb,dYb)*1000,0)} mm`,'150 mm',f(150/(Math.min(dXb,dYb)*1000),2),dMinOK],
     ['ดัด X บวก (ล่าง)','22.3 / 8.6.1.1',`A<sub>s,req</sub> ${f(fXb.AsReq,1)} ใช้ <b>${fXb.nReq}–Ø${fXb.db}</b>`,`${fXb.nbar}–Ø${fXb.db} = ${f(fXb.AsProv,1)} cm²`,rt(fXb.AsReq,fXb.AsProv),fXb.ok],
     ['ดัด X ลบ (บน)','22.3 / Ch.14',fXt.notReq?`ไม่ต้องใส่ (M⁻ ${f(MnegX,1)} ≤ ${f(plainX,1)} t·m)`:`A<sub>s,req</sub> ${f(fXt.AsReq,1)} ใช้ <b>${fXt.nReq}–Ø${fXt.db}</b>`,`${fXt.nbar}–Ø${fXt.db} = ${f(fXt.AsProv,1)} cm²`,fXt.notReq?rt(MnegX,plainX):rt(fXt.AsReq,fXt.AsProv),fXt.ok],
@@ -1074,7 +1074,7 @@ function calc(){
     ['เฉือนเจาะทะลุ + โมเมนต์ถ่ายเท ทุกต้น','22.6 / 8.4.4.2',pG?`${pG.name}: v<sub>u</sub> ${f(pG.vu,2)} ksc`:'—',pG?`ϕv<sub>c</sub> ${f(pG.phivc,2)} ksc`:'—',f(pG?pG.ratio:0,2),punchOK],
     ['แบกทานใต้ตอม่อ ทุกต้น','22.8.3.2',f(bearCol.length,0)+' ต้น','ϕB<sub>n</sub>',f(Math.max(0,...bearCol.map(b=>b.phiBn>0?b.Pu/b.phiBn:0)),2),bearColOK],
     ['ระยะฝังเหล็กฐานราก X / Y','13.2.8 / 25.4',`มีให้ ${f(devX.availB,0)} / ${f(devY.availB,0)} cm`,`ℓ<sub>d</sub> ${f(devX.ldB,0)} / ${f(devY.ldB,0)} cm`,f(Math.max(devX.botStraight?devX.ldB/devX.availB:devX.ldhB/devX.availB,devY.botStraight?devY.ldB/devY.availB:devY.ldhB/devY.availB),2),devOK],
-    ['การทรุดตัวรวม (Settlement)','2:1','S '+f(St,1),f(Sall,0)+' mm',rt(St,Sall),settleOK],
+    ['การทรุดตัวรวม','2:1','S '+f(St,1),f(Sall,0)+' mm',rt(St,Sall),settleOK],
   ];
   $('bodySum').innerHTML=`<table class="sum-tbl">
     <tr><td>Check</td><td>ACI 318-25</td><td>Demand</td><td>Capacity</td><td>Ratio</td><td>Status</td></tr>
@@ -1537,7 +1537,7 @@ function drawPressure(B,L,qCorner){
   // connect tips
   const tip=k=>{const[cx,cy]=corners[k];return `${cx},${cy+ ({bl:q[0],br:q[1],tr:q[2],tl:q[3]})[k]*hsc}`;};
   s+=`<path d="M ${tip('bl')} L ${tip('br')} L ${tip('tr')} L ${tip('tl')} Z" fill="${p.press}" fill-opacity="0.16" stroke="${p.press}" stroke-width="1" stroke-dasharray="3 2"/>`;
-  s+=`<text x="${W/2}" y="${Hsvg-26}" fill="${p.dim}" font-size="10" text-anchor="middle" font-family="IBM Plex Mono">แรงดันดินที่มุมฐาน (gross, service) — t/m²</text>`;
+  s+=`<text x="${W/2}" y="${Hsvg-26}" fill="${p.dim}" font-size="10" text-anchor="middle" font-family="IBM Plex Mono">แรงดันดินที่มุมฐาน (gross, service) t/m²</text>`;
   s+=`<text x="${W/2}" y="${Hsvg-10}" fill="${p.dim}" font-size="9" text-anchor="middle" font-family="IBM Plex Mono">บิดเอียงตามความเยื้องศูนย์ของแรงลัพธ์</text>`;
   $('svgPress').innerHTML=s;
 }
@@ -1585,7 +1585,7 @@ function drawBeam(elId,bm,axisLbl,unit){
   // a peak is labelled only when it exists (≥ 0.05 t·m) — no "M⁻ 0.0" on a footing with no hogging
   if(bm.Mmax>=0.05) s+=`<text x="${X(bm.uMax)}" y="${bmdMid-bm.Mmax/Mabs*bmdH/2*0.9-4}" fill="${p.pos}" font-size="9" text-anchor="middle" font-family="IBM Plex Mono">M⁺ ${f(bm.Mmax,1)}</text>`;
   if(bm.Mmin<=-0.05) s+=`<text x="${X(bm.uMin)}" y="${bmdMid-bm.Mmin/Mabs*bmdH/2*0.9+12}" fill="${p.neg}" font-size="9" text-anchor="middle" font-family="IBM Plex Mono">M⁻ ${f(bm.Mmin,1)}</text>`;
-  s+=`<text x="${W/2}" y="${Hsvg-6}" fill="${p.dim}" font-size="10" text-anchor="middle" font-family="IBM Plex Mono">แนว ${axisLbl} — ${(-half).toFixed(2)} … ${half.toFixed(2)} ${unit} (M⁺=เหล็กล่าง · M⁻=เหล็กบน)</text>`;
+  s+=`<text x="${W/2}" y="${Hsvg-6}" fill="${p.dim}" font-size="10" text-anchor="middle" font-family="IBM Plex Mono">แนว ${axisLbl}: ${(-half).toFixed(2)} … ${half.toFixed(2)} ${unit} (M⁺ เหล็กล่าง, M⁻ เหล็กบน)</text>`;
   $(elId).innerHTML=s;
 }
 
@@ -1688,13 +1688,13 @@ function renderColPedSidebar(){
   const row=(fl,label,val,unit)=>`<div class="inp-row"><span class="lbl">${label}</span><span class="sym">=</span><input id="c${i}_${fl}" value="${val}"><span class="unit">${unit||''}</span></div>`;
   const aM=c.alphaMode||'auto';
   box.innerHTML=`<div class="inp-hint" style="margin-bottom:8px">กำลังแก้: <b style="color:var(--orange)">${c.name||('C'+(i+1))}</b> · c<sub>x</sub>×c<sub>y</sub>=${c.cx}×${c.cy} m · P=${f(c.P,1)} t</div>
-    <div class="sdiv" style="color:var(--orange);margin-top:2px">เหล็กยืน — Longitudinal</div>
+    <div class="sdiv" style="color:var(--orange);margin-top:2px">เหล็กยืน (Longitudinal)</div>
     ${row('nx','n<sub>x</sub> /ด้าน (X)',c.nx,'เส้น')}
     ${row('ny','n<sub>y</sub> /ด้าน (Y)',c.ny,'เส้น')}
     ${row('dbL','Dia. เหล็กยืน',c.dbL,'mm')}
     ${row('colCov','Covering',c.colCov,'cm')}
     ${row('fyL','f<sub>y</sub> เหล็กยืน',c.fyL,'ksc')}
-    <div class="sdiv" style="color:var(--cyan)">ปลอก · เฉือน · biaxial</div>
+    <div class="sdiv" style="color:var(--cyan)">ปลอก เฉือน และ biaxial</div>
     ${row('tieDb','Dia. ปลอก',c.tieDb,'mm')}
     ${row('tieS','ระยะปลอก s',c.tieS,'m')}
     ${row('fyT','f<sub>yt</sub> ปลอก',c.fyT,'ksc')}
@@ -1718,23 +1718,23 @@ function colTabHTML(i){ const c=cols[i];
     </div>
     <div class="print-input-summary" id="pis_${i}"></div>
     <div class="sec-block">
-      <div class="sec-hdr"><span class="sec-tag tag-orange">Input</span><span class="sec-title">เสาตอม่อ ${c.name} — c<sub>x</sub>×c<sub>y</sub>=${c.cx}×${c.cy} m · P=${f(c.P,1)} t (จากตาราง)</span><span class="sec-ref">กรอกเหล็กเสริมในแถบด้านข้าง (Pedestal Rebar)</span></div>
+      <div class="sec-hdr"><span class="sec-tag tag-orange">Input</span><span class="sec-title">เสาตอม่อ ${c.name}: c<sub>x</sub>×c<sub>y</sub>=${c.cx}×${c.cy} m, P=${f(c.P,1)} t (จากตาราง)</span><span class="sec-ref">กรอกเหล็กเสริมในแถบด้านข้าง (Pedestal Rebar)</span></div>
       <div class="rep-col-full" id="colInpRO_${i}"></div>
     </div>
     <div class="sec-block">
-      <div class="sec-hdr"><span class="sec-tag tag-blue">Drawing</span><span class="sec-title">หน้าตัดเสา & Dowel ฝากลงฐาน — ${c.name}</span><span class="sec-ref">Section · Elevation</span></div>
+      <div class="sec-hdr"><span class="sec-tag tag-blue">Drawing</span><span class="sec-title">หน้าตัดเสาและ Dowel ฝากลงฐาน ${c.name}</span><span class="sec-ref">Section, Elevation</span></div>
       <div class="rep-col-full"><div class="draw-grid">
-        <div class="draw-box"><div class="draw-cap">หน้าตัดเสา — Column Section <span id="capCol_${i}"></span></div><svg id="svgColSec_${i}" viewBox="0 0 600 380"></svg></div>
-        <div class="draw-box"><div class="draw-cap">Dowel ฝากลงฐาน — Elevation <span id="capDw_${i}"></span></div><svg id="svgDowel_${i}" viewBox="0 0 600 440"></svg></div>
+        <div class="draw-box"><div class="draw-cap">หน้าตัดเสา <span id="capCol_${i}"></span></div><svg id="svgColSec_${i}" viewBox="0 0 600 380"></svg></div>
+        <div class="draw-box"><div class="draw-cap">Dowel ฝากลงฐาน (Elevation) <span id="capDw_${i}"></span></div><svg id="svgDowel_${i}" viewBox="0 0 600 440"></svg></div>
       </div></div>
     </div>
-    <div class="sec-block"><div class="sec-hdr"><span class="sec-tag tag-orange">1 — Column</span><span class="sec-title">กำลังรับแรงตามแกน & ความชะลูด</span><span class="sec-ref">ACI 22.4/10.6</span></div><div id="bodyCol_${i}"></div></div>
-    <div class="sec-block"><div class="sec-hdr"><span class="sec-tag tag-cyan">2 — P-M</span><span class="sec-title">Interaction Diagram (Bresler biaxial)</span><span class="sec-ref">ACI 22.4</span></div><div id="bodyPM_${i}"></div></div>
-    <div class="sec-block"><div class="sec-hdr"><span class="sec-tag tag-blue">3 — Detailing</span><span class="sec-title">รายละเอียดเหล็กยืน</span><span class="sec-ref">ACI 25.7.2.3</span></div><div id="bodyLong_${i}"></div></div>
-    <div class="sec-block"><div class="sec-hdr"><span class="sec-tag tag-purple">4 — Ties</span><span class="sec-title">เหล็กปลอก</span><span class="sec-ref">ACI 25.7.2</span></div><div id="bodyTie_${i}"></div></div>
-    <div class="sec-block"><div class="sec-hdr"><span class="sec-tag tag-red">5 — Shear</span><span class="sec-title">แรงเฉือนในเสา</span><span class="sec-ref">ACI 22.5</span></div><div id="bodyShearCol_${i}"></div></div>
-    <div class="sec-block"><div class="sec-hdr"><span class="sec-tag tag-green">6 — Bearing</span><span class="sec-title">แบกทานหัวเสา</span><span class="sec-ref">ACI 22.8</span></div><div id="bodyBearTop_${i}"></div></div>
-    <div class="sec-block"><div class="sec-hdr"><span class="sec-tag tag-pink">7 — Dowel</span><span class="sec-title">เหล็ก Dowel ฝากลงฐาน</span><span class="sec-ref">ACI 16.3/25.4.9</span></div><div id="bodyDowel_${i}"></div></div>
+    <div class="sec-block"><div class="sec-hdr"><span class="sec-tag tag-orange">1. Column</span><span class="sec-title">กำลังรับแรงตามแกน & ความชะลูด</span><span class="sec-ref">ACI 22.4/10.6</span></div><div id="bodyCol_${i}"></div></div>
+    <div class="sec-block"><div class="sec-hdr"><span class="sec-tag tag-cyan">2. P-M</span><span class="sec-title">Interaction Diagram (Bresler biaxial)</span><span class="sec-ref">ACI 22.4</span></div><div id="bodyPM_${i}"></div></div>
+    <div class="sec-block"><div class="sec-hdr"><span class="sec-tag tag-blue">3. Detailing</span><span class="sec-title">รายละเอียดเหล็กยืน</span><span class="sec-ref">ACI 25.7.2.3</span></div><div id="bodyLong_${i}"></div></div>
+    <div class="sec-block"><div class="sec-hdr"><span class="sec-tag tag-purple">4. Ties</span><span class="sec-title">เหล็กปลอก</span><span class="sec-ref">ACI 25.7.2</span></div><div id="bodyTie_${i}"></div></div>
+    <div class="sec-block"><div class="sec-hdr"><span class="sec-tag tag-red">5. Shear</span><span class="sec-title">แรงเฉือนในเสา</span><span class="sec-ref">ACI 22.5</span></div><div id="bodyShearCol_${i}"></div></div>
+    <div class="sec-block"><div class="sec-hdr"><span class="sec-tag tag-green">6. Bearing</span><span class="sec-title">แบกทานหัวเสา</span><span class="sec-ref">ACI 22.8</span></div><div id="bodyBearTop_${i}"></div></div>
+    <div class="sec-block"><div class="sec-hdr"><span class="sec-tag tag-pink">7. Dowel</span><span class="sec-title">เหล็ก Dowel ฝากลงฐาน</span><span class="sec-ref">ACI 16.3/25.4.9</span></div><div id="bodyDowel_${i}"></div></div>
     <div class="sec-block"><div class="sec-hdr"><span class="sec-tag tag-teal">Summary</span><span class="sec-title">สรุปผลเสาตอม่อ ${c.name}</span><span class="sec-ref">ACI 318</span></div><div class="rep-col-full" id="bodyColSum_${i}"></div></div>
   </div>`;
 }
@@ -1843,7 +1843,7 @@ function calcColumn(i){
 
   window._PuCol=Pu;
   $('bodyPM_'+i).innerHTML=`<div class="rep-grid">
-    <div class="rep-col">${SDIV(biax?'P-M Interaction (X · Y · ผลลัพธ์)':'Uniaxial P-M (แกน: '+axisLbl+')','var(--cyan)')}
+    <div class="rep-col">${SDIV(biax?'P-M Interaction (X, Y และผลลัพธ์)':'Uniaxial P-M (แกน: '+axisLbl+')','var(--cyan)')}
       <div style="display:flex;justify-content:center;padding:4px">${biax?drawPMDiagramBiax(pmX,pmY,alpha,Math.atan2(Mcy,Mcx),Mcx,Mcy,Pu):drawPMDiagram(pmG,MuG,Pu,axisLbl)}</div></div>
     <div class="rep-col">${SDIV('Capacity at P_u & check','var(--cyan)')}
       ${CB("ϕM<sub>n,x</sub> @ P<sub>u</sub> (about X)",`P<sub>u</sub>=${f(Pu,1)} t`,f(phiMnx,2),'t·m')}
@@ -1858,7 +1858,7 @@ function calcColumn(i){
       <div class="rep-col">${SDIV('Biaxial Load Contour (ที่ P_u คงที่)','var(--yellow)')}
         <div style="display:flex;justify-content:center;padding:4px">${drawLoadContour(phiMnx,phiMny,Mcx,Mcy,alpha)}</div></div>
       <div class="rep-col">${SDIV('โมเมนต์สองแกนพร้อมกัน','var(--yellow)')}
-        <div class="info-box">เมื่อ M<sub>x</sub> และ M<sub>y</sub> กระทำพร้อมกัน หน้าตัดต้องอยู่ภายใน <b>load contour</b> ที่ระดับ P<sub>u</sub> · ตัดแกนที่ ϕM<sub>nx</sub>=${f(phiMnx,2)}, ϕM<sub>ny</sub>=${f(phiMny,2)} t·m · <b>α=${f(alpha,2)}</b></div>
+        <div class="info-box">M<sub>x</sub> และ M<sub>y</sub> กระทำพร้อมกัน จุด (M<sub>ux</sub>,M<sub>uy</sub>) ต้องอยู่ใน <b>load contour</b> ที่ระดับ P<sub>u</sub> ตัดแกนที่ ϕM<sub>nx</sub>=${f(phiMnx,2)}, ϕM<sub>ny</sub>=${f(phiMny,2)} t·m, <b>α=${f(alpha,2)}</b></div>
         ${GOV(`จุด (M<sub>ux</sub>,M<sub>uy</sub>) ${pmOK?'อยู่ใน':'อยู่นอก'} contour`,pmOK?'PASS':'FAIL','',pmOK?'green':'red')}
       </div></div>`:''}`;
 
@@ -1890,7 +1890,7 @@ function calcColumn(i){
       ${o.avOK?CB("v<sub>c</sub> = 0.53λ√f'c + N<sub>u</sub>/6A<sub>g</sub> &nbsp;(Table 22.5.5.1a)",`N<sub>u</sub>/6A<sub>g</sub>=${f(NuAg,2)} ksc`,f(o.vc,2),'ksc')
         :CB("v<sub>c</sub> = 2.12λ<sub>s</sub>λ(ρ<sub>w</sub>)<sup>1/3</sup>√f'c + N<sub>u</sub>/6A<sub>g</sub> &nbsp;(Table 22.5.5.1c)",`λ<sub>s</sub>=${f(o.lamS,3)} · ρ<sub>w</sub>=${f(o.rhoW,4)} · N<sub>u</sub>/6A<sub>g</sub>=${f(NuAg,2)}`,f(o.vc,2),'ksc')}
       ${CB("ϕV<sub>n</sub> = 0.75(V<sub>c</sub> + V<sub>s</sub>) &nbsp;· V<sub>s</sub> = A<sub>v</sub>f<sub>yt</sub>d/s",`V<sub>c</sub>=${f(o.Vc,2)} · V<sub>s</sub>=${f(o.Vs,2)} t`,f(o.phiVn,2),'ton')}
-      ${GOV(`ϕV<sub>n</sub> ≥ V<sub>u</sub> : ${f(o.phiVn,1)} ≥ ${f(o.Vu,1)}${o.secOK?'':' · เกินขีดจำกัดหน้าตัด 22.5.1.2'}`,o.ok?'PASS':'FAIL','ton',o.ok?'green':'red')}
+      ${GOV(`ϕV<sub>n</sub> ≥ V<sub>u</sub> : ${f(o.phiVn,1)} ≥ ${f(o.Vu,1)}${o.secOK?'':' (เกินขีดจำกัดหน้าตัด 22.5.1.2)'}`,o.ok?'PASS':'FAIL','ton',o.ok?'green':'red')}
     </div>`;
   $('bodyShearCol_'+i).innerHTML=`<div class="rep-grid">${shCard(shX,'แรงเฉือน V<sub>x</sub> (ตามแนว X)',c.Vx)}${shCard(shY,'แรงเฉือน V<sub>y</sub> (ตามแนว Y)',c.Vy)}</div>`;
 
@@ -1913,7 +1913,7 @@ function calcColumn(i){
       ${CB("ต่อทาบในเสา (compression lap)",`≈`,f(lap,0),'mm')}
     </div></div>
     <div class="rep-col-full" style="border-top:1px solid var(--border)">
-      <div class="info-box">Dowel = เหล็กยืนเสา <b>${dwN}-Dia.${dwDb}</b> · ฝังลงฐานอย่างน้อย <b>l<sub>dc</sub>=${f(ldc,0)} mm</b> (งอขอ 90° วางบนตะแกรงล่างฐาน) ต่อทาบในเสา <b>${f(lap,0)} mm</b> · ถ้าฝังไม่พอให้เพิ่มความหนาฐานหรือลดขนาดเหล็ก</div>
+      <div class="info-box">Dowel = เหล็กยืนเสา <b>${dwN}-Dia.${dwDb}</b> ฝังลงฐานอย่างน้อย <b>l<sub>dc</sub>=${f(ldc,0)} mm</b> (งอขอ 90° วางบนตะแกรงล่างฐาน) ต่อทาบในเสา <b>${f(lap,0)} mm</b> ฝังไม่พอให้เพิ่มความหนาฐานหรือลดขนาดเหล็ก</div>
     </div>`;
 
   const rows=[
@@ -1933,7 +1933,7 @@ function calcColumn(i){
   (window._colRows=window._colRows||[])[i]={name:c.name,rows,ok:colOK};
   $('bodyColSum_'+i).innerHTML=`<table class="sum-tbl"><tr><td>Check</td><td>ค่า</td><td>Status</td></tr>
     ${rows.map(r=>`<tr><td>${r[0]}</td><td class="val">${r[1]}</td><td><span class="${r[2]?'st-ok':'st-ng'}">${r[2]?'OK':'NG'}</span></td></tr>`).join('')}
-    </table>${GOV('ผลรวมเสาตอม่อ '+c.name+' (Overall)',colOK?'PASS':'FAIL','',colOK?'green':'red')}`;
+    </table>${GOV('ผลรวมเสาตอม่อ '+c.name,colOK?'PASS':'FAIL','',colOK?'green':'red')}`;
 
   if($('capCol_'+i)) $('capCol_'+i).textContent=`${f(cx,2)}×${f(cy,2)} · ${nL}-Dia.${dbL} (x:${colNx} y:${colNy})`;
   if($('capDw_'+i)) $('capDw_'+i).textContent=`${dwN}-Dia.${dwDb}`;
@@ -1946,12 +1946,12 @@ function calcColumn(i){
     `<div><b>P-M =</b> ${f(pmRatio,2)} ${pmOK?'OK':'NG'}</div>`,
   ].join('<div>|</div>');
   if($('colInpRO_'+i)) $('colInpRO_'+i).innerHTML=`<div class="rep-grid" style="border-top:none">
-    <div class="rep-col">${SDIV('เหล็กยืน — Longitudinal','var(--orange)')}
+    <div class="rep-col">${SDIV('เหล็กยืน (Longitudinal)','var(--orange)')}
       ${CB('เหล็กยืน n<sub>x</sub>×n<sub>y</sub> ต่อด้าน',`รวม 2·n<sub>x</sub>+2·n<sub>y</sub>−4`,`${colNx}×${colNy} → ${nL}`,'เส้น')}
       ${CB('Dia. เหล็กยืน · f<sub>y</sub>','',`Dia.${dbL} · ${f(fyL,0)}`,'mm · ksc')}
       ${CB('Covering','',f(covcm,1),'cm')}
     </div>
-    <div class="rep-col">${SDIV('ปลอก · เฉือน · biaxial','var(--cyan)')}
+    <div class="rep-col">${SDIV('ปลอก เฉือน และ biaxial','var(--cyan)')}
       ${CB('ปลอก Dia. @ ระยะ s','',`Dia.${tieDb} @ ${f(tieS*100,0)}`,'mm · cm')}
       ${CB('f<sub>yt</sub> ปลอก · V<sub>x</sub>/V<sub>y</sub> (service, จากตาราง)','',`${f(fyT,0)} · ${f(c.Vx||0,1)}/${f(c.Vy||0,1)}`,'ksc · ton')}
       ${CB('α biaxial','',f(alpha,2),'')}
@@ -2001,7 +2001,7 @@ function drawPMDiagram(pm,Mu,Pu,axisLbl){
   const inside=Mu<=phiMnAt(pm,Pu)&&Pu<=pm.cap;
   s+=`<circle cx="${X(Mu)}" cy="${Y(Pu)}" r="5" fill="${inside?p.cut:p.main}" stroke="#fff" stroke-width="1.5"/>`;
   s+=`<text x="${Math.min(X(Mu)+8,W-90)}" y="${Y(Pu)-6}" fill="${p.dim}" font-size="9.5" font-family="IBM Plex Mono">(${f(Mu,1)}, ${f(Pu,1)})</text>`;
-  s+=`<text x="${mL+pw/2}" y="${H-6}" fill="${p.dim}" font-size="10" text-anchor="middle" font-family="IBM Plex Mono">ϕMn (t·m) — ${axisLbl}</text>`;
+  s+=`<text x="${mL+pw/2}" y="${H-6}" fill="${p.dim}" font-size="10" text-anchor="middle" font-family="IBM Plex Mono">ϕMn (t·m), ${axisLbl}</text>`;
   s+=`<text x="13" y="${mT+ph/2}" fill="${p.dim}" font-size="10" text-anchor="middle" font-family="IBM Plex Mono" transform="rotate(-90 13 ${mT+ph/2})">ϕPn (ton)</text>`;
   s+=`</svg>`; return s;
 }
@@ -2143,7 +2143,7 @@ function drawDowelElevation(elId,cx,cy,Hf,covF,dwN,dwDb,ldc,avail,lap,B,ecx,dbBo
   s+=`<text x="${dimX+8}" y="${(fTop+yHook)/2}" fill="${p.dim}" font-size="9.5" font-family="IBM Plex Mono" transform="rotate(90 ${dimX+8} ${(fTop+yHook)/2})" text-anchor="middle">ฝังในฐาน ${f(avail,0)} ≥ l_dc ${f(ldc,0)} mm</text>`;
   const lapX=ccx-cw/2-18;
   s+=`<line x1="${lapX}" y1="${topDw}" x2="${lapX}" y2="${fTop}" stroke="${cbar}"/><text x="${lapX-8}" y="${(topDw+fTop)/2}" fill="${cbar}" font-size="9.5" font-family="IBM Plex Mono" transform="rotate(-90 ${lapX-8} ${(topDw+fTop)/2})" text-anchor="middle">ต่อทาบ ${f(lap,0)} mm</text>`;
-  s+=`<text x="${ox}" y="${Hsvg-10}" fill="${cbar}" font-size="11" font-family="IBM Plex Mono">━ ${dwN}-Dia.${dwDb} dowel · งอขอ ≥ 12d_b = ${f(12*dwDb,0)} mm</text>`;
+  s+=`<text x="${ox}" y="${Hsvg-10}" fill="${cbar}" font-size="11" font-family="IBM Plex Mono">━ ${dwN}-Dia.${dwDb} dowel งอขอ ≥ 12d_b = ${f(12*dwDb,0)} mm</text>`;
   $(elId).innerHTML=s;
 }
 

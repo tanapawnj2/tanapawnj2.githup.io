@@ -211,8 +211,8 @@ sub{bottom:-.3em}sup{top:-.4em}
       <div class="legend">
         <span><i style="background:var(--clay)"></i>Clay (ดินเหนียว)</span>
         <span><i style="background:var(--sand)"></i>Sand (ดินทราย)</span>
-        <span><i style="background:#22d3ee"></i>สปริงด้านข้าง K เส้นหนาตามค่า K</span>
-        <span><i style="background:#f0883e"></i>สปริงปลายเสา K<sub>s</sub> และจุดบนสุดกับปลายเสาที่ใช้ ΔL/2</span>
+        <span><i style="background:#22d3ee"></i>สปริงด้านข้าง K (เส้นหนาตามค่า K)</span>
+        <span><i style="background:#f0883e"></i>สปริงปลายเสา K<sub>s</sub> / จุดบนสุดและปลายเสาใช้ ΔL/2</span>
       </div>
     </div>
   </div>
@@ -345,7 +345,7 @@ function render() {
     <div class="calc-line"><span class="k">K<sub>s</sub> = Q<sub>a</sub>·A·RF / d</span><span>= ${fmt(Qa * 1000)} × ${fmt(A, 4)} × ${fmt(RF, 2)} / ${fmt(d, 3)}</span></div>
     <div class="result-big"><div class="lbl">Tip spring K<sub>s</sub></div>
       <div class="val">${fmt(Ks)}<small>kg/m</small></div>
-      <div class="alt">= ${fmt(Ks / 1000, 2)} t/m &nbsp;·&nbsp; ${fmt(Ks * 9.80665 / 1000, 1)} kN/m</div></div>`;
+      <div class="alt">= ${fmt(Ks / 1000, 2)} t/m = ${fmt(Ks * 9.80665 / 1000, 1)} kN/m</div></div>`;
 
   const Ksum = nodes.reduce((s, n) => s + n.K, 0);
   const Kmax = nodes.reduce((m, n) => Math.max(m, n.K), 0);
@@ -364,7 +364,7 @@ function render() {
       <td class="c">${n.no}</td><td class="c">${n.type || '—'}</td><td class="c">${n.soil === 'clay' ? 'Clay' : 'Sand'}${n.extended ? '*' : ''}</td>
       <td>${fmt(n.z, 2)}</td><td>${fmt(n.v)}</td><td>${fmt(n.ks)}</td><td>${fmt(n.trib, 3)}</td><td>${fmt(n.K)}</td><td>${fmt(n.K / 1000, 2)}</td>
     </tr>`).join('');
-  $('figRef').textContent = `${nodes.length} nodes · ΔL = ${fmt(dL, 2)} m`;
+  $('figRef').textContent = `${nodes.length} จุด, ΔL = ${fmt(dL, 2)} m`;
   drawPile($('figPile'), PAL_DARK);
   buildBook();
 }
@@ -435,7 +435,7 @@ function drawPile(svg, P) {
   }
   // pile
   svg.appendChild(el('rect', { x: pcx - pw / 2, y: top - 14, width: pw, height: y(L) - top + 14, fill: P.pileFill, stroke: P.pileLine, 'stroke-width': 1.2 }));
-  svg.appendChild(el('text', { x: pcx, y: top - 20, 'text-anchor': 'middle', fill: P.txt, 'font-size': 11, 'font-family': 'IBM Plex Mono' }, `B = ${fmt(B, 3)} m · L = ${fmt(L, 2)} m`));
+  svg.appendChild(el('text', { x: pcx, y: top - 20, 'text-anchor': 'middle', fill: P.txt, 'font-size': 11, 'font-family': 'IBM Plex Mono' }, `B = ${fmt(B, 3)} m, L = ${fmt(L, 2)} m`));
   // lateral springs — a spring symbol only where K was calculated (K > 0), each with its value
   nodes.forEach(n => {
     const yy = y(n.z), col = n.type ? P.tip : P.lat;
@@ -448,7 +448,7 @@ function drawPile(svg, P) {
     g.appendChild(el('circle', { cx: pcx - pw / 2, cy: yy, r: 2.4, fill: n.K > 0 ? col : P.noK }));
     g.appendChild(el('line', { x1: pcx + pw / 2, y1: yy, x2: pcx + pw / 2 + 10, y2: yy, stroke: P.lead }));
     g.appendChild(el('text', { x: pcx + pw / 2 + 14, y: yy + 3.5, fill: n.K > 0 ? col : P.noK, 'font-size': 10, 'font-family': 'IBM Plex Mono' },
-      `${n.no}. z = ${fmt(n.z, 2)} m · K = ${fmt(n.K)}${n.K > 0 ? '' : ' (ไม่มีสปริง)'}`));
+      `${n.no}. z = ${fmt(n.z, 2)} m, K = ${fmt(n.K)}${n.K > 0 ? '' : ' (ไม่มีสปริง)'}`));
     svg.appendChild(g);
   });
   // tip spring (vertical)

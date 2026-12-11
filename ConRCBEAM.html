@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1280, initial-scale=1.0">
-<title>Continuous Beam V1 — Analysis &amp; Design</title>
+<title>Continuous Beam V1: Analysis &amp; Design</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0d12;--surface:#13161e;--surface2:#191d28;--border:#222736;--accent:#00e5ff;--accent2:#ff6b35;--accent3:#a8ff78;--accent4:#c084fc;--text:#e8ecf4;--muted:#8896b8;--r:#ffd60a;--pink:#f472b6;--ok:#4ade80;--bad:#ff4d6d;--sub:#c8d0e8;}
@@ -211,7 +211,7 @@ table.sum tr.section td{background:rgba(244,114,182,.08);color:var(--pink);font-
 <body>
 <header>
   <h1>&#11035; CONTINUOUS BEAM V1</h1>
-  <span id="hsub">Analysis &amp; Design — Integrated</span>
+  <span id="hsub">Analysis &amp; Design</span>
   <span class="badge">MATRIX STIFFNESS</span>
   <span class="badge" style="background:rgba(244,114,182,.1);color:var(--pink);border-color:rgba(244,114,182,.3);">2-STEP REBAR + 3D + Mn ENVELOPE</span>
   <span class="badge" style="background:rgba(168,255,120,.1);color:var(--accent3);border-color:rgba(168,255,120,.3);">FACTORED Mu/Vu</span>
@@ -230,7 +230,7 @@ table.sum tr.section td{background:rgba(244,114,182,.08);color:var(--pink);font-
     <div class="field"><label>Total Length L (m)</label><input type="number" id="beamL" value="14" step="0.1"></div>
 
     <div class="sec">Section &amp; Material</div>
-    <div class="hint">โปรแกรมคำนวณ EI จากหน้าตัดเต็มและ f'c ให้เอง</div>
+    <div class="hint">EI คิดจากหน้าตัดเต็ม (Ig) และ f'c</div>
     <div class="g2">
       <div class="field"><label>b = W (cm)</label><input type="number" id="dW" value="30" step="1"></div>
       <div class="field"><label>H (cm)</label><input type="number" id="dH" value="60" step="1"></div>
@@ -238,7 +238,7 @@ table.sum tr.section td{background:rgba(244,114,182,.08);color:var(--pink);font-
     <div class="field"><label>f'c (ksc)</label><input type="number" id="dFc" value="240" step="10"></div>
     <div class="dnote" id="eiInfo" style="font-size:11px;color:var(--accent3)">Ec ≈ — · Ig = — · EI = —</div>
 
-    <button class="runbtn" onclick="analyze()">▶ ANALYZE BEAM</button>
+    <button class="runbtn" onclick="analyze()">ANALYZE BEAM</button>
   </div>
   <div class="col">
     <div class="sec">Supports</div>
@@ -257,7 +257,7 @@ table.sum tr.section td{background:rgba(244,114,182,.08);color:var(--pink);font-
     <div class="welcome">
       <div style="font-size:34px">&#11035;</div>
       <div>กรอกข้อมูลคาน แล้วกด <b style="color:var(--accent)">ANALYZE BEAM</b></div>
-      <div style="font-size:12px">วิเคราะห์ด้วยวิธี Matrix Stiffness แล้วนำแรงไปออกแบบเหล็กเสริมในแท็บ RC DESIGN</div>
+      <div style="font-size:12px">วิเคราะห์แบบ Matrix Stiffness แล้วนำแรงไปออกแบบเหล็กเสริมต่อในแท็บ RC DESIGN</div>
     </div>
   </div>
 </div>
@@ -282,13 +282,13 @@ table.sum tr.section td{background:rgba(244,114,182,.08);color:var(--pink);font-
           <select id="dStirGrade"><option value="2400" selected>SR24</option><option value="3000">SD30</option><option value="4000">SD40</option></select></div>
         <div class="field" style="margin:0"></div>
       </div>
-      <div class="dnote" style="margin-top:8px;font-size:10px">⊠ ขนาดและระยะเรียงเหล็กปลอกกรอกใน Step 2 แยกตามโซน ช่วงละ 3 โซน (L/3)</div>
+      <div class="dnote" style="margin-top:8px;font-size:10px">ขนาดและระยะเหล็กปลอกกรอกใน Step 2 ช่วงละ 3 โซน (L/3)</div>
     </div>
 
     <div class="step s1">
-      <div class="step-h"><span class="step-num">1</span><div class="step-t">MAIN STEEL · ตลอดคาน</div></div>
+      <div class="step-h"><span class="step-num">1</span><div class="step-t">MAIN STEEL (ตลอดคาน)</div></div>
       <div class="side-card top">
-        <div class="side-h"><span class="side-icon">▲</span><span class="side-t">Top Main · เหล็กบนตลอดคาน</span></div>
+        <div class="side-h"><span class="side-icon">▲</span><span class="side-t">Top Main: เหล็กบนตลอดคาน</span></div>
         <div class="layer-grid">
           <div></div><div class="hd">L1</div><div class="hd">L2</div><div class="hd">L3</div>
           <div class="lbl">n</div>
@@ -299,7 +299,7 @@ table.sum tr.section td{background:rgba(244,114,182,.08);color:var(--pink);font-
         </div>
       </div>
       <div class="side-card bot">
-        <div class="side-h"><span class="side-icon">▼</span><span class="side-t">Bot Main · เหล็กล่างตลอดคาน</span></div>
+        <div class="side-h"><span class="side-icon">▼</span><span class="side-t">Bot Main: เหล็กล่างตลอดคาน</span></div>
         <div class="layer-grid">
           <div></div><div class="hd">L1</div><div class="hd">L2</div><div class="hd">L3</div>
           <div class="lbl">n</div>
@@ -313,10 +313,10 @@ table.sum tr.section td{background:rgba(244,114,182,.08);color:var(--pink);font-
 
     <div class="step s2">
       <div class="step-h"><span class="step-num">2</span><div class="step-t">EXTRA STEEL <span class="step-sub">(เพิ่มจาก Main)</span></div></div>
-      <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;color:var(--r);margin-bottom:6px">◆ COLUMN STRIP · เหล็กเสริมที่จุดรองรับ (M⁻) วางคร่อมจุดรองรับ</div>
+      <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;color:var(--r);margin-bottom:6px">COLUMN STRIP: เหล็กเสริมคร่อมจุดรองรับ (M⁻)</div>
       <div class="span-tabs" id="sup-tabs"></div>
       <div id="sup-content"></div>
-      <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;color:var(--pink);margin:14px 0 6px;padding-top:10px;border-top:1px dashed var(--border)">◆ MIDDLE STRIP · เหล็กเสริมกลางช่วง (M⁺)</div>
+      <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;color:var(--pink);margin:14px 0 6px;padding-top:10px;border-top:1px dashed var(--border)">MIDDLE STRIP: เหล็กเสริมกลางช่วง (M⁺)</div>
       <div class="span-tabs" id="span-tabs"></div>
       <div id="span-content"></div>
     </div>
@@ -325,7 +325,7 @@ table.sum tr.section td{background:rgba(244,114,182,.08);color:var(--pink);font-
   <div class="results" id="dresults">
     <div class="welcome">
       <div style="font-size:34px">&#9636;</div>
-      <div>ยังไม่ได้วิเคราะห์คาน ให้กลับไปแท็บ <b style="color:var(--accent)">ANALYSIS</b> แล้วกด ANALYZE BEAM</div>
+      <div>ยังไม่ได้วิเคราะห์คาน กลับไปแท็บ <b style="color:var(--accent)">ANALYSIS</b> แล้วกด ANALYZE BEAM</div>
     </div>
   </div>
 </div>
@@ -350,7 +350,7 @@ function computeAutoSegments(L){
   const elInfo = document.getElementById('eiInfo');
   if(elInfo) elInfo.innerHTML = `Ec = ${Math.round(Ec).toLocaleString()} ksc · Ig = ${Math.round(Ig).toLocaleString()} cm⁴ · EI = ${(Ec*Ig*1e-4).toExponential(2)}`;
   const elDS = document.getElementById('dSecInfo');
-  if(elDS) elDS.innerHTML = `หน้าตัด <b>${W}×${H} cm</b> · f'c <b>${fc} ksc</b> (กรอกในแท็บ ANALYSIS)`;
+  if(elDS) elDS.innerHTML = `หน้าตัด <b>${W}×${H} cm</b>, f'c <b>${fc} ksc</b> (กรอกในแท็บ ANALYSIS)`;
   // 1 segment ครอบคลุมทั้งคาน
   return { 1: {x1:0, x2:L, E:Ec, I:Ig} };
 }
@@ -752,7 +752,7 @@ function drawFBDReactions(canvasId,L,rxns){
   ctx.fillStyle=_DCOL.txt;ctx.font='13px "Space Mono",monospace';ctx.textAlign='center';ctx.fillText('L = '+L+' m',cw/2,H-5);
 }
 
-function showErrA(m){document.getElementById('aresults').innerHTML='<div class="err">&#9888; '+m+'</div>';}
+function showErrA(m){document.getElementById('aresults').innerHTML='<div class="err">'+m+'</div>';}
 function analyze(){
   const L=+document.getElementById('beamL').value;
   if(isNaN(L)||L<=0) return showErrA('ความยาวคานต้องมากกว่า 0');
@@ -776,17 +776,17 @@ function renderAnalysis(){
   const {L,supList,res,spans,segs}=window.ANALYSIS;
   const supXs=supList.map(s=>s.x);
   let h='';
-  h+='<div class="dblock"><div class="dtitle">◇ Beam Element Diagram</div><canvas id="cv_belem"></canvas></div>';
-  h+='<div class="dblock"><div class="dtitle">◇ Support Reactions</div><div class="rgrid">';
+  h+='<div class="dblock"><div class="dtitle">Beam Element Diagram</div><canvas id="cv_belem"></canvas></div>';
+  h+='<div class="dblock"><div class="dtitle">Support Reactions</div><div class="rgrid">';
   res.rxns.forEach(r=>{
     h+='<div class="rc"><div class="rl">'+TLBL[r.type]+' @ x='+r.x+' m</div><div class="rv">'+r.Fy.toFixed(1)+'<span class="ru">kg ↑</span></div></div>';
     if(Math.abs(r.Mz)>0.01) h+='<div class="rc m"><div class="rl">M @ x='+r.x+' m (Fixed)</div><div class="rv">'+(-r.Mz).toFixed(1)+'<span class="ru">kg·m</span></div></div>';
   });
   h+='</div></div>';
-  h+='<div class="dblock"><div class="dtitle">◇ Free Body Diagram — Reactions</div><canvas id="cv_fbd"></canvas></div>';
-  h+='<div class="dblock"><div class="dtitle">◇ Shear Force Diagram (SFD)</div><canvas id="cv_sfd"></canvas></div>';
-  h+='<div class="dblock"><div class="dtitle">◇ Bending Moment Diagram (BMD)</div><canvas id="cv_bmd"></canvas></div>';
-  h+='<div class="dblock"><div class="dtitle">◇ Per-Span Design Demands</div>';
+  h+='<div class="dblock"><div class="dtitle">Free Body Diagram (Reactions)</div><canvas id="cv_fbd"></canvas></div>';
+  h+='<div class="dblock"><div class="dtitle">Shear Force Diagram (SFD)</div><canvas id="cv_sfd"></canvas></div>';
+  h+='<div class="dblock"><div class="dtitle">Bending Moment Diagram (BMD)</div><canvas id="cv_bmd"></canvas></div>';
+  h+='<div class="dblock"><div class="dtitle">Per-Span Design Demands</div>';
   h+='<table class="t"><tr><th>Span</th><th>x₁→x₂ (m)</th><th>L (m)</th><th>+Mu max</th><th>@x</th><th>−Mu max</th><th>Vu max</th></tr>';
   spans.forEach(s=>{
     h+='<tr><td class="warn">Span '+s.idx+'</td><td>'+s.x1.toFixed(2)+' → '+s.x2.toFixed(2)+'</td><td>'+s.Lspan.toFixed(2)+'</td>'+
@@ -1051,14 +1051,14 @@ function renderDesignPanel(){
   if(!document.getElementById('cv_mn_env')){
     document.getElementById('dresults').innerHTML = `
       <div class="preview-block">
-        <div class="pv-t">◇ Cross-Section <span class="pill" id="cs-span-label">Span 1</span></div>
+        <div class="pv-t">Cross-Section <span class="pill" id="cs-span-label">Span 1</span></div>
         <div class="sec-row">
-          <div class="sec-box"><div class="sec-box-t">SECTION A-A · @ Column Strip</div><div class="sec-box-sub">Support · Main + Col Extra</div><svg id="svgSec-A" width="100%" viewBox="0 0 220 280"></svg></div>
-          <div class="sec-box"><div class="sec-box-t">SECTION B-B · @ Middle Strip</div><div class="sec-box-sub">Midspan · Main + Mid Extra</div><svg id="svgSec-B" width="100%" viewBox="0 0 220 280"></svg></div>
+          <div class="sec-box"><div class="sec-box-t">SECTION A-A @ Column Strip</div><div class="sec-box-sub">Support: Main + Col Extra</div><svg id="svgSec-A" width="100%" viewBox="0 0 220 280"></svg></div>
+          <div class="sec-box"><div class="sec-box-t">SECTION B-B @ Middle Strip</div><div class="sec-box-sub">Midspan: Main + Mid Extra</div><svg id="svgSec-B" width="100%" viewBox="0 0 220 280"></svg></div>
         </div>
       </div>
       <div class="preview-block">
-        <div class="pv-t">◇ 3D Live Preview <span class="pill">อัปเดตอัตโนมัติ</span></div>
+        <div class="pv-t">3D Live Preview <span class="pill">อัปเดตอัตโนมัติ</span></div>
         <div class="ctrl-row">
           <label class="tg on" data-key="concrete"><input type="checkbox" checked><span class="sw" style="background:#6b7280"></span>คอนกรีต</label>
           <label class="tg on" data-key="mainBot"><input type="checkbox" checked><span class="sw" style="background:#a8ff78"></span>Main Bot</label>
@@ -1071,29 +1071,29 @@ function renderDesignPanel(){
           <button class="btn" id="b-side">Side</button>
           <button class="btn" id="b-top">Top</button>
           <button class="btn" id="b-end">End</button>
-          <button class="btn" id="b-ifc" title="Export IFC (ขนาดจริง · BIM)" style="border-color:#a8ff78;color:#a8ff78">⭳ IFC</button>
-          <button class="btn" id="b-dae" title="Export COLLADA .dae (นำเข้า SketchUp ได้เลย · ขนาดจริง)" style="border-color:#38bdf8;color:#38bdf8">⭳ DAE</button>
+          <button class="btn" id="b-ifc" title="Export IFC ขนาดจริง สำหรับ BIM" style="border-color:#a8ff78;color:#a8ff78">⭳ IFC</button>
+          <button class="btn" id="b-dae" title="Export COLLADA .dae ขนาดจริง เปิดใน SketchUp ได้" style="border-color:#38bdf8;color:#38bdf8">⭳ DAE</button>
         </div>
         <div id="d3wrap"><div id="d3msg">กำลังโหลด 3D…</div></div>
       </div>
       <div class="preview-block" id="secx-block">
-        <div class="pv-t">◇ Section Explorer · เลื่อนดูหน้าตัดตามความยาวคาน <span class="pill" id="secx-pos">x = 0.00 m</span></div>
+        <div class="pv-t">Section Explorer: เลื่อนดูหน้าตัดตามความยาวคาน <span class="pill" id="secx-pos">x = 0.00 m</span></div>
         <input type="range" id="secx-slider" min="0" max="100" value="50" step="0.5" style="width:100%;accent-color:#38bdf8;margin:4px 0 10px">
         <div class="sec-row">
           <div class="sec-box"><div class="sec-box-t">Cross-Section @ x</div><div class="sec-box-sub" id="secx-cs-sub">—</div><svg id="secx-cs" width="100%" viewBox="0 0 220 280"></svg></div>
-          <div class="sec-box"><div class="sec-box-t">Strain & Stress Block (ที่กำลังประลัย ULT)</div><div class="sec-box-sub">εcu=0.003 · Whitney 0.85f'c·a · แสดงทั้ง +M และ −M</div><svg id="secx-sb" width="100%" viewBox="0 0 460 300"></svg></div>
+          <div class="sec-box"><div class="sec-box-t">Strain & Stress Block (ULT)</div><div class="sec-box-sub">εcu=0.003, Whitney 0.85f'c·a, แสดง +M และ −M</div><svg id="secx-sb" width="100%" viewBox="0 0 460 300"></svg></div>
         </div>
-        <div class="sec-box-t" style="margin-top:6px">Moment–Curvature (M–φ) · fiber analysis</div>
+        <div class="sec-box-t" style="margin-top:6px">Moment–Curvature (M–φ), fiber analysis</div>
         <canvas id="secx-mphi" style="height:260px"></canvas>
-        <div class="sec-box-t" style="margin-top:8px">รายการคำนวณ (Section Analysis · ACI 318-22)</div>
+        <div class="sec-box-t" style="margin-top:8px">รายการคำนวณ (Section Analysis, ACI 318-22)</div>
         <div id="secx-report"></div>
       </div>
       <div class="preview-block" id="spc-block">
-        <div class="pv-t">◇ ตรวจระยะห่างเหล็กใน Layer เดียวกัน <span class="pill" id="spc-pill">— กำลังตรวจ —</span></div>
+        <div class="pv-t">ตรวจระยะห่างเหล็กใน Layer เดียวกัน <span class="pill" id="spc-pill">กำลังตรวจ</span></div>
         <div id="spc-content"></div>
       </div>
       <div class="preview-block">
-        <div class="pv-t">◇ Moment Capacity Envelope vs Demand <span class="pill">Trapezoid + Ld + Real Mu</span></div>
+        <div class="pv-t">Moment Capacity Envelope vs Demand <span class="pill">Trapezoid + Ld + Real Mu</span></div>
         <div class="ctrl-row" style="font-size:11px">
           <label class="tg on" data-mnkey="total"><input type="checkbox" checked><span class="sw" style="background:#fff"></span>Total envelope (±φMn)</label>
           <label class="tg on" data-mnkey="demand"><input type="checkbox" checked><span class="sw" style="background:#ff4d6d"></span>Mu from analysis</label>
@@ -1101,7 +1101,7 @@ function renderDesignPanel(){
         <canvas id="cv_mn_env" style="height:380px"></canvas>
       </div>
       <div class="preview-block">
-        <div class="pv-t">◇ Shear Capacity Envelope vs Demand <span class="pill">φVn (top+bot) + Vu @ d from support</span></div>
+        <div class="pv-t">Shear Capacity Envelope vs Demand <span class="pill">φVn (top+bot) + Vu @ d from support</span></div>
         <div class="ctrl-row" style="font-size:11px">
           <label class="tg on" data-vkey="phiVnGov"><input type="checkbox" checked><span class="sw" style="background:#fff"></span>Governing φVn</label>
           <label class="tg on" data-vkey="demand"><input type="checkbox" checked><span class="sw" style="background:#ff4d6d"></span>Vu from analysis</label>
@@ -1110,11 +1110,11 @@ function renderDesignPanel(){
         <canvas id="cv_v_env" style="height:340px"></canvas>
       </div>
       <div class="preview-block" style="display:none">
-        <div class="pv-t">◇ Per-Span Summary</div>
+        <div class="pv-t">Per-Span Summary</div>
         <table class="sum" id="sum-table"></table>
       </div>
       <div class="preview-block" id="defl-block">
-        <div class="pv-t">◇ การแอ่นตัว Deflection (ACI 318-22) <span class="pill" id="defl-pill">—</span></div>
+        <div class="pv-t">การแอ่นตัว (Deflection, ACI 318-22) <span class="pill" id="defl-pill">—</span></div>
         <div class="ctrl-row" style="font-size:11px;gap:18px;flex-wrap:wrap;align-items:center">
           <label>Sustained (%) <input type="number" id="defl-sus" value="100" step="5" min="0" max="100" style="width:90px"></label>
           <label>ระยะเวลาค้าง (ปี) <input type="number" id="defl-yr" value="5" step="0.5" min="0" style="width:90px"> <span id="defl-xi-out" style="color:var(--accent3)">ξ=2.00</span></label>
@@ -1192,7 +1192,7 @@ function zoneCardHTML(cls, title, sub, basePath, topKey, botKey, stirKey){
         </div>
       </div>
       <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center">
-        <span style="font-family:'Space Mono',monospace;font-size:10px;color:var(--accent4);letter-spacing:.5px">⊠ STIRRUP</span>
+        <span style="font-family:'Space Mono',monospace;font-size:10px;color:var(--accent4);letter-spacing:.5px">STIRRUP</span>
         <div style="display:flex;align-items:center;gap:5px">
           <span style="font-size:10px;color:var(--muted);width:24px">Ø</span>
           <input type="number" data-bind="${basePath}.${stirKey}.d" min="0" step="1" value="${g(`${basePath}.${stirKey}.d`)}" style="background:#0f1117;border:1px solid var(--border);color:var(--text);padding:4px 6px;border-radius:3px;font-family:'Space Mono',monospace;font-size:12px;width:100%;text-align:center">
@@ -1216,7 +1216,7 @@ function renderSupportCard(){
   const parts=[];
   if(j>0) parts.push(`ซ้าย ${(reachL(j)/100).toFixed(2)}m (เข้า Span ${j})`);
   if(j<n) parts.push(`ขวา ${(reachR(j)/100).toFixed(2)}m (เข้า Span ${j+1})`);
-  const sub = `${et} · ${parts.join(' · ')} · stirrup zone L/3`;
+  const sub = `${et}, ${parts.join(', ')}, stirrup zone L/3`;
   const html = zoneCardHTML('col', `SUPPORT ${j+1} (M⁻)`, sub, `supports.${j}`, 'top','bot','stir');
   document.getElementById('sup-content').innerHTML=html;
   attachInputs('#sup-content');
@@ -1230,8 +1230,8 @@ function renderSpanCard(){
   const L = data.beam.L[sIdx];
   const midX0 = L/8, midX1 = L - L/8;
   const csLbl=document.getElementById('cs-span-label');
-  if(csLbl) csLbl.textContent = `Span ${sIdx+1} · Sup ${activeSupport+1}`;
-  const sub = `กลาง ${(midX0/100).toFixed(2)}–${(midX1/100).toFixed(2)} m · Lₙ/8 cut · stirrup mid L/3`;
+  if(csLbl) csLbl.textContent = `Span ${sIdx+1} / Sup ${activeSupport+1}`;
+  const sub = `กลางช่วง ${(midX0/100).toFixed(2)}–${(midX1/100).toFixed(2)} m, ตัดที่ Lₙ/8, stirrup กลาง L/3`;
   const html = zoneCardHTML('mid', `SPAN ${sIdx+1} MIDSPAN (M⁺)`, sub, `spans.${sIdx}`, 'midTop','midBot','midStir');
   document.getElementById('span-content').innerHTML=html;
   attachInputs('#span-content');
@@ -1961,13 +1961,13 @@ function drawSummary(){
         if(m.n>0&&m.d>0) parts.push(`<span class="bar-pill ${side.includes('▲')?'top':'bot'}">${m.n}-Ø${m.d}</span>`);
         if(e&&e.n>0&&e.d>0) parts.push(`<span class="bar-pill ${extraTag}">${e.n}-Ø${e.d}</span>`);
         let c=parts.length?parts.join(' '):'—';
-        if(chk.N>1 && !chk.ok) c+=` <span style="color:var(--bad);font-size:10px">⚠ ${chk.actualGap.toFixed(1)}</span>`;
+        if(chk.N>1 && !chk.ok) c+=` <span style="color:var(--bad);font-size:10px">NG ${chk.actualGap.toFixed(1)}</span>`;
         return c;
       };
       const sumAs=[0,1,2].reduce((s,i)=>s+barA(mains[i].n,mains[i].d)+barA((extras[i]||{}).n||0,(extras[i]||{}).d||0),0);
       const worst=checks.reduce((w,c)=>{ if(c.N<2)return w; if(!w||c.actualGap<w.actualGap) return c; return w;}, null);
       let stat='—', color='var(--muted)';
-      if(worst){ if(worst.ok){stat='✓ '+worst.actualGap.toFixed(2)+' cm'; color='var(--ok)';} else {stat='⚠ '+worst.actualGap.toFixed(2)+' cm'; color='var(--bad)';} }
+      if(worst){ if(worst.ok){stat='OK '+worst.actualGap.toFixed(2)+' cm'; color='var(--ok)';} else {stat='NG '+worst.actualGap.toFixed(2)+' cm'; color='var(--bad)';} }
       lastSum.push({loc:locTh, side:side.includes('▲')?'บน':'ล่าง', mains, extras, sumAs, worst, stir:stirS});
       checks.forEach((c,i)=>{ if(c.N>=2 && !c.ok) violations.push({span:locTag,zone:label,side,layer:i+1,gap:c.actualGap,N:c.N,Wclear:c.Wclear,sumDia:c.sumDiaCm,items:c.items}); });
       html+=`<tr><td class="warn">${locTag}</td><td class="l">${side}</td><td>${cell(0)}</td><td>${cell(1)}</td><td>${cell(2)}</td><td style="font-weight:700;color:var(--r)">${sumAs.toFixed(2)}</td><td style="color:${color};font-weight:700">${stat}</td></tr>`;
@@ -2030,23 +2030,23 @@ function drawSpacingPanel(viols){
   const ovl=detectMidSupportOverlap();
   let h='';
   if(viols.length===0){
-    h+='<div style="font-family:Space Mono,monospace;font-size:12px;color:var(--ok);padding:6px 0">✓ ช่องว่างระหว่างเหล็กทุกชั้น ≥ '+S_MIN.toFixed(1)+' cm (Wclear = '+(data.beam.W-2*data.beam.cover-2*data.beam.sDia).toFixed(1)+' cm)</div>';
+    h+='<div style="font-family:Space Mono,monospace;font-size:12px;color:var(--ok);padding:6px 0">ระยะห่างเหล็กทุกชั้น ≥ '+S_MIN.toFixed(1)+' cm (Wclear = '+(data.beam.W-2*data.beam.cover-2*data.beam.sDia).toFixed(1)+' cm)</div>';
   } else {
     h+='<table class="sum"><tr><th>Location</th><th>Section</th><th>Layer</th><th>Bars</th><th>Gap (cm)</th></tr>';
     viols.forEach(v=>{
-      h+=`<tr><td>${v.span}</td><td class="l">${v.zone} · ${v.side}</td><td>L${v.layer}</td><td class="l" style="font-size:11px">${v.items.join(', ')}</td><td style="color:var(--bad);font-weight:700">${v.gap.toFixed(2)}</td></tr>`; });
+      h+=`<tr><td>${v.span}</td><td class="l">${v.zone} ${v.side}</td><td>L${v.layer}</td><td class="l" style="font-size:11px">${v.items.join(', ')}</td><td style="color:var(--bad);font-weight:700">${v.gap.toFixed(2)}</td></tr>`; });
     h+='</table>';
   }
   if(ovl.length>0){
-    h+='<div style="font-family:Space Mono,monospace;font-size:12px;color:#fb923c;padding:10px 0 4px;font-weight:700">⚠ เหล็กกลางช่วงอาจทับเหล็กที่จุดรองรับ เพราะช่วงวางเหล็กซ้อนกันและอยู่ตำแหน่งเดียวกันในหน้าตัด</div>';
+    h+='<div style="font-family:Space Mono,monospace;font-size:12px;color:#fb923c;padding:10px 0 4px;font-weight:700">เหล็กกลางช่วงอาจทับเหล็กที่จุดรองรับ (ช่วงวางซ้อนกันและอยู่ตำแหน่งเดียวกันในหน้าตัด)</div>';
     h+='<table class="sum"><tr><th>Span</th><th>ด้าน</th><th>ฝั่ง</th><th>Layer</th><th>Mid</th><th>Support</th></tr>';
     ovl.forEach(o=>{ h+=`<tr><td>Span ${o.span}</td><td class="l">${o.side}</td><td>${o.where} (Sup ${o.sup})</td><td>L${o.layer}</td><td class="l">${o.mid}</td><td class="l">${o.col}</td></tr>`; });
     h+='</table>';
   }
   const n=viols.length+ovl.length;
-  if(n===0){ pill.style.background='rgba(74,222,128,.13)'; pill.style.color='var(--ok)'; pill.style.borderColor='rgba(74,222,128,.4)'; pill.textContent='✓ ผ่านทุก Layer'; }
+  if(n===0){ pill.style.background='rgba(74,222,128,.13)'; pill.style.color='var(--ok)'; pill.style.borderColor='rgba(74,222,128,.4)'; pill.textContent='ผ่านทุก Layer'; }
   else { pill.style.background='rgba(255,77,109,.13)'; pill.style.color='var(--bad)'; pill.style.borderColor='rgba(255,77,109,.4)';
-    pill.textContent='⚠ '+[viols.length?viols.length+' ระยะห่าง':'', ovl.length?ovl.length+' ทับกัน':''].filter(Boolean).join(' · '); }
+    pill.textContent='ไม่ผ่าน: '+[viols.length?viols.length+' ระยะห่าง':'', ovl.length?ovl.length+' ทับกัน':''].filter(Boolean).join(', '); }
   cont.innerHTML=h;
 }
 
@@ -2290,7 +2290,7 @@ function drawSecxSB(r){
     let s=`<text x="${X+115}" y="20" text-anchor="middle" font-size="10" font-weight="700" fill="${accent}">${title}</text>`;
     s+=`<text x="${X+115}" y="33" text-anchor="middle" font-size="8" fill="#8896b8">ผิวอัด: ${face}</text>`;
     s+=`<rect x="${stripX}" y="${top}" width="${stripW}" height="${(bot-top).toFixed(1)}" fill="#1c2030" stroke="#8896b8" stroke-width="1"/>`;
-    if(!dir||!dir.c){ s+=`<text x="${X+115}" y="160" text-anchor="middle" font-size="10" fill="#8896b8">— ไม่มีเหล็กรับแรงดึง —</text>`; return s; }
+    if(!dir||!dir.c){ s+=`<text x="${X+115}" y="160" text-anchor="middle" font-size="10" fill="#8896b8">ไม่มีเหล็กรับแรงดึง</text>`; return s; }
     const c=dir.c, a=dir.a, et=dir.et, yNA=yD(c), yA=yD(a);
     // Whitney stress block (โซนอัด ลึก a จากผิวอัด=บนของแถบ)
     s+=`<rect x="${stripX}" y="${top}" width="${stripW}" height="${(yA-top).toFixed(1)}" fill="rgba(56,189,248,.28)" stroke="#38bdf8" stroke-width="1"/>`;
@@ -2346,9 +2346,9 @@ function drawSecxMphiChart(r){
 function failMode(g){
   if(!g||!g.c) return null;
   const ey=MAT.Fy/MAT.Es, et=g.et, tcl=ey+0.003, tol=0.08*ey;
-  if(Math.abs(et-ey)<=tol) return {t:'Balanced Failure', sh:'Balanced', d:'εt ≈ εty เหล็กรับแรงดึงครากพร้อมกับคอนกรีตถึง εcu = 0.003 (ใกล้จุดสมดุล ρ ≈ ρb)', col:'#fb923c'};
-  if(et>ey)  return {t:'Steel Yielding', sh:'Steel Yielding', d:(et>=tcl?'เหล็กรับแรงดึงครากก่อนคอนกรีตแตก หน้าตัดควบคุมด้วยแรงดึง วิบัติแบบเหนียว มีการเตือนก่อนพัง':'เหล็กรับแรงดึงครากแล้ว แต่ εt อยู่ช่วงเปลี่ยนผ่าน (εty < εt < εty + 0.003) จึงต้องลด φ ลงจาก 0.90'), col:'#4ade80'};
-  return {t:'Concrete Crushing', sh:'Concrete Crushing', d:'คอนกรีตแตกที่ εcu = 0.003 ก่อนเหล็กรับแรงดึงคราก หน้าตัดควบคุมด้วยแรงอัด วิบัติแบบเปราะ ไม่มีการเตือน', col:'#ff4d6d'};
+  if(Math.abs(et-ey)<=tol) return {t:'Balanced Failure', sh:'Balanced', d:'εt ≈ εty เหล็กรับแรงดึงครากพร้อมคอนกรีตถึง εcu = 0.003 (ใกล้จุดสมดุล ρ ≈ ρb)', col:'#fb923c'};
+  if(et>ey)  return {t:'Steel Yielding', sh:'Steel Yielding', d:(et>=tcl?'เหล็กรับแรงดึงครากก่อนคอนกรีตแตก หน้าตัดควบคุมด้วยแรงดึง วิบัติแบบเหนียว มีสัญญาณเตือนก่อนพัง':'เหล็กรับแรงดึงครากแล้ว แต่ εt อยู่ช่วง Transition (εty < εt < εty + 0.003) φ ต่ำกว่า 0.90'), col:'#4ade80'};
+  return {t:'Concrete Crushing', sh:'Concrete Crushing', d:'คอนกรีตแตกที่ εcu = 0.003 ก่อนเหล็กรับแรงดึงคราก หน้าตัดควบคุมด้วยแรงอัด วิบัติแบบเปราะ ไม่มีสัญญาณเตือน', col:'#ff4d6d'};
 }
 function drawSecxStatus(r){
   const el=document.getElementById('secx-status'); if(!el) return;
@@ -2357,44 +2357,44 @@ function drawSecxStatus(r){
   if(gov&&gov.c){
     const ctrl = gov.et>=ey+0.003?['Tension-ctrl','#4ade80']:(gov.et<=ey?['Compression-ctrl','#ff4d6d']:['Transition','#fb923c']);
     const dcrM=gov.phiMn>0?Math.abs(r.Mu)/gov.phiMn:0, fm=failMode(gov);
-    h+=badge('ทิศที่วิกฤต',(r.Mu>=0?'+M':'−M'),'#fbbf24')+badge('Control',ctrl[0],ctrl[1])+badge('φ',gov.phi.toFixed(3),'#38bdf8')+badge('Mu/φMn',dcrM.toFixed(2),dcrM<=1?'#4ade80':'#ff4d6d');
-    if(fm) h+=badge('พฤติกรรมวิบัติ',fm.t,fm.col);
+    h+=badge('ทิศวิกฤต',(r.Mu>=0?'+M':'−M'),'#fbbf24')+badge('Control',ctrl[0],ctrl[1])+badge('φ',gov.phi.toFixed(3),'#38bdf8')+badge('Mu/φMn',dcrM.toFixed(2),dcrM<=1?'#4ade80':'#ff4d6d');
+    if(fm) h+=badge('รูปแบบการวิบัติ',fm.t,fm.col);
   }
   if(govV){ const dcrV=govV.phiVn>0?Math.abs(r.Vu)/govV.phiVn:0; h+=badge('Vu/φVn',dcrV.toFixed(2),dcrV<=1?'#4ade80':'#ff4d6d'); }
-  el.innerHTML = h || '<span style="color:#8896b8;font-size:12px">— ไม่มีเหล็กที่หน้าตัดนี้ —</span>';
+  el.innerHTML = h || '<span style="color:#8896b8;font-size:12px">ไม่มีเหล็กที่หน้าตัดนี้</span>';
 }
 function drawSecxReport(r){
   const el=document.getElementById('secx-report'); if(!el) return;
   const f=(v,u,dp=0)=> (v==null||!isFinite(v))?'—':(v.toLocaleString(undefined,{maximumFractionDigits:dp})+(u?' '+u:''));
   const ey=MAT.Fy/MAT.Es, P=r.pos, N=r.neg, VP=r.vPos, VN=r.vNeg;
   const ctrl=g=>!g||!g.c?'—':(g.et>=ey+0.003?'<span style="color:#4ade80">Tension-ctrl</span>':(g.et<=ey?'<span style="color:#ff4d6d">Compression-ctrl</span>':'<span style="color:#fb923c">Transition</span>'));
-  const yld=v=>v===null?'—':(v?'<span style="color:#4ade80">คราก ✓</span>':'<span style="color:#8896b8">ยังไม่คราก</span>');
+  const yld=v=>v===null?'—':(v?'<span style="color:#4ade80">คราก</span>':'<span style="color:#8896b8">ยังไม่คราก</span>');
   const row=(k,p,n,bold)=>`<tr><td class="l">${bold?'<b>'+k+'</b>':k}</td><td>${bold?'<b>'+p+'</b>':p}</td><td>${bold?'<b>'+n+'</b>':n}</td></tr>`;
   const sec=t=>`<tr class="section"><td colspan="3">${t}</td></tr>`;
-  const pf=d=> d==null?'<span style="color:#8896b8">ไม่วิกฤต</span>':(d<=1?`<b style="color:#4ade80">${d.toFixed(2)} ✓ PASS</b>`:`<b style="color:#ff4d6d">${d.toFixed(2)} ✗ FAIL</b>`);
+  const pf=d=> d==null?'<span style="color:#8896b8">ไม่วิกฤต</span>':(d<=1?`<b style="color:#4ade80">${d.toFixed(2)} PASS</b>`:`<b style="color:#ff4d6d">${d.toFixed(2)} FAIL</b>`);
   const fmCell=g=>{ const m=failMode(g); return m?`<b style="color:${m.col}">${m.t}</b>`:'—'; };
   const chip=(l,v)=>`<span style="display:inline-block;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:5px;padding:2px 8px;margin:0 5px 5px 0;font-family:'Space Mono',monospace;font-size:10px;color:#8896b8">${l} <b style="color:#cdd6f4">${v}</b></span>`;
   // ── Header chips ──
   let h=`<div style="margin:2px 0 9px">${chip('x',f(r.x/100,'m',2))}${chip('b×h',r.b+'×'+r.h+' cm')}${chip("f'c",MAT.fc+' ksc')}${chip('fy',MAT.Fy+' ksc')}${chip('β1',MAT.beta1.toFixed(2))}${chip('εty',ey.toFixed(5))}${chip('Mu',f(r.Mu,'kg·m'))}${chip('Vu',f(Math.abs(r.Vu),'kg'))}${chip('Mcr',f(r.Mcr,'kg·m'))}</div>`;
   // ── FLEXURE ──
   h+='<table class="sum" style="font-size:11px"><tr><th style="text-align:left">รายการ</th><th style="color:#a8ff78">+M</th><th style="color:#38bdf8">−M</th></tr>';
-  h+=sec('◤ กำลังรับโมเมนต์ดัด (Flexure · ACI 318-22)');
+  h+=sec('กำลังรับโมเมนต์ดัด (Flexure, ACI 318-22)');
   h+=row('As รับแรงดึง (cm²)', f(P&&P.Asten,'',2), f(N&&N.Asten,'',2));
   h+=row('c = แกนสะเทิน (cm)', f(P&&P.c,'',2), f(N&&N.c,'',2));
-  h+=row('a = β1·c · stress block (cm)', f(P&&P.a,'',2), f(N&&N.a,'',2));
+  h+=row('Stress block a = β1·c (cm)', f(P&&P.a,'',2), f(N&&N.a,'',2));
   h+=row('Mn (kg·m)', f(P&&P.Mn,''), f(N&&N.Mn,''));
   h+=row('φ (ACI 21.2.2)', f(P&&P.phi,'',3), f(N&&N.phi,'',3));
   h+=row('φMn (kg·m)', P?'<span style="color:#a8ff78">'+f(P.phiMn,'')+'</span>':'—', N?'<span style="color:#38bdf8">'+f(N.phiMn,'')+'</span>':'—', true);
   h+=row('DCR = Mu / φMn', pf(P&&P.phiMn>0&&r.Mu>0?r.Mu/P.phiMn:null), pf(N&&N.phiMn>0&&r.Mu<0?-r.Mu/N.phiMn:null));
-  h+=sec('◤ พฤติกรรมการวิบัติ (Failure Mode)');
+  h+=sec('รูปแบบการวิบัติ (Failure Mode)');
   h+=row('εt (net tensile strain)', P&&P.c?f(P.et,'',5):'—', N&&N.c?f(N.et,'',5):'—');
   h+=row('Control section', ctrl(P), ctrl(N));
-  h+=row('พฤติกรรมเมื่อวิบัติ', fmCell(P), fmCell(N), true);
-  h+=row('เหล็กคราก — บน / ล่าง', P&&P.c?yld(P.topYield)+' / '+yld(P.botYield):'—', N&&N.c?yld(N.topYield)+' / '+yld(N.botYield):'—');
+  h+=row('รูปแบบการวิบัติ', fmCell(P), fmCell(N), true);
+  h+=row('เหล็กคราก บน / ล่าง', P&&P.c?yld(P.topYield)+' / '+yld(P.botYield):'—', N&&N.c?yld(N.topYield)+' / '+yld(N.botYield):'—');
   h+='</table>';
   // ── SHEAR ──
   h+='<table class="sum" style="font-size:11px;margin-top:12px"><tr><th style="text-align:left">รายการ</th><th style="color:#a8ff78">+side (ดึงล่าง)</th><th style="color:#38bdf8">−side (ดึงบน)</th></tr>';
-  h+=sec('◤ กำลังรับแรงเฉือน (Shear · ACI 318-22)');
+  h+=sec('กำลังรับแรงเฉือน (Shear, ACI 318-22)');
   h+=row('d ประสิทธิผล (cm)', f(VP&&VP.d,'',1), f(VN&&VN.d,'',1));
   h+=row('เหล็กปลอก', `Ø${r.stir.d}@${r.stir.sp} cm`, `Ø${r.stir.d}@${r.stir.sp} cm`);
   h+=row("Vc = 0.53√f'c·b·d (kg)", f(VP&&VP.Vc,''), f(VN&&VN.Vc,''));
@@ -2404,7 +2404,7 @@ function drawSecxReport(r){
   h+='</table>';
   // ── คำอธิบายพฤติกรรมวิบัติ ──
   const gv=r.Mu>=0?P:N, fmg=failMode(gv);
-  if(fmg) h+=`<div style="margin-top:10px;padding:8px 10px;border-left:3px solid ${fmg.col};background:${fmg.col}14;border-radius:0 5px 5px 0;font-size:11px"><b style="color:${fmg.col}">พฤติกรรมวิบัติ (ทิศที่วิกฤต ${r.Mu>=0?'+M':'−M'}): ${fmg.t}</b><br><span style="color:#9aa6c0">${fmg.d}</span></div>`;
+  if(fmg) h+=`<div style="margin-top:10px;padding:8px 10px;border-left:3px solid ${fmg.col};background:${fmg.col}14;border-radius:0 5px 5px 0;font-size:11px"><b style="color:${fmg.col}">รูปแบบการวิบัติ (ทิศวิกฤต ${r.Mu>=0?'+M':'−M'}): ${fmg.t}</b><br><span style="color:#9aa6c0">${fmg.d}</span></div>`;
   el.innerHTML=h;
 }
 /* ════════════════ Deflection (ACI 318-22) ════════════════ */
@@ -2447,7 +2447,7 @@ function computeDeflection(){
   const xiOut=document.getElementById('defl-xi-out'); if(xiOut) xiOut.textContent='ξ='+xi.toFixed(2);
   const ksvc=1, susF=Math.min(Math.max((gv('defl-sus')||100)/100,0),1), limN=gv('defl-lim')||360;
   const B=data.beam, Ec=secxEc(), Ig=B.W*Math.pow(B.H,3)/12, fr=2*Math.sqrt(MAT.fc), Mcr=fr*Ig/(B.H/2)/100; // kg·m
-  const spans=A.spans||[]; if(!spans.length){ tbl.innerHTML='<tr><td style="padding:8px;color:#8896b8">— ไม่มีช่วงคาน —</td></tr>'; return; }
+  const spans=A.spans||[]; if(!spans.length){ tbl.innerHTML='<tr><td style="padding:8px;color:#8896b8">ไม่มีช่วงคาน</td></tr>'; return; }
   const Ie=[], inf=[];
   spans.forEach((s,i)=>{
     let Ma=0; for(let k=0;k<A.res.xs.length;k++){ if(A.res.xs[k]>=s.x1-1e-9&&A.res.xs[k]<=s.x2+1e-9) Ma=Math.max(Ma,Math.abs(A.res.Marr[k])); }
@@ -2481,7 +2481,7 @@ function computeDeflection(){
   });
   tbl.innerHTML=rows;
   lastDefl={rows:dRows, fr, Mcr, Ig, xi, yr:isFinite(yr)?yr:5, sus:susF, limN, xs, defl, supX};
-  if(pill){ pill.textContent = anyFail? '⚠ เกินค่ายอมให้ (สูงสุด '+(worst*100).toFixed(0)+'%)' : '✓ ผ่าน (สูงสุด '+(worst*100).toFixed(0)+'% ของค่ายอมให้)';
+  if(pill){ pill.textContent = anyFail? 'ไม่ผ่าน เกินค่ายอมให้ (สูงสุด '+(worst*100).toFixed(0)+'%)' : 'ผ่าน (สูงสุด '+(worst*100).toFixed(0)+'% ของค่ายอมให้)';
     pill.style.color=anyFail?'var(--bad)':'var(--ok)'; }
   drawDeflCurve(xs, defl, supX);
 }
@@ -2619,15 +2619,15 @@ function drawMnEnvelope(){
       if(inF) ctx.stroke();
       ctx.lineCap='butt';
       ctx.font='bold 11px "Space Mono",monospace'; ctx.fillStyle='#ff4d6d'; ctx.textAlign='left';
-      ctx.fillText('⚠ FAIL: φMn < Mu (gap max = '+maxGap.toFixed(0)+' kg·m)', ml+8, mt+18);
+      ctx.fillText('FAIL: φMn < Mu (gap max = '+maxGap.toFixed(0)+' kg·m)', ml+8, mt+18);
     } else {
       ctx.font='bold 11px "Space Mono",monospace'; ctx.fillStyle='#4ade80'; ctx.textAlign='left';
-      ctx.fillText('✓ PASS: φMn ≥ Mu ตลอดความยาว', ml+8, mt+18);
+      ctx.fillText('PASS: φMn ≥ Mu ตลอดความยาว', ml+8, mt+18);
     }
     // เตือนหน้าตัดเหล็กแน่นเกิน (ACI 9.3.3.1: εt ≥ 0.004 สำหรับคาน)
     if(isFinite(env.minEt) && env.minEt < 0.004){
       ctx.font='bold 10px "Space Mono",monospace'; ctx.fillStyle='#fb923c'; ctx.textAlign='left';
-      ctx.fillText('⚠ εt,min='+env.minEt.toFixed(4)+' < 0.004 (ACI 9.3.3.1) เหล็กมากเกินไป ควรเพิ่มขนาดหน้าตัด', ml+8, mt+34);
+      ctx.fillText('εt,min='+env.minEt.toFixed(4)+' < 0.004 (ACI 9.3.3.1) เหล็กมากเกินไป ควรเพิ่มขนาดหน้าตัด', ml+8, mt+34);
     }
   }
   ctx.font='10px "Space Mono",monospace';
@@ -2873,10 +2873,10 @@ function drawShearEnvelope(){
       if(inF) ctx.stroke();
       ctx.lineCap='butt';
       ctx.font='bold 11px "Space Mono",monospace'; ctx.fillStyle='#ff4d6d'; ctx.textAlign='left';
-      ctx.fillText('⚠ FAIL: |Vu| > φVn (gap max = '+maxGap.toFixed(0)+' kg)', ml+8, mt+18);
+      ctx.fillText('FAIL: |Vu| > φVn (gap max = '+maxGap.toFixed(0)+' kg)', ml+8, mt+18);
     } else {
       ctx.font='bold 11px "Space Mono",monospace'; ctx.fillStyle='#4ade80'; ctx.textAlign='left';
-      ctx.fillText('✓ PASS: |Vu| ≤ φVn ตลอดความยาว', ml+8, mt+18);
+      ctx.fillText('PASS: |Vu| ≤ φVn ตลอดความยาว', ml+8, mt+18);
     }
   }
 
@@ -3162,7 +3162,7 @@ function buildCalcBook(){
 }
 window.buildCalcBook=buildCalcBook;
 window.printCalcBook=function(){
-  if(!window.ANALYSIS){ alert('ยังไม่ได้วิเคราะห์คาน ให้กด ANALYZE BEAM ก่อนพิมพ์'); return; }
+  if(!window.ANALYSIS){ alert('ยังไม่ได้วิเคราะห์คาน กด ANALYZE BEAM ก่อนพิมพ์'); return; }
   clearTimeout(bookT); buildCalcBook();
   const imgs=[...document.querySelectorAll('#calcbook img')].filter(i=>!i.complete);
   if(!imgs.length) return window.print();

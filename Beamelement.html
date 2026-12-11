@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1280, initial-scale=1.0">
-<title>Beam Analysis — Matrix Stiffness Method</title>
+<title>Beam Analysis (Matrix Stiffness Method)</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
@@ -388,7 +388,7 @@ canvas{width:100%;display:block;border-radius:3px;}
 </script>
 <body>
 <header>
-  <h1>&#11035; BEAM ANALYZER</h1>
+  <h1>BEAM ANALYZER</h1>
   <span id="hdr-sub">Multi-Support Beam</span>
   <span class="mbadge">MATRIX STIFFNESS METHOD</span>
   <span class="ibadge" id="ibadge">INDETERMINATE</span>
@@ -435,7 +435,7 @@ canvas{width:100%;display:block;border-radius:3px;}
 <div class="col-loads" id="col-loads">
   <!-- ── Static Load Panel ── -->
   <div class="static-panel" id="static-panel">
-    <button class="calc-btn" onclick="analyze()" style="margin-top:0;margin-bottom:12px">&#9654; Calculate</button>
+    <button class="calc-btn" onclick="analyze()" style="margin-top:0;margin-bottom:12px">Calculate</button>
     <div class="sec" style="margin-top:0">Applied Loads</div>
     <div id="lc"></div>
     <div class="arow">
@@ -448,7 +448,7 @@ canvas{width:100%;display:block;border-radius:3px;}
 
   <!-- ── Moving Load Panel ── -->
   <div class="ml-panel" id="ml-panel">
-    <button class="ml-calc-btn" onclick="analyzeMoving()" style="margin-top:0;margin-bottom:12px">&#9654; Analyze Moving Load</button>
+    <button class="ml-calc-btn" onclick="analyzeMoving()" style="margin-top:0;margin-bottom:12px">Analyze Moving Load</button>
 
     <!-- Number of Point Loads -->
     <div class="sec" style="margin-top:0">Moving Load Configuration</div>
@@ -504,7 +504,7 @@ canvas{width:100%;display:block;border-radius:3px;}
       <polygon points="32,30 29,22 35,22" fill="#ff4d6d"/>
     </svg>
     <p style="font-size:17px;">Enter data and click <strong style="color:var(--accent)">Calculate</strong><br>
-    <span style="font-size:15px;font-family:'Space Mono',monospace;color:var(--accent4)">Multi-Support — Continuous Beam</span></p>
+    <span style="font-size:15px;font-family:'Space Mono',monospace;color:var(--accent4)">Multi-Support Continuous Beam</span></p>
   </div>
 </div>
 
@@ -601,7 +601,7 @@ function renderCbResults(xs, Marr, slistAll, L, containerId) {
   }
 
   var html = '<div class="cb-block">' +
-    '<div class="cb-title">&#9670; C<sub>b</sub> — Lateral-Torsional Buckling Modification Factor' +
+    '<div class="cb-title">C<sub>b</sub>: Lateral-Torsional Buckling Modification Factor' +
     '<span style="font-size:11px;color:var(--muted);letter-spacing:0;text-transform:none;font-family:sans-serif;margin-left:6px;">AISC 360 Eq. F1-1</span></div>' +
     '<div style="font-family:Space Mono,monospace;font-size:11px;color:var(--muted);margin-bottom:10px;padding:6px 9px;background:var(--accent-bg);border-radius:5px;border-left:2px solid var(--accent);">' +
     'C<sub>b</sub> = 12.5·M<sub>max</sub> / (2.5·M<sub>max</sub> + 3·M<sub>A</sub> + 4·M<sub>B</sub> + 3·M<sub>C</sub>)' +
@@ -611,23 +611,23 @@ function renderCbResults(xs, Marr, slistAll, L, containerId) {
   for (var si = 0; si < subSpans.length; si++) {
     var sub = subSpans[si];
     var r = sub.result;
-    var spanLabel = 'Span '+(si+1)+'  (x = '+sub.x1.toFixed(2)+' → '+sub.x2.toFixed(2)+' m,  Lb = '+sub.Lb.toFixed(3)+' m)';
+    var spanLabel = 'Span '+(si+1)+'  (x = '+sub.x1.toFixed(2)+' – '+sub.x2.toFixed(2)+' m,  Lb = '+sub.Lb.toFixed(3)+' m)';
 
     html += '<div class="cb-span-row">';
     html += '<div class="cb-span-hd"><span>'+spanLabel+'</span>';
 
     if (!r || r.note) {
-      html += (r&&r.note?'</div><div style="color:var(--muted);font-size:12px;font-family:Space Mono,monospace;">'+r.note+'</div>':'<span class="cb-warn">⚠ ไม่มีข้อมูลโมเมนต์ในช่วงนี้</span></div>');
+      html += (r&&r.note?'</div><div style="color:var(--muted);font-size:12px;font-family:Space Mono,monospace;">'+r.note+'</div>':'<span class="cb-warn">ไม่มีข้อมูลโมเมนต์ในช่วงนี้</span></div>');
       html += '</div>';
       continue;
     }
 
     var statusNote = '';
     if (r.Cb !== null) {
-      if      (r.Cb < 1.0)   statusNote = '<span style="color:#ff4d6d;font-size:11px;font-family:Space Mono,monospace;">⚠ Cb &lt; 1.0</span>';
-      else if (r.Cb <= 1.67) statusNote = '<span style="color:var(--accent3);font-size:11px;font-family:Space Mono,monospace;">✓ Conservative</span>';
-      else if (r.Cb <= 2.3)  statusNote = '<span style="color:var(--r);font-size:11px;font-family:Space Mono,monospace;">↑ High Cb</span>';
-      else                   statusNote = '<span style="color:#ffa500;font-size:11px;font-family:Space Mono,monospace;">⚠ Cb &gt; 2.3</span>';
+      if      (r.Cb < 1.0)   statusNote = '<span style="color:#ff4d6d;font-size:11px;font-family:Space Mono,monospace;">Cb &lt; 1.0</span>';
+      else if (r.Cb <= 1.67) statusNote = '<span style="color:var(--accent3);font-size:11px;font-family:Space Mono,monospace;">Conservative</span>';
+      else if (r.Cb <= 2.3)  statusNote = '<span style="color:var(--r);font-size:11px;font-family:Space Mono,monospace;">High Cb</span>';
+      else                   statusNote = '<span style="color:#ffa500;font-size:11px;font-family:Space Mono,monospace;">Cb &gt; 2.3</span>';
     }
     html += statusNote + '</div>';
 
@@ -648,7 +648,7 @@ function renderCbResults(xs, Marr, slistAll, L, containerId) {
       '<td style="text-align:right;color:var(--sub-text);">—</td></tr>';
   }
 
-  html += '<div class="cb-note">&#9432; แบ่งช่วงที่จุดรองรับ <strong style="color:var(--accent)">Pin, Roller, Fixed, Pin+Rθ, Roller+Rθ</strong> และ <strong style="color:var(--pink)">Lateral Brace</strong> &nbsp;|&nbsp; ' +
+  html += '<div class="cb-note">แบ่งช่วงที่จุดรองรับ <strong style="color:var(--accent)">Pin, Roller, Fixed, Pin+Rθ, Roller+Rθ</strong> และ <strong style="color:var(--pink)">Lateral Brace</strong> &nbsp;|&nbsp; ' +
     'ใช้ C<sub>b</sub> = 1.0 ได้เสมอ ถ้าใช้ค่าที่มากกว่า 1.0 กำลัง M<sub>n</sub> จะเพิ่มขึ้นแต่ต้องไม่เกิน M<sub>p</sub></div>';
   html += '</div>';
   block.innerHTML = html;
@@ -709,7 +709,7 @@ function removeSegment(id){
 
 function validateSegments(L){
   var keys=Object.keys(segments);
-  if(keys.length===0) return 'Please add at least one segment';
+  if(keys.length===0) return 'Add at least one segment';
   for(var i=0;i<keys.length;i++){
     var s=segments[keys[i]];
     if(isNaN(s.x1)||isNaN(s.x2)) return 'Segment #'+keys[i]+': invalid x values';
@@ -723,7 +723,7 @@ function validateSegments(L){
   if(Math.abs(sorted[sorted.length-1].x2-L)>1e-9) return 'Last segment must end at x=L='+L;
   for(var i=1;i<sorted.length;i++){
     if(Math.abs(sorted[i].x1-sorted[i-1].x2)>1e-9)
-      return 'Gap between segments at x='+sorted[i-1].x2+' → '+sorted[i].x1;
+      return 'Gap between segments at x='+sorted[i-1].x2+' to '+sorted[i].x1;
   }
   return null;
 }
@@ -1161,7 +1161,7 @@ function matrixSolve(L,segs,supList,loads){
     var Kff=freeDOFs.map(function(fi){return freeDOFs.map(function(fj){return Kg[fi][fj];});});
     var Ff=freeDOFs.map(function(fi){return F_ext[fi];});
     var d_free;
-    try{d_free=gaussSolve(Kff,Ff);}catch(e){return {err:'Matrix singular — system unstable: '+e.message};}
+    try{d_free=gaussSolve(Kff,Ff);}catch(e){return {err:'Matrix singular, system unstable: '+e.message};}
     for(var i=0;i<nF;i++) d[freeDOFs[i]]=d_free[i];
   }
 
@@ -1370,14 +1370,14 @@ function analyze(){
   var slistAll=getSupportList().filter(function(s){return s.type!=='free';});
   // Structural supports only (lateral brace has no vertical/rotational stiffness)
   var slist=slistAll.filter(function(s){return s.type!=='lateral';});
-  if(slist.length===0) return showErr('Please add at least one structural support');
+  if(slist.length===0) return showErr('Add at least one support');
   // Single non-fixed support (Free/Roller/Pin) = unstable
   if(slist.length===1){
     var t=slist[0].type;
-    if(t==='roller'||t==='pin') return showErr('Single '+t+' support is unstable — beam cannot resist rotation. Add another support or use a Fixed support.');
-    if(t==='ronly') return showErr('Single R.Spring is unstable — no vertical support. Add another support.');
+    if(t==='roller'||t==='pin') return showErr('Single '+t+' support is unstable (no rotational restraint). Add another support or use Fixed.');
+    if(t==='ronly') return showErr('Single R.Spring is unstable (no vertical support). Add another support.');
     if((t==='spring'||t==='vspring')&&(!slist[0].kv||slist[0].kv<=0)) return showErr('Vertical Spring: kv must be > 0');
-    if(t==='rspring') return showErr('Single Rotational Spring is unstable — add another support');
+    if(t==='rspring') return showErr('Single Rotational Spring is unstable. Add another support.');
   }
   for(var i=0;i<slist.length;i++){
     var s=slist[i];
@@ -1390,7 +1390,7 @@ function analyze(){
   if(!res.ok) return showErr(res.err);
   renderResults(L,slist,slistAll,cl.loads,res);
 }
-function showErr(m){document.getElementById('results').innerHTML='<div class="err">&#9888; '+m+'</div>';}
+function showErr(m){document.getElementById('results').innerHTML='<div class="err">'+m+'</div>';}
 
 // ---- Render ----
 function renderResults(L,slist,slistAll,loads,res){
@@ -1439,10 +1439,10 @@ function renderResults(L,slist,slistAll,loads,res){
     '</div>'+
     '<div class="rgrid">'+rc+'</div>'+
     '<div class="dblock"><div class="dtitle">Beam Element Diagram</div><canvas id="cf" height="168"></canvas></div>'+
-    '<div class="dblock"><div class="dtitle">Free Body Diagram — Reactions</div><canvas id="cr" height="260"></canvas></div>'+
-    '<div class="dblock"><div class="dtitle">Shear Force Diagram &#8212; SFD</div><canvas id="cs" height="260"></canvas></div>'+
-    '<div class="dblock"><div class="dtitle">Bending Moment Diagram &#8212; BMD</div><canvas id="cm" height="260"></canvas></div>'+
-    '<div class="dblock"><div class="dtitle">Deflection &#8212; v(x) <span class="dinfo">Double Integration M/EI</span></div><canvas id="cd" height="260"></canvas></div>'+
+    '<div class="dblock"><div class="dtitle">Free Body Diagram (Reactions)</div><canvas id="cr" height="260"></canvas></div>'+
+    '<div class="dblock"><div class="dtitle">Shear Force Diagram (SFD)</div><canvas id="cs" height="260"></canvas></div>'+
+    '<div class="dblock"><div class="dtitle">Bending Moment Diagram (BMD)</div><canvas id="cm" height="260"></canvas></div>'+
+    '<div class="dblock"><div class="dtitle">Deflection v(x) <span class="dinfo">Double Integration M/EI</span></div><canvas id="cd" height="260"></canvas></div>'+
     '<div id="cb-results-block"></div>'+
     '<div class="dblock"><div class="dtitle">Summary</div>'+
     '<table class="sum-table"><tr><th>Parameter</th><th style="text-align:right">Value</th><th style="text-align:right">Unit</th></tr>'+
@@ -1456,9 +1456,9 @@ function renderResults(L,slist,slistAll,loads,res){
     '<tr><td>x @ &#948;_max (&#8593;)</td><td class="n">'+xMaxPosDef.toFixed(4)+'</td><td style="text-align:right;color:var(--sub-text)">m</td></tr>':'')+
     '<tr><td>Beam type</td><td colspan="2" style="text-align:right;color:var(--sub-text);font-size:8.5px">'+beamType+'</td></tr>'+
     '<tr><td colspan="3" style="padding:0"><div style="border-top:1px solid var(--border);margin:4px 0"></div></td></tr>'+
-    '<tr><td colspan="3" style="padding:6px 8px 2px;font-family:Space Mono,monospace;font-size:11px;letter-spacing:1px;color:var(--sub-text);text-transform:uppercase;">V(x) — Shear Force Equations</td></tr>'+
+    '<tr><td colspan="3" style="padding:6px 8px 2px;font-family:Space Mono,monospace;font-size:11px;letter-spacing:1px;color:var(--sub-text);text-transform:uppercase;">V(x): Shear Force Equations</td></tr>'+
     '<tr><td id="sfd-eq-row" colspan="3" style="padding:2px 8px 6px;font-family:Space Mono,monospace;font-size:12px;color:var(--accent);line-height:1.7;">—</td></tr>'+
-    '<tr><td colspan="3" style="padding:6px 8px 2px;font-family:Space Mono,monospace;font-size:11px;letter-spacing:1px;color:var(--sub-text);text-transform:uppercase;">M(x) — Bending Moment Equations</td></tr>'+
+    '<tr><td colspan="3" style="padding:6px 8px 2px;font-family:Space Mono,monospace;font-size:11px;letter-spacing:1px;color:var(--sub-text);text-transform:uppercase;">M(x): Bending Moment Equations</td></tr>'+
     '<tr><td id="bmd-eq-row" colspan="3" style="padding:2px 8px 6px;font-family:Space Mono,monospace;font-size:12px;color:var(--pink);line-height:1.7;">—</td></tr>'+
     '</table></div>';
 
@@ -2782,7 +2782,7 @@ function printReport() {
     // ── Buttons ──
     '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
       '<button id="print-dlg-cancel" style="padding:9px 20px;border-radius:7px;border:1px solid '+dlgBdr+';background:transparent;color:'+dlgMuted+';font-family:Space Mono,monospace;font-size:13px;font-weight:700;cursor:pointer;letter-spacing:1px;">CANCEL</button>' +
-      '<button id="print-dlg-ok" style="padding:9px 24px;border-radius:7px;border:none;background:'+accentC+';color:'+(isLight?'#f8f9fa':'#000')+';font-family:Space Mono,monospace;font-size:13px;font-weight:700;cursor:pointer;letter-spacing:1px;">&#9654; PRINT</button>' +
+      '<button id="print-dlg-ok" style="padding:9px 24px;border-radius:7px;border:none;background:'+accentC+';color:'+(isLight?'#f8f9fa':'#000')+';font-family:Space Mono,monospace;font-size:13px;font-weight:700;cursor:pointer;letter-spacing:1px;">PRINT</button>' +
     '</div>';
 
   overlay.appendChild(dlg);
@@ -3338,14 +3338,14 @@ var ML_SPEED_LEVELS = [2, 4, 6, 8, 12, 16, 20, 24, 30, 40, 50, 60];
 function analyzeMoving() {
   var L = +document.getElementById('beamL').value;
   if (isNaN(L) || L <= 0) {
-    mlShowMsg('<span style="color:#f87171">&#9888; ยังไม่ได้กรอกความยาวคาน L (ต้องมากกว่า 0)</span>'); return;
+    mlShowMsg('<span style="color:#f87171">ยังไม่ได้กรอกความยาวคาน L (ต้องมากกว่า 0)</span>'); return;
   }
   var segErr = validateSegments(L);
-  if (segErr) { mlShowMsg('<span style="color:#f87171">&#9888; ' + segErr + '</span>'); return; }
+  if (segErr) { mlShowMsg('<span style="color:#f87171">' + segErr + '</span>'); return; }
   var slist = getSupportList().filter(function(s) { return s.type !== 'free'; });
-  if (slist.length === 0) { mlShowMsg('<span style="color:#f87171">&#9888; ยังไม่มีจุดรองรับ ให้เพิ่ม Support อย่างน้อย 1 จุด</span>'); return; }
+  if (slist.length === 0) { mlShowMsg('<span style="color:#f87171">ยังไม่มีจุดรองรับ ให้เพิ่ม Support อย่างน้อย 1 จุด</span>'); return; }
   var train = mlGetLoadTrain();
-  if (train.length === 0) { mlShowMsg('<span style="color:#f87171">&#9888; ยังไม่ได้กำหนดน้ำหนักเคลื่อนที่ ให้ใส่ Load อย่างน้อย 1 ตัว</span>'); return; }
+  if (train.length === 0) { mlShowMsg('<span style="color:#f87171">ยังไม่ได้กำหนดน้ำหนักเคลื่อนที่ ให้ใส่ Load อย่างน้อย 1 ตัว</span>'); return; }
 
   var step = Math.max(0.01, +document.getElementById('ml-step').value || 0.5);
   var dir  = mlDirection; // 'lr' or 'rl'
@@ -3406,7 +3406,7 @@ function analyzeMoving() {
   }
 
   if (steps.length === 0) {
-    mlShowMsg('<span style="color:#f87171">&#9888; สร้างตำแหน่งน้ำหนักไม่ได้ ให้ตรวจค่า Step Δx</span>');
+    mlShowMsg('<span style="color:#f87171">สร้างตำแหน่งน้ำหนักไม่ได้ ให้ตรวจค่า Step Δx</span>');
     return;
   }
 
@@ -3483,11 +3483,11 @@ function analyzeMoving() {
       '</div>' +
       '<div class="ml-step-label" id="ml-step-label">Step 1 / ' + steps.length + '</div>' +
       '<div class="dblock">' +
-        '<div class="dtitle">Beam Element Diagram — Moving Load Animation</div>' +
+        '<div class="dtitle">Beam Element Diagram: Moving Load Animation</div>' +
         '<canvas id="ml-cf" height="168"></canvas>' +
       '</div>' +
       '<div class="dblock">' +
-        '<div class="dtitle">Free Body Diagram — Reactions</div>' +
+        '<div class="dtitle">Free Body Diagram (Reactions)</div>' +
         '<canvas id="ml-cr" height="200"></canvas>' +
         '<div class="ml-rxn-table-wrap">' +
           '<table class="ml-rxn-table">' +
@@ -3516,7 +3516,7 @@ function analyzeMoving() {
         '</table>' +
       '</div>' +
       '<div class="dblock" id="ml-step-table-block" style="display:none">' +
-        '<div class="dtitle">&#9776; All Steps Summary Table</div>' +
+        '<div class="dtitle">All Steps Summary Table</div>' +
         '<div class="ml-step-tbl-wrap" id="ml-step-tbl-wrap"></div>' +
       '</div>' +
     '</div>';
@@ -4014,7 +4014,7 @@ function mlHighlightStepRow(idx, doScroll) {
 function mlExportPDF() {
   var steps = mlAnim.steps;
   if (!steps || steps.length === 0) {
-    alert('\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e21\u0e35\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25 \u0e01\u0e23\u0e38\u0e13\u0e32\u0e01\u0e14 Analyze Moving Load \u0e01\u0e48\u0e2d\u0e19');
+    alert('ยังไม่มีผล กด Analyze Moving Load ก่อน');
     return;
   }
   var jsPDFLib = window.jspdf;

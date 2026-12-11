@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1280, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
-<title>I/H Section — AISC 360-22</title>
+<title>I/H Section (AISC 360-22)</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -239,7 +239,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
     <div class="inp-row"><span class="lbl">n</span><span class="sym">=</span><input id="inp_n" type="text" value="1"><span class="unit">ea</span></div>
   </div>
   <div class="sg">
-    <div class="sg-title">Combined Check — AISC 360-22</div>
+    <div class="sg-title">Combined Check (AISC 360-22)</div>
     <div class="inp-row" style="justify-content:space-between"><span class="lbl" style="width:auto">Design code</span><span id="ck_code" style="font-weight:700;color:var(--blue)">LRFD</span></div>
     <div class="inp-row" style="justify-content:space-between;gap:8px"><span class="lbl" style="width:auto;flex:1">H1.1 &nbsp;P + M<sub>x</sub> + M<sub>y</sub></span><span style="font-weight:700" id="ck_pm">0.000</span><span id="ck_pm_st" class="sec-tag tag-green">OK</span></div>
     <div style="font-size:10px;color:rgba(255,255,255,0.5);margin:0 0 8px;word-break:break-all" id="ck_pm_sub">—</div>
@@ -250,7 +250,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
   </div>
   <div class="sg">
     <div class="sg-title">หมายเหตุ</div>
-    <div style="font-size:11px;color:rgba(255,255,255,0.6);line-height:1.7">AISC 360-22 H1.1 (P + biaxial M, doubly-sym I) + G (ตรวจแรงเฉือนแยกแต่ละแกน AISC ไม่มีสมการรวม M-V)<br>M<sub>x</sub>, M<sub>y</sub> = kg·m · P = แรงอัด (kg) · V<sub>x</sub>, V<sub>y</sub> = แรงเฉือน (kg) · n = จำนวนหน้าตัด</div>
+    <div style="font-size:11px;color:rgba(255,255,255,0.6);line-height:1.7">ตรวจ P ร่วมกับ M สองแกนตาม H1.1 แรงเฉือนตรวจแยกแต่ละแกนตามบท G (AISC ไม่มีสมการรวม M-V)<br>M<sub>x</sub>, M<sub>y</sub> หน่วย kg·m, P = แรงอัด (kg), V<sub>x</sub>, V<sub>y</sub> = แรงเฉือน (kg), n = จำนวนหน้าตัด</div>
   </div>
   </div>
 </div>
@@ -259,7 +259,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 
 <!-- CANVAS -->
 <div class="sec-block">
-  <div class="sec-hdr"><span class="sec-tag tag-blue">Section</span><span class="sec-title">I / H Section — Doubly Symmetric (ภาพหน้าตัด)</span></div>
+  <div class="sec-hdr"><span class="sec-tag tag-blue">Section</span><span class="sec-title">ภาพหน้าตัด I / H (Doubly Symmetric)</span></div>
   <div style="padding:0;display:flex;justify-content:center;background:var(--bg)">
     <canvas id="sectionCanvas" width="600" height="600" style="width:600px;height:600px;display:block"></canvas>
   </div>
@@ -267,7 +267,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 
 <!-- SECTION PROPERTIES -->
 <div class="sec-block">
-  <div class="sec-hdr"><span class="sec-tag tag-blue">Section</span><span class="sec-title">Section Properties — I / H Section</span></div>
+  <div class="sec-hdr"><span class="sec-tag tag-blue">Section</span><span class="sec-title">Section Properties</span></div>
   <div class="rep-col-full">
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0">
       <div style="border-right:1px solid var(--border);padding:14px">
@@ -299,10 +299,10 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 
 <!-- CLASSIFICATION -->
 <div class="sec-block">
-  <div class="sec-hdr"><span class="sec-tag tag-cyan">Classify</span><span class="sec-title">Section Classification — Table B4.1b (Flexure) &amp; B4.1a (Compression)</span><span class="sec-ref">AISC 360-22 B4</span></div>
+  <div class="sec-hdr"><span class="sec-tag tag-cyan">Classify</span><span class="sec-title">Section Classification: Table B4.1b (Flexure) &amp; B4.1a (Compression)</span><span class="sec-ref">AISC 360-22 B4</span></div>
   <div class="rep-grid">
     <div class="rep-col">
-      <div class="sdiv">Flange — b<sub>f</sub>/2t<sub>f</sub></div>
+      <div class="sdiv">Flange: b<sub>f</sub>/2t<sub>f</sub></div>
       <div class="calc-block">
         <div class="calc-line1"><span class="cl-body">λ<sub>f</sub> = b<sub>f</sub>/(2t<sub>f</sub>) = <span class="calc-val" id="cl_lf">—</span></span></div>
       </div>
@@ -317,7 +317,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
       </div>
     </div>
     <div class="rep-col">
-      <div class="sdiv">Web — h/t<sub>w</sub></div>
+      <div class="sdiv">Web: h/t<sub>w</sub></div>
       <div class="calc-block">
         <div class="calc-line1"><span class="cl-body">h = d−2k = <span id="cl_h_val">—</span> mm</span></div>
         <div class="calc-line1"><span class="cl-body">λ<sub>w</sub> = h/t<sub>w</sub> = <span class="calc-val" id="cl_lw">—</span></span></div>
@@ -337,7 +337,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 
 <!-- FLEXURE STRONG F2 -->
 <div class="sec-block">
-  <div class="sec-hdr"><span class="sec-tag tag-orange">F2 — Flex-X</span><span class="sec-title">Flexure Strong Axis — Lateral Torsional Buckling</span><span class="sec-ref">AISC 360-22 F2</span></div>
+  <div class="sec-hdr"><span class="sec-tag tag-orange">F2 Flex-X</span><span class="sec-title">Flexure Strong Axis (LTB)</span><span class="sec-ref">AISC 360-22 F2</span></div>
   <div class="rep-grid">
     <div class="rep-col">
       <div class="sdiv" style="color:var(--cyan)">Moments &amp; LTB lengths</div>
@@ -362,7 +362,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
       </div>
     </div>
     <div class="rep-col">
-      <div class="sdiv" style="color:var(--cyan)">LTB Check — L<sub>b</sub> = <span id="fx_Lb_show" style="color:var(--yellow)">—</span> mm</div>
+      <div class="sdiv" style="color:var(--cyan)">LTB Check: L<sub>b</sub> = <span id="fx_Lb_show" style="color:var(--yellow)">—</span> mm</div>
       <div class="calc-block">
         <div class="calc-line1"><span class="cl-body" id="fx_regime">—</span></div>
         <div class="calc-line1"><span class="cl-body" id="fx_Mn_formula">—</span></div>
@@ -379,7 +379,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 
 <!-- FLEXURE WEAK F6 -->
 <div class="sec-block">
-  <div class="sec-hdr"><span class="sec-tag tag-pink">F6 — Flex-Y</span><span class="sec-title">Flexure Weak Axis — No LTB for Doubly Symmetric I-Shape</span><span class="sec-ref">AISC 360-22 F6</span></div>
+  <div class="sec-hdr"><span class="sec-tag tag-pink">F6 Flex-Y</span><span class="sec-title">Flexure Weak Axis (No LTB)</span><span class="sec-ref">AISC 360-22 F6</span></div>
   <div class="rep-grid">
     <div class="rep-col">
       <div class="sdiv" style="color:var(--purple)">Weak Axis Moment Capacity</div>
@@ -394,12 +394,12 @@ canvas{display:block;border-radius:4px;background:#0f1117}
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="fy_My">—</span><span class="calc-unit">kg·m</span></span></div>
       </div>
       <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:6px;line-height:1.7">
-        ไม่มี LTB สำหรับ doubly symmetric I-shape แกน weak<br>
-        Compact จึงใช้ M<sub>n</sub>=M<sub>p-y</sub> &nbsp;|&nbsp; Noncompact จึงใช้ Eq.F6-2 &nbsp;|&nbsp; Slender จึงใช้ Eq.F6-3
+        ดัดรอบแกนรองไม่เกิด LTB<br>
+        Compact ใช้ M<sub>n</sub>=M<sub>p-y</sub> &nbsp;|&nbsp; Noncompact ใช้ Eq.F6-2 &nbsp;|&nbsp; Slender ใช้ Eq.F6-3
       </div>
     </div>
     <div class="rep-col">
-      <div class="sdiv" style="color:var(--purple)">M<sub>n-y</sub> — Governed by Flange Classification</div>
+      <div class="sdiv" style="color:var(--purple)">M<sub>n-y</sub> ตาม Flange Classification</div>
       <div class="calc-block">
         <div class="calc-line1"><span class="cl-body" id="fy_regime">—</span></div>
         <div class="calc-line1"><span class="cl-body" id="fy_Mn_formula">—</span></div>
@@ -419,7 +419,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
   <div class="sec-hdr"><span class="sec-tag tag-red">Shear</span><span class="sec-title">Shear Strength — Strong Axis (Web) &amp; Weak Axis (Flanges)</span><span class="sec-ref">AISC 360-22 G2 / G3</span></div>
   <div class="rep-grid">
     <div class="rep-col">
-      <div class="sdiv" style="color:var(--cyan)">Strong Axis V<sub>n-x</sub> — Web (G2)</div>
+      <div class="sdiv" style="color:var(--cyan)">Strong Axis V<sub>n-x</sub>: Web (G2)</div>
       <div class="calc-block">
         <div class="calc-line1"><span class="cl-body">A<sub>w</sub> = d·t<sub>w</sub></span></div>
         <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="shx_Aw_sub">—</span></div>
@@ -440,7 +440,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
         <div class="gov-val"><span class="gov-tag">so</span><span id="shx_ASDVn">—</span><span class="gov-unit">kg</span></div></div>
     </div>
     <div class="rep-col">
-      <div class="sdiv" style="color:var(--purple)">Weak Axis V<sub>n-y</sub> — Flanges (G3)</div>
+      <div class="sdiv" style="color:var(--purple)">Weak Axis V<sub>n-y</sub>: Flanges (G3)</div>
       <div class="calc-block">
         <div class="calc-line1"><span class="cl-body">A<sub>fy</sub> = 2·b<sub>f</sub>·t<sub>f</sub> &nbsp; (shear area = both flanges)</span></div>
         <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="shy_Afy_sub">—</span></div>
@@ -466,9 +466,9 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 
 <!-- COMPRESSION E3/E7 -->
 <div class="sec-block">
-  <div class="sec-hdr"><span class="sec-tag tag-green">E3 — Compr</span><span class="sec-title">Compression — Flexural Buckling Strong &amp; Weak Axis</span><span class="sec-ref">AISC 360-22 E3 / E7</span></div>
+  <div class="sec-hdr"><span class="sec-tag tag-green">E3 Compr</span><span class="sec-title">Compression: Flexural Buckling Strong &amp; Weak Axis</span><span class="sec-ref">AISC 360-22 E3 / E7</span></div>
   <div class="rep-col-full" style="border-top:1px solid var(--border)">
-    <div class="sdiv">A<sub>e</sub> — Effective area for slender elements (E7, 360-22)</div>
+    <div class="sdiv">A<sub>e</sub>: Effective area for slender elements (E7, 360-22)</div>
     <div style="display:flex;gap:20px;margin-bottom:10px;flex-wrap:wrap">
       <div style="font-size:12px">A<sub>e</sub> แกน x (cm²) = <span style="color:var(--yellow);font-weight:700" id="co_Qs">—</span></div>
       <div style="font-size:12px">A<sub>e</sub> แกน y (cm²) = <span style="color:var(--yellow);font-weight:700" id="co_Qa">—</span></div>
@@ -477,7 +477,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:0">
       <div style="border-right:1px solid var(--border);padding-right:14px">
-        <div class="sdiv" style="color:var(--cyan)">Strong Axis — KL<sub>x</sub>/r<sub>x</sub></div>
+        <div class="sdiv" style="color:var(--cyan)">Strong Axis: KL<sub>x</sub>/r<sub>x</sub></div>
         <div class="calc-block">
           <div class="calc-line1"><span class="cl-body">KL<sub>x</sub>/r<sub>x</sub> = K<sub>x</sub>·L<sub>x</sub>/r<sub>x</sub></span></div>
           <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="co_KLrx">—</span></span></div>
@@ -496,7 +496,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
           <div class="gov-val"><span class="gov-tag">so</span><span id="co_ASDPnx">—</span><span class="gov-unit">kg</span></div></div>
       </div>
       <div style="padding-left:14px">
-        <div class="sdiv" style="color:var(--purple)">Weak Axis — KL<sub>y</sub>/r<sub>y</sub></div>
+        <div class="sdiv" style="color:var(--purple)">Weak Axis: KL<sub>y</sub>/r<sub>y</sub></div>
         <div class="calc-block">
           <div class="calc-line1"><span class="cl-body">KL<sub>y</sub>/r<sub>y</sub> = K<sub>y</sub>·L<sub>y</sub>/r<sub>y</sub></span></div>
           <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="co_KLry">—</span></span></div>
@@ -529,7 +529,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 
 <!-- SUMMARY (flows after Compression on same page) -->
 <div class="sec-block" style="page-break-inside:auto;break-inside:auto">
-  <div class="sec-hdr"><span class="sec-tag tag-teal">Summary</span><span class="sec-title">Design Strength Summary — LRFD &amp; ASD</span><span class="sec-ref">AISC 360-22</span></div>
+  <div class="sec-hdr"><span class="sec-tag tag-teal">Summary</span><span class="sec-title">Design Strength Summary (LRFD &amp; ASD)</span><span class="sec-ref">AISC 360-22</span></div>
   <div class="rep-col-full">
     <table class="sum-tbl">
       <thead><tr><td>Check</td><td>Axis</td><td>Ref.</td><td>Nominal R<sub>n</sub></td><td>φ</td><td>φR<sub>n</sub> (LRFD)</td><td>Ω</td><td>R<sub>n</sub>/Ω (ASD)</td></tr></thead>
@@ -573,12 +573,12 @@ canvas{display:block;border-radius:4px;background:#0f1117}
       </tbody>
     </table>
     <div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
-      <div class="gov"><div class="gov-lbl">Flexure — Strong axis (F2)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_fx">—</span><span id="fm_fx">—</span></div></div>
-      <div class="gov"><div class="gov-lbl">Flexure — Weak axis (F6)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_fy">—</span><span id="fm_fy">—</span></div></div>
-      <div class="gov"><div class="gov-lbl">Flexure — Governing</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_fg">—</span><span id="fm_fg">—</span></div></div>
-      <div class="gov"><div class="gov-lbl">Shear — Strong axis (G2)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_vx">—</span><span id="fm_vx">—</span></div></div>
-      <div class="gov"><div class="gov-lbl">Shear — Weak axis (G3)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_vy">—</span><span id="fm_vy">—</span></div></div>
-      <div class="gov"><div class="gov-lbl">Compression — Governing (E3)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_pg">—</span><span id="fm_pg">—</span></div></div>
+      <div class="gov"><div class="gov-lbl">Flexure: Strong axis (F2)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_fx">—</span><span id="fm_fx">—</span></div></div>
+      <div class="gov"><div class="gov-lbl">Flexure: Weak axis (F6)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_fy">—</span><span id="fm_fy">—</span></div></div>
+      <div class="gov"><div class="gov-lbl">Flexure: Governing</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_fg">—</span><span id="fm_fg">—</span></div></div>
+      <div class="gov"><div class="gov-lbl">Shear: Strong axis (G2)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_vx">—</span><span id="fm_vx">—</span></div></div>
+      <div class="gov"><div class="gov-lbl">Shear: Weak axis (G3)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_vy">—</span><span id="fm_vy">—</span></div></div>
+      <div class="gov"><div class="gov-lbl">Compression: Governing (E3)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_pg">—</span><span id="fm_pg">—</span></div></div>
     </div>
   </div>
 </div>
@@ -733,17 +733,17 @@ function calculate(){
   sv('fx_Lr',Lr_/1000,3);tx('fx_Lb_show',f(Lb/1000,3));
   let Mnx,ltb;
   if(Lb<=Lp_){
-    Mnx=Mpx;ltb='No LTB — Lb≤Lp';
+    Mnx=Mpx;ltb='No LTB (Lb≤Lp)';
     tx('fx_regime','Lb='+f(Lb/1000,3)+' m ≤ Lp='+f(Lp_/1000,3)+' m จึงเป็น No LTB (Eq. F2-1)');
     tx('fx_Mn_formula','Mn = Mp');tx('fx_Mn_sub','= '+f(Mpx*kgf,0)+' kg·m');
   } else if(Lb<=Lr_){
-    Mnx=Math.min(Cb*(Mpx-(Mpx-0.7*Myx)*(Lb-Lp_)/(Lr_-Lp_)),Mpx);ltb='Inelastic LTB — Lp<Lb≤Lr';
+    Mnx=Math.min(Cb*(Mpx-(Mpx-0.7*Myx)*(Lb-Lp_)/(Lr_-Lp_)),Mpx);ltb='Inelastic LTB (Lp<Lb≤Lr)';
     tx('fx_regime','Lb='+f(Lb/1000,3)+' m จึงเป็น Inelastic LTB (Eq. F2-2)');
     tx('fx_Mn_formula','Mn=Cb[Mp−(Mp−0.7FySx)(Lb−Lp)/(Lr−Lp)]');
     tx('fx_Mn_sub',f(Cb,2)+'['+f(Mpx*kgf,0)+'−('+f((Mpx-0.7*Myx)*kgf,0)+')('+f(Lb/1000,3)+'−'+f(Lp_/1000,3)+')/('+f(Lr_/1000,3)+'−'+f(Lp_/1000,3)+')]');
   } else {
     const Fcrl=Cb*PI**2*E/(Lb/rts)**2*Math.sqrt(1+0.078*J*Lb**2/(Sx*ho*rts**2));
-    Mnx=Math.min(Fcrl*Sx/1e6,Mpx);ltb='Elastic LTB — Lb>Lr';
+    Mnx=Math.min(Fcrl*Sx/1e6,Mpx);ltb='Elastic LTB (Lb>Lr)';
     tx('fx_regime','Lb='+f(Lb/1000,3)+' m > Lr='+f(Lr_/1000,3)+' m จึงเป็น Elastic LTB (Eq. F2-3)');
     tx('fx_Mn_formula','Mn=Fcr·Sx | Fcr='+f(Fcrl*ksc,1)+' ksc');tx('fx_Mn_sub','= '+f(Mnx*kgf,0)+' kg·m');
   }
@@ -753,13 +753,13 @@ function calculate(){
     if(fcls==='Noncompact') MnFLB=Mpx-(Mpx-0.7*Myx)*(lf-lpf)/(lrf-lpf);            // F3-1
     else { const kc=Math.min(0.76,Math.max(0.35,4/Math.sqrt(hc/tw))); MnFLB=0.9*E*kc*Sx/lf**2/1e6; }  // F3-2
     if(MnFLB<Mnx){
-      Mnx=MnFLB; ltb='Flange Local Buckling (F3) — flange '+fcls;
-      tx('fx_regime','Flange '+fcls+' (λ='+f(lf,2)+') จึงเป็น FLB governs (Eq. '+(fcls==='Noncompact'?'F3-1':'F3-2')+')');
+      Mnx=MnFLB; ltb='Flange Local Buckling (F3), flange '+fcls;
+      tx('fx_regime','Flange '+fcls+' (λ='+f(lf,2)+') FLB ควบคุม (Eq. '+(fcls==='Noncompact'?'F3-1':'F3-2')+')');
       tx('fx_Mn_formula', fcls==='Noncompact'?'Mn=Mp−(Mp−0.7FySx)(λ−λpf)/(λrf−λpf)':'Mn=0.9E·kc·Sx/λ²');
       tx('fx_Mn_sub','= '+f(Mnx*kgf,0)+' kg·m');
     }
   }
-  if(wcls!=='Compact') tx('fx_regime', (document.getElementById('fx_regime')||{}).textContent+' · เอว '+wcls+' ต้องตรวจตาม F4/F5 เพิ่ม (โปรแกรมยังไม่คำนวณ)');
+  if(wcls!=='Compact') tx('fx_regime', (document.getElementById('fx_regime')||{}).textContent+' เอวเป็น '+wcls+' ต้องตรวจ F4/F5 เพิ่ม (ยังไม่ได้คำนวณ)');
   sv('fx_Mn',Mnx*kgf,0);sv('fx_phiMn',0.9*Mnx*kgf,0);sv('fx_ASDMn',Mnx/1.67*kgf,0);
 
   // ── Flexure Y — F6 (display in kg·m) ─────────────────────────
@@ -769,17 +769,17 @@ function calculate(){
   sv('fy_My',Myy*kgf,1);tx('fy_My_sub',f(Fy*ksc,1)+' ksc × '+f(Sy/1e6,4)+' m³');
   let Mny,wy;
   if(fcls==='Compact'){
-    Mny=Mpy;wy='Compact จึงใช้ Mn=Mp-y';
-    tx('fy_regime','Flange Compact (λ='+f(lf,2)+'≤λpf='+f(lpf,2)+') จึงใช้ Eq. F6-1');
+    Mny=Mpy;wy='Compact ใช้ Mn=Mp-y';
+    tx('fy_regime','Flange Compact (λ='+f(lf,2)+'≤λpf='+f(lpf,2)+') ใช้ Eq. F6-1');
     tx('fy_Mn_formula','Mn = Mp-y = Fy·Zy ≤ 1.6Fy·Sy');tx('fy_Mn_sub','= '+f(Mpy*kgf,0)+' kg·m');
   } else if(fcls==='Noncompact'){
-    Mny=Mpy-(Mpy-0.7*Myy)*(lf-lpf)/(lrf-lpf);wy='Noncompact จึงใช้ Linear interp.';
-    tx('fy_regime','Flange Noncompact ('+f(lf,2)+') จึงใช้ Eq. F6-2');
+    Mny=Mpy-(Mpy-0.7*Myy)*(lf-lpf)/(lrf-lpf);wy='Noncompact ใช้ linear interpolation';
+    tx('fy_regime','Flange Noncompact ('+f(lf,2)+') ใช้ Eq. F6-2');
     tx('fy_Mn_formula','Mn=Mp-y−(Mp-y−0.7Fy·Sy)(λ−λpf)/(λrf−λpf)');
     tx('fy_Mn_sub',f(Mpy*kgf,0)+'−('+f((Mpy-0.7*Myy)*kgf,0)+')('+f(lf,2)+'−'+f(lpf,2)+')/('+f(lrf,2)+'−'+f(lpf,2)+')');
   } else {
-    Mny=0.69*E*Sy/lf**2/1e6;wy='Slender จึงได้ Fcr·Sy';
-    tx('fy_regime','Flange Slender ('+f(lf,2)+'>'+f(lrf,2)+') จึงใช้ Eq. F6-3');
+    Mny=0.69*E*Sy/lf**2/1e6;wy='Slender ใช้ Fcr·Sy';
+    tx('fy_regime','Flange Slender ('+f(lf,2)+'>'+f(lrf,2)+') ใช้ Eq. F6-3');
     tx('fy_Mn_formula','Mn=0.69E·Sy/λf²');tx('fy_Mn_sub','= '+f(Mny*kgf,0)+' kg·m');
   }
   sv('fy_Mn',Mny*kgf,0);sv('fy_phiMn',0.9*Mny*kgf,0);sv('fy_ASDMn',Mny/1.67*kgf,0);
@@ -845,11 +845,11 @@ function calculate(){
   sv('co_Qs',Aex/100,2);sv('co_Qa',Aey/100,2);sv('co_Q',Math.min(Aex,Aey)/A,4);
 
   sv('co_KLrx',KLrx,1);sv('co_Fex',rx_.Fe*ksc,1);sv('co_Fcrx',rx_.Fcr*ksc,1);
-  tx('co_regime_x','KLx/rx='+f(KLrx,1)+' ('+rx_.reg+') จึงได้ Fcrx='+f(rx_.Fcr*ksc,1)+' ksc');
+  tx('co_regime_x','KLx/rx='+f(KLrx,1)+' ('+rx_.reg+'), Fcrx='+f(rx_.Fcr*ksc,1)+' ksc');
   sv('co_phiPnx',0.9*Pnx*kgf,0);sv('co_ASDPnx',Pnx/1.67*kgf,0);
 
   sv('co_KLry',KLry,1);sv('co_Fey',ry_.Fe*ksc,1);sv('co_Fcry',ry_.Fcr*ksc,1);
-  tx('co_regime_y','KLy/ry='+f(KLry,1)+' ('+ry_.reg+') จึงได้ Fcry='+f(ry_.Fcr*ksc,1)+' ksc');
+  tx('co_regime_y','KLy/ry='+f(KLry,1)+' ('+ry_.reg+'), Fcry='+f(ry_.Fcr*ksc,1)+' ksc');
   sv('co_phiPny',0.9*Pny*kgf,0);sv('co_ASDPny',Pny/1.67*kgf,0);
 
   const Pn_gov=Math.min(Pnx,Pny),col=Pny<=Pnx?'Weak axis (y) governs':'Strong axis (x) governs';

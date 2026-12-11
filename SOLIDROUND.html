@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=1280, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
-<title>Solid Round — AISC 360-22</title>
+<title>Solid Round (AISC 360-22)</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -299,7 +299,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
     <div class="inp-row"><span class="lbl">n</span><span class="sym">=</span><input id="inp_n" type="text" value="1"><span class="unit">ea</span></div>
   </div>
   <div class="sg">
-    <div class="sg-title">Combined Check — AISC 360-22</div>
+    <div class="sg-title">Combined Check (AISC 360-22)</div>
     <div class="inp-row" style="justify-content:space-between"><span class="lbl" style="width:auto">Design code</span><span id="ck_code" style="font-weight:700;color:var(--blue)">LRFD</span></div>
     <div class="inp-row" style="justify-content:space-between;gap:8px"><span class="lbl" style="width:auto;flex:1">H1.1 &nbsp;P + M<sub>r</sub></span><span style="font-weight:700" id="ck_pm">0.000</span><span id="ck_pm_st" class="sec-tag tag-green">OK</span></div>
     <div style="font-size:10px;color:rgba(255,255,255,0.5);margin:0 0 8px;word-break:break-all" id="ck_pm_sub">—</div>
@@ -329,7 +329,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 
     <!-- ── CANVAS ── -->
     <div class="sec-block">
-        <div class="sec-hdr"><span class="sec-tag tag-blue">Section</span><span class="sec-title">Solid Round Bar — ภาพหน้าตัด</span></div>
+        <div class="sec-hdr"><span class="sec-tag tag-blue">Section</span><span class="sec-title">ภาพหน้าตัด Solid Round Bar</span></div>
         <div class="canvas-wrap" style="padding:0;display:flex;justify-content:center;background:var(--bg)">
             <canvas id="sectionCanvas" width="480" height="480" style="width:480px;height:480px;display:block"></canvas>
         </div>
@@ -337,7 +337,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 
     <!-- ── SECTION PROPERTIES ── -->
     <div class="sec-block">
-        <div class="sec-hdr"><span class="sec-tag tag-blue">Section</span><span class="sec-title">Section Properties — Solid Round Bar</span></div>
+        <div class="sec-hdr"><span class="sec-tag tag-blue">Section</span><span class="sec-title">Section Properties</span></div>
         <div class="rep-col-full">
             <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0">
                 <div style="border-right:1px solid var(--border);padding:14px">
@@ -366,10 +366,10 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 
     <!-- ── TENSION D2 ── -->
     <div class="sec-block">
-        <div class="sec-hdr"><span class="sec-tag tag-purple">D2 — Tension</span><span class="sec-title">Tensile Strength</span><span class="sec-ref">AISC 360-22 D2</span></div>
+        <div class="sec-hdr"><span class="sec-tag tag-purple">D2 Tension</span><span class="sec-title">Tensile Strength</span><span class="sec-ref">AISC 360-22 D2</span></div>
         <div class="rep-grid">
             <div class="rep-col">
-                <div class="sdiv" style="color:var(--cyan)">Tensile Yielding — D2-1</div>
+                <div class="sdiv" style="color:var(--cyan)">Tensile Yielding (D2-1)</div>
                 <div class="calc-block">
                     <div class="calc-line1"><span class="cl-body">P<sub>n</sub> = F<sub>y</sub> · A<sub>g</sub></span></div>
                     <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="tn_Pn_sub">—</span></div>
@@ -385,7 +385,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
                 </div>
             </div>
             <div class="rep-col">
-                <div class="sdiv" style="color:var(--purple)">Tensile Rupture — D2-2 (U=1.0)</div>
+                <div class="sdiv" style="color:var(--purple)">Tensile Rupture (D2-2, U=1.0)</div>
                 <div class="calc-block">
                     <div class="calc-line1"><span class="cl-body">P<sub>n</sub> = F<sub>u</sub> · A<sub>e</sub> &nbsp;(A<sub>e</sub>=A<sub>g</sub>, U=1.0)</span></div>
                     <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="tnr_Pn_sub">—</span></div>
@@ -405,7 +405,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 
     <!-- ── FLEXURE F11 ── -->
     <div class="sec-block">
-        <div class="sec-hdr"><span class="sec-tag tag-orange">F11 — Flexure</span><span class="sec-title">Flexural Strength — Solid Round Bar</span><span class="sec-ref">AISC 360-22 F11</span></div>
+        <div class="sec-hdr"><span class="sec-tag tag-orange">F11 Flexure</span><span class="sec-title">Flexural Strength</span><span class="sec-ref">AISC 360-22 F11</span></div>
         <div class="rep-grid">
             <div class="rep-col">
                 <div class="sdiv" style="color:var(--cyan)">Plastic &amp; Elastic Moment</div>
@@ -423,7 +423,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
                 </div>
             </div>
             <div class="rep-col">
-                <div class="sdiv" style="color:var(--cyan)">M<sub>n</sub> — F11 Governing</div>
+                <div class="sdiv" style="color:var(--cyan)">M<sub>n</sub> Governing (F11)</div>
                 <div class="calc-block">
                     <div class="calc-line1"><span class="cl-body">หน้าตัดกระชับ ใช้ F11-1: M<sub>n</sub> = min(M<sub>p</sub>, 1.6M<sub>y</sub>)</span></div>
                     <div class="calc-line1"><span class="cl-body" id="fl_limit_note">—</span></div>
@@ -447,7 +447,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
         <div class="ph-right"><span class="print-date-repeat"></span><br>CivilToolsKit — Automated Calculation</div>
     </div>
     <div class="sec-block">
-        <div class="sec-hdr"><span class="sec-tag tag-red">G6 — Shear</span><span class="sec-title">Shear Strength — Solid Round Bar</span><span class="sec-ref">AISC 360-22 G6</span></div>
+        <div class="sec-hdr"><span class="sec-tag tag-red">G6 Shear</span><span class="sec-title">Shear Strength</span><span class="sec-ref">AISC 360-22 G6</span></div>
         <div class="rep-grid">
             <div class="rep-col">
                 <div class="sdiv" style="color:var(--cyan)">Critical Shear Stress F<sub>cr</sub> &amp; Web Area</div>
@@ -483,7 +483,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 
     <!-- ── TORSION H3.2 ── -->
     <div class="sec-block">
-        <div class="sec-hdr"><span class="sec-tag tag-yellow">H3.2 — Torsion</span><span class="sec-title">Torsional Strength — Solid Round Bar</span><span class="sec-ref">AISC 360-22 H3.2</span></div>
+        <div class="sec-hdr"><span class="sec-tag tag-yellow">H3.2 Torsion</span><span class="sec-title">Torsional Strength</span><span class="sec-ref">AISC 360-22 H3.2</span></div>
         <div class="rep-grid">
             <div class="rep-col">
                 <div class="sdiv" style="color:var(--cyan)">Torsion Shear Stress F<sub>cr,T</sub></div>
@@ -519,7 +519,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 
     <!-- ── COMPRESSION E3 ── -->
     <div class="sec-block">
-        <div class="sec-hdr"><span class="sec-tag tag-green">E3 — Compr</span><span class="sec-title">Compression — Flexural Buckling (ไม่มี Local Buckling)</span><span class="sec-ref">AISC 360-22 E3</span></div>
+        <div class="sec-hdr"><span class="sec-tag tag-green">E3 Compr</span><span class="sec-title">Compression: Flexural Buckling (ไม่มี Local Buckling)</span><span class="sec-ref">AISC 360-22 E3</span></div>
         <div class="rep-col-full" style="border-top:1px solid var(--border)">
             <div>
             </div>
@@ -567,7 +567,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
         <div class="ph-right"><span class="print-date-repeat"></span><br>CivilToolsKit — Automated Calculation</div>
     </div>
     <div class="sec-block">
-        <div class="sec-hdr"><span class="sec-tag tag-teal">Summary</span><span class="sec-title">Design Strength Summary — LRFD &amp; ASD</span><span class="sec-ref">AISC 360-22</span></div>
+        <div class="sec-hdr"><span class="sec-tag tag-teal">Summary</span><span class="sec-title">Design Strength Summary (LRFD &amp; ASD)</span><span class="sec-ref">AISC 360-22</span></div>
         <div class="rep-col-full">
             <table class="sum-tbl">
                 <thead>
@@ -575,7 +575,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Tension — Yielding</td>
+                        <td>Tension (Yielding)</td>
                         <td style="color:rgba(255,255,255,.5)">D2</td>
                         <td class="val"><span id="sum_Pnt_y">—</span> kg</td>
                         <td>0.90</td>
@@ -584,7 +584,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
                         <td class="val"><span id="sum_ASDPnt_y">—</span> kg</td>
                     </tr>
                     <tr>
-                        <td>Tension — Rupture</td>
+                        <td>Tension (Rupture)</td>
                         <td style="color:rgba(255,255,255,.5)">D2</td>
                         <td class="val"><span id="sum_Pnt_r">—</span> kg</td>
                         <td>0.75</td>
@@ -631,11 +631,11 @@ canvas{display:block;border-radius:4px;background:#0f1117}
                 </tbody>
             </table>
             <div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
-                <div class="gov"><div class="gov-lbl">Tension — Governing</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_tn">YIELD</span><span id="fm_tn">ควบคุมโดยการคราก</span></div></div>
-                <div class="gov"><div class="gov-lbl">Flexure — F11</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_fl">PLASTIC</span><span id="fm_fl">โมเมนต์พลาสติก M<sub>p</sub></span></div></div>
-                <div class="gov"><div class="gov-lbl">Shear — G6</div><div class="gov-val" style="font-size:13px"><span class="gov-tag">YIELD</span>ครากจากแรงเฉือน (0.6F<sub>y</sub>)</div></div>
-                <div class="gov"><div class="gov-lbl">Torsion — H3.2</div><div class="gov-val" style="font-size:13px"><span class="gov-tag">YIELD</span>ครากจากแรงบิด (0.6F<sub>y</sub>)</div></div>
-                <div class="gov"><div class="gov-lbl">Compression — E3</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_co">INELASTIC</span><span id="fm_co">โก่งเดาะช่วงอินอีลาสติก</span></div></div>
+                <div class="gov"><div class="gov-lbl">Tension Governing</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_tn">YIELD</span><span id="fm_tn">ควบคุมโดยการคราก</span></div></div>
+                <div class="gov"><div class="gov-lbl">Flexure (F11)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_fl">PLASTIC</span><span id="fm_fl">โมเมนต์พลาสติก M<sub>p</sub></span></div></div>
+                <div class="gov"><div class="gov-lbl">Shear (G6)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag">YIELD</span>ครากจากแรงเฉือน (0.6F<sub>y</sub>)</div></div>
+                <div class="gov"><div class="gov-lbl">Torsion (H3.2)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag">YIELD</span>ครากจากแรงบิด (0.6F<sub>y</sub>)</div></div>
+                <div class="gov"><div class="gov-lbl">Compression (E3)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_co">INELASTIC</span><span id="fm_co">โก่งเดาะช่วงอินอีลาสติก</span></div></div>
             </div>
         </div>
     </div>
@@ -927,7 +927,7 @@ function calculate(){
   tx('ck_t_sub',f(Tap,1)+' / '+f(Tc,1)+'  [Tn = 0.6Fy·C, '+(isASD?'Tn/1.67':'0.9·Tn')+' ×n='+f(nSec,0)+']');
   const IR33=Vrat+Trat;
   sv('ck_tv',IR33,3); ckB('ck_tv_st',IR33);
-  tx('ck_tv_sub','Vr/Vc + Tr/Tc = '+f(Vrat,3)+' + '+f(Trat,3)+'  [H3.3 รวมหน่วยแรงเฉือนสูงสุดจาก V และ T แบบอนุรักษ์]');
+  tx('ck_tv_sub','Vr/Vc + Tr/Tc = '+f(Vrat,3)+' + '+f(Trat,3)+'  [H3.3 รวมหน่วยแรงเฉือนสูงสุดจาก V และ T เผื่อปลอดภัย]');
 
   // ── Failure mode tags ──
   // Tension
@@ -1053,7 +1053,7 @@ function buildBook(k){
   h += sub('แรงบิด (H3)');
   h += CK(`T<sub>r</sub>/T<sub>c</sub> = ${f(k.Tap,1)} / ${f(k.Tc,1)} = ${f(k.Trat,3)} ≤ 1.00`, k.Trat<=1);
   h += sub('แรงเฉือนร่วมกับแรงบิด (H3.3)');
-  h += N('รวมหน่วยแรงเฉือนสูงสุดจาก V และ T แบบอนุรักษ์');
+  h += N('รวมหน่วยแรงเฉือนสูงสุดจาก V และ T เผื่อปลอดภัย');
   h += CK(`V<sub>r</sub>/V<sub>c</sub> + T<sub>r</sub>/T<sub>c</sub> = ${f(k.Vrat,3)} + ${f(k.Trat,3)} = ${f(k.IR33,3)} ≤ 1.00`, k.IR33<=1);
   secs[secs.length-1].body += h; h = '';
 
@@ -1080,7 +1080,7 @@ function buildBook(k){
     rows.map(r=>`<tr><td class="l">${r[0]}</td><td>${r[1]}</td><td class="r">${r[5](r[2])}</td><td class="r">${r[5](r[3]*r[2])}</td><td class="r">${r[5](r[2]/r[4])}</td><td>${r[6]}</td></tr>`).join('') + '</table>' +
     `<table class="rp-tb"><tr><th>ตรวจสอบ (${k.isASD?'ASD':'LRFD'}, n = ${n})</th><th>มาตรา</th><th>อัตราส่วน</th><th>เกณฑ์</th><th>ผล</th></tr>` +
     cks.map(r=>`<tr><td class="l">${r[0]}</td><td>${r[1]}</td><td class="r">${f(r[2],3)}</td><td>≤ 1.00</td><td>${PF(r[2]<=1)}</td></tr>`).join('') + '</table>' +
-    `<div class="rp-ov">สรุปผลรวม: <span class="${fails?'rp-ng':'rp-ok'}">${fails?'FAIL':'PASS'}</span>${fails?` — ไม่ผ่าน ${fails} รายการ`:' — ผ่านทุกรายการ'}</div>`;
+    `<div class="rp-ov">สรุปผลรวม: <span class="${fails?'rp-ng':'rp-ok'}">${fails?'FAIL':'PASS'}</span>${fails?` ไม่ผ่าน ${fails} รายการ`:' ผ่านทุกรายการ'}</div>`;
   const date = new Date().toLocaleDateString('th-TH', {year:'numeric', month:'long', day:'numeric'});
   const html = `<table class="rp-pg"><thead><tr><td><div class="rp-hd"><div><div class="rp-ttl">SOLID ROUND — Solid Round Bar Design</div><div class="rp-st">STEEL SOLID SECTION — AISC 360-22 (LRFD / ASD)</div></div>` +
     `<div class="rp-hr">${date}<br>CivilToolsKit — Automated Calculation</div></div></td></tr></thead>` +

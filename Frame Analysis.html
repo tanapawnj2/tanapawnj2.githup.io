@@ -262,7 +262,7 @@ select option{background:var(--surf2);}
 <body>
 
 <header>
-  <h1>⬡ FRAME ANALYZER</h1>
+  <h1>FRAME ANALYZER</h1>
   <span id="hdr-type">2D Plane Frame</span>
   <span class="hbadge m">MATRIX STIFFNESS · 3 DOF/NODE</span>
   <span class="hbadge g" id="ibadge">INDETERMINATE</span>
@@ -570,7 +570,7 @@ function gaussSolve(Ain,bin){
     var mx=col;
     for(var r=col+1;r<n;r++) if(Math.abs(A[r][col])>Math.abs(A[mx][col])) mx=r;
     var tmp=A[col];A[col]=A[mx];A[mx]=tmp; var tb=b[col];b[col]=b[mx];b[mx]=tb;
-    if(Math.abs(A[col][col])<1e-14) throw new Error('Singular — check supports/geometry');
+    if(Math.abs(A[col][col])<1e-14) throw new Error('เมทริกซ์ singular โครงสร้างไม่เสถียร ตรวจจุดรองรับและการต่อชิ้นส่วน');
     for(var r2=0;r2<n;r2++){
       if(r2===col) continue;
       var f=A[r2][col]/A[col][col];
@@ -637,8 +637,8 @@ function solve(){
   for(var i=0;i<mIds.length;i++){
     var mid=mIds[i], mb=members[mid];
     var ni=nodes[mb.ni], nj=nodes[mb.nj];
-    if(!ni) return{err:'Member '+mid+': node '+mb.ni+' not found'};
-    if(!nj) return{err:'Member '+mid+': node '+mb.nj+' not found'};
+    if(!ni) return{err:'Member '+mid+': ไม่พบ node '+mb.ni};
+    if(!nj) return{err:'Member '+mid+': ไม่พบ node '+mb.nj};
     var dx=nj.x-ni.x, dy=nj.y-ni.y, L=Math.sqrt(dx*dx+dy*dy);
     if(L<1e-9) return{err:'Member '+mid+': zero length'};
     var c=dx/L, s=dy/L;
@@ -658,13 +658,13 @@ function solve(){
     var lid=lIds[i], ld=loads[lid];
     if(ld.type==='nodal'){
       var ni2=nIdx[ld.node];
-      if(ni2==null) return{err:'Nodal load #'+lid+': node '+ld.node+' not found'};
+      if(ni2==null) return{err:'Nodal load #'+lid+': ไม่พบ node '+ld.node};
       F[ni2*3]  +=(ld.Fx||0);
       F[ni2*3+1]+=(ld.Fy||0);
       F[ni2*3+2]+=(ld.Mz||0);
     } else {
       var mb2=members[ld.mem];
-      if(!mb2) return{err:'Load #'+lid+': member '+ld.mem+' not found'};
+      if(!mb2) return{err:'Load #'+lid+': ไม่พบ member '+ld.mem};
       var g=mGeo[ld.mem];
       var fef_l=memberFEF(ld,g);
       // Transform to global: fef_g = Tt · fef_l
@@ -683,7 +683,7 @@ function solve(){
   var nodesSeen=new Set();
   for(var i=0;i<sIds.length;i++){
     var sup=supports[sIds[i]], ni3=nIdx[sup.node];
-    if(ni3==null) return{err:'Support #'+sIds[i]+': node '+sup.node+' not found'};
+    if(ni3==null) return{err:'Support #'+sIds[i]+': ไม่พบ node '+sup.node};
     if(nodesSeen.has(sup.node)) return{err:'Node '+sup.node+' มีจุดรองรับซ้ำ ให้ลบอันที่ซ้ำออก'};
     nodesSeen.add(sup.node);
     if(sup.ux) fixed.add(ni3*3);
@@ -1228,7 +1228,7 @@ function drawDiagView(type,_W,_H){
   var lbl={afd:'Axial Force (N)',sfd:'Shear Force (V)',bmd:'Bending Moment (M)'}[type];
   var unit={afd:'kg',sfd:'kg',bmd:'kg·m'}[type];
   ctx2d.fillStyle=col; ctx2d.font='bold 12px Space Mono,monospace'; ctx2d.textAlign='left';
-  ctx2d.fillText(lbl+' — max: '+maxV.toFixed(1)+' '+unit, 60, 24);
+  ctx2d.fillText(lbl+'  max: '+maxV.toFixed(1)+' '+unit, 60, 24);
 }
 
 // ── Deflected shape ──
@@ -1446,7 +1446,7 @@ function analyze(){
   var eb=document.getElementById('errbox');
   eb.style.display='none';
   if(!res.ok){
-    eb.textContent='⚠ '+res.err;
+    eb.textContent=res.err;
     eb.style.display='block';
     showSideTab('nodes');
     return;
@@ -1511,9 +1511,9 @@ function renderResults(res){
   // Reactions
   var html='<div class="rgrid">';
   res.rxns.forEach(function(r){
-    if(Math.abs(r.Fy)>0.001) html+='<div class="rcard fy"><div class="rl">Fy · Node '+r.node+'</div><div class="rv fy">'+fmt(r.Fy,2)+'<span style="font-size:10px;color:var(--muted)"> kg</span></div></div>';
-    if(Math.abs(r.Fx)>0.001) html+='<div class="rcard fx"><div class="rl">Fx · Node '+r.node+'</div><div class="rv fx">'+fmt(r.Fx,2)+'<span style="font-size:10px;color:var(--muted)"> kg</span></div></div>';
-    if(Math.abs(r.Mz)>0.001) html+='<div class="rcard mz"><div class="rl">Mz · Node '+r.node+'</div><div class="rv mz">'+fmt(r.Mz,2)+'<span style="font-size:10px;color:var(--muted)"> kg·m</span></div></div>';
+    if(Math.abs(r.Fy)>0.001) html+='<div class="rcard fy"><div class="rl">Fy @ Node '+r.node+'</div><div class="rv fy">'+fmt(r.Fy,2)+'<span style="font-size:10px;color:var(--muted)"> kg</span></div></div>';
+    if(Math.abs(r.Fx)>0.001) html+='<div class="rcard fx"><div class="rl">Fx @ Node '+r.node+'</div><div class="rv fx">'+fmt(r.Fx,2)+'<span style="font-size:10px;color:var(--muted)"> kg</span></div></div>';
+    if(Math.abs(r.Mz)>0.001) html+='<div class="rcard mz"><div class="rl">Mz @ Node '+r.node+'</div><div class="rv mz">'+fmt(r.Mz,2)+'<span style="font-size:10px;color:var(--muted)"> kg·m</span></div></div>';
   });
   html+='</div>';
   document.getElementById('rb-reactions').innerHTML=html;
@@ -1553,11 +1553,11 @@ function renderResults(res){
   sh+='<tr style="border-top:1px solid var(--border2)"><td>ΣFx (check)</td><td class="'+(Math.abs(sumFx)<0.1?'pos':'neg')+'">'+sumFx.toFixed(3)+' kgf</td></tr>';
   sh+='<tr><td>ΣFy (check)</td><td class="'+(Math.abs(sumFy)<0.1?'pos':'neg')+'">'+sumFy.toFixed(3)+' kgf</td></tr>';
   sh+='<tr><td>ΣMz (check)</td><td class="'+(Math.abs(sumMz)<0.5?'pos':'neg')+'">'+sumMz.toFixed(3)+' kgf·m</td></tr>';
-  sh+='<tr><td style="font-weight:700">Equilibrium</td><td style="color:'+(eqOk?'var(--green)':'var(--red)')+';text-align:right;font-weight:700">'+(eqOk?'✓ OK':'✗ FAIL')+'</td></tr>';
+  sh+='<tr><td style="font-weight:700">Equilibrium</td><td style="color:'+(eqOk?'var(--green)':'var(--red)')+';text-align:right;font-weight:700">'+(eqOk?'OK':'FAIL')+'</td></tr>';
   sh+='</table>';
   document.getElementById('rb-summary').innerHTML=sh;
 
-  document.getElementById('tstat').textContent='n='+nIds.length+' · m='+mIds.length+' · DOF='+res.nDOF+' · deg='+deg;
+  document.getElementById('tstat').textContent='n='+nIds.length+'  m='+mIds.length+'  DOF='+res.nDOF+'  deg='+deg;
 }
 
 // ══════════════════════════════════════════════════════════════════════════
@@ -1747,7 +1747,7 @@ function printReport(){
   function N(t){return '<div class="rp-nt">'+t+'</div>';}
   function SUB(t){return '<div class="rp-sub">'+t+'</div>';}
   var hn=0;
-  function HD(t,ref){hn++;return '<h2 class="rp-h">'+hn+' — '+t+(ref?'<span class="rp-hr2">'+ref+'</span>':'')+'</h2>';}
+  function HD(t,ref){hn++;return '<h2 class="rp-h">'+hn+'. '+t+(ref?'<span class="rp-hr2">'+ref+'</span>':'')+'</h2>';}
   function FIG(src,cap,big){return src?'<div class="rp-fig'+(big?' big':'')+'"><img alt="" src="'+src+'"><div class="rp-cap">'+cap+'</div></div>':'';}
   function TB(head,rows){return '<table class="rp-tb"><tr>'+head.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>'+rows.join('')+'</table>';}
   function TR(cells){return '<tr>'+cells.map(function(c){return typeof c==='string'&&c.charAt(0)==='<'?c:'<td class="r">'+c+'</td>';}).join('')+'</tr>';}
@@ -1882,7 +1882,7 @@ function printReport(){
   var maxU=0,maxV=0;
   nIds.forEach(function(id){var k=res.nIdx[id];if(Math.abs(res.D[k*3])>Math.abs(maxU))maxU=res.D[k*3];if(Math.abs(res.D[k*3+1])>Math.abs(maxV))maxV=res.D[k*3+1];});
   hn++;
-  b+='<h2 class="rp-h">'+hn+' — สรุปผล</h2>';
+  b+='<h2 class="rp-h">'+hn+'. สรุปผล</h2>';
   b+='<table class="rp-tb"><tr><th>รายการ</th><th>สัญลักษณ์</th><th>ค่า</th><th>ตำแหน่ง</th></tr>'
     +'<tr><td class="l">ระดับความอินดีเทอร์มิเนท</td><td>i</td><td class="r">'+res.deg+'</td><td>'+(res.deg>0?'อินดีเทอร์มิเนท':res.deg===0?'ดีเทอร์มิเนท':'ไม่มีเสถียรภาพ')+'</td></tr>'
     +'<tr><td class="l">แรงตามแนวแกนสูงสุด</td><td>N<sub>max</sub></td><td class="r">'+fN(mx.N,1)+' kg</td><td>'+mxAt.N+'</td></tr>'

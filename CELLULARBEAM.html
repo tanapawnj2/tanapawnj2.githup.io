@@ -563,7 +563,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
     </div>
     <div id="hole_chips" style="display:flex;flex-wrap:wrap;gap:5px">—</div>
     <div style="font-size:10px;color:rgba(255,255,255,.45);margin-top:7px;line-height:1.5">
-      คลิกหมายเลขรูเพื่อสลับ <b style="color:var(--orange)">ปิด</b>/<b style="color:#4ade80">เปิด</b> รูที่ปิดจะอุดด้วยแผ่นเหล็ก น้ำหนักคานจึงเพิ่มขึ้น และไม่ต้องตรวจเฉพาะที่ที่รูนั้น (มีผลเมื่อเปิดวิเคราะห์ตามตำแหน่งรู)
+      คลิกหมายเลขรูเพื่อ <b style="color:var(--orange)">ปิด</b>/<b style="color:#4ade80">เปิด</b> รูที่ปิดถือว่าอุดแผ่นเหล็ก คิดน้ำหนักเพิ่มและไม่ตรวจที่รูนั้น (ใช้เมื่อเปิดวิเคราะห์ตามตำแหน่งรู)
     </div>
   </div>
 </div>
@@ -763,7 +763,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 
 <!-- SX, IY, SY -->
 <div class="sec-block" style="page-break-inside:avoid;break-inside:avoid">
-  <div class="sec-hdr"><span class="sec-tag tag-green">S-x · I-y · S-y</span><span class="sec-title">โมดูลัสหน้าตัดยืดหยุ่นและคุณสมบัติรอบแกน Y</span></div>
+  <div class="sec-hdr"><span class="sec-tag tag-green">S-x, I-y, S-y</span><span class="sec-title">โมดูลัสหน้าตัดยืดหยุ่นและคุณสมบัติรอบแกน Y</span></div>
   <div class="rep-grid">
     <div class="rep-col">
       <div class="sdiv">S<sub>x</sub> รอบแกน X</div>
@@ -2210,7 +2210,7 @@ window.ensureBeamDefaults = function(Lm){
 window.renderBeamEditor = function(){
   window.ensureBeamDefaults();
   const Lm=_defLm();
-  const si=document.getElementById('beam_span_info'); if(si) si.innerHTML = `span = L<sub>final</sub> = <b style="color:var(--orange)">${fmtNum(Lm,3)} m</b>` + (window._beamAuto?' · <span style="color:var(--green)">(จุดรองรับและแรงตั้งให้อัตโนมัติ)</span>':' · <span style="color:var(--yellow)">(แก้เอง)</span>');
+  const si=document.getElementById('beam_span_info'); if(si) si.innerHTML = `span = L<sub>final</sub> = <b style="color:var(--orange)">${fmtNum(Lm,3)} m</b>` + (window._beamAuto?' <span style="color:var(--green)">(จุดรองรับและแรงตั้งตาม L<sub>final</sub>)</span>':' <span style="color:var(--yellow)">(แก้เอง)</span>');
   const sb=document.getElementById('sup_rows'), lb=document.getElementById('load_rows');
   // mini field พร้อม label + หน่วย
   const fld=(lbl,f,onCh,val,unit,w,col)=>`<span style="font-family:var(--mono);font-size:9px;color:${col||'rgba(255,255,255,.55)'};margin:0 1px 0 4px">${lbl}</span><input class="bin" type="text" value="${val}" onchange="${onCh}" style="width:${w}px"><span style="font-size:8px;color:rgba(255,255,255,.4);margin-left:1px">${unit}</span>`;
@@ -2261,7 +2261,7 @@ window.renderHoleChips = function(n){
   const box = document.getElementById('hole_chips'); if(!box) return;
   // ลบ index ที่เกินจำนวนรูปัจจุบันออกจาก set
   [...window.filledHoles].forEach(i=>{ if(i>=n) window.filledHoles.delete(i); });
-  if(n<=0){ box.innerHTML = '<span style="color:rgba(255,255,255,.4);font-size:11px">— ไม่มีรู —</span>'; return; }
+  if(n<=0){ box.innerHTML = '<span style="color:rgba(255,255,255,.4);font-size:11px">ไม่มีรู</span>'; return; }
   let html = '';
   for(let i=0;i<n;i++){
     const filled = window.filledHoles.has(i);
@@ -2344,8 +2344,8 @@ function calculate(){
         : '<b style="color:var(--cyan)">① หาจาก a₀ และ L</b> (H = '+fmtNum(H,0)+', t<sub>f</sub> = '+fmtNum(tf,0)+')';
       _lel.innerHTML =
         _hdr+'<br>'+
-        'จำนวนรู n = <b style="color:#fff">'+nCells+'</b> · S = <b style="color:var(--cyan)">'+fmtNum(S,1)+'</b> mm (S/a₀ = '+fmtNum(S/a0,2)+')<br>'+
-        'H<sub>cb</sub> = <b style="color:var(--green)">'+Hcb+'</b> mm · a<sub>0,max</sub> ≈ <b style="color:'+C(a0OK)+'">'+f(_lim.a0max,true)+'</b> mm<br>'+
+        'จำนวนรู n = <b style="color:#fff">'+nCells+'</b>, S = <b style="color:var(--cyan)">'+fmtNum(S,1)+'</b> mm (S/a₀ = '+fmtNum(S/a0,2)+')<br>'+
+        'H<sub>cb</sub> = <b style="color:var(--green)">'+Hcb+'</b> mm, a<sub>0,max</sub> ≈ <b style="color:'+C(a0OK)+'">'+f(_lim.a0max,true)+'</b> mm<br>'+
         'L<sub>final</sub> = <b style="color:var(--orange)">'+Lfin+'</b> mm (เหล็กตั้งต้นยาว '+fmtNum(Lbeam,0)+' mm ตัดเศษทิ้ง '+(Lbeam-Lfin)+' mm)';
     } else {
       _lel.innerHTML = '<span style="color:var(--red)">S ใช้ไม่ได้ โหมด ① ต้องให้ L &gt; a₀ ส่วนโหมด ② ต้องกรอก S ในช่วง a₀ &lt; S &lt; 2a₀</span>';
@@ -2427,12 +2427,12 @@ function calculate(){
   sv('m_Vcell', V_cell_kg, 1);
   sv('m_Vlost', V_lost_kg, 1);
   sv('m_pct',   lostPct, 1);
-  sh('m_break', `(Parent ${fmtNum(A_parent_mm2*1e-6*rho,1)} → Cellular ${fmtNum(wt,1)} kg/m · L ${fmtNum(Lbeam,0)}→${fmtNum(Lfin,0)} mm` + (_nFilled>0 ? ` · ปิดรู ${_nFilled}/${nCells}` : '') + `)`);
+  sh('m_break', `(Parent ${fmtNum(A_parent_mm2*1e-6*rho,1)} → Cellular ${fmtNum(wt,1)} kg/m, L ${fmtNum(Lbeam,0)}→${fmtNum(Lfin,0)} mm` + (_nFilled>0 ? `, ปิดรู ${_nFilled}/${nCells}` : '') + `)`);
   // เก็บจำนวนรู + ความยาวจริง + สร้างปุ่มเลือกปิดรู
   window._nCells = nCells;
   window._Lfin = Lfin;
   if (window.renderHoleChips) window.renderHoleChips(nCells);
-  { const pe=document.getElementById('hole_count'); if(pe) pe.textContent = nCells + ' รู · ปิด ' + _nFilled + ' · เปิด ' + _nOpen; }
+  { const pe=document.getElementById('hole_count'); if(pe) pe.textContent = nCells + ' รู (ปิด ' + _nFilled + ', เปิด ' + _nOpen + ')'; }
   const rx     = Math.sqrt(Ix_mm4/A_total) / 10; // cm
   const ry     = Math.sqrt(Iy_mm4/A_total) / 10; // cm
   const sf     = Sx_cm3 > 0 ? Zx_cm3/Sx_cm3 : 0;
@@ -2598,7 +2598,7 @@ function calculate(){
         }
         window._cbSegs = segs;
         const _nLat = supC.filter(s=>s.type==='lateral').length;
-        window._braceTxt = `<b style="color:var(--purple)">LTB:</b> C<sub>b</sub>=${_CbAuto!=null?_CbAuto.toFixed(2):'—'} · L<sub>b</sub>=${_LbAuto!=null?fmtNum(_LbAuto/1000,2):'—'} m (ค้ำข้าง ${_nLat} จุด แบ่งเป็น ${segs.length} ช่วง ใช้ช่วงวิกฤต)`;
+        window._braceTxt = `<b style="color:var(--purple)">LTB:</b> C<sub>b</sub>=${_CbAuto!=null?_CbAuto.toFixed(2):'—'}, L<sub>b</sub>=${_LbAuto!=null?fmtNum(_LbAuto/1000,2):'—'} m (ค้ำข้าง ${_nLat} จุด แบ่งเป็น ${segs.length} ช่วง ใช้ช่วงวิกฤต)`;
       }
       const _holeMarks=[], _wpMarks=[];
       let Mmax=0, Vmax=0, iMo=-1, iVo=-1;
@@ -2633,19 +2633,19 @@ function calculate(){
         // ── ปิดรูหมด → คานตัน: ใช้แรงสูงสุดทั้งคาน (ไม่ใช่ที่รู) · ปิด opening checks ──
         Mr = res.maxM; Vr = res.maxV; Vr_wp = res.maxV;
         if(_me) _me.value = Math.round(Mr); if(_ve) _ve.value = Math.round(Vr);
-        sh('pos_info', `<b style="color:var(--yellow)">ปิดรูทุกรู ตรวจเป็นคานหน้าตัดตัน</b> · span = ${fmtNum(Lspan,2)} m<br>`+
+        sh('pos_info', `<b style="color:var(--yellow)">ปิดรูทุกรู ตรวจเป็นคานหน้าตัดตัน</b> span = ${fmtNum(Lspan,2)} m<br>`+
           `ใช้แรงสูงสุดของคาน M<sub>r</sub> = ${fmtNum(Mr,0)} kg·m, V<sub>r</sub> = ${fmtNum(Vr,0)} kg ไม่ต้องตรวจ Vierendeel และ web post<br>`+(window._braceTxt||''));
       } else {
         Mr = Mmax; Vr = Vmax;
         if(_me) _me.value = Math.round(Mmax);
         if(_ve) _ve.value = Math.round(Vmax);
-        sh('pos_info', `span=${fmtNum(Lspan,2)} m · V<sub>max,beam</sub>=${fmtNum(res.maxV,0)} · M<sub>max,beam</sub>=${fmtNum(res.maxM,0)} · เปิด ${_nOpen}/${nCells} รู<br>`+
-          `<b style="color:var(--cyan)">ที่รูเจาะ:</b> M<sub>r</sub>=${fmtNum(Mmax,0)} kg·m (รูที่ ${iMo+1}) · V<sub>r</sub>=${fmtNum(Vmax,0)} kg (รูที่ ${iVo+1})<br>`+
+        sh('pos_info', `span=${fmtNum(Lspan,2)} m, V<sub>max,beam</sub>=${fmtNum(res.maxV,0)}, M<sub>max,beam</sub>=${fmtNum(res.maxM,0)}, เปิด ${_nOpen}/${nCells} รู<br>`+
+          `<b style="color:var(--cyan)">ที่รูเจาะ:</b> M<sub>r</sub>=${fmtNum(Mmax,0)} kg·m (รูที่ ${iMo+1}), V<sub>r</sub>=${fmtNum(Vmax,0)} kg (รูที่ ${iVo+1})<br>`+
           `<b style="color:var(--green)">ที่ web post:</b> V<sub>wp</sub>=${fmtNum(Vr_wp,0)} kg`+(_iWp>=0?` (web post ${_iWp+1}, ระหว่างรู ${_iWp+1}-${_iWp+2})`:'')+` ใช้ตรวจแรงเฉือนแนวราบและการโก่งเดาะของ web post<br>`+(window._braceTxt||''));
       }
       // วาด diagram 5 รูป
       if(_bd) _bd.style.display='block';
-      sh('beam_dia_ref', `span=${fmtNum(Lspan,2)} m · EI=${fmtNum(EI,0)} · ${supC.length} supports · ${loadC.length} loads`);
+      sh('beam_dia_ref', `span=${fmtNum(Lspan,2)} m, EI=${fmtNum(EI,0)}, ${supC.length} supports, ${loadC.length} loads`);
       window._bdLast = [res, supC, loadC, Lspan];
       try { drawBeamDiagrams(res, supC, loadC, Lspan); } catch(e){ console.warn('diagram',e); }
     }
@@ -2863,10 +2863,10 @@ function calculate(){
   if (lrfdBox) {
     if (lrfd_pass) {
       lrfdBox.className = 'gov-green';
-      sh('lrfd_status', `✓ OK (D/C = ${fmtNum(lrfd_dc,3)})`);
+      sh('lrfd_status', `OK (D/C = ${fmtNum(lrfd_dc,3)})`);
     } else {
       lrfdBox.className = 'gov-red';
-      sh('lrfd_status', `✗ FAIL (D/C = ${fmtNum(lrfd_dc,3)})`);
+      sh('lrfd_status', `FAIL (D/C = ${fmtNum(lrfd_dc,3)})`);
     }
   }
 
@@ -2885,10 +2885,10 @@ function calculate(){
   if (asdBox) {
     if (asd_pass) {
       asdBox.className = 'gov-green';
-      sh('asd_status', `✓ OK (D/C = ${fmtNum(asd_dc,3)})`);
+      sh('asd_status', `OK (D/C = ${fmtNum(asd_dc,3)})`);
     } else {
       asdBox.className = 'gov-red';
-      sh('asd_status', `✗ FAIL (D/C = ${fmtNum(asd_dc,3)})`);
+      sh('asd_status', `FAIL (D/C = ${fmtNum(asd_dc,3)})`);
     }
   }
 
@@ -2987,10 +2987,10 @@ function calculate(){
   if (lrfdYBox) {
     if (lrfdY_pass) {
       lrfdYBox.className = 'gov-green';
-      sh('lrfdY_status', `✓ OK (D/C = ${fmtNum(lrfdY_dc,3)})`);
+      sh('lrfdY_status', `OK (D/C = ${fmtNum(lrfdY_dc,3)})`);
     } else {
       lrfdYBox.className = 'gov-red';
-      sh('lrfdY_status', `✗ FAIL (D/C = ${fmtNum(lrfdY_dc,3)})`);
+      sh('lrfdY_status', `FAIL (D/C = ${fmtNum(lrfdY_dc,3)})`);
     }
   }
 
@@ -3007,10 +3007,10 @@ function calculate(){
   if (asdYBox) {
     if (asdY_pass) {
       asdYBox.className = 'gov-green';
-      sh('asdY_status', `✓ OK (D/C = ${fmtNum(asdY_dc,3)})`);
+      sh('asdY_status', `OK (D/C = ${fmtNum(asdY_dc,3)})`);
     } else {
       asdYBox.className = 'gov-red';
-      sh('asdY_status', `✗ FAIL (D/C = ${fmtNum(asdY_dc,3)})`);
+      sh('asdY_status', `FAIL (D/C = ${fmtNum(asdY_dc,3)})`);
     }
   }
 
@@ -3168,8 +3168,8 @@ function calculate(){
   if (hsBox) {
     hsBox.className = hs_pass ? 'gov-green' : 'gov-red';
     sh('hs_status', hs_pass
-      ? `✓ OK (D/C = ${fmtNum(hs_dc,3)})`
-      : `✗ FAIL (D/C = ${fmtNum(hs_dc,3)})`);
+      ? `OK (D/C = ${fmtNum(hs_dc,3)})`
+      : `FAIL (D/C = ${fmtNum(hs_dc,3)})`);
   }
 
   // ═══════════════════════════════════════════════════════════
@@ -3196,8 +3196,8 @@ function calculate(){
   if (vsBox) {
     vsBox.className = vs_pass ? 'gov-green' : 'gov-red';
     sh('vs_status', vs_pass
-      ? `✓ OK (D/C = ${fmtNum(vs_dc,3)})`
-      : `✗ FAIL (D/C = ${fmtNum(vs_dc,3)})`);
+      ? `OK (D/C = ${fmtNum(vs_dc,3)})`
+      : `FAIL (D/C = ${fmtNum(vs_dc,3)})`);
   }
 
   // ═══════════════════════════════════════════════════════════
@@ -3275,8 +3275,8 @@ function calculate(){
     } else {
       axBox.className = ax_pass ? 'gov-green' : 'gov-red';
       sh('ax_status', ax_pass
-        ? `✓ OK (D/C = ${fmtNum(ax_dc,3)})`
-        : `✗ FAIL (D/C = ${fmtNum(ax_dc,3)})`);
+        ? `OK (D/C = ${fmtNum(ax_dc,3)})`
+        : `FAIL (D/C = ${fmtNum(ax_dc,3)})`);
     }
   }
 
@@ -3335,8 +3335,8 @@ function calculate(){
   if (vsyBox) {
     vsyBox.className = vsy_pass ? 'gov-green' : 'gov-red';
     sh('vsy_status', vsy_pass
-      ? `✓ OK (D/C = ${fmtNum(vsy_dc,3)})`
-      : `✗ FAIL (D/C = ${fmtNum(vsy_dc,3)})`);
+      ? `OK (D/C = ${fmtNum(vsy_dc,3)})`
+      : `FAIL (D/C = ${fmtNum(vsy_dc,3)})`);
   }
 
   // ═══════════════════════════════════════════════════════════
@@ -3457,8 +3457,8 @@ function calculate(){
   if (tsBox) {
     tsBox.className = ts_pass ? 'gov-green' : 'gov-red';
     sh('ts_status', ts_pass
-      ? `✓ OK (D/C = ${fmtNum(ts_dc,3)})`
-      : `✗ FAIL (D/C = ${fmtNum(ts_dc,3)})`);
+      ? `OK (D/C = ${fmtNum(ts_dc,3)})`
+      : `FAIL (D/C = ${fmtNum(ts_dc,3)})`);
   }
 
   // ═══════════════════════════════════════════════════════════
@@ -3516,8 +3516,8 @@ function calculate(){
   if (wyBox) {
     wyBox.className = wy_pass ? 'gov-green' : 'gov-red';
     sh('wy_status', wy_pass
-      ? `✓ OK (D/C = ${fmtNum(wy_dc,3)})`
-      : `✗ FAIL (D/C = ${fmtNum(wy_dc,3)})`);
+      ? `OK (D/C = ${fmtNum(wy_dc,3)})`
+      : `FAIL (D/C = ${fmtNum(wy_dc,3)})`);
   }
 
   // ── J10.3 Web Local Crippling ──
@@ -3563,8 +3563,8 @@ function calculate(){
   if (wcBox) {
     wcBox.className = wc_pass ? 'gov-green' : 'gov-red';
     sh('wc_status', wc_pass
-      ? `✓ OK (D/C = ${fmtNum(wc_dc,3)})`
-      : `✗ FAIL (D/C = ${fmtNum(wc_dc,3)})`);
+      ? `OK (D/C = ${fmtNum(wc_dc,3)})`
+      : `FAIL (D/C = ${fmtNum(wc_dc,3)})`);
   }
 
   // ═══════════════════════════════════════════════════════════
@@ -3768,7 +3768,7 @@ function calculate(){
   sh('sub_wc', `${fmtNum(Prc,0)} / ${fmtNum(designCap_wc,0)} = ${fmtNum(wc_dc,3)}`);
   // Axial
   sh('sub_ax', (Pr_axial === 0)
-    ? '— (P<sub>r</sub> = 0 ไม่ต้องตรวจ)'
+    ? 'P<sub>r</sub> = 0 ไม่ต้องตรวจ'
     : `${fmtNum(Pr_abs,0)} / ${fmtNum(designCap_ax,0)} = ${fmtNum(ax_dc,3)} <span style="color:rgba(255,255,255,.4)">[${Pr_axial > 0 ? 'แรงดึง' : 'แรงอัด'}]</span>`);
 
   // ═══════════════════════════════════════════════════════════
@@ -3821,7 +3821,7 @@ function calculate(){
     const parts = [];
     if(vdI>=0) parts.push(`Vierendeel และแรงดัด ที่ <b style="color:var(--orange)">รูที่ ${vdI+1}</b>`);
     if(m.iWp>=0) parts.push(`web post ที่ <b style="color:var(--green)">web post ${m.iWp+1}</b>`);
-    if(parts.length) _posTxt = `<br><span style="color:rgba(255,255,255,.6);font-weight:400">ตำแหน่งวิกฤต: ${parts.join(' · ')} ดูประกอบกับแผนภาพแรงเฉือน</span>`;
+    if(parts.length) _posTxt = `<br><span style="color:rgba(255,255,255,.6);font-weight:400">ตำแหน่งวิกฤต: ${parts.join(', ')} ดูประกอบกับแผนภาพแรงเฉือน</span>`;
   }
   const _thName = {
     'Strong Axis Flexure': 'แรงดัดแกนหลัก', 'Weak Axis Flexure': 'แรงดัดแกนรอง', 'Vierendeel Interaction': 'Vierendeel ที่รูเจาะ',
@@ -4282,7 +4282,7 @@ function drawParentCut(B, tw, tf, H, Hcb, a0, S, forPrint){
   if(!forPrint){ ctx.fillStyle='#1a2235'; for(let x=20;x<W;x+=20) for(let y=20;y<Hc;y+=20) ctx.fillRect(x-0.5,y-0.5,1,1); }
 
   ctx.fillStyle = P.cut; ctx.font='bold 12px IBM Plex Mono, monospace'; ctx.textAlign='center';
-  ctx.fillText('Cutting Line on Parent Web — Fabrication Feasibility', W/2, 22);
+  ctx.fillText('Cutting Line on Parent Web (Fabrication Feasibility)', W/2, 22);
 
   // ── fabrication geometry (minimal-scrap: รอยตัด 2 เส้นสัมผัสกันพอดี) ──
   const halfS = S/2;
@@ -4374,10 +4374,10 @@ function drawParentCut(B, tw, tf, H, Hcb, a0, S, forPrint){
 
     // verdict
     ctx.fillStyle=P.ok; ctx.font='bold 11px IBM Plex Mono, monospace'; ctx.textAlign='center';
-    ctx.fillText('✓ ตัดได้ (เศษน้อยสุด) — รอยตัด 2 เส้นสัมผัสกันพอดี · ยกแยกข้างละ g/2 = '+(g/2).toFixed(1)+' mm (g = '+g.toFixed(1)+') → Hcb = '+Hcb+' mm',
+    ctx.fillText('ตัดได้ เศษน้อยสุด รอยตัด 2 เส้นสัมผัสกันพอดี ยกแยกข้างละ g/2 = '+(g/2).toFixed(1)+' mm (g = '+g.toFixed(1)+') → Hcb = '+Hcb+' mm',
       W/2, beamY+Hp+30);
     ctx.fillStyle=P.sub; ctx.font='9px IBM Plex Mono, monospace';
-    ctx.fillText('R = a₀/2 = '+(a0/2).toFixed(0)+' · flat offset y_f = g/2 = '+(g/2).toFixed(1)+' · pitch S = '+(+S.toFixed(1))+' · web post e = '+eWeb.toFixed(0)+' · ρ = '+rho.toFixed(1)+' ≤ H/2−t_f = '+webHalf.toFixed(0)+' ✓',
+    ctx.fillText('R = a₀/2 = '+(a0/2).toFixed(0)+', flat offset y_f = g/2 = '+(g/2).toFixed(1)+', pitch S = '+(+S.toFixed(1))+', web post e = '+eWeb.toFixed(0)+', ρ = '+rho.toFixed(1)+' ≤ H/2−t_f = '+webHalf.toFixed(0)+' OK',
       W/2, beamY+Hp+46);
   } else {
     // infeasible — red hatch over web + reason
@@ -4392,12 +4392,12 @@ function drawParentCut(B, tw, tf, H, Hcb, a0, S, forPrint){
       reason = 'ระยะห่าง S = '+(+S.toFixed(1))+' mm ไม่อยู่ในช่วง a₀ ('+a0+') < S < 2·a₀ ('+(2*a0)+') mm';
       hint   = 'ต้องให้ S มากกว่า a₀ (มี web post) และน้อยกว่า 2·a₀ (รอยตัดสัมผัสได้)';
     } else {
-      reason = 'หน้าตัดเดิมตื้นเกินไป: ส่วนโค้ง/flat ของรอยตัดล้นออกนอกเอว · ρ = '+rho.toFixed(1)+' mm > H/2−t_f = '+webHalf.toFixed(0)+' mm';
+      reason = 'หน้าตัดเดิมตื้นเกินไป: ส่วนโค้ง/flat ของรอยตัดล้นออกนอกเอว ρ = '+rho.toFixed(1)+' mm > H/2−t_f = '+webHalf.toFixed(0)+' mm';
       const Hneed = Math.ceil((2*(rho+tf))/5)*5;
       hint   = 'ต้องใช้หน้าตัดเดิมลึกขึ้น (H ≥ '+Hneed+' mm) หรือลด a₀';
     }
     ctx.fillStyle=P.bad; ctx.font='bold 12px IBM Plex Mono, monospace'; ctx.textAlign='center';
-    ctx.fillText('✗ ตัดจากหน้าตัดเดิมนี้ไม่ได้', W/2, beamY+Hp+30);
+    ctx.fillText('ตัดจากหน้าตัดเดิมนี้ไม่ได้', W/2, beamY+Hp+30);
     ctx.font='9px IBM Plex Mono, monospace';
     ctx.fillText(reason, W/2, beamY+Hp+46);
     ctx.fillStyle=P.sub;
@@ -5088,14 +5088,14 @@ function rebuild(){
   buildTee(gaTop,'top',teeP);  gaTop.position.set(0, g, 0);
   buildTee(gaBot,'bottom',teeP); gaBot.position.set(S/2, 0, 0);
   gAsm.add(gaTop); gAsm.add(gaBot); gAsm.position.set(0, yAsm, 0);
-  const la=makeLabel('③ ประกอบ + เชื่อม web post (เลื่อน S/2 · ก่อน trim ปลาย)', '#a78bfa'); la.scale.set(...lblS);
+  const la=makeLabel('③ ประกอบ + เชื่อม web post (เลื่อน S/2 ก่อน trim ปลาย)', '#a78bfa'); la.scale.set(...lblS);
   la.position.set(0, Hcb+lblY, B/2); gAsm.add(la);
   // ④ cellular (holes) — ลึก Hcb, ยาว Lfin (สั้นกว่า), จัดกึ่งกลาง — ล่างสุด
   buildBeam(gCell,'holes',{B,tw,tf,a0,S,L:Lfin,Hb:Hcb,holes:holesFin,infills:infillsFin,yf,R});
   gCell.position.set(off, yFinal, 0);
   const _nFill3D = window.filledHoles ? [...window.filledHoles].filter(k=>k<N).length : 0;
-  const _holeLbl = _nFill3D>0 ? ('เปิด '+holesFin.length+'/'+N+' รู · ปิด '+_nFill3D) : (N+' รู');
-  const lc=makeLabel('④ Cellular final  d='+Hcb+'  L='+Lfin+' mm ('+_holeLbl+' · ตัดเศษ '+waste+')', '#4ade80'); lc.scale.set(...lblS);
+  const _holeLbl = _nFill3D>0 ? ('เปิด '+holesFin.length+'/'+N+' รู, ปิด '+_nFill3D) : (N+' รู');
+  const lc=makeLabel('④ Cellular final  d='+Hcb+'  L='+Lfin+' mm ('+_holeLbl+', ตัดเศษ '+waste+')', '#4ade80'); lc.scale.set(...lblS);
   lc.position.set(0, Hcb+lblY, B/2); gCell.add(lc);
 
   if(ref) ref.textContent='';
