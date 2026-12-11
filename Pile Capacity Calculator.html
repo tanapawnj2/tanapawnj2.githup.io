@@ -369,6 +369,24 @@
     margin-left: 6px;
   }
 
+  /* Blow count tab */
+  .bc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px; }
+  @media (max-width: 900px) { .bc-grid { grid-template-columns: 1fr 1fr; } }
+  .bc-chk { justify-content: flex-end; gap: 6px; }
+  .bc-chk label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; }
+  .bc-chk input { width: auto !important; margin: 0; accent-color: #4a90d9; }
+  .bc-tb { width: 100%; border-collapse: collapse; font-size: 13px; margin: 6px 0 14px; }
+  .bc-tb th, .bc-tb td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; }
+  .bc-tb th { color: var(--ink-dim); font-weight: 600; }
+  .bc-tb td.n { text-align: right; font-family: 'IBM Plex Mono', monospace; }
+  .bc-tb td.src { color: var(--ink-faint); font-size: 11.5px; }
+  .bc-h { font-size: 0.95rem; font-weight: 600; margin: 14px 0 6px; }
+  .bc-eq { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; line-height: 1.7; color: var(--ink-dim); }
+  .bc-eq b { color: var(--ink); }
+  .bc-msg { padding: 8px 12px; border-radius: 4px; margin: 8px 0; font-size: 13px; border: 1px solid var(--line); }
+  .bc-ok { color: #6fcf97; border-color: #2f855a; }
+  .bc-ng { color: #f28b82; border-color: #b91c1c; }
+
   .capacity-grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr;
@@ -1343,6 +1361,47 @@
     .legend-row{font-size:11.5pt!important}
     .print-footer{font-size:10.5pt!important}
   }
+  /* ===== Calc book (rp-*) — same layout as PILE DESIGN: header/footer repeat via table thead/tfoot ===== */
+  @media print{
+    @page{size:A4 portrait;margin:12mm}
+    html,body{overflow:visible!important;min-height:0!important}
+    html,body,#printRoot{border:0!important;box-shadow:none!important;background:#fff!important;background-image:none!important}
+    .ctk-nav{display:none!important}
+    #printRoot{color:#1f2937!important;font-size:10.5px;line-height:1.7}
+    #printRoot .rp-pg,#printRoot .rp-pg *{font-family:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif!important}
+    .rp-pg{width:100%;border-collapse:collapse;font-size:inherit}.rp-pg>thead>tr>td,.rp-pg>tfoot>tr>td,.rp-pg>tbody>tr>td{padding:0;border:none!important;text-align:left;color:inherit;background:none}
+    .rp-tb td:first-child{color:#1f2937!important}
+    .rp-pg>thead{display:table-header-group}.rp-pg>tfoot{display:table-footer-group}
+    .rp-pg>thead>tr>td{padding:0 0 3mm}.rp-pg>tfoot>tr>td{padding:3mm 0 0}
+    .rp-hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.6px solid #1a365d;padding-bottom:3px}
+    .rp-ttl{font-size:17px;font-weight:600;color:#1a365d!important;line-height:1.15}
+    .rp-st{font-size:7.5px;color:#8a94a6!important;letter-spacing:.04em}
+    .rp-hr{text-align:right;font-size:8px;color:#555!important;line-height:1.5}
+    .rp-ft{border-top:.6px solid #ccc;font-size:7px;color:#999!important;text-align:center;padding-top:2px}
+    .rp-h{display:flex;align-items:baseline;gap:10px;font-size:14px;font-weight:600;color:#5b3cc4!important;border-bottom:1px solid #1a365d;margin:12px 0 6px;padding-bottom:1px;break-after:avoid}
+    .rp-c2t .rp-h{margin-top:0}
+    .rp-hr2{margin-left:auto;font-size:8px;font-weight:400;color:#7b8494!important}
+    .rp-bd{column-count:2;column-gap:7mm;column-rule:.5px solid #e5e7eb;padding:0 2px}
+    .rp-bl{margin-bottom:5px;break-inside:avoid}
+    .rp-c2t{display:grid;grid-template-columns:1fr 1fr;gap:7mm;align-items:start}
+    .rp-eq{display:grid;grid-template-columns:30% 10px 1fr;column-gap:3px;margin:0 0 3px;break-inside:avoid}
+    .rp-l{text-align:right;color:#1f2937!important}.rp-e{text-align:center;color:#666!important}.rp-x{overflow-wrap:anywhere;color:#1f2937!important}.rp-x b{color:#111!important}
+    .rp-sub{font-weight:600;color:#1f2937!important;font-size:10.5px;margin:4px 0 2px 0;break-after:avoid}
+    .rp-nt{font-size:8.5px;color:#7b8494!important;margin:0 0 3px 0;break-inside:avoid}
+    .rp-ck{color:#1f2937!important;margin:2px 0 6px 0;break-inside:avoid}
+    .rp-ok{color:#2f855a!important;font-weight:700}.rp-ng{color:#b91c1c!important;font-weight:700}
+    .rp-tb{width:100%;border-collapse:collapse;font-size:10px;line-height:1.5;margin:2px 0 6px}
+    .rp-tb th,.rp-tb td{border:1px solid #d5dde8;padding:3px 7px;text-align:center;color:#1f2937!important}
+    .rp-tb th{background:#eef3f8!important;color:#1a365d!important;font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .rp-tb td.l{text-align:left}.rp-tb td.r{text-align:right}.rp-tb tr{break-inside:avoid}
+    .rp-prop td:nth-child(2),.rp-prop td:nth-child(4){white-space:nowrap}
+    .rp-fig{break-inside:avoid;text-align:center;margin:4px 0 10px}
+    .rp-fig img{display:block;margin:0 auto;max-width:100%;border:1px solid #d5dde8}
+    .rp-fig img.rp-sch{max-height:88mm}.rp-fig img.rp-curve{max-height:62mm}.rp-fig img.rp-pair{width:100%;max-height:100mm;object-fit:contain}
+    .rp-figs{display:flex;gap:6mm;break-inside:avoid}.rp-figs>.rp-fig{flex:1;min-width:0}
+    .rp-cap{font-size:9px;color:#555!important;margin-top:2px}
+    .rp-ov{border:1.2px solid #1a365d;background:#eef3f8!important;padding:5px 10px;font-size:11px;font-weight:600;color:#1a365d!important;margin-top:6px;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
 </style>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -1404,6 +1463,7 @@
     <button class="tab-btn" data-tab="4"><span class="tab-num">03</span>Reference Curves</button>
     <button class="tab-btn" data-tab="5"><span class="tab-num">04</span>Pile Profiles</button>
     <button class="tab-btn" data-tab="6"><span class="tab-num">05</span>Capacity</button>
+    <button class="tab-btn" data-tab="7"><span class="tab-num">06</span>Blow Count</button>
   </nav>
 
   <!-- Empty tab content containers (JS moves sections into them at init) -->
@@ -1413,9 +1473,60 @@
   <div class="tab-panel" data-tab="4" id="tabContent4"></div>
   <div class="tab-panel" data-tab="5" id="tabContent5"></div>
   <div class="tab-panel" data-tab="6" id="tabContent6"></div>
+  <div class="tab-panel" data-tab="7" id="tabContent7"></div>
 
   <!-- HIDDEN SOURCE: sections live here at parse-time, then JS distributes them into tabs above -->
   <div id="sectionsSource" style="display:none;">
+    <!-- TAB 7: BLOW COUNT (dynamic pile formula, CP4 1954 item 3.82) -->
+    <section class="panel" id="blowCountSection">
+      <div class="panel-header">
+        <div class="panel-title">Blow Count · ระยะจม 10 ครั้งสุดท้าย</div>
+        <div class="panel-num">06 / Hiley · Danish</div>
+      </div>
+      <p style="color:var(--ink-dim); font-size:0.9rem; margin-bottom:14px;">
+        หาระยะจมที่ยอมให้เมื่อตอกด้วยตุ้มที่เลือกจนได้กำลัง R<sub>u</sub> = FS<sub>d</sub> × Q<sub>allow</sub>
+        และย้อนหากำลังจากระยะจมที่วัดได้หน้างาน ค่า e, C<sub>c</sub>, C<sub>q</sub>, FS<sub>d</sub> และตัวคูณระยะยก
+        โปรแกรมเลือกจากตารางใน CP4 (1954) ให้ตามชนิดตุ้ม หมอนรองหัวเข็ม และหน่วยแรงขณะตอก
+      </p>
+      <div class="bc-grid">
+        <div class="input-group"><label>สูตรที่ใช้</label>
+          <select id="bcMethod"><option value="hiley">Hiley (CP4 1954)</option><option value="danish">Danish (Olson &amp; Flaate)</option></select></div>
+        <div class="input-group"><label>ชนิดตุ้ม</label>
+          <select id="bcHammer">
+            <option value="drop_winch">ตุ้มตกอิสระ ยกด้วยวินช์</option>
+            <option value="drop_trig">ตุ้มตกอิสระ ปลดด้วยไก</option>
+            <option value="single">ตุ้ม single-acting</option>
+            <option value="double">ตุ้ม double-acting</option>
+          </select></div>
+        <div class="input-group"><label>หัวเข็ม</label>
+          <select id="bcCushion">
+            <option value="pack">หมวกครอบ + หมอนรองหนา 75 mm</option>
+            <option value="dolly">หมวกครอบ + dolly สั้น</option>
+            <option value="pad">แผ่นรองหนา 25 mm ไม่มีหมวกครอบ</option>
+          </select></div>
+        <div class="input-group"><label>น้ำหนักตุ้ม W <span class="unit">ton</span></label>
+          <select id="bcWSel"><option value="1.5">1.5 ton</option><option value="2.0">2.0 ton</option><option value="2.5">2.5 ton</option><option value="3.0" selected>3.0 ton</option><option value="3.5">3.5 ton</option><option value="4.0">4.0 ton</option><option value="4.5">4.5 ton</option><option value="5.0">5.0 ton</option><option value="6.0">6.0 ton</option><option value="7.0">7.0 ton</option><option value="custom">กรอกเอง</option></select>
+          <input type="number" id="bcW" value="3.0" step="0.1" min="0" style="display:none;margin-top:6px"></div>
+        <div class="input-group" id="bcHWrap"><label>ระยะยกตุ้ม h <span class="unit">m</span></label>
+          <input type="number" id="bcH" value="0.6" step="0.05" min="0"></div>
+        <div class="input-group" id="bcErWrap" style="display:none"><label>พลังงานพิกัดต่อครั้ง <span class="unit">kN·m</span></label>
+          <input type="number" id="bcEr" value="20" step="0.5" min="0"></div>
+        <div class="input-group"><label>น้ำหนักหมวกครอบ dolly ทั่ง <span class="unit">ton</span></label>
+          <input type="number" id="bcHelmet" value="0.5" step="0.05" min="0"></div>
+        <div class="input-group"><label>ความยาวเสาเข็มทั้งต้น <span class="unit">m</span></label>
+          <input type="number" id="bcLp" step="0.5" min="0" placeholder="เว้นว่าง = ความลึกเสาเข็ม"></div>
+        <div class="input-group"><label>E ของเสาเข็ม <span class="unit">MPa</span></label>
+          <input type="number" id="bcE" value="14000" step="500" min="1"></div>
+        <div class="input-group"><label>ระยะจม 10 ครั้งที่วัดได้ <span class="unit">mm</span></label>
+          <input type="number" id="bcSet10" value="25" step="1" min="0"></div>
+        <div class="input-group bc-chk">
+          <label><input type="checkbox" id="bcRedrive"> แรงต้านลดลงเมื่อตอกซ้ำ</label>
+          <label><input type="checkbox" id="bcRock"> ปลายเสาเข็มถึงชั้นหิน</label>
+        </div>
+      </div>
+      <div id="bcOut" style="margin-top:16px"></div>
+    </section>
+
 
     <!-- TAB 1: INPUT PARAMETERS -->
     <section class="panel" id="sec-input">
@@ -1567,7 +1678,7 @@
             </tr>
           </thead>
           <tbody id="resultBody">
-            <tr><td colspan="6" style="text-align:center; color:var(--ink-faint); padding:24px;">— กดปุ่มคำนวณเพื่อดูผลลัพธ์ —</td></tr>
+            <tr><td colspan="6" style="text-align:center; color:var(--ink-faint); padding:24px;">กดปุ่มคำนวณเพื่อดูผลลัพธ์</td></tr>
           </tbody>
         </table>
       </div>
@@ -1585,7 +1696,7 @@
       <div class="btn-group" style="align-items:center;">
         <button class="btn" id="addLayerBtn">+ เพิ่มชั้นดิน</button>
         <button class="btn" id="resetBtn">↻ Reset</button>
-        <button class="btn" id="calcBtn" title="บังคับคำนวณใหม่ทันที (ปกติคำนวณอัตโนมัติเมื่อแก้ค่าใด ๆ)">⟳ คำนวณใหม่</button>
+        <button class="btn" id="calcBtn" title="คำนวณใหม่ทันที (ปกติโปรแกรมคำนวณให้เองเมื่อแก้ค่า)">⟳ คำนวณใหม่</button>
         <span style="margin-left:auto; font-size:0.78rem; color:var(--accent-bright); display:flex; align-items:center; gap:6px;">
           <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--accent-bright); box-shadow:0 0 6px var(--accent-bright);"></span>
           Auto-calculate ON
@@ -1636,7 +1747,7 @@
         <div class="panel-num">04 / α Lookup</div>
       </div>
       <p style="color:var(--ink-dim); font-size:0.9rem; margin-bottom:14px;">
-        เส้นโค้งสำหรับหาค่า α จาก S<sub>u</sub> &mdash; ใช้กับชั้นดินเหนียวเท่านั้น (สำหรับคำนวณ skin friction ของเสาเข็ม f<sub>s</sub> = α × S<sub>u</sub>)
+        เส้นโค้งหาค่า α จาก S<sub>u</sub> ใช้กับชั้นดินเหนียวเท่านั้น เพื่อคิดแรงเสียดทานผิว f<sub>s</sub> = α × S<sub>u</sub>
       </p>
       <canvas id="adhesionCanvas" style="width:100%; height:380px; background:var(--bg-input); border:1px solid var(--line); border-radius:3px; display:block;"></canvas>
       <div class="legend">
@@ -1679,7 +1790,7 @@
         <div class="panel-num">05 / N<sub>q</sub> Lookup</div>
       </div>
       <p style="color:var(--ink-dim); font-size:0.9rem; margin-bottom:14px;">
-        เส้นโค้งของ N<sub>q</sub> สำหรับใช้คำนวณ end bearing capacity ของฐานรากและเสาเข็มในดินทราย (q<sub>p</sub> = σ'<sub>v</sub> × N<sub>q</sub>)
+        เส้นโค้ง N<sub>q</sub> ใช้คิดแรงต้านทานที่ปลายเสาเข็มและฐานรากในดินทราย (q<sub>p</sub> = σ'<sub>v</sub> × N<sub>q</sub>)
       </p>
       <canvas id="nqCanvas" style="width:100%; height:420px; background:var(--bg-input); border:1px solid var(--line); border-radius:3px; display:block;"></canvas>
       <div class="legend">
@@ -1723,7 +1834,7 @@
         <div class="panel-num">06 / Pile Shaft</div>
       </div>
       <p style="color:var(--ink-dim); font-size:0.9rem; margin-bottom:14px;">
-        แสดง unit skin friction (f<sub>s</sub>) และ cumulative shaft resistance (Σf<sub>s</sub>×Δz) ตามความลึก &mdash; รวมทั้งชั้น Sand (β-method) และ Clay (α-method)
+        หน่วยแรงเสียดทานผิว (f<sub>s</sub>) และแรงเสียดทานสะสม (Σf<sub>s</sub>×Δz) ตามความลึก ชั้นทรายใช้ β-method ชั้นดินเหนียวใช้ α-method
       </p>
       <canvas id="skinFrictionCanvas" style="width:100%; height:520px; background:var(--bg-input); border:1px solid var(--line); border-radius:3px; display:block;"></canvas>
       <div class="legend">
@@ -1740,7 +1851,7 @@
         <div class="panel-num">06b / Visualization</div>
       </div>
       <p style="color:var(--ink-dim); font-size:0.9rem; margin-bottom:14px;">
-        แสดงเสาเข็มแทรกผ่านชั้นดิน พร้อมระดับน้ำใต้ดินและรายละเอียดของแต่ละชั้น
+        เสาเข็มในชั้นดิน พร้อมระดับน้ำใต้ดินและข้อมูลของแต่ละชั้น
       </p>
       <canvas id="pileSchematicCanvas" style="width:100%; height:600px; background:var(--bg-input); border:1px solid var(--line); border-radius:3px; display:block;"></canvas>
       <div class="legend">
@@ -1758,7 +1869,7 @@
         <div class="panel-num">07 / Pile Tip</div>
       </div>
       <p style="color:var(--ink-dim); font-size:0.9rem; margin-bottom:14px;">
-        แสดงค่า unit end bearing (q<sub>p</sub>) ตามความลึก &mdash; ใช้สมมติว่าปลายเสาเข็มอยู่ที่ก้นของแต่ละชั้น
+        หน่วยแรงต้านทานที่ปลาย (q<sub>p</sub>) ตามความลึก โดยสมมติให้ปลายเสาเข็มอยู่ที่ก้นของแต่ละชั้น
         Sand: q<sub>p</sub> = σ'<sub>v,bot</sub> × N<sub>q</sub> (Terzaghi) &middot; Clay: q<sub>p</sub> = N<sub>c</sub> × S<sub>u</sub> (Skempton)
       </p>
       <canvas id="endBearingCanvas" style="width:100%; height:520px; background:var(--bg-input); border:1px solid var(--line); border-radius:3px; display:block;"></canvas>
@@ -1776,9 +1887,8 @@
         <div class="panel-num">08 / Q<sub>ult</sub> &amp; Q<sub>allow</sub></div>
       </div>
       <p style="color:var(--ink-dim); font-size:0.9rem; margin-bottom:14px;">
-        คำนวณกำลังรับน้ำหนักของเสาเข็มที่ปลายเสาอยู่ที่ความลึก
+        กำลังรับน้ำหนักของเสาเข็มที่เลือก เมื่อปลายเสาอยู่ที่ความลึก
         <span id="pileCapDepthLabel" style="color:var(--accent-bright); font-weight:600;">—</span>
-        โดยใช้ค่าจากเสาเข็มที่เลือก
       </p>
 
       <!-- Pile info recap -->
@@ -1850,9 +1960,8 @@
         <div class="panel-num">09 / Q<sub>group</sub></div>
       </div>
       <p style="color:var(--ink-dim); font-size:0.9rem; margin-bottom:14px;">
-        คำนวณกำลังรับน้ำหนักของเสาเข็มกลุ่ม โดยใช้สูตร Converse-Labarre หา group efficiency (E<sub>g</sub>)
-        แล้วคูณกับกำลังของเสาเข็มเดี่ยวที่คำนวณได้ หากปลายเข็มอยู่ในชั้นดินเหนียว
-        จะตรวจสอบโดยใช้วิธี Block Failure
+        หาประสิทธิภาพกลุ่มเสาเข็ม (E<sub>g</sub>) ด้วยสูตร Converse-Labarre แล้วคูณกับกำลังของเสาเข็มเดี่ยว
+        ถ้าปลายเข็มอยู่ในชั้นดินเหนียวจะตรวจการวิบัติแบบบล็อก (Block Failure) ด้วย
       </p>
 
       <!-- Capacity cards -->
@@ -1893,8 +2002,8 @@
           Block Failure Check (Pile Tip in Clay)
         </h3>
         <p style="color:var(--ink-dim); font-size:0.88rem; margin-bottom:10px;">
-          เมื่อระยะห่างเข็มน้อย กลุ่มเข็มอาจวิบัติเป็นบล็อกใหญ่ — เปรียบเทียบ Q<sub>block</sub> กับ Q<sub>ult,group</sub>
-          แล้วใช้ค่าที่น้อยกว่าเป็น design capacity
+          ถ้าเข็มอยู่ชิดกัน กลุ่มเข็มอาจวิบัติไปทั้งบล็อก จึงเทียบ Q<sub>block</sub> กับ Q<sub>ult,group</sub>
+          แล้วใช้ค่าที่น้อยกว่าเป็นกำลังออกแบบ
         </p>
 
         <div class="capacity-grid" style="grid-template-columns: 1fr 1fr 1fr;">
@@ -2068,8 +2177,8 @@ function getPileTipLayerInfo() {
   let totalDepth = 0;
   for (const l of layers) totalDepth += l.thickness;
 
-  if (depth <= 0) return { layer: null, layerIdx: -1, status: 'invalid', msg: '⚠ ความลึกต้องมากกว่า 0' };
-  if (depth > totalDepth) return { layer: null, layerIdx: -1, status: 'overflow', msg: `⚠ ปลายเสาเข็มเลยขอบเขตชั้นดิน (รวม ${totalDepth.toFixed(2)} m)` };
+  if (depth <= 0) return { layer: null, layerIdx: -1, status: 'invalid', msg: 'ความลึกต้องมากกว่า 0' };
+  if (depth > totalDepth) return { layer: null, layerIdx: -1, status: 'overflow', msg: `ปลายเสาเข็มลึกเกินชั้นดินที่กรอก (รวม ${totalDepth.toFixed(2)} m)` };
 
   for (let i = 0; i < layers.length; i++) {
     const l = layers[i];
@@ -2174,7 +2283,7 @@ function initPileSelection() {
   // Safety factor — only affects Q_allow, lightweight to recompute pile capacity
   document.getElementById('safetyFactor').addEventListener('input', () => {
     renderPileCapacity();
-    renderPileGroup();
+    renderPileGroup(); renderBlowCount();
   });
 
   // Live update for custom inputs — full recalc (debounced)
@@ -2190,11 +2299,11 @@ function initPileSelection() {
   // Pile group inputs (m, n, s) — only need to re-render group section
   ['groupRows', 'groupCols', 'groupSpacing'].forEach(id => {
     document.getElementById(id).addEventListener('input', () => {
-      renderPileGroup();
+      renderPileGroup(); renderBlowCount();
     });
   });
   document.getElementById('useGroup').addEventListener('change', () => {
-    renderPileGroup();
+    renderPileGroup(); renderBlowCount();
   });
 }
 
@@ -2663,7 +2772,7 @@ function calculate() {
   drawEndBearingProfile();
   updatePileTipDisplay();
   renderPileCapacity();
-  renderPileGroup();
+  renderPileGroup(); renderBlowCount();
   drawPileSchematic();
 }
 
@@ -2706,7 +2815,7 @@ function queryPoint() {
 
   if (!foundLayer && z > depth) {
     document.getElementById('pointResult').innerHTML = `
-      <div style="color:var(--danger)">⚠ ความลึก ${z.toFixed(2)} m เกินขอบเขตของชั้นดิน (รวม ${depth.toFixed(2)} m)</div>
+      <div style="color:var(--danger)">ความลึก ${z.toFixed(2)} m เกินชั้นดินที่กรอก (รวม ${depth.toFixed(2)} m)</div>
     `;
     document.getElementById('pointResult').classList.add('show');
     return;
@@ -4257,6 +4366,207 @@ function drawPileSchematic() {
    - Q_ult   = Q_shaft + Q_tip
    - Q_allow = Q_ult / FS
 ============================================ */
+/* ============================================
+   BLOW COUNT — dynamic pile formulae
+   Hiley: CP4 (1954) Foundations, item 3.82, Appendix B (e), Appendix C Table 8 (C), Table 6 (FS)
+   Danish: Olson & Flaate (1967)
+   Units inside: kN, mm, MPa (= N/mm²)
+============================================ */
+const BC_CP4 = {
+  // Appendix C: hardness of driving expressed as stress on the pile (N/mm²)
+  stress: [3.5, 7, 10, 14],
+  cls: ['ตอกง่าย', 'ตอกปานกลาง', 'ตอกยาก', 'ตอกยากมาก'],
+  // Table 8, Cc (mm) for easy / medium / hard / very hard driving
+  Cc: {
+    dolly: { lbl: 'Short dolly in helmet or driving cap', v: [1.3, 2.5, 3.8, 5] },
+    pack:  { lbl: '75mm packing under helmet or driving cap', v: [1.8, 3.8, 5.6, 7.6] },
+    pad:   { lbl: '25mm pad only on head of reinforced-concrete pile', v: [2.0, 1.3, 1.8, 2.5] },
+  },
+  // Table 8, quake Cq (mm): ranges as printed, the upper value is used
+  Cq: [[1.3, 1.3], [1.3, 2.5], [3.8, 6.4], [1.3, 3.8]],
+  // Appendix B, coefficient of restitution e
+  e: {
+    sd: { pack: [0.25, 'RC piles with helmet and packing, dolly in good condition'],
+          dolly: [0.25, 'RC piles with helmet and packing, dolly in good condition'],
+          pad: [0.4, 'RC piles without helmet but with packing on top of piles'] },
+    dbl: { pack: [0.4, 'RC piles with short dolly in helmet and packing'],
+           dolly: [0.4, 'RC piles with short dolly in helmet and packing'],
+           pad: [0.5, 'RC piles without helmet but with packing on top of pile'] },
+  },
+  // Item 3.82: share of the fall (or rated energy) taken in W·h
+  hk: {
+    drop_trig: [1.0, 'ตุ้มตกอิสระปลดด้วยไก ใช้ระยะตกเต็ม'],
+    drop_winch: [0.8, 'ตุ้มตกอิสระยกด้วยวินช์ ใช้ 80% ของระยะตก'],
+    single: [0.9, 'ตุ้ม single-acting ใช้ 90% ของช่วงชัก'],
+    double: [0.9, 'ตุ้ม double-acting ใช้ 90% ของพลังงานพิกัด'],
+  },
+};
+const BC_GAMMA_C = 2.4;   // ton/m³ concrete, for pile weight when the catalogue gives none
+
+function bcVal(id) { const el = document.getElementById(id); return el ? parseFloat(el.value) : NaN; }
+
+// linear interpolation in Table 8 against driving stress, held at the end values outside 3.5–14 N/mm²
+function bcInterp(xs, ys, x) {
+  if (x <= xs[0]) return ys[0];
+  for (let i = 1; i < xs.length; i++) if (x <= xs[i]) return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1]);
+  return ys[ys.length - 1];
+}
+function bcClass(sig) {
+  const xs = BC_CP4.stress; let k = 0;
+  xs.forEach((x, i) => { if (Math.abs(sig - x) < Math.abs(sig - xs[k])) k = i; });
+  return k;
+}
+
+function bcCompute() {
+  const SC = lastSinglePileCapacity;
+  const pile = getSelectedPileData();
+  const tipInfo = getPileTipLayerInfo();
+  if (!SC || !pile || tipInfo.status !== 'ok') return null;
+
+  const method = document.getElementById('bcMethod').value;
+  const hammer = document.getElementById('bcHammer').value;
+  const cushion = document.getElementById('bcCushion').value;
+  const rock = document.getElementById('bcRock').checked;
+  const redrive = document.getElementById('bcRedrive').checked;
+  const wSel = document.getElementById('bcWSel').value;
+  const Wt = Math.max((wSel === 'custom' ? bcVal('bcW') : parseFloat(wSel)) || 0, 0), hm = Math.max(bcVal('bcH') || 0, 0), Er = Math.max(bcVal('bcEr') || 0, 0);
+  const helmetT = Math.max(bcVal('bcHelmet') || 0, 0);
+  const lpIn = bcVal('bcLp'); const Lp = lpIn > 0 ? lpIn : selectedPile.depth;
+  const Ep = Math.max(bcVal('bcE') || 0, 1);
+  const set10 = Math.max(bcVal('bcSet10') || 0, 0);
+
+  // pile cross-section (concrete only) and weight
+  let An = pile.area, aSrc = 'พื้นที่หน้าตัดเสาเข็ม', wpm, wSrc;
+  if (pile.type === 'spun' && pile.size) {
+    const di = pile.size.OD - 2 * pile.size.t;
+    An = Math.PI / 4 * (pile.size.OD ** 2 - di ** 2);
+    aSrc = 'π/4 · (OD² − (OD − 2t)²)';
+  }
+  if (pile.type === 'ishape' && pile.size && pile.size.w) { wpm = pile.size.w * 9.81 / 1000; wSrc = `${pile.size.w} kg/m ตามตารางผู้ผลิต`; }
+  else { wpm = An * BC_GAMMA_C * 9.81; wSrc = `A · ${BC_GAMMA_C} t/m³`; }
+
+  const W = Wt * 9.81;                       // kN
+  const Ppile = wpm * Lp, Phel = helmetT * 9.81;
+  const P = Ppile + Phel;                    // kN
+  const Pu = rock ? 0.5 * P : P;             // item 3.82: 0.5P when the pile finds refusal in rock
+  const dbl = hammer === 'double';
+  const e = BC_CP4.e[dbl ? 'dbl' : 'sd'][cushion];
+  const hk = BC_CP4.hk[hammer];
+  const Eh = dbl ? hk[0] * Er * 1000 : hk[0] * W * hm * 1000;   // kN·mm
+  const ec = e[0];
+  let eta = (W + Pu * ec * ec) / (W + Pu), etaCase = 'W > Pe';
+  if (W < Pu * ec) { eta -= ((W - Pu * ec) / (W + Pu)) ** 2; etaCase = 'W < Pe'; }
+
+  const Amm = An * 1e6, Lmm = Lp * 1000;
+  const ccRow = BC_CP4.Cc[cushion];
+  const comp = R => {
+    const sig = R * 1000 / Amm;
+    const k = bcClass(sig);
+    const Cc = bcInterp(BC_CP4.stress, ccRow.v, sig);
+    const Cp = sig * Lmm / Ep;
+    const Cq = rock ? 0 : BC_CP4.Cq[k][1];
+    return { sig, k, Cc, Cp, Cq, C: Cc + Cp + Cq };
+  };
+  const C0 = Math.sqrt(2 * Eh * Lmm / (Amm * Ep / 1000));   // Danish, mm
+
+  // Table 6: factor of safety, ultimate resistance from the formula only
+  const tl = tipInfo.layer;
+  let soil, FSd = null, fsNote = '';
+  if (rock) { soil = 'หิน'; FSd = redrive ? null : 1.5; }
+  else if (tl.soilType === 'sand') { soil = 'ดินไม่มีแรงยึดเกาะ (ทราย)'; FSd = redrive ? 2.5 : 2; }
+  else {
+    const su = getSu(tl);
+    if (su != null && su >= 50) { soil = `ดินเหนียวแข็ง (S<sub>u</sub> = ${su.toFixed(0)} ≥ 50 kPa)`; FSd = redrive ? 2.5 : 2; }
+    else { soil = `ดินเหนียวอ่อน (S<sub>u</sub> = ${su != null ? su.toFixed(0) : '-'} &lt; 50 kPa)`; FSd = null; }
+  }
+  if (FSd == null) fsNote = rock ? 'CP4 ตาราง 6 ไม่ให้ค่า FS สำหรับหินที่แรงต้านลดลงเมื่อตอกซ้ำ ต้องทดสอบน้ำหนักบรรทุก'
+                                 : 'CP4 ตาราง 6 ไม่ให้ใช้สูตรตอกเสาเข็มกับดินเหนียวอ่อน ต้องทดสอบน้ำหนักบรรทุก';
+
+  const r = { method, hammer, cushion, rock, redrive, Wt, hm, Er, helmetT, Lp, Ep, set10, An, aSrc, wpm, wSrc,
+    W, Ppile, Phel, P, Pu, e, hk, Eh, eta, etaCase, ccRow, C0, soil, FSd, fsNote, SC, tipInfo,
+    methodLbl: method === 'hiley' ? 'Hiley' : 'Danish',
+    ref: method === 'hiley' ? 'Hiley · CP4 (1954) ข้อ 3.82 ภาคผนวก B, C ตาราง 6, 8' : 'Danish · Olson &amp; Flaate (1967) · FS ตาม CP4 ตาราง 6' };
+  if (FSd == null || Eh <= 0 || An <= 0) { r.applicable = false; return r; }
+  r.applicable = true;
+
+  // A) allowable set for R_u = FSd · Q_allow
+  const Ru = FSd * SC.Qallow;
+  const A = { Ru };
+  if (method === 'hiley') { A.c = comp(Ru); A.S = Eh * eta / Ru - A.c.C / 2; A.head = Ru * 1000 / Amm * (2 / Math.sqrt(eta) - 1); }
+  else A.S = Eh / Ru - C0 / 2;
+  A.S10 = 10 * A.S; A.ok = A.S > 0;
+  r.A = A;
+
+  // B) resistance from the measured set
+  const Sm = set10 / 10, B = { Sm };
+  if (method === 'hiley') {
+    const g = R => R * (Sm + comp(R).C / 2) - Eh * eta;
+    let lo = 0, hi = 1000;
+    while (g(hi) < 0 && hi < 1e8) hi *= 2;
+    for (let i = 0; i < 100; i++) { const mid = (lo + hi) / 2; if (g(mid) < 0) lo = mid; else hi = mid; }
+    B.R = (lo + hi) / 2; B.c = comp(B.R); B.head = B.R * 1000 / Amm * (2 / Math.sqrt(eta) - 1);
+  } else B.R = Eh / (Sm + C0 / 2);
+  B.Qa = B.R / FSd; B.ok = B.Qa >= SC.Qallow;
+  r.B = B;
+  return r;
+}
+
+let _bcInit = false;
+function bcInitInputs() {
+  if (_bcInit) return; _bcInit = true;
+  ['bcMethod', 'bcHammer', 'bcCushion', 'bcWSel', 'bcW', 'bcH', 'bcEr', 'bcHelmet', 'bcLp', 'bcE', 'bcSet10', 'bcRedrive', 'bcRock'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', renderBlowCount);
+  });
+}
+
+function renderBlowCount() {
+  bcInitInputs();
+  const out = document.getElementById('bcOut');
+  if (!out) return;
+  const dbl = document.getElementById('bcHammer').value === 'double';
+  document.getElementById('bcHWrap').style.display = dbl ? 'none' : '';
+  document.getElementById('bcErWrap').style.display = dbl ? '' : 'none';
+  const wCustom = document.getElementById('bcWSel').value === 'custom';
+  document.getElementById('bcW').style.display = wCustom ? '' : 'none';
+  const lp = document.getElementById('bcLp'); if (lp) lp.placeholder = `เว้นว่าง = ${selectedPile.depth.toFixed(2)} m`;
+  const r = bcCompute();
+  if (!r) { out.innerHTML = '<div class="bc-msg">คำนวณกำลังรับน้ำหนักเสาเข็มให้ได้ก่อน (ตรวจความลึกและชั้นดิน)</div>'; return; }
+  const f1 = v => v.toFixed(1), f2 = v => v.toFixed(2), f3 = v => v.toFixed(3);
+  const hil = r.method === 'hiley';
+  const row = (n, sym, v, u, src) => `<tr><td>${n}</td><td>${sym}</td><td class="n">${v}</td><td>${u}</td><td class="src">${src || ''}</td></tr>`;
+  let h = `<div class="bc-h">ค่าที่เลือกจากตาราง</div><table class="bc-tb"><tr><th>รายการ</th><th>สัญลักษณ์</th><th>ค่า</th><th>หน่วย</th><th>ที่มา</th></tr>` +
+    row('ตัวคูณระยะยก/พลังงาน', 'k<sub>h</sub>', f2(r.hk[0]), '', `CP4 ข้อ 3.82 · ${r.hk[1]}`) +
+    (hil ? row('สัมประสิทธิ์การกระดอน', 'e', f2(r.e[0]), '', `CP4 ภาคผนวก B · ${r.e[1]}`) : '') +
+    row('อัตราส่วนความปลอดภัยของสูตรตอก', 'FS<sub>d</sub>', r.FSd != null ? f2(r.FSd) : 'ใช้ไม่ได้', '', `CP4 ตาราง 6 · ${r.soil}${r.redrive ? ' · แรงต้านลดลงเมื่อตอกซ้ำ' : ''}`) +
+    (hil && r.applicable ? row('การยุบตัวหัวเข็มและหมอนรอง', 'C<sub>c</sub>', f2(r.A.c.Cc), 'mm', `CP4 ตาราง 8 · ${r.ccRow.lbl} · σ = ${f2(r.A.c.sig)} N/mm²`) +
+      row('การยุบตัวของดิน (quake)', 'C<sub>q</sub>', f2(r.A.c.Cq), 'mm', r.rock ? 'ปลายถึงหิน ไม่คิด quake' : `CP4 ตาราง 8 · ${BC_CP4.cls[r.A.c.k]} ใช้ค่ามากของช่วง`) : '') +
+    `</table>`;
+  h += `<div class="bc-h">น้ำหนักและพลังงาน</div><div class="bc-eq">` +
+    `น้ำหนักเสาเข็ม = ${f3(r.wpm)} kN/m × ${f2(r.Lp)} m = <b>${f2(r.Ppile)} kN</b> (${r.wSrc})<br>` +
+    `P = ${f2(r.Ppile)} + ${f2(r.Phel)} = <b>${f2(r.P)} kN</b> (${f2(r.P / 9.81)} ton)${r.rock ? ` · ปลายถึงหิน ใช้ 0.5P = ${f2(r.Pu)} kN` : ''}<br>` +
+    (r.hammer === 'double' ? `E<sub>h</sub> = ${f2(r.hk[0])} × ${f2(r.Er)} kN·m = <b>${f1(r.Eh)} kN·mm</b><br>`
+                           : `E<sub>h</sub> = k<sub>h</sub> · W · h = ${f2(r.hk[0])} × ${f2(r.W)} × ${f1(r.hm * 1000)} = <b>${f1(r.Eh)} kN·mm</b><br>`) +
+    (hil ? `η = (W + Pe²)/(W + P)${r.etaCase === 'W < Pe' ? ' − ((W − Pe)/(W + P))²' : ''} = <b>${f3(r.eta)}</b> (${r.etaCase})<br>`
+         : `C<sub>0</sub> = √(2 · E<sub>h</sub> · L / (A · E)) = <b>${f2(r.C0)} mm</b><br>`) + `</div>`;
+  if (!r.applicable) { out.innerHTML = h + `<div class="bc-msg bc-ng">${r.fsNote || 'ข้อมูลตุ้มหรือหน้าตัดไม่ครบ'}</div>`; return; }
+  const A = r.A, B = r.B;
+  h += `<div class="bc-h">1. ระยะจมที่ยอมให้ (R<sub>u</sub> = FS<sub>d</sub> × Q<sub>allow</sub> = ${f2(r.FSd)} × ${f2(r.SC.Qallow)} = ${f2(A.Ru)} kN = ${f2(A.Ru / 9.81)} ton)</div><div class="bc-eq">` +
+    (hil ? `C = C<sub>c</sub> + C<sub>p</sub> + C<sub>q</sub> = ${f2(A.c.Cc)} + ${f2(A.c.Cp)} + ${f2(A.c.Cq)} = ${f2(A.c.C)} mm<br>` +
+           `S = E<sub>h</sub> · η / R<sub>u</sub> − C/2 = ${f1(r.Eh)} × ${f3(r.eta)} / ${f2(A.Ru)} − ${f2(A.c.C)}/2 = <b>${f2(A.S)} mm/ครั้ง</b><br>`
+         : `S = E<sub>h</sub> / R<sub>u</sub> − C<sub>0</sub>/2 = ${f1(r.Eh)} / ${f2(A.Ru)} − ${f2(r.C0)}/2 = <b>${f2(A.S)} mm/ครั้ง</b><br>`) + `</div>` +
+    (A.ok ? `<div class="bc-msg bc-ok">ระยะจม 10 ครั้งสุดท้ายต้องไม่เกิน <b>${f1(A.S10)} mm</b></div>`
+          : `<div class="bc-msg bc-ng">ตุ้มเบาเกินไปหรือยกต่ำเกินไป ตอกไม่ถึง R<sub>u</sub> ให้เพิ่ม W หรือ h</div>`) +
+    (hil ? `<div class="bc-eq">หน่วยแรงที่หัวเข็มขณะตอก ≈ R<sub>u</sub>/A · (2/√η − 1) = ${f2(A.head)} N/mm² (CP4 ข้อ 3.83)</div>` : '');
+  h += `<div class="bc-h">2. กำลังจากระยะจมที่วัดได้ (${f1(r.set10)} mm / 10 ครั้ง, S = ${f2(B.Sm)} mm)</div><div class="bc-eq">` +
+    (hil ? `R<sub>u</sub> · (S + C(R<sub>u</sub>)/2) = E<sub>h</sub> · η &nbsp;แก้หา R<sub>u</sub> โดยคิด C ตามหน่วยแรง ${f2(B.c.sig)} N/mm²<br>` +
+           `C = ${f2(B.c.Cc)} + ${f2(B.c.Cp)} + ${f2(B.c.Cq)} = ${f2(B.c.C)} mm → R<sub>u</sub> = ${f1(r.Eh)} × ${f3(r.eta)} / (${f2(B.Sm)} + ${f2(B.c.C)}/2) = <b>${f2(B.R)} kN</b> (${f2(B.R / 9.81)} ton)<br>`
+         : `R<sub>u</sub> = E<sub>h</sub> / (S + C<sub>0</sub>/2) = ${f1(r.Eh)} / (${f2(B.Sm)} + ${f2(r.C0)}/2) = <b>${f2(B.R)} kN</b> (${f2(B.R / 9.81)} ton)<br>`) +
+    `Q<sub>allow</sub> = R<sub>u</sub> / FS<sub>d</sub> = ${f2(B.R)} / ${f2(r.FSd)} = <b>${f2(B.Qa)} kN</b> (${f2(B.Qa / 9.81)} ton)</div>` +
+    `<div class="bc-msg ${B.ok ? 'bc-ok' : 'bc-ng'}">Q<sub>allow</sub> จากการตอก ${f2(B.Qa)} kN (${f2(B.Qa / 9.81)} ton) ${B.ok ? '≥' : '&lt;'} Q<sub>allow</sub> ออกแบบ ${f2(r.SC.Qallow)} kN (${f2(r.SC.Qallow / 9.81)} ton) &nbsp;<b>${B.ok ? 'PASS' : 'FAIL'}</b></div>`;
+  out.innerHTML = h;
+}
+
 function renderPileCapacity() {
   const section = document.getElementById('pileCapacitySection');
   if (!section) return;
@@ -4297,6 +4607,7 @@ function renderPileCapacity() {
   // Collect data for block failure analysis (weighted average Su along pile shaft)
   let totalSuDz = 0;     // Σ(Su × Δz) for clay layers only
   let totalClayDz = 0;   // total clay thickness along pile shaft
+  const shaftRows = [];  // per-layer values kept for the printed calc book
 
   for (let i = 0; i < layers.length; i++) {
     const l = layers[i];
@@ -4313,17 +4624,19 @@ function renderPileCapacity() {
     const mid = (top + effBottom) / 2;
 
     // Compute fs (assumed constant within original full layer)
-    let fs = 0;
+    let fs = 0, det = null;
     if (l.soilType === 'sand' && l.phi != null) {
       const K0 = calcK0(l.phi);
       const tanD = calcTanDelta(l.phi);
       const sigEffMid = getEffStressAtDepth((top + bottom) / 2).sigmaEff;  // mid of full layer
       fs = sandFs(l.phi, K0, sigEffMid, tanD);
+      det = { K0, tanD, sigEffMid, zMid: (top + bottom) / 2, fsMax: sandLimits(l.phi).fsMax };
     } else if (l.soilType === 'clay') {
       const su = getSu(l);
       if (su != null) {
         const alpha = calcAdhesionFactor(su, l.adhesionMethod);
         fs = alpha * su;
+        det = { su, alpha };
         // Accumulate for block-failure weighted-average Su
         totalSuDz += su * dz;
         totalClayDz += dz;
@@ -4333,6 +4646,7 @@ function renderPileCapacity() {
     const fsDz = fs * dz;
     totalFsDz += fsDz;
     const contribKN = fsDz * pile.perimeterEff;
+    shaftRows.push({ i, layer: l, top, bottom, effBottom, dz, fs, fsDz, contribKN, det });
 
     const isPartial = effBottom < bottom;
     const tr = document.createElement('tr');
@@ -4366,17 +4680,19 @@ function renderPileCapacity() {
   // Use σ'v at pile tip depth, and use the soil layer that contains the tip
   const tipLayer = tipInfo.layer;
   let qp = 0;
-  let qpDetail = '';
+  let qpDetail = '', tipDet = null;
   if (tipLayer.soilType === 'sand' && tipLayer.phi != null) {
     const Nq = calcNq(tipLayer.phi);
     const sigEffTip = getEffStressAtDepth(tipDepth).sigmaEff;
     qp = sandQp(tipLayer.phi, sigEffTip, Nq);
+    tipDet = { Nq, sigEffTip, qpMax: sandLimits(tipLayer.phi).qpMax };
     qpDetail = `q<sub>p</sub> = min(σ'<sub>v</sub>(${sigEffTip.toFixed(1)}) × N<sub>q</sub>(${Nq.toFixed(2)}), q<sub>p,lim</sub> ${sandLimits(tipLayer.phi).qpMax.toFixed(0)}) = ${qp.toFixed(2)} kPa`;
   } else if (tipLayer.soilType === 'clay') {
     const su = getSu(tipLayer);
     if (su != null) {
       const Nc = tipLayer.Nc || 9;
       qp = Nc * su;
+      tipDet = { su, Nc };
       qpDetail = `q<sub>p</sub> = N<sub>c</sub>(${Nc}) × S<sub>u</sub>(${su.toFixed(2)}) = ${qp.toFixed(2)} kPa`;
     }
   }
@@ -4399,7 +4715,8 @@ function renderPileCapacity() {
     tipDepth: tipDepth,
     tipLayer: tipLayer,
     avgSuClay: avgSuClay,        // weighted-avg Su along pile shaft (clay portion)
-    totalClayDz: totalClayDz     // total clay thickness pile passes through
+    totalClayDz: totalClayDz,    // total clay thickness pile passes through
+    totalFsDz, shaftRows, qp, tipDet   // kept for the printed calc book
   };
 
   // === Update cards ===
@@ -4437,7 +4754,9 @@ function useGroupCalc() {
   return !el || el.checked;
 }
 
+let lastGroupResult = null;   // values of the group check, kept for the printed calc book
 function renderPileGroup() {
+  lastGroupResult = null;
   const section = document.getElementById('pileGroupSection');
   if (!section) return;
   const inp = document.getElementById('groupInputs');
@@ -4468,14 +4787,14 @@ function renderPileGroup() {
   let warnColor = '#7fa8c4';
   if (sd < 2.0) {
     warnColor = '#4a90d9';
-    warnHtml = `<strong style="color:${warnColor}">⚠ ระยะห่างน้อยเกินเกณฑ์ขั้นต่ำ</strong> &mdash; s/d = ${sd.toFixed(2)} (ควร ≥ 2.5)`;
+    warnHtml = `<strong style="color:${warnColor}">ระยะห่างน้อยกว่าเกณฑ์ขั้นต่ำ</strong> s/d = ${sd.toFixed(2)} ควรไม่น้อยกว่า 2.5`;
   } else if (sd < 2.5) {
     warnColor = '#7cb3ea';
-    warnHtml = `<strong style="color:${warnColor}">⚠ ระยะใกล้เกณฑ์ขั้นต่ำ</strong> &mdash; s/d = ${sd.toFixed(2)} (แนะนำ ≥ 3.0)`;
+    warnHtml = `<strong style="color:${warnColor}">ระยะห่างใกล้เกณฑ์ขั้นต่ำ</strong> s/d = ${sd.toFixed(2)} แนะนำ 3.0 ขึ้นไป`;
   } else if (sd >= 6.0) {
-    warnHtml = `<strong style="color:${warnColor}">ℹ ระยะห่างมาก</strong> &mdash; s/d = ${sd.toFixed(2)} (group effect แทบไม่มี, E<sub>g</sub> ≈ 1.0)`;
+    warnHtml = `<strong style="color:${warnColor}">ระยะห่างมาก</strong> s/d = ${sd.toFixed(2)} ผลของกลุ่มเข็มแทบไม่มี (E<sub>g</sub> ≈ 1.0)`;
   } else {
-    warnHtml = `<strong style="color:${warnColor}">✓ ระยะห่างเหมาะสม</strong> &mdash; s/d = ${sd.toFixed(2)} (เกณฑ์มาตรฐาน 2.5–6)`;
+    warnHtml = `<strong style="color:${warnColor}">ระยะห่างเหมาะสม</strong> s/d = ${sd.toFixed(2)} (เกณฑ์ 2.5–6)`;
   }
   warnHtml += ` · d = ${d.toFixed(3)} m (${pile.width ? 'ความกว้างเสาเข็ม' : 'จาก √A<sub>tip</sub>'})`;
   document.getElementById('groupSpacingInfo').innerHTML = warnHtml;
@@ -4558,6 +4877,7 @@ function renderPileGroup() {
     const QdesignUlt = Math.min(QultGroup, QblockUlt);
     QdesignFinal = QdesignUlt / FS;
     const QdesignTon = QdesignFinal / 9.81;
+    lastGroupResult = { sd, block: { Bg, Lg, D, suTip, Nc, cBar, Qbase, Qperim, QblockUlt, QdesignUlt, QdesignFinal } };
 
     document.getElementById('groupBgLgValue').innerHTML =
       `${Bg.toFixed(2)} × ${Lg.toFixed(2)} m`;
@@ -4581,15 +4901,16 @@ function renderPileGroup() {
     if (QblockUlt < QultGroup) {
       verdictEl.style.background = 'rgba(74, 144, 217, 0.15)';
       verdictEl.style.borderLeft = '3px solid #4a90d9';
-      verdictEl.innerHTML = `<strong style="color:#4a90d9">⚠ Block failure controls!</strong> &mdash; Q<sub>block</sub> (${QblockUlt.toFixed(0)} kN) &lt; Q<sub>ult,group</sub> (${QultGroup.toFixed(0)} kN) → ใช้ Q<sub>block</sub> เป็น design capacity`;
+      verdictEl.innerHTML = `<strong style="color:#4a90d9">การวิบัติแบบบล็อกควบคุม</strong> Q<sub>block</sub> (${QblockUlt.toFixed(0)} kN) &lt; Q<sub>ult,group</sub> (${QultGroup.toFixed(0)} kN) จึงใช้ Q<sub>block</sub> เป็นกำลังออกแบบ`;
     } else {
       verdictEl.style.background = 'rgba(127, 168, 196, 0.12)';
       verdictEl.style.borderLeft = '3px solid #7fa8c4';
-      verdictEl.innerHTML = `<strong style="color:#7fa8c4">✓ Individual pile failure controls</strong> &mdash; Q<sub>ult,group</sub> (${QultGroup.toFixed(0)} kN) &lt; Q<sub>block</sub> (${QblockUlt.toFixed(0)} kN) → ใช้ Q<sub>allow,group</sub> เป็น design capacity`;
+      verdictEl.innerHTML = `<strong style="color:#7fa8c4">เสาเข็มแต่ละต้นควบคุม</strong> Q<sub>ult,group</sub> (${QultGroup.toFixed(0)} kN) &lt; Q<sub>block</sub> (${QblockUlt.toFixed(0)} kN) จึงใช้ Q<sub>allow,group</sub> เป็นกำลังออกแบบ`;
     }
   } else {
     blockSection.style.display = 'none';
   }
+  if (!lastGroupResult) lastGroupResult = { sd, block: null };
 
   // === Calculation trace ===
   let trace = '';
@@ -4874,6 +5195,7 @@ const TAB_LAYOUT = {
   4: ['adhesionSection', 'nqSection'],
   5: ['pileSchematicSection', 'skinFrictionSection', 'endBearingSection'],
   6: ['pileCapacitySection', 'pileGroupSection'],
+  7: ['blowCountSection'],
 };
 
 function initTabs() {
@@ -4944,11 +5266,18 @@ const PRINT_COLOR_MAP = {
   '#1c2333': '#ffffff', '#161b25': '#ffffff', '#222c3c': '#e6ebf2', '#2a3650': '#cdd5e1', '#334166': '#aab4c8',
   '#b8c2d6': '#2a3650', '#d0d8e6': '#2a3650', '#ffffff': '#0f1117', '#fff': '#0f1117', 'white': '#0f1117',
   '#7d8aa5': '#55617a', '#7cb3ea': '#1f5fa8', '#7fa8c4': '#3d6f91', '#e0c08a': '#7a5a22',
-  'rgba(22,27,37,0.95)': 'rgba(255,255,255,0.95)'
+  'rgba(22,27,37,0.95)': 'rgba(255,255,255,0.95)',
+  'rgba(0,0,0,0.35)': 'rgba(0,0,0,0.16)',         // soil hatching → light grey on the pale fills
+  'rgba(91,138,166,0.18)': 'rgba(91,138,166,0.09)', 'rgba(91,138,166,0.15)': 'rgba(91,138,166,0.08)'   // water tint below WT
 };
-function mapPrintColor(v) {
+// soil layer blocks (fillRect only, so text drawn in these colours stays readable): pale tints on paper
+const PRINT_SOIL_FILL = { '#c9a26b': '#f3e6cf', '#8a6a52': '#e2d4c8', '#d4ad8d': '#f0e1d3' };
+// fills only: the pile in the schematic is a near-black block on screen, light grey concrete on paper
+const PRINT_FILL_MAP = { '#0f1117': '#d5dbe3' };
+function mapPrintColor(v, isFill) {
   if (typeof v !== 'string') return v;
   const k = v.replace(/\s+/g, '').toLowerCase();
+  if (isFill && PRINT_FILL_MAP[k]) return PRINT_FILL_MAP[k];
   if (PRINT_COLOR_MAP[k]) return PRINT_COLOR_MAP[k];
   let m = k.match(/^rgba\(255,255,255,([\d.]+)\)$/);
   if (m) return `rgba(15,17,23,${m[1]})`;
@@ -4964,9 +5293,16 @@ let _printPaletteOn = false;
     if (!d || !d.set) return;
     Object.defineProperty(P, prop, {
       configurable: true, enumerable: d.enumerable, get: d.get,
-      set(v) { d.set.call(this, _printPaletteOn ? mapPrintColor(v) : v); }
+      set(v) { d.set.call(this, _printPaletteOn ? mapPrintColor(v, prop === 'fillStyle') : v); }
     });
   });
+  const fr = P.fillRect;
+  P.fillRect = function (x, y, w, h) {
+    const pale = _printPaletteOn && PRINT_SOIL_FILL[String(this.fillStyle).toLowerCase()];
+    if (!pale) return fr.call(this, x, y, w, h);
+    const o = this.fillStyle;
+    this.fillStyle = pale; fr.call(this, x, y, w, h); this.fillStyle = o;
+  };
   const acs = CanvasGradient.prototype.addColorStop;
   CanvasGradient.prototype.addColorStop = function (o, c) { return acs.call(this, o, _printPaletteOn ? mapPrintColor(c) : c); };
 })();
@@ -4995,7 +5331,7 @@ function buildPrintReport() {
   const s = parseFloat(document.getElementById('groupSpacing').value) || 0;
 
   if (!lastSinglePileCapacity || tipInfo.status !== 'ok') {
-    alert('⚠ ไม่สามารถพิมพ์ได้ — กรุณาตรวจสอบความลึกเสาเข็มและข้อมูลชั้นดินก่อน');
+    alert('พิมพ์ไม่ได้ ให้ตรวจความลึกเสาเข็มและข้อมูลชั้นดินก่อน');
     return Promise.reject('invalid input');
   }
 
@@ -5009,6 +5345,18 @@ function buildPrintReport() {
     // 'block' is enough to give the panel layout; we don't need the grid styling
     p.style.display = 'block';
   });
+
+  // Print copy of the soil profile / stress chart is drawn at its printed size (about 90 × 100 mm
+  // at 96 dpi) so the canvas text comes out about 8 pt on paper, and at 3× pixels so it stays sharp
+  const printSized = ['soilCanvas', 'stressCanvas'].map(id => document.getElementById(id)).filter(Boolean);
+  const savedSize = printSized.map(c => [c.style.width, c.style.height]);
+  printSized.forEach(c => { c.style.width = '340px'; c.style.height = '380px'; });
+  const dprDesc = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio');
+  Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: () => 3 });
+  const restorePrintSize = () => {
+    printSized.forEach((c, i) => { c.style.width = savedSize[i][0]; c.style.height = savedSize[i][1]; });
+    if (dprDesc) Object.defineProperty(window, 'devicePixelRatio', dprDesc); else delete window.devicePixelRatio;
+  };
 
   // Force every canvas-drawing function to run now that panels are laid out —
   // using the light print palette so the charts match the white PDF page
@@ -5049,7 +5397,8 @@ function buildPrintReport() {
         const imgNq         = capCanvas('nqCanvas');
         const imgSchematic  = capCanvas('pileSchematicCanvas');
 
-        // Put the on-screen charts back to the dark theme
+        // Put the on-screen charts back to the dark theme, at screen size
+        restorePrintSize();
         redrawAllCharts();
 
         // Restore panels to their original display state
@@ -5072,357 +5421,283 @@ function buildPrintReport() {
 function renderPrintHtml(ctx) {
   const { imgSoil, imgStress, imgAdhesion, imgNq, imgSchematic,
           pile, tipDepth, tipInfo, wt, gw, FS, m, n, s } = ctx;
+  const SC = lastSinglePileCapacity;
+  const f2 = v => v.toFixed(2), f3 = v => v.toFixed(3), f4 = v => v.toFixed(4);
+  const esc = escapeHtml;
+  const soilTh = t => t === 'sand' ? 'ทราย' : t === 'clay' ? 'ดินเหนียว' : t;
+  // same building blocks as the PILE DESIGN calc book: property row / symbol = formula, substitution, result
+  const L = (name, sym, val, unit) => `<tr><td class="l">${name}</td><td>${sym || '—'}</td><td class="r">${val}</td><td>${unit || '—'}</td></tr>`;
+  const S = (v, f, sb, res, unit) => {
+    const ls = [f, sb, res !== undefined && res !== '' ? `<b>${res}</b>${unit ? ' ' + unit : ''}` : ''].filter(x => x);
+    return `<div class="rp-eq">${ls.map((x, k) => `<div class="rp-l">${k === 0 ? v : ''}</div><div class="rp-e">=</div><div class="rp-x">${x}</div>`).join('')}</div>`;
+  };
+  const N = t => `<div class="rp-nt">${t}</div>`;
+  const sub = t => `<div class="rp-sub">${t}</div>`;
+  const BL = (t, body) => `<div class="rp-bl">${sub(t)}${body}</div>`;
+  const CK = (t, cls, word) => `<div class="rp-ck">${t}${word ? ` &nbsp;<span class="${cls}">${word}</span>` : ''}</div>`;
+  const FIG = (src, cap, cls) => src ? `<div class="rp-fig"><img class="${cls || ''}" alt="" src="${src}"><div class="rp-cap">${cap}</div></div>` : '';
+  const head = '<tr><th>รายการ</th><th>สัญลักษณ์</th><th>ค่า</th><th>หน่วย</th></tr>';
+  const hd = (k, title, ref) => `<h2 class="rp-h">${k} — ${title}${ref ? `<span class="rp-hr2">${ref}</span>` : ''}</h2>`;
+  const group = useGroupCalc();
 
-  // Build soil layer rows for the input table
+  // ── 1, 2: input lists ──
+  const secLbl = { square: 'สี่เหลี่ยมตัน (Square)', ishape: 'ตัวไอ (I-Shape)', spun: 'กลม (Spun / Circular)', custom: 'กำหนดเอง (Custom)' }[pile.type] || esc(pile.typeLabel);
+  const tipTxt = `L${tipInfo.layerIdx + 1} ${esc(tipInfo.layer.name)} (${soilTh(tipInfo.layer.soilType)})`;
+  const t1 = L('ประเภทหน้าตัด', '', secLbl, '') + L('ขนาด', '', esc(pile.size ? pile.size.label : pile.dimText), '') +
+    L('พื้นที่หน้าตัดที่ปลาย', 'A<sub>tip</sub>', f4(pile.area), 'm²') + L('เส้นรอบรูป', 'P', f3(pile.perimeter), 'm') +
+    L('ตัวคูณลดเส้นรอบรูป', 'R<sub>f</sub>', f2(pile.reduction), '') + L('เส้นรอบรูปที่ใช้คิดแรงเสียดทาน', 'P<sub>eff</sub>', f3(pile.perimeterEff), 'm') +
+    L('ความลึกปลายเสาเข็ม', 'L', f2(tipDepth), 'm') + L('ชั้นดินที่ปลายเสาเข็ม', '', tipTxt, '') + L('อัตราส่วนความปลอดภัย', 'FS', f2(FS), '');
+  const t2 = L('ระดับน้ำใต้ดินจากผิวดิน', 'z<sub>w</sub>', isFinite(wt) ? f2(wt) : 'ไม่มี', isFinite(wt) ? 'm' : '') +
+    L('หน่วยน้ำหนักน้ำ', 'γ<sub>w</sub>', f2(gw), 'kN/m³') + L('จำนวนชั้นดิน', '', String(layers.length), 'ชั้น') +
+    L('ความลึกชั้นดินรวม', '', f2(lastResult.totalDepth), 'm') +
+    (group ? L('จำนวนแถว', 'm', String(m), 'แถว') + L('จำนวนต้นต่อแถว', 'n', String(n), 'ต้น') + L('ระยะห่างเสาเข็ม', 's', f2(s), 'm')
+           : L('กลุ่มเสาเข็ม', '', 'ไม่คำนวณ', ''));
+
+  // ── 3: soil layers ──
   const layerRowsHtml = layers.map((l, i) => {
     const phi = l.soilType === 'sand' ? (l.phi != null ? l.phi : '-') : '-';
     const su = l.soilType === 'clay' ? (getSu(l) != null ? getSu(l).toFixed(0) : '-') : '-';
     const alpha = l.soilType === 'clay' && getSu(l) != null ?
       calcAdhesionFactor(getSu(l), l.adhesionMethod).toFixed(2) : '-';
-    const typeLabel = l.soilType.charAt(0).toUpperCase() + l.soilType.slice(1);
-    return `
-      <tr>
-        <td>${i+1}</td>
-        <td>${l.name}</td>
-        <td>${typeLabel}</td>
-        <td>${l.thickness.toFixed(0)}</td>
-        <td>${l.gamma.toFixed(1)}</td>
-        <td>${l.nspt != null ? l.nspt : '-'}</td>
-        <td>${phi}</td>
-        <td>${su}</td>
-        <td>${alpha}</td>
-      </tr>`;
+    return `<tr><td>L${i + 1}</td><td class="l">${esc(l.name)}</td><td>${soilTh(l.soilType)}</td><td>${l.thickness.toFixed(0)}</td><td>${l.gamma.toFixed(1)}</td>` +
+      `<td>${l.nspt != null ? l.nspt : '-'}</td><td>${phi}</td><td>${su}</td><td>${alpha}</td></tr>`;
   }).join('');
+  const soilTb = `<table class="rp-tb"><tr><th>ชั้น</th><th>ชื่อชั้น</th><th>ประเภท</th><th>ความหนา (m)</th><th>γ (kN/m³)</th><th>N-SPT</th><th>φ (°)</th><th>S<sub>u</sub> (kPa)</th><th>α</th></tr>${layerRowsHtml}</table>`;
 
-  // Build stress points table
-  const points = lastResult ? lastResult.points : [];
-  const stressRowsHtml = points.map((p, i) => `
-    <tr>
-      <td>${i}</td>
-      <td>${p.layerName}</td>
-      <td>${p.depth.toFixed(2)}</td>
-      <td>${p.gammaUsed === 0 && i === 0 ? '-' : p.gammaUsed.toFixed(2)}</td>
-      <td>${p.sigma.toFixed(2)}</td>
-      <td>${p.u.toFixed(2)}</td>
-      <td>${p.sigmaEff.toFixed(2)}</td>
-    </tr>`).join('');
+  // ── 4: stresses at layer boundaries ──
+  const pts = lastResult ? lastResult.points : [];
+  const ptName = p => {
+    const nm = esc(p.layerName.replace(/ \(above WT\)$/, '').replace(/ bottom$/, ''));
+    if (/\(above WT\)$/.test(p.layerName)) return `ระดับน้ำใต้ดินในชั้น ${nm}`;
+    return `ก้นชั้น ${nm}${p.type === 'water-table' ? ' (ระดับน้ำใต้ดิน)' : ''}`;
+  };
+  let h4 = '';
+  pts.forEach((p, i) => {
+    if (i === 0) return;
+    const q = pts[i - 1], dz = p.depth - q.depth;
+    h4 += BL(`z = ${f2(p.depth)} m &nbsp;${ptName(p)}`,
+      S('σ<sub>v</sub>', 'σ<sub>v,บน</sub> + γ · Δz', `${f2(q.sigma)} + ${f2(p.gammaUsed)} × ${f2(dz)}`, f2(p.sigma), 'kPa') +
+      (p.u > 0 ? S('u', 'γ<sub>w</sub> · (z − z<sub>w</sub>)', `${f2(gw)} × (${f2(p.depth)} − ${f2(wt)})`, f2(p.u), 'kPa')
+               : S('u', '', isFinite(wt) ? 'z ≤ z<sub>w</sub>' : 'ไม่มีน้ำใต้ดิน', f2(p.u), 'kPa')) +
+      S('σ′<sub>v</sub>', 'σ<sub>v</sub> − u', `${f2(p.sigma)} − ${f2(p.u)}`, f2(p.sigmaEff), 'kPa'));
+  });
+  const stressTb = `<table class="rp-tb"><tr><th>จุด</th><th>ตำแหน่ง</th><th>z (m)</th><th>γ (kN/m³)</th><th>σ<sub>v</sub> (kPa)</th><th>u (kPa)</th><th>σ′<sub>v</sub> (kPa)</th></tr>` +
+    pts.map((p, i) => `<tr><td>${i}</td><td class="l">${i === 0 ? 'ผิวดิน' : ptName(p)}</td><td>${p.depth.toFixed(2)}</td><td>${p.gammaUsed === 0 && i === 0 ? '-' : p.gammaUsed.toFixed(2)}</td>` +
+      `<td>${p.sigma.toFixed(2)}</td><td>${p.u.toFixed(2)}</td><td>${p.sigmaEff.toFixed(2)}</td></tr>`).join('') + '</table>';
 
-  // Pile capacity values
-  const Qshaft = lastSinglePileCapacity.Qshaft;
-  const Qtip = lastSinglePileCapacity.Qtip;
-  const Qult = lastSinglePileCapacity.Qult;
-  const Qallow = lastSinglePileCapacity.Qallow;
-  const QallowTon = Qallow / 9.81;
-
-  // Tip detail values
-  const tipLayer = lastSinglePileCapacity.tipLayer;
-  let tipNq = '-', tipSigEff = '-', tipQp = '-';
-  let endBearingFormulaHtml = '';
-  if (tipLayer.soilType === 'sand' && tipLayer.phi != null) {
-    tipNq = calcNq(tipLayer.phi).toFixed(2);
-    tipSigEff = getEffStressAtDepth(tipDepth).sigmaEff.toFixed(2);
-    tipQp = (parseFloat(tipSigEff) * parseFloat(tipNq)).toFixed(2);
-    endBearingFormulaHtml = `
-      <div class="cap-line">σ'<sub>v</sub> = <b>${tipSigEff}</b> kPa</div>
-      <div class="cap-line">N<sub>q</sub> = <b>${tipNq}</b></div>
-      <div class="cap-line">q<sub>p</sub> = σ'<sub>v</sub> × N<sub>q</sub></div>
-      <div class="cap-line">q<sub>p</sub> = <b>${tipQp}</b> kPa</div>`;
-  } else if (tipLayer.soilType === 'clay') {
-    const su = getSu(tipLayer);
-    if (su != null) {
-      const Nc = tipLayer.Nc || 9;
-      tipQp = (Nc * su).toFixed(2);
-      endBearingFormulaHtml = `
-        <div class="cap-line">S<sub>u</sub> = <b>${su.toFixed(2)}</b> kPa</div>
-        <div class="cap-line">N<sub>c</sub> = <b>${Nc}</b></div>
-        <div class="cap-line">q<sub>p</sub> = N<sub>c</sub> × S<sub>u</sub></div>
-        <div class="cap-line">q<sub>p</sub> = <b>${tipQp}</b> kPa</div>`;
+  // ── 5: shaft resistance ──
+  const rows = SC.shaftRows || [];
+  const usedM = [...new Set(rows.filter(r => r.layer.soilType === 'clay' && r.det).map(r => (ADHESION_METHODS[r.layer.adhesionMethod] || ADHESION_METHODS.tomlinson).label))];
+  const hasSand = rows.some(r => r.layer.soilType === 'sand' && r.det);
+  const ref5 = [usedM.length ? 'α-method ' + usedM.join(', ') : '', hasSand ? 'β-method · f<sub>s,lim</sub> API RP 2A' : ''].filter(x => x).join(' · ');
+  let h5 = '';
+  rows.forEach(r => {
+    const l = r.layer, d = r.det;
+    let b = '';
+    if (l.soilType === 'sand' && d) {
+      b += S('K<sub>0</sub>', '1 − sin φ', `1 − sin ${l.phi}°`, f3(d.K0), '') +
+        S('tan δ', 'tan(0.75φ)', `tan(${(0.75 * l.phi).toFixed(2)}°)`, f3(d.tanD), '') +
+        S('σ′<sub>v,mid</sub>', `σ′<sub>v</sub> ที่กึ่งกลางชั้น z = ${f2(d.zMid)} m`, '', f2(d.sigEffMid), 'kPa') +
+        S('f<sub>s</sub>', 'min(K<sub>0</sub> · σ′<sub>v,mid</sub> · tan δ, f<sub>s,lim</sub>)', `min(${f3(d.K0)} × ${f2(d.sigEffMid)} × ${f3(d.tanD)}, ${d.fsMax.toFixed(1)})`, f2(r.fs), 'kPa');
+    } else if (l.soilType === 'clay' && d) {
+      const mt = ADHESION_METHODS[l.adhesionMethod] || ADHESION_METHODS.tomlinson;
+      b += ((l.suMode || 'nspt') === 'manual'
+        ? S('S<sub>u</sub>', '', 'กรอกเอง', f2(d.su), 'kPa')
+        : S('S<sub>u</sub>', 'k · N<sub>SPT</sub>', `${l.suFactor} × ${l.nspt}`, f2(d.su), 'kPa')) +
+        S('α', `α<sub>min</sub> + (α<sub>max</sub> − α<sub>min</sub>) · e<sup>−k·S<sub>u</sub></sup> ≤ ${mt.alpha_max_clamp.toFixed(2)}`,
+          `${mt.a_min.toFixed(3)} + (${mt.a_max.toFixed(3)} − ${mt.a_min.toFixed(3)}) × e<sup>−${mt.k} × ${f2(d.su)}</sup>`, f3(d.alpha), '') +
+        S('f<sub>s</sub>', 'α · S<sub>u</sub>', `${f3(d.alpha)} × ${f2(d.su)}`, f2(r.fs), 'kPa');
+    } else {
+      b += N('ชั้นนี้ไม่มีค่ากำลังของดิน จึงให้ f<sub>s</sub> = 0');
     }
+    b += S('f<sub>s</sub> · Δz', '', `${f2(r.fs)} × ${f2(r.dz)}`, f2(r.fsDz), 'kN/m');
+    if (r.effBottom < r.bottom) b += N(`คิดถึงปลายเสาเข็มที่ z = ${f2(r.effBottom)} m`);
+    h5 += BL(`L${r.i + 1} ${esc(l.name)} (${soilTh(l.soilType)}) ช่วง ${f2(r.top)}–${f2(r.effBottom)} m`, b);
+  });
+  h5 += BL('แรงเสียดทานผิวรวม',
+    S('Σ(f<sub>s</sub> · Δz)', '', rows.map(r => f2(r.fsDz)).join(' + '), f2(SC.totalFsDz), 'kN/m') +
+    S('Q<sub>shaft</sub>', 'Σ(f<sub>s</sub> · Δz) · P<sub>eff</sub>', `${f2(SC.totalFsDz)} × ${f3(pile.perimeterEff)}`, f2(SC.Qshaft), 'kN'));
+  const shaftTb = `<table class="rp-tb"><tr><th>ชั้น</th><th>ช่วงความลึก (m)</th><th>Δz (m)</th><th>f<sub>s</sub> (kPa)</th><th>f<sub>s</sub>·Δz (kN/m)</th><th>Q<sub>s,i</sub> (kN)</th></tr>` +
+    rows.map(r => `<tr><td class="l">L${r.i + 1} ${esc(r.layer.name)}</td><td>${f2(r.top)} – ${f2(r.effBottom)}</td><td>${f2(r.dz)}</td><td>${f2(r.fs)}</td><td>${f2(r.fsDz)}</td><td>${f2(r.contribKN)}</td></tr>`).join('') +
+    `<tr><td class="l" colspan="4"><b>รวม</b></td><td><b>${f2(SC.totalFsDz)}</b></td><td><b>${f2(SC.Qshaft)}</b></td></tr></table>`;
+
+  // ── 6: end bearing ──
+  const tl = SC.tipLayer, td = SC.tipDet;
+  let h6 = '', ref6 = '';
+  if (tl.soilType === 'sand' && td) {
+    ref6 = 'Terzaghi N<sub>q</sub> · q<sub>p,lim</sub> API RP 2A';
+    h6 += S('N<sub>q</sub>', 'e<sup>(3π/2 − φ)tan φ</sup> / [2cos²(45° + φ/2)]', `φ = ${tl.phi}°`, f2(td.Nq), '') +
+      S('σ′<sub>v,tip</sub>', `σ′<sub>v</sub> ที่ปลายเสาเข็ม z = ${f2(tipDepth)} m`, '', f2(td.sigEffTip), 'kPa') +
+      S('q<sub>p</sub>', 'min(σ′<sub>v,tip</sub> · N<sub>q</sub>, q<sub>p,lim</sub>)', `min(${f2(td.sigEffTip)} × ${f2(td.Nq)}, ${td.qpMax.toFixed(0)})`, f2(SC.qp), 'kPa');
+  } else if (tl.soilType === 'clay' && td) {
+    ref6 = 'q<sub>p</sub> = N<sub>c</sub> · S<sub>u</sub>';
+    h6 += S('S<sub>u</sub>', `S<sub>u</sub> ของชั้น ${esc(tl.name)}`, '', f2(td.su), 'kPa') +
+      S('q<sub>p</sub>', 'N<sub>c</sub> · S<sub>u</sub>', `${td.Nc} × ${f2(td.su)}`, f2(SC.qp), 'kPa');
+  } else {
+    h6 += N('ชั้นดินที่ปลายเสาเข็มไม่มีค่ากำลังของดิน จึงให้ q<sub>p</sub> = 0');
   }
+  h6 += S('Q<sub>tip</sub>', 'q<sub>p</sub> · A<sub>tip</sub>', `${f2(SC.qp)} × ${f4(pile.area)}`, f2(SC.Qtip), 'kN');
 
-  // Sum Σ(fs×Δz)
-  const sumFsDz = pile.perimeterEff > 0 ? (Qshaft / pile.perimeterEff) : 0;
+  // ── 7: single pile ──
+  const Qshaft = SC.Qshaft, Qtip = SC.Qtip, Qult = SC.Qult, Qallow = SC.Qallow, QallowTon = Qallow / 9.81;
+  const h7 = S('Q<sub>ult</sub>', 'Q<sub>shaft</sub> + Q<sub>tip</sub>', `${f2(Qshaft)} + ${f2(Qtip)}`, f2(Qult), 'kN') +
+    S('Q<sub>allow</sub>', 'Q<sub>ult</sub> / FS', `${f2(Qult)} / ${f2(FS)}`, f2(Qallow), 'kN') +
+    S('', '', `${f2(Qallow)} / 9.81`, f2(QallowTon), 'ton');
 
-  // Group calc
+  // ── 8: pile group (Converse-Labarre) ──
   const d = pile.width || Math.sqrt(pile.area);
-  const N = m * n;
+  const Np = m * n;
   let theta = 0, Eg = 1.0;
-  if (N > 1 && s > 0) {
+  if (Np > 1 && s > 0) {
     theta = Math.atan(d / s) * 180 / Math.PI;
     Eg = 1 - (theta * ((m - 1) * n + (n - 1) * m)) / (90 * m * n);
     if (Eg > 1) Eg = 1.0;
     if (Eg < 0) Eg = 0;
   }
-  const QultGroup = Eg * N * Qult;
+  const QultGroup = Eg * Np * Qult;
   const QallowGroup = QultGroup / FS;
   const QallowGroupTon = QallowGroup / 9.81;
+  const G = lastGroupResult || {}, blk = group ? G.block : null;
+  let h8 = '';
+  if (group) {
+    const sd = G.sd != null ? G.sd : s / d;
+    h8 += BL('ระยะห่างและประสิทธิภาพกลุ่มเสาเข็ม',
+      S('d', pile.width ? 'ความกว้างเสาเข็ม' : '√A<sub>tip</sub>', pile.width ? '' : `√${f4(pile.area)}`, f3(d), 'm') +
+      S('s / d', '', `${f2(s)} / ${f3(d)}`, f2(sd), '') +
+      CK(`s/d = ${f2(sd)} ≥ 2.50`, sd >= 2.5 ? 'rp-ok' : 'rp-ng', sd >= 2.5 ? 'PASS' : 'ต่ำกว่าค่าแนะนำ') +
+      S('N', 'm · n', `${m} × ${n}`, String(Np), 'ต้น') +
+      (Np > 1 && s > 0
+        ? S('θ', 'arctan(d / s)', `arctan(${f3(d)} / ${f2(s)})`, `${f2(theta)}°`, '') +
+          S('E<sub>g</sub>', '1 − θ · [(m − 1)n + (n − 1)m] / (90 · m · n)', `1 − ${f2(theta)} × [(${m} − 1) × ${n} + (${n} − 1) × ${m}] / (90 × ${m} × ${n})`, f3(Eg), '')
+        : S('E<sub>g</sub>', '', 'เสาเข็มต้นเดียว', f3(Eg), '')));
+    h8 += BL('กำลังรับน้ำหนักของกลุ่มเสาเข็ม',
+      S('Q<sub>ult,group</sub>', 'E<sub>g</sub> · N · Q<sub>ult</sub>', `${f3(Eg)} × ${Np} × ${f2(Qult)}`, f2(QultGroup), 'kN') +
+      S('Q<sub>allow,group</sub>', 'Q<sub>ult,group</sub> / FS', `${f2(QultGroup)} / ${f2(FS)}`, f2(QallowGroup), 'kN') +
+      S('', '', `${f2(QallowGroup)} / 9.81`, f2(QallowGroupTon), 'ton'));
+    if (blk) {
+      h8 += BL('การวิบัติแบบบล็อก (ปลายเสาเข็มอยู่ในดินเหนียว)',
+        S('B<sub>g</sub>', '(n − 1) · s + d', `(${n} − 1) × ${f2(s)} + ${f3(d)}`, f2(blk.Bg), 'm') +
+        S('L<sub>g</sub>', '(m − 1) · s + d', `(${m} − 1) × ${f2(s)} + ${f3(d)}`, f2(blk.Lg), 'm') +
+        S('c̄', 'S<sub>u</sub> เฉลี่ยตลอดความยาวเสาเข็มในชั้นดินเหนียว', '', f2(blk.cBar), 'kPa') +
+        S('Q<sub>block</sub>', 'S<sub>u,tip</sub> · N<sub>c</sub> · B<sub>g</sub> · L<sub>g</sub> + 2(B<sub>g</sub> + L<sub>g</sub>) · L · c̄',
+          `${f2(blk.suTip)} × ${blk.Nc} × ${f2(blk.Bg)} × ${f2(blk.Lg)} + 2 × (${f2(blk.Bg)} + ${f2(blk.Lg)}) × ${f2(blk.D)} × ${f2(blk.cBar)}`, f2(blk.QblockUlt), 'kN') +
+        CK(blk.QblockUlt < QultGroup
+          ? `Q<sub>block</sub> = ${f2(blk.QblockUlt)} &lt; Q<sub>ult,group</sub> = ${f2(QultGroup)} kN &nbsp;การวิบัติแบบบล็อกควบคุม`
+          : `Q<sub>ult,group</sub> = ${f2(QultGroup)} ≤ Q<sub>block</sub> = ${f2(blk.QblockUlt)} kN &nbsp;เสาเข็มแต่ละต้นควบคุม`) +
+        S('Q<sub>design</sub>', 'min(Q<sub>ult,group</sub>, Q<sub>block</sub>) / FS', `${f2(blk.QdesignUlt)} / ${f2(FS)}`, f2(blk.QdesignFinal), 'kN'));
+    }
+  }
 
-  // Date stamp
-  const now = new Date();
-  const dateStr = now.toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+  // ── 9: blow count ──
+  const BC = bcCompute();
+  let h9 = '', bcSum = [];
+  if (BC) {
+    const f1 = v => v.toFixed(1), hil = BC.method === 'hiley';
+    const hamLbl = { drop_winch: 'ตุ้มตกอิสระ ยกด้วยวินช์', drop_trig: 'ตุ้มตกอิสระ ปลดด้วยไก', single: 'ตุ้ม single-acting', double: 'ตุ้ม double-acting' }[BC.hammer];
+    const cuLbl = { pack: 'หมวกครอบ + หมอนรองหนา 75 mm', dolly: 'หมวกครอบ + dolly สั้น', pad: 'แผ่นรองหนา 25 mm ไม่มีหมวกครอบ' }[BC.cushion];
+    const svg = `<svg viewBox="0 0 120 150" width="45mm" xmlns="http://www.w3.org/2000/svg" font-family="Sarabun,sans-serif" font-size="7" fill="#1a365d">` +
+      `<rect x="45" y="8" width="30" height="22" fill="#dbe4f0" stroke="#1a365d" stroke-width="0.8"/><text x="60" y="22" text-anchor="middle">W</text>` +
+      `<line x1="90" y1="30" x2="90" y2="56" stroke="#1a365d" stroke-width="0.6"/><path d="M88 34 L90 30 L92 34 M88 52 L90 56 L92 52" fill="none" stroke="#1a365d" stroke-width="0.6"/>` +
+      `<text x="94" y="45">h</text>` +
+      `<rect x="47" y="56" width="26" height="10" fill="#eef1f5" stroke="#1a365d" stroke-width="0.8"/><text x="44" y="64" text-anchor="end">หมวกครอบ</text>` +
+      `<rect x="52" y="66" width="16" height="70" fill="#f4f6f9" stroke="#1a365d" stroke-width="0.8"/>` +
+      `<line x1="10" y1="96" x2="110" y2="96" stroke="#8a6d3b" stroke-width="0.8"/><text x="12" y="93" fill="#8a6d3b">ผิวดิน</text>` +
+      `<text x="74" y="120">P, A, E</text><line x1="40" y1="66" x2="40" y2="136" stroke="#1a365d" stroke-width="0.5"/><text x="31" y="104">L</text>` +
+      `<path d="M52 136 L60 144 L68 136" fill="none" stroke="#1a365d" stroke-width="0.8"/><text x="72" y="145">S</text></svg>`;
+    const t9 = L('สูตรที่ใช้', '', BC.methodLbl, '') + L('ชนิดตุ้ม', '', hamLbl, '') + L('หัวเข็ม', '', cuLbl, '') +
+      L('น้ำหนักตุ้ม', 'W', `${f2(BC.Wt)} ton = ${f2(BC.W)}`, 'kN') +
+      (BC.hammer === 'double' ? L('พลังงานพิกัดต่อครั้ง', 'E<sub>r</sub>', f2(BC.Er), 'kN·m') : L('ระยะยกตุ้ม', 'h', f2(BC.hm), 'm')) +
+      L('น้ำหนักหมวกครอบ dolly ทั่ง', '', `${f2(BC.helmetT)} ton = ${f2(BC.Phel)}`, 'kN') +
+      L('ความยาวเสาเข็มทั้งต้น', 'L', f2(BC.Lp), 'm') + L('พื้นที่หน้าตัดคอนกรีต', 'A', f4(BC.An), 'm²') +
+      L('โมดูลัสยืดหยุ่นเสาเข็ม', 'E', BC.Ep.toFixed(0), 'MPa') + L('ระยะจม 10 ครั้งที่วัดได้', '', f1(BC.set10), 'mm');
+    h9 += `<div class="rp-c2t"><div><table class="rp-tb rp-prop">${head}${t9}</table></div><div class="rp-fig">${svg}<div class="rp-cap">ตุ้ม หมวกครอบ และเสาเข็ม</div></div></div>`;
+    let b = '';
+    b += BL('ค่าจากตาราง',
+      S('k<sub>h</sub>', `CP4 ข้อ 3.82 ${BC.hk[1]}`, '', f2(BC.hk[0]), '') +
+      (hil ? S('e', `CP4 ภาคผนวก B ${BC.e[1]}`, '', f2(BC.e[0]), '') : '') +
+      S('FS<sub>d</sub>', `CP4 ตาราง 6 ${BC.soil}${BC.redrive ? ' แรงต้านลดลงเมื่อตอกซ้ำ' : ''}`, '', BC.FSd != null ? f2(BC.FSd) : 'ใช้ไม่ได้', ''));
+    b += BL('น้ำหนักและพลังงาน',
+      S('w', BC.wSrc, '', f3(BC.wpm), 'kN/m') +
+      S('P', 'w · L + น้ำหนักหมวกครอบ', `${f3(BC.wpm)} × ${f2(BC.Lp)} + ${f2(BC.Phel)}`, f2(BC.P), 'kN') + S('', '', `${f2(BC.P)} / 9.81`, f2(BC.P / 9.81), 'ton') +
+      (BC.rock ? S('P′', '0.5 P (ปลายถึงหิน)', `0.5 × ${f2(BC.P)}`, f2(BC.Pu), 'kN') : '') +
+      (BC.hammer === 'double' ? S('E<sub>h</sub>', 'k<sub>h</sub> · E<sub>r</sub>', `${f2(BC.hk[0])} × ${f2(BC.Er)} × 1000`, f1(BC.Eh), 'kN·mm')
+                              : S('E<sub>h</sub>', 'k<sub>h</sub> · W · h', `${f2(BC.hk[0])} × ${f2(BC.W)} × ${f1(BC.hm * 1000)}`, f1(BC.Eh), 'kN·mm')) +
+      (hil ? S('η', BC.etaCase === 'W < Pe' ? '(W + Pe²)/(W + P) − ((W − Pe)/(W + P))²' : '(W + Pe²)/(W + P)',
+               `(${f2(BC.W)} + ${f2(BC.Pu)} × ${f2(BC.e[0])}²) / (${f2(BC.W)} + ${f2(BC.Pu)})${BC.etaCase === 'W < Pe' ? ' − …' : ''}`, f3(BC.eta), '') +
+             N(`${BC.etaCase} (Pe = ${f2(BC.Pu * BC.e[0])} kN)`)
+           : S('C<sub>0</sub>', '√(2 · E<sub>h</sub> · L / (A · E))', `√(2 × ${f1(BC.Eh)} × ${f1(BC.Lp * 1000)} / (${f1(BC.An * 1e6)} × ${(BC.Ep / 1000).toFixed(1)}))`, f2(BC.C0), 'mm')));
+    if (!BC.applicable) {
+      b += N(BC.fsNote || 'ข้อมูลตุ้มหรือหน้าตัดไม่ครบ');
+    } else {
+      const A = BC.A, B = BC.B;
+      const cBlk = c => S('σ', 'R<sub>u</sub> / A', '', f2(c.sig), 'N/mm²') + N(`ระดับการตอก: ${BC_CP4.cls[c.k]}`) +
+        S('C<sub>c</sub>', 'CP4 ตาราง 8 ประมาณค่าในช่วงตาม σ', BC.ccRow.lbl, f2(c.Cc), 'mm') +
+        S('C<sub>p</sub>', 'σ · L / E', `${f2(c.sig)} × ${f1(BC.Lp * 1000)} / ${BC.Ep.toFixed(0)}`, f2(c.Cp), 'mm') +
+        S('C<sub>q</sub>', BC.rock ? 'ปลายถึงหิน ไม่คิด' : 'CP4 ตาราง 8 ค่ามากของช่วง', '', f2(c.Cq), 'mm') +
+        S('C', 'C<sub>c</sub> + C<sub>p</sub> + C<sub>q</sub>', `${f2(c.Cc)} + ${f2(c.Cp)} + ${f2(c.Cq)}`, f2(c.C), 'mm');
+      b += BL('ระยะจมที่ยอมให้',
+        S('R<sub>u</sub>', 'FS<sub>d</sub> · Q<sub>allow</sub>', `${f2(BC.FSd)} × ${f2(SC.Qallow)}`, f2(A.Ru), 'kN') + S('', '', `${f2(A.Ru)} / 9.81`, f2(A.Ru / 9.81), 'ton') +
+        (hil ? cBlk(A.c) + S('S', 'E<sub>h</sub> · η / R<sub>u</sub> − C/2', `${f1(BC.Eh)} × ${f3(BC.eta)} / ${f2(A.Ru)} − ${f2(A.c.C)}/2`, f2(A.S), 'mm')
+             : S('S', 'E<sub>h</sub> / R<sub>u</sub> − C<sub>0</sub>/2', `${f1(BC.Eh)} / ${f2(A.Ru)} − ${f2(BC.C0)}/2`, f2(A.S), 'mm')) +
+        (A.ok ? S('S<sub>10</sub>', '10 · S', `10 × ${f2(A.S)}`, f1(A.S10), 'mm') +
+                CK(`ระยะจม 10 ครั้งสุดท้ายต้องไม่เกิน ${f1(A.S10)} mm`)
+              : CK('S ≤ 0 ตุ้มเบาหรือยกต่ำเกินไป ตอกไม่ถึง R<sub>u</sub>', 'rp-ng', 'FAIL')) +
+        (hil ? S('σ<sub>head</sub>', 'R<sub>u</sub>/A · (2/√η − 1)', `${f2(A.c.sig)} × (2/√${f3(BC.eta)} − 1)`, f2(A.head), 'N/mm²') + N('หน่วยแรงสูงสุดที่หัวเข็มขณะตอก (CP4 ข้อ 3.83)') : ''));
+      b += BL(`กำลังจากระยะจมที่วัดได้ ${f1(BC.set10)} mm / 10 ครั้ง`,
+        S('S', 'ระยะจม 10 ครั้ง / 10', `${f1(BC.set10)} / 10`, f2(B.Sm), 'mm') +
+        (hil ? N('C ขึ้นกับ R<sub>u</sub> จึงแก้ R<sub>u</sub> · (S + C/2) = E<sub>h</sub> · η จนลู่เข้า (CP4 ข้อ 3.82)') + cBlk(B.c) +
+               S('R<sub>u</sub>', 'E<sub>h</sub> · η / (S + C/2)', `${f1(BC.Eh)} × ${f3(BC.eta)} / (${f2(B.Sm)} + ${f2(B.c.C)}/2)`, f2(B.R), 'kN') + S('', '', `${f2(B.R)} / 9.81`, f2(B.R / 9.81), 'ton')
+             : S('R<sub>u</sub>', 'E<sub>h</sub> / (S + C<sub>0</sub>/2)', `${f1(BC.Eh)} / (${f2(B.Sm)} + ${f2(BC.C0)}/2)`, f2(B.R), 'kN') + S('', '', `${f2(B.R)} / 9.81`, f2(B.R / 9.81), 'ton')) +
+        S('Q<sub>allow</sub>', 'R<sub>u</sub> / FS<sub>d</sub>', `${f2(B.R)} / ${f2(BC.FSd)}`, f2(B.Qa), 'kN') + S('', '', `${f2(B.Qa)} / 9.81`, f2(B.Qa / 9.81), 'ton') +
+        CK(`Q<sub>allow</sub> จากการตอก = ${f2(B.Qa)} kN (${f2(B.Qa / 9.81)} ton) ${B.ok ? '≥' : '&lt;'} ${f2(SC.Qallow)} kN (${f2(SC.Qallow / 9.81)} ton)`, B.ok ? 'rp-ok' : 'rp-ng', B.ok ? 'PASS' : 'FAIL'));
+      bcSum = [[`ระยะจม 10 ครั้งสุดท้ายที่ยอมให้ (${BC.methodLbl})`, 'S<sub>10</sub>', A.ok ? f1(A.S10) : 'ตุ้มเบาเกินไป', A.ok ? 'mm' : ''],
+               [`กำลังที่ยอมให้จากระยะจมที่วัดได้ ${f1(BC.set10)} mm`, 'Q<sub>allow</sub>', f2(B.Qa), 'kN'], ['คิดเป็นตัน', 'Q<sub>allow</sub>', f2(B.Qa / 9.81), 'ton']];
+    }
+    h9 += `<div class="rp-bd">${b}</div>`;
+  }
 
-  // Pile cross-section label
-  const sectionLabel = pile.type === 'square' ? 'Square (สี่เหลี่ยมตัน)' :
-                       pile.type === 'ishape' ? 'I-Shape (ตัวไอ)' :
-                       pile.type === 'spun' ? 'Spun / Circular (กลม)' : 'Custom';
+  // ── summary ──
+  const sumRows = [
+    ['แรงเสียดทานผิว', 'Q<sub>shaft</sub>', f2(Qshaft), 'kN'], ['แรงต้านทานที่ปลาย', 'Q<sub>tip</sub>', f2(Qtip), 'kN'],
+    ['กำลังรับน้ำหนักประลัย', 'Q<sub>ult</sub>', f2(Qult), 'kN'],
+    [`กำลังรับน้ำหนักที่ยอมให้ (FS = ${f2(FS)})`, 'Q<sub>allow</sub>', f2(Qallow), 'kN'], ['คิดเป็นตัน', 'Q<sub>allow</sub>', f2(QallowTon), 'ton'],
+  ];
+  if (group) {
+    sumRows.push(['ประสิทธิภาพกลุ่มเสาเข็ม', 'E<sub>g</sub>', f3(Eg), ''], [`กำลังประลัยของกลุ่ม ${Np} ต้น`, 'Q<sub>ult,group</sub>', f2(QultGroup), 'kN'],
+      ['กำลังที่ยอมให้ของกลุ่ม', 'Q<sub>allow,group</sub>', f2(QallowGroup), 'kN'], ['คิดเป็นตัน', 'Q<sub>allow,group</sub>', f2(QallowGroupTon), 'ton']);
+    if (blk) sumRows.push(['กำลังวิบัติแบบบล็อก', 'Q<sub>block</sub>', f2(blk.QblockUlt), 'kN'],
+      ['กำลังออกแบบของกลุ่ม', 'Q<sub>design</sub>', f2(blk.QdesignFinal), 'kN'], ['คิดเป็นตัน', 'Q<sub>design</sub>', f2(blk.QdesignFinal / 9.81), 'ton']);
+  }
+  if (BC) sumRows.push(...bcSum);
+  const gDesign = blk ? blk.QdesignFinal : QallowGroup;
+  const ov = `กำลังรับน้ำหนักที่ยอมให้ต่อต้น Q<sub>allow</sub> = ${f2(Qallow)} kN (${f2(QallowTon)} ton)` +
+    (group ? `<br>กลุ่มเสาเข็ม ${Np} ต้น ${blk ? 'Q<sub>design</sub>' : 'Q<sub>allow,group</sub>'} = ${f2(gDesign)} kN (${f2(gDesign / 9.81)} ton)` : '') +
+    (BC && BC.applicable && BC.A.ok ? `<br>ระยะจม 10 ครั้งสุดท้ายต้องไม่เกิน ${BC.A.S10.toFixed(1)} mm (${BC.methodLbl}, ตุ้ม ${f2(BC.Wt)} ton ยก ${f2(BC.hm)} m)` : '');
 
-  const html = `
-    <!-- ============ PAGE 1: PILE GROUP CONFIG + SOIL LAYERS ============ -->
-    <div class="print-page">
-      <div class="print-header">
-        <div class="ph-left">Pile Capacity — Effective Stress<small>Input Parameters &amp; Soil Layers</small></div>
-        <div class="ph-right">${dateStr}<br>CivilToolsKit — Automated Calculation</div>
-      </div>
+  let k = 2;
+  const body =
+    `<div class="rp-c2t"><div>${hd(1, 'ข้อมูลเสาเข็ม')}<table class="rp-tb rp-prop">${head}${t1}</table></div>` +
+    `<div>${hd(2, group ? 'น้ำใต้ดินและกลุ่มเสาเข็ม' : 'น้ำใต้ดิน')}<table class="rp-tb rp-prop">${head}${t2}</table></div></div>` +
+    hd(++k, 'ชั้นดิน') + soilTb + FIG(imgSchematic, 'เสาเข็มในชั้นดินและระดับน้ำใต้ดิน', 'rp-sch') +
+    hd(++k, 'หน่วยแรงในดิน', 'σ′<sub>v</sub> = σ<sub>v</sub> − u') +
+    `<div class="rp-figs">${FIG(imgSoil, 'ชั้นดิน', 'rp-pair')}${FIG(imgStress, 'หน่วยแรงรวม σ<sub>v</sub> แรงดันน้ำ u และหน่วยแรงประสิทธิผล σ′<sub>v</sub> (kPa)', 'rp-pair')}</div>` +
+    `<div class="rp-bd">${h4}</div>` + stressTb +
+    hd(++k, 'แรงเสียดทานผิว', ref5) + (usedM.length ? FIG(imgAdhesion, 'เส้นโค้งหาค่า α จาก S<sub>u</sub> จุดคือค่าของชั้นดินเหนียวในงานนี้', 'rp-curve') : '') +
+    `<div class="rp-bd">${h5}</div>` + shaftTb +
+    hd(++k, 'แรงต้านทานที่ปลายเสาเข็ม', ref6) + (tl.soilType === 'sand' ? FIG(imgNq, 'N<sub>q</sub> ตาม Terzaghi จุดคือค่าของชั้นทรายในงานนี้', 'rp-curve') : '') +
+    `<div class="rp-bd">${h6}</div>` +
+    hd(++k, 'กำลังรับน้ำหนักของเสาเข็มเดี่ยว') + `<div class="rp-bd">${h7}</div>` +
+    (group ? hd(++k, 'กลุ่มเสาเข็ม', 'Converse-Labarre' + (blk ? ' · Block failure' : '')) + `<div class="rp-bd">${h8}</div>` : '') +
+    (BC ? hd(++k, 'การตอกเสาเข็มและระยะจม 10 ครั้งสุดท้าย', BC.ref) + h9 : '') +
+    hd(++k, 'สรุปผล') + `<table class="rp-tb rp-prop">${head}${sumRows.map(r => L(r[0], r[1], r[2], r[3])).join('')}</table>` +
+    `<div class="rp-ov">${ov}</div>`;
 
-      <div class="print-section">
-        <div class="print-section-label"><span class="ps-tag ps-blue">INPUT</span><span class="ps-title">Parameter Pile Group Configuration</span></div>
-        <table class="kv-table">
-          <tr>
-            <td class="k">ประเภทหน้าตัด</td><td class="v">= ${sectionLabel}</td>
-            <td class="k">Rows (m)</td><td class="v">= ${useGroupCalc() ? m : '—'}</td>
-          </tr>
-          <tr>
-            <td class="k">ขนาดเสาเข็ม</td><td class="v">= ${pile.size ? pile.size.label : pile.dimText}</td>
-            <td class="k">Columns (n)</td><td class="v">= ${useGroupCalc() ? n : '—'}</td>
-          </tr>
-          <tr>
-            <td class="k">Tip Area</td><td class="v">= ${pile.area.toFixed(4)} m²</td>
-            <td class="k">Spacing (s)</td><td class="v">= ${useGroupCalc() ? s.toFixed(2) + ' m' : '— (ไม่คำนวณ Pile Group)'}</td>
-          </tr>
-          <tr>
-            <td class="k">Perimeter</td><td class="v">= ${pile.perimeter.toFixed(3)} m</td>
-            <td class="k">Ground water Level</td><td class="v">= ${isFinite(wt) ? wt.toFixed(2) + ' m' : 'ไม่มีระดับน้ำใต้ดิน'}</td>
-          </tr>
-          <tr>
-            <td class="k">Reduction Factor</td><td class="v">= ${pile.reduction.toFixed(2)}</td>
-            <td class="k">γw</td><td class="v">= ${gw.toFixed(2)} kN/m³</td>
-          </tr>
-          <tr>
-            <td class="k">Effective Perimeter</td><td class="v">= ${pile.perimeterEff.toFixed(3)} m</td>
-            <td class="k"></td><td class="v"></td>
-          </tr>
-          <tr>
-            <td class="k">ความลึกของเสาเข็ม</td><td class="v">= ${tipDepth.toFixed(2)} m</td>
-            <td class="k"></td><td class="v"></td>
-          </tr>
-          <tr>
-            <td class="k">Tip Location</td><td class="v" colspan="3">= L${tipInfo.layerIdx+1} : ${tipInfo.layer.name} (${tipInfo.layer.soilType.charAt(0).toUpperCase()+tipInfo.layer.soilType.slice(1)})</td>
-          </tr>
-        </table>
-      </div>
-
-      <div class="print-section">
-        <div class="print-section-label"><span class="ps-tag ps-orange">SOIL</span><span class="ps-title">Soil Layer Table</span></div>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th rowspan="2">Layer</th>
-              <th rowspan="2">Layer Name</th>
-              <th rowspan="2">Type</th>
-              <th>Thk.</th>
-              <th>γ (total)</th>
-              <th>N-SPT</th>
-              <th>φ (Friction Angle)</th>
-              <th>Su</th>
-              <th>α (Adh.<br>Factor)</th>
-            </tr>
-            <tr>
-              <th>m</th>
-              <th>kN/m³</th>
-              <th>blows/ft</th>
-              <th>degree</th>
-              <th>kPa</th>
-              <th>—</th>
-            </tr>
-          </thead>
-          <tbody>${layerRowsHtml}</tbody>
-        </table>
-      </div>
-
-      <div class="print-footer">
-        <span>Pile Capacity Report</span>
-        <span>${dateStr}</span>
-        <span>Page 1 / 4</span>
-      </div>
-    </div>
-
-    <!-- ============ PAGE 2: SOIL PROFILE & STRESS DISTRIBUTION ============ -->
-    <div class="print-page">
-      <div class="print-header">
-        <div class="ph-left">Pile Capacity — Effective Stress<small>Soil Profile &amp; Stress Distribution</small></div>
-        <div class="ph-right">${dateStr}<br>CivilToolsKit — Automated Calculation</div>
-      </div>
-
-      <div class="print-section">
-        <div class="print-section-label"><span class="ps-tag ps-teal">PROFILE</span><span class="ps-title">Soil Profile &amp; Stress Distribution</span></div>
-        <div class="chart-pair">
-          <div class="chart-cell">
-            ${imgSoil ? `<img src="${imgSoil}" alt="Soil Profile">` : '<div class="no-img">— Soil Profile —</div>'}
-          </div>
-          <div class="chart-cell">
-            ${imgStress ? `<img src="${imgStress}" alt="Stress Distribution">` : '<div class="no-img">— Stress Distribution —</div>'}
-          </div>
-        </div>
-        <div class="legend-row">
-          <span class="lg-item"><span class="lg-swatch" style="background:#a68159"></span>Soil Layer</span>
-          <span class="lg-item"><span class="lg-swatch" style="background:#5b8aa6"></span>Water Table</span>
-          <span class="lg-item"><span class="lg-swatch" style="background:#4a90d9"></span>σ (Total Stress)</span>
-          <span class="lg-item"><span class="lg-swatch" style="background:#7fa8c4"></span>u (Pore Pressure)</span>
-          <span class="lg-item"><span class="lg-swatch" style="background:#c9a26b"></span>σ' (Effective Stress)</span>
-        </div>
-      </div>
-
-      <div class="print-section">
-        <div class="print-section-label"><span class="ps-tag ps-cyan">STRESS</span><span class="ps-title">Stress at Layer Boundaries</span></div>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th rowspan="2">Point</th>
-              <th rowspan="2">Name</th>
-              <th>Depth</th>
-              <th>γ</th>
-              <th>σ</th>
-              <th>u</th>
-              <th>Eff. σ</th>
-            </tr>
-            <tr>
-              <th>m</th>
-              <th>kN/m³</th>
-              <th>kPa</th>
-              <th>kPa</th>
-              <th>kPa</th>
-            </tr>
-          </thead>
-          <tbody>${stressRowsHtml}</tbody>
-        </table>
-      </div>
-
-      <div class="print-footer">
-        <span>Pile Capacity Report</span>
-        <span>${dateStr}</span>
-        <span>Page 2 / 4</span>
-      </div>
-    </div>
-
-    <!-- ============ PAGE 3: REFERENCE CURVES + PILE SCHEMATIC ============ -->
-    <div class="print-page">
-      <div class="print-header">
-        <div class="ph-left">Pile Capacity — Effective Stress<small>Reference Curves &amp; Pile Schematic</small></div>
-        <div class="ph-right">${dateStr}<br>CivilToolsKit — Automated Calculation</div>
-      </div>
-
-      <div class="print-section">
-        <div class="print-section-label"><span class="ps-tag ps-purple">α CURVE</span><span class="ps-title">Adhesion Factor (α) — Reference Curves</span></div>
-        <div class="chart-single">
-          ${imgAdhesion ? `<img src="${imgAdhesion}" alt="Adhesion Curves">` : '<div class="no-img">— Adhesion curves not available (no clay layer in pile depth) —</div>'}
-        </div>
-      </div>
-
-      <div class="print-section">
-        <div class="print-section-label"><span class="ps-tag ps-purple">Nq CURVE</span><span class="ps-title">Terzaghi Bearing Capacity Factor — Nq vs φ</span></div>
-        <div class="chart-single">
-          ${imgNq ? `<img src="${imgNq}" alt="Nq vs Phi">` : '<div class="no-img">— Nq curve not available (no sand layer in pile depth) —</div>'}
-        </div>
-      </div>
-
-      <div class="print-section">
-        <div class="print-section-label"><span class="ps-tag ps-teal">SCHEMATIC</span><span class="ps-title">Pile Schematic — Soil Profile with Pile</span></div>
-        <div class="chart-single tall">
-          ${imgSchematic ? `<img src="${imgSchematic}" alt="Pile Schematic">` : '<div class="no-img">— Pile Schematic —</div>'}
-        </div>
-      </div>
-
-      <div class="print-footer">
-        <span>Pile Capacity Report</span>
-        <span>${dateStr}</span>
-        <span>Page 3 / 4</span>
-      </div>
-    </div>
-
-    <!-- ============ PAGE 4: PILE CAPACITY SUMMARY ============ -->
-    <div class="print-page">
-      <div class="print-header">
-        <div class="ph-left">Pile Capacity — Effective Stress<small>Pile Capacity${useGroupCalc() ? " &amp; Group Efficiency" : " Summary"}</small></div>
-        <div class="ph-right">${dateStr}<br>CivilToolsKit — Automated Calculation</div>
-      </div>
-
-      <div class="print-section">
-        <div class="print-section-label"><span class="ps-tag ps-green">CAPACITY</span><span class="ps-title">Pile Capacity Summary</span></div>
-
-        <div class="cap-grid">
-          <div class="cap-box">
-            <div class="cap-box-title">Shaft Resistance</div>
-            <div class="cap-line">Σ(f<sub>s</sub>×Δz) = <b>${sumFsDz.toFixed(2)}</b> kN/m</div>
-            <div class="cap-line">P<sub>eff</sub> = <b>${pile.perimeterEff.toFixed(3)}</b> m</div>
-            <div class="cap-line">Q<sub>shaft</sub> = Σ(f<sub>s</sub>×Δz) × P<sub>eff</sub></div>
-            <div class="cap-line cap-result">Q<sub>shaft</sub> = <b>${Qshaft.toFixed(2)}</b> kN</div>
-          </div>
-
-          <div class="cap-box">
-            <div class="cap-box-title">End Bearing</div>
-            ${endBearingFormulaHtml}
-            <div class="cap-line">Q<sub>tip</sub> = q<sub>p</sub> × A<sub>tip</sub></div>
-            <div class="cap-line cap-result">Q<sub>tip</sub> = <b>${Qtip.toFixed(2)}</b> kN</div>
-          </div>
-        </div>
-
-        <div class="cap-grid">
-          <div class="cap-box highlight">
-            <div class="cap-box-title">Ultimate Capacity</div>
-            <div class="cap-line">Q<sub>ult</sub> = Q<sub>shaft</sub> + Q<sub>tip</sub></div>
-            <div class="cap-line">= ${Qshaft.toFixed(2)} + ${Qtip.toFixed(2)}</div>
-            <div class="cap-line cap-result-big">Q<sub>ult</sub> = <b>${Qult.toFixed(2)}</b> kN</div>
-          </div>
-
-          <div class="cap-box highlight">
-            <div class="cap-box-title">Allowable Capacity</div>
-            <div class="cap-line">Q<sub>allow</sub> = Q<sub>ult</sub> / FS</div>
-            <div class="cap-line">= ${Qult.toFixed(2)} / ${FS.toFixed(2)}</div>
-            <div class="cap-line cap-result-big">Q<sub>allow</sub> = <b>${Qallow.toFixed(2)}</b> kN <span class="ton-tag">( ${QallowTon.toFixed(1)} ton )</span></div>
-          </div>
-        </div>
-      </div>
-
-${useGroupCalc() ? `
-      <div class="print-section">
-        <div class="print-section-label"><span class="ps-tag ps-red">GROUP</span><span class="ps-title">Pile Group Capacity — Group Efficiency (Converse-Labarre)</span></div>
-
-        <div class="group-info">
-          <div>Number of Piles = <b>${N}</b></div>
-          <div>m = <b>${m}</b>, n = <b>${n}</b></div>
-          <div>θ = arctan(${d.toFixed(3)}/${s.toFixed(2)}) = <b>${theta.toFixed(2)}°</b></div>
-        </div>
-
-        <div class="group-formula">
-          <div>E<sub>g</sub> = 1 − [θ × ((m−1)·n + (n−1)·m)] / (90·m·n)</div>
-          <div class="group-eg">E<sub>g</sub> = <b>${Eg.toFixed(3)}</b></div>
-        </div>
-
-        <div class="cap-grid">
-          <div class="cap-box highlight">
-            <div class="cap-box-title">Ultimate Group Capacity</div>
-            <div class="cap-line">Q<sub>ult,group</sub> = E<sub>g</sub> × N × Q<sub>ult,single</sub></div>
-            <div class="cap-line">= ${Eg.toFixed(3)} × ${N} × ${Qult.toFixed(2)}</div>
-            <div class="cap-line cap-result-big">Q<sub>ult,group</sub> = <b>${QultGroup.toFixed(2)}</b> kN</div>
-          </div>
-
-          <div class="cap-box highlight">
-            <div class="cap-box-title">Allowable Group Capacity</div>
-            <div class="cap-line">Q<sub>allow,group</sub> = Q<sub>ult,group</sub> / FS</div>
-            <div class="cap-line">= ${QultGroup.toFixed(2)} / ${FS.toFixed(2)}</div>
-            <div class="cap-line cap-result-big">Q<sub>allow,group</sub> = <b>${QallowGroup.toFixed(0)}</b> kN <span class="ton-tag">( ${QallowGroupTon.toFixed(2)} ton )</span></div>
-          </div>
-        </div>
-      </div>
-
-      ` : ''}
-      <div class="print-footer">
-        <span>Pile Capacity Report</span>
-        <span>${dateStr}</span>
-        <span>Page 4 / 4</span>
-      </div>
-    </div>
-  `;
+  const date = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+  const html = `<table class="rp-pg"><thead><tr><td><div class="rp-hd"><div><div class="rp-ttl">PILE CAPACITY — Effective Stress Method</div>` +
+    `<div class="rp-st">SINGLE PILE &amp; PILE GROUP — α / β METHOD · TERZAGHI N<sub>q</sub> · API RP 2A · CONVERSE-LABARRE</div></div>` +
+    `<div class="rp-hr">${date}<br>CivilToolsKit — Automated Calculation</div></div></td></tr></thead>` +
+    `<tfoot><tr><td><div class="rp-ft">PILE CAPACITY — CivilToolsKit · พิมพ์ ${date} · เอกสารนี้สร้างโดยโปรแกรม โปรดตรวจสอบโดยวิศวกรผู้ควบคุม</div></td></tr></tfoot>` +
+    `<tbody><tr><td>${body}</td></tr></tbody></table>`;
 
   document.getElementById('printRoot').innerHTML = html;
 }

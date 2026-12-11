@@ -151,6 +151,59 @@ canvas{display:block;border-radius:4px;background:#0f1117}
   .print-break-before{page-break-before:always!important;break-before:page!important}
 }
 @media screen{.print-header,.print-header-repeat,.print-footer,.print-input-summary,.print-break-before{display:none!important}}
+/* ═══════ CALC BOOK (print only) — same layout as PILE DESIGN / Combined Footing ═══════ */
+#calcBook{display:none;font-family:var(--sans);font-size:13px;line-height:1.45}
+.rp-pg{width:100%;border-collapse:collapse}.rp-pg>thead>tr>td,.rp-pg>tfoot>tr>td,.rp-pg>tbody>tr>td{padding:0}
+.rp-pg>thead,.rp-pg>tfoot{display:none}
+.rp-h{display:flex;align-items:baseline;gap:10px;font-size:15px;font-weight:600;color:#a78bfa;border-bottom:1px solid #4b4370;margin:16px 0 6px;padding-bottom:2px;break-after:avoid}
+.rp-pg tbody td>.rp-h:first-child,.rp-c2t .rp-h{margin-top:0}
+.rp-hr2{margin-left:auto;font-size:11px;font-weight:400;color:rgba(255,255,255,.5)}
+.rp-bd{padding:0 2px;column-count:2;column-gap:28px;column-rule:1px solid var(--border)}
+.rp-fig{column-span:all;break-inside:avoid;text-align:center;margin:4px 0 14px}.rp-fig img{display:block;margin:0 auto;max-width:100%}.rp-cap{font-size:12px;opacity:.75;margin-top:4px}
+.rp-c2t{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.rp-eq{display:grid;grid-template-columns:28% 16px 1fr;column-gap:4px;margin:0 0 6px;break-inside:avoid}
+.rp-l{text-align:right;padding:1px 0}.rp-e{text-align:center;color:rgba(255,255,255,.5);padding:1px 0}.rp-x{overflow-wrap:anywhere;padding:1px 0;color:rgba(255,255,255,.85)}
+.rp-x b{color:#fff}
+.rp-sub{font-weight:600;margin:10px 0 4px 0;break-after:avoid}
+.rp-nt{font-size:11.5px;color:rgba(255,255,255,.55);margin:2px 0 6px 0;break-inside:avoid}
+.rp-ck{margin:3px 0 8px 0;break-inside:avoid}.rp-ck b{color:#fff}
+.rp-ok{color:var(--green);font-weight:700}.rp-ng{color:var(--red);font-weight:700}
+.rp-tb{width:100%;border-collapse:collapse;font-size:12.5px;margin:2px 0 6px}
+.rp-tb th,.rp-tb td{border:1px solid var(--border);padding:3px 8px;text-align:center}
+.rp-tb th{background:var(--bg3);font-weight:600}.rp-tb td.l{text-align:left}.rp-tb td.r{text-align:right}
+.rp-prop{max-width:none}.rp-prop td.l i{font-style:normal;color:rgba(255,255,255,.5);margin-left:8px;font-size:11.5px}
+.rp-prop tr{break-inside:avoid}.rp-prop td:nth-child(n+2){white-space:nowrap}
+.rp-ov{border:1.2px solid #4a90d9;background:rgba(74,144,217,.1);padding:6px 12px;font-size:14px;font-weight:600;margin-top:10px;break-inside:avoid}
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  .hdr,.sidebar,.tabs,.ctk-nav,#btn-print{display:none!important}
+  body{font-size:10.5px!important;line-height:1.45!important}
+  .main>*:not(#calcBook){display:none!important}
+  #calcBook{display:block!important;color:#1f2937;font-size:10.5px;line-height:1.85}
+  #calcBook,#calcBook *{font-family:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif!important}
+  .rp-fig img{width:auto;max-width:100%;max-height:72mm}.rp-cap{font-size:9px;color:#555!important;opacity:1}
+  .rp-pg>thead{display:table-header-group}.rp-pg>tfoot{display:table-footer-group}
+  .rp-pg>thead>tr>td{padding:0 0 3mm}.rp-pg>tfoot>tr>td{padding:3mm 0 0}
+  .rp-hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.6px solid #1a365d;padding-bottom:3px}
+  .rp-ttl{font-size:17px;font-weight:600;color:#1a365d!important;line-height:1.15}
+  .rp-st{font-size:7.5px;color:#8a94a6!important;letter-spacing:.04em}
+  .rp-hr{text-align:right;font-size:8px;color:#555!important;line-height:1.5}
+  .rp-ft{border-top:.6px solid #ccc;font-size:7px;color:#999!important;text-align:center;padding-top:2px}
+  .rp-h{font-size:14px;color:#5b3cc4!important;border-bottom:1px solid #1a365d;margin:12px 0 6px;padding-bottom:1px}
+  .rp-hr2{color:#7b8494!important;font-size:8px}
+  .rp-eq{grid-template-columns:30% 10px 1fr;column-gap:3px;margin:0 0 3px}
+  .rp-l,.rp-x{color:#1f2937!important}.rp-e{color:#666!important}.rp-x b{color:#111!important}
+  .rp-l,.rp-e,.rp-x{padding:0}
+  .rp-sub{color:#1f2937!important;font-size:10.5px;margin:4px 0 2px 0}
+  .rp-nt{font-size:8.5px;color:#7b8494!important;margin:0 0 3px 0}
+  .rp-ck{color:#1f2937!important;margin:2px 0 6px 0}.rp-ck b{color:#111!important}
+  .rp-ok{color:#2f855a!important}.rp-ng{color:#b91c1c!important}
+  .rp-tb{font-size:10px;line-height:1.5}.rp-tb th,.rp-tb td{border-color:#d5dde8;padding:3px 7px;color:#1f2937!important}
+  .rp-tb th{background:#eef3f8!important;color:#1a365d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rp-prop{max-width:none;width:100%}
+  .rp-bd{column-gap:7mm;column-rule:.5px solid #e5e7eb}.rp-c2t{gap:7mm}.rp-prop td.l i{color:#7b8494!important;font-size:8px}
+  .rp-ov{border-color:#1a365d;background:#eef3f8!important;font-size:11px;color:#1a365d!important;padding:5px 10px;margin-top:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 
 <!-- Firebase Auth -->
@@ -259,7 +312,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
   </div>
   <div class="sg">
     <div class="sg-title">หมายเหตุ</div>
-    <div style="font-size:11px;color:rgba(255,255,255,0.6);line-height:1.7">AISC 360-22 H1.1 (P + M) + G6 (shear). หน้าตัดกลมตัน axisymmetric → ใช้โมเมนต์/แรงเฉือนลัพธ์ M<sub>r</sub>=√(M<sub>x</sub>²+M<sub>y</sub>²), V<sub>r</sub>=√(V<sub>x</sub>²+V<sub>y</sub>²)<br>P = แรงอัด (kg) · n = จำนวนหน้าตัด</div>
+    <div style="font-size:11px;color:rgba(255,255,255,0.6);line-height:1.7">ตรวจแรงอัดร่วมกับโมเมนต์ตาม AISC 360-22 H1.1 และแรงเฉือนตาม G6<br>หน้าตัดกลมสมมาตรรอบแกน จึงใช้โมเมนต์และแรงเฉือนลัพธ์ M<sub>r</sub> = √(M<sub>x</sub>² + M<sub>y</sub>²), V<sub>r</sub> = √(V<sub>x</sub>² + V<sub>y</sub>²)<br>P คือแรงอัด (kg), n คือจำนวนหน้าตัด</div>
   </div>
   </div>
 </div>
@@ -372,7 +425,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
             <div class="rep-col">
                 <div class="sdiv" style="color:var(--cyan)">M<sub>n</sub> — F11 Governing</div>
                 <div class="calc-block">
-                    <div class="calc-line1"><span class="cl-body">Compact → F11-1: M<sub>n</sub> = min(M<sub>p</sub>, 1.6M<sub>y</sub>)</span></div>
+                    <div class="calc-line1"><span class="cl-body">หน้าตัดกระชับ ใช้ F11-1: M<sub>n</sub> = min(M<sub>p</sub>, 1.6M<sub>y</sub>)</span></div>
                     <div class="calc-line1"><span class="cl-body" id="fl_limit_note">—</span></div>
                     <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="fl_Mn">—</span><span class="calc-unit">kg·m</span></span></div>
                 </div>
@@ -399,7 +452,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
             <div class="rep-col">
                 <div class="sdiv" style="color:var(--cyan)">Critical Shear Stress F<sub>cr</sub> &amp; Web Area</div>
                 <div class="calc-block">
-                    <div class="calc-line1"><span class="cl-body">F<sub>cr</sub> = 0.6 F<sub>y</sub> &nbsp;(solid, always yield governs)</span></div>
+                    <div class="calc-line1"><span class="cl-body">F<sub>cr</sub> = 0.6 F<sub>y</sub> &nbsp;(หน้าตัดตัน ควบคุมโดยการครากเสมอ)</span></div>
                     <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="sh_Fcr">—</span><span class="calc-unit">ksc</span></span></div>
                 </div>
                 <div class="calc-block">
@@ -435,11 +488,11 @@ canvas{display:block;border-radius:4px;background:#0f1117}
             <div class="rep-col">
                 <div class="sdiv" style="color:var(--cyan)">Torsion Shear Stress F<sub>cr,T</sub></div>
                 <div class="calc-block">
-                    <div class="calc-line1"><span class="cl-body">F<sub>cr</sub> = 0.6 F<sub>y</sub> &nbsp;(Solid rod — shear yielding always governs)</span></div>
+                    <div class="calc-line1"><span class="cl-body">F<sub>cr</sub> = 0.6 F<sub>y</sub> &nbsp;(หน้าตัดตัน ควบคุมโดยการครากเสมอ)</span></div>
                     <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="to_Fcr">—</span><span class="calc-unit">ksc</span></span></div>
                 </div>
                 <div class="calc-block">
-                    <div class="calc-line1"><span class="cl-body">C = J / (D/2) = πD³/16 &nbsp;(torsional constant)</span></div>
+                    <div class="calc-line1"><span class="cl-body">C = J / (D/2) = πD³/16</span></div>
                     <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="to_C">—</span><span class="calc-unit">×10³ mm³</span></span></div>
                 </div>
                 <div>
@@ -578,16 +631,18 @@ canvas{display:block;border-radius:4px;background:#0f1117}
                 </tbody>
             </table>
             <div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
-                <div class="gov"><div class="gov-lbl">Tension — Governing</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_tn">YIELD</span><span id="fm_tn">Tensile yielding governs</span></div></div>
-                <div class="gov"><div class="gov-lbl">Flexure — F11</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_fl">PLASTIC</span><span id="fm_fl">Plastic moment Mp</span></div></div>
-                <div class="gov"><div class="gov-lbl">Shear — G6</div><div class="gov-val" style="font-size:13px"><span class="gov-tag">YIELD</span>Shear yielding (0.6Fy)</div></div>
-                <div class="gov"><div class="gov-lbl">Torsion — H3.2</div><div class="gov-val" style="font-size:13px"><span class="gov-tag">YIELD</span>Torsional yielding (0.6Fy)</div></div>
-                <div class="gov"><div class="gov-lbl">Compression — E3</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_co">INELASTIC</span><span id="fm_co">Inelastic flexural buckling</span></div></div>
+                <div class="gov"><div class="gov-lbl">Tension — Governing</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_tn">YIELD</span><span id="fm_tn">ควบคุมโดยการคราก</span></div></div>
+                <div class="gov"><div class="gov-lbl">Flexure — F11</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_fl">PLASTIC</span><span id="fm_fl">โมเมนต์พลาสติก M<sub>p</sub></span></div></div>
+                <div class="gov"><div class="gov-lbl">Shear — G6</div><div class="gov-val" style="font-size:13px"><span class="gov-tag">YIELD</span>ครากจากแรงเฉือน (0.6F<sub>y</sub>)</div></div>
+                <div class="gov"><div class="gov-lbl">Torsion — H3.2</div><div class="gov-val" style="font-size:13px"><span class="gov-tag">YIELD</span>ครากจากแรงบิด (0.6F<sub>y</sub>)</div></div>
+                <div class="gov"><div class="gov-lbl">Compression — E3</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_co">INELASTIC</span><span id="fm_co">โก่งเดาะช่วงอินอีลาสติก</span></div></div>
             </div>
         </div>
     </div>
 
 
+
+<div id="calcBook"></div>
 
 </div></div><!-- end .main, .layout -->
 
@@ -619,12 +674,12 @@ function setupInputs(){
 }
 
 // ── Canvas ──
-function drawSection(D){
-  const cvs = document.getElementById('sectionCanvas'); if(!cvs) return;
+function drawSection(D, target, light){
+  const cvs = target || document.getElementById('sectionCanvas'); if(!cvs) return;
   const ctx = cvs.getContext('2d');
-  const isPrint = window._printMode || false;
+  const isPrint = light || window._printMode || false;
   const W = cvs.offsetWidth || 480, H = cvs.offsetHeight || 480;
-  const dpr = isPrint ? 4 : (window.devicePixelRatio||1);
+  const dpr = target ? 3 : isPrint ? 4 : (window.devicePixelRatio||1);
   cvs.width = W*dpr; cvs.height = H*dpr; ctx.scale(dpr,dpr);
 
   const bgColor = isPrint ? '#ffffff' : '#0f1117';
@@ -641,8 +696,8 @@ function drawSection(D){
   const scale = maxR/(D/2);
   const Ro = D/2 * scale;
 
-  const colFill  = isPrint ? '#1a4a8a' : '#2563a8';
-  const colEdge  = isPrint ? '#0d2d5e' : '#4a90d9';
+  const colFill  = isPrint ? '#dbe7f5' : '#2563a8';
+  const colEdge  = isPrint ? '#1a365d' : '#4a90d9';
   const colAxis  = isPrint ? '#c05010' : '#f0883e';
   const colDimD  = isPrint ? '#1a7a3a' : '#4ade80';
   const colDash  = isPrint ? 'rgba(0,120,160,.3)' : 'rgba(34,211,238,.2)';
@@ -657,7 +712,7 @@ function drawSection(D){
   // Crosshatch fill pattern to indicate solid (subtle)
   ctx.save();
   ctx.beginPath(); ctx.arc(cx, cy, Ro, 0, PI*2); ctx.clip();
-  ctx.strokeStyle = isPrint ? 'rgba(10,30,80,.18)' : 'rgba(255,255,255,.06)';
+  ctx.strokeStyle = isPrint ? 'rgba(26,54,93,.22)' : 'rgba(255,255,255,.06)';
   ctx.lineWidth = isPrint ? 1.2 : 1;
   for(let i=-Ro*2; i<Ro*2; i+=14){
     ctx.beginPath(); ctx.moveTo(cx+i, cy-Ro); ctx.lineTo(cx+i+Ro*2, cy+Ro); ctx.stroke();
@@ -702,7 +757,7 @@ function drawSection(D){
 
   // SOLID label in centre
   ctx.font = isPrint?'bold 13px IBM Plex Mono,monospace':'bold 12px IBM Plex Mono,monospace';
-  ctx.fillStyle = isPrint?'rgba(255,255,255,.9)':'rgba(255,255,255,.55)';
+  ctx.fillStyle = isPrint?'rgba(26,54,93,.6)':'rgba(255,255,255,.55)';
   ctx.textAlign='center';
   ctx.fillText('SOLID', cx, cy+5);
 
@@ -776,9 +831,9 @@ function calculate(){
 
   const ratio = Mp/My;   // = Z/S = (D³/6)/(πD³/32) = 32/(6π) ≈ 1.698
   if(Mp <= 1.6*My){
-    tx('fl_limit_note', 'Mp='+f(Mp*kgf,1)+' ≤ 1.6My='+f(1.6*My*kgf,1)+' kg·m → M_n = Mp');
+    hx('fl_limit_note', 'M<sub>p</sub> = '+f(Mp*kgf,1)+' ≤ 1.6M<sub>y</sub> = '+f(1.6*My*kgf,1)+' kg·m จึงใช้ M<sub>n</sub> = M<sub>p</sub>');
   } else {
-    tx('fl_limit_note', '1.6My='+f(1.6*My*kgf,1)+' < Mp='+f(Mp*kgf,1)+' kg·m → M_n = 1.6My');
+    hx('fl_limit_note', '1.6M<sub>y</sub> = '+f(1.6*My*kgf,1)+' &lt; M<sub>p</sub> = '+f(Mp*kgf,1)+' kg·m จึงใช้ M<sub>n</sub> = 1.6M<sub>y</sub>');
   }
   sv('fl_Mn', Mn*kgf, 1);
   sv('fl_phiMn', 0.90*Mn*kgf, 1);
@@ -813,10 +868,10 @@ function calculate(){
   let Fcr_co, coReg;
   if(KLr <= lim){
     Fcr_co = Math.pow(0.658, Fy/Fe)*Fy;   // E3-2 inelastic
-    coReg = 'KL/r='+f(KLr,1)+' ≤ '+f(lim,1)+' (Inelastic) → F_cr = [0.658^(Fy/Fe)]·Fy';
+    coReg = 'KL/r = '+f(KLr,1)+' ≤ '+f(lim,1)+' ช่วงอินอีลาสติก ใช้ F<sub>cr</sub> = 0.658<sup>F<sub>y</sub>/F<sub>e</sub></sup>F<sub>y</sub>';
   } else {
     Fcr_co = 0.877*Fe;                      // E3-3 elastic
-    coReg = 'KL/r='+f(KLr,1)+' > '+f(lim,1)+' (Elastic) → F_cr = 0.877·Fe';
+    coReg = 'KL/r = '+f(KLr,1)+' &gt; '+f(lim,1)+' ช่วงยืดหยุ่น ใช้ F<sub>cr</sub> = 0.877F<sub>e</sub>';
   }
   const Pn_co = Fcr_co*Ag/1e3;  // kN
 
@@ -824,7 +879,7 @@ function calculate(){
   sv('co_KLr', KLr, 1);
   sv('co_lim', lim, 1);
   sv('co_Fe', Fe*ksc, 1);
-  tx('co_regime', coReg);
+  hx('co_regime', coReg);
   sv('co_Fcr', Fcr_co*ksc, 1);
   tx('co_Pn_sub', f(Fcr_co*ksc,1)+' ksc × '+f(Ag,0)+' mm²');
   sv('co_Pn', Pn_co*kgf, 0);
@@ -872,21 +927,166 @@ function calculate(){
   tx('ck_t_sub',f(Tap,1)+' / '+f(Tc,1)+'  [Tn = 0.6Fy·C, '+(isASD?'Tn/1.67':'0.9·Tn')+' ×n='+f(nSec,0)+']');
   const IR33=Vrat+Trat;
   sv('ck_tv',IR33,3); ckB('ck_tv_st',IR33);
-  tx('ck_tv_sub','Vr/Vc + Tr/Tc = '+f(Vrat,3)+' + '+f(Trat,3)+'  [H3.3: รวมหน่วยแรงเฉือนสูงสุดจาก V และ T แบบอนุรักษ์]');
+  tx('ck_tv_sub','Vr/Vc + Tr/Tc = '+f(Vrat,3)+' + '+f(Trat,3)+'  [H3.3 รวมหน่วยแรงเฉือนสูงสุดจาก V และ T แบบอนุรักษ์]');
 
   // ── Failure mode tags ──
   // Tension
   const phi_y = 0.90*Pn_y, phi_r = 0.75*Pn_r;
-  if(phi_y <= phi_r){ hx('fm_tag_tn','YIELD'); hx('fm_tn','Tensile yielding governs'); }
-  else { hx('fm_tag_tn','RUPTURE'); hx('fm_tn','Tensile rupture governs'); }
+  if(phi_y <= phi_r){ hx('fm_tag_tn','YIELD'); hx('fm_tn','ควบคุมโดยการคราก'); }
+  else { hx('fm_tag_tn','RUPTURE'); hx('fm_tn','ควบคุมโดยการแตกหัก'); }
 
   // Flexure
-  if(Mn === Mp){ hx('fm_tag_fl','PLASTIC'); hx('fm_fl','Plastic moment (Mp)'); }
-  else { hx('fm_tag_fl','1.6My LIM'); hx('fm_fl','Limited by 1.6My (F11-1)'); }
+  if(Mn === Mp){ hx('fm_tag_fl','PLASTIC'); hx('fm_fl','โมเมนต์พลาสติก M<sub>p</sub>'); }
+  else { hx('fm_tag_fl','1.6My LIM'); hx('fm_fl','จำกัดที่ 1.6M<sub>y</sub> (F11-1)'); }
 
   // Compression
-  if(KLr <= lim){ hx('fm_tag_co','INELASTIC'); hx('fm_co','Inelastic flexural buckling (E3-2)'); }
-  else { hx('fm_tag_co','ELASTIC'); hx('fm_co','Elastic flexural buckling (E3-3)'); }
+  if(KLr <= lim){ hx('fm_tag_co','INELASTIC'); hx('fm_co','โก่งเดาะช่วงอินอีลาสติก (E3-2)'); }
+  else { hx('fm_tag_co','ELASTIC'); hx('fm_co','โก่งเดาะช่วงยืดหยุ่น (E3-3)'); }
+
+  buildBook({D,Fy_ksc,Fu_ksc,E_ksc,G_ksc,L,Lv,K,Cb,Ag,I,r,S,Z,J,C,wt,Pn_y,Pn_r,Mp,My,Mn,Fcr_sh,Vn,Fcr_to,Tn,KLr,lim,Fe,Fcr_co,Pn_co,
+    Pap,Mxap,Myap,Vxap,Vyap,Mr,Vres,Tap,nSec,isASD,Pc,Mc,Vc,Tc,prr,IR,Vrat,Trat,IR33,phi_y,phi_r});
+}
+
+// ── Calc book (printed) — layout as PILE DESIGN: header/footer on every page, numbered sections, hand-calc steps ──
+let _bookHTML = '';
+function buildBook(k){
+  const el = document.getElementById('calcBook'); if(!el) return;
+  const ksc = 10.1972, kgf = 101.972;
+  const S = (v, fm, sb, res, unit='') => {
+    const ls = [fm, sb, res!==undefined && res!=='' ? `<b>${res}${unit?' '+unit:''}</b>` : ''].filter(x=>x);
+    return `<div class="rp-eq">${ls.map((x,i)=>`<div class="rp-l">${i===0?v:''}</div><div class="rp-e">=</div><div class="rp-x">${x}</div>`).join('')}</div>`;
+  };
+  const L = (v, name, fm, val, unit='') => `<tr><td class="l">${name}${fm?`<i>${fm}</i>`:''}</td><td>${v}</td><td class="r">${val}</td><td>${unit||'—'}</td></tr>`;
+  const N = t => `<div class="rp-nt">${t}</div>`, sub = t => `<div class="rp-sub">${t}</div>`;
+  const PF = ok => `<span class="${ok?'rp-ok':'rp-ng'}">${ok?'PASS':'FAIL'}</span>`;
+  const CK = (t, ok) => `<div class="rp-ck">${t}${ok===undefined?'':' &nbsp;'+PF(ok)}</div>`;
+  const secs = []; let h = '';
+  const H = (t, ref) => { if(secs.length) secs[secs.length-1].body += h; h = ''; secs.push({t, ref, body:''}); };
+  const kg = v => f(v*kgf,0), km = v => f(v*kgf,1);
+  const Fy = f(k.Fy_ksc,1), Es = f(k.E_ksc,0), Agc = f(k.Ag/100,2), Dm = f(k.D,1);
+  const design = (sym, Rn, phi, om, fmt, unit) => S(`φ${sym}`, `${phi}${Rn[0]}`, `${phi} × ${fmt(Rn[1])}`, fmt(phi*Rn[1]), unit) +
+                                                 S(`${Rn[0]}/Ω`, `${Rn[0]}/${om}`, `${fmt(Rn[1])} / ${om}`, fmt(Rn[1]/om), unit);
+
+  // 1 ─ inputs
+  H('ข้อมูลออกแบบ', '');
+  h += L('D', 'เส้นผ่านศูนย์กลาง', '', Dm, 'mm');
+  h += L('F<sub>y</sub>', 'กำลังคราก', '', Fy, 'ksc') + L('F<sub>u</sub>', 'กำลังดึงประลัย', '', f(k.Fu_ksc,1), 'ksc');
+  h += L('E', 'โมดูลัสยืดหยุ่น', '', Es, 'ksc') + L('G', 'โมดูลัสเฉือน', '', f(k.G_ksc,0), 'ksc');
+  h += L('L', 'ความยาวไม่มีค้ำยัน', '', f(k.L,0), 'mm') + L('L<sub>v</sub>', 'ระยะจากแรงเฉือนสูงสุดถึงศูนย์', '', f(k.Lv,0), 'mm');
+  h += L('K', 'ตัวคูณความยาวประสิทธิผล', '', f(k.K,2), '') + L('C<sub>b</sub>', 'ตัวคูณโมเมนต์', '', f(k.Cb,2), '');
+
+  // 2 ─ section properties
+  H('คุณสมบัติหน้าตัด', '');
+  h += L('A<sub>g</sub>', 'พื้นที่หน้าตัด', 'πD²/4', f(k.Ag,0), 'mm²') + L('w', 'น้ำหนักต่อความยาว', 'A<sub>g</sub>·7,850', f(k.wt,2), 'kg/m');
+  h += L('I', 'โมเมนต์ความเฉื่อย', 'πD⁴/64', f(k.I/1e6,3), '×10⁶ mm⁴') + L('r', 'รัศมีไจเรชัน', 'D/4', f(k.r,2), 'mm');
+  h += L('S', 'โมดูลัสหน้าตัดยืดหยุ่น', 'πD³/32', f(k.S/1e3,2), '×10³ mm³') + L('Z', 'โมดูลัสหน้าตัดพลาสติก', 'D³/6', f(k.Z/1e3,2), '×10³ mm³');
+  h += L('J', 'ค่าคงที่การบิด', 'πD⁴/32', f(k.J/1e6,3), '×10⁶ mm⁴') + L('C', 'ค่าคงที่การบิด', 'πD³/16', f(k.C/1e3,2), '×10³ mm³');
+
+  // 3 ─ tension
+  H('กำลังรับแรงดึง', 'AISC 360-22 D2');
+  h += sub('การครากที่หน้าตัดรวม (D2-1)');
+  h += S('P<sub>n</sub>', 'F<sub>y</sub>A<sub>g</sub>', `${Fy} × ${Agc}`, kg(k.Pn_y), 'kg');
+  h += design('<sub>t</sub>P<sub>n</sub>', ['P<sub>n</sub>', k.Pn_y], '0.90', '1.67', kg, 'kg');
+  h += sub('การแตกหักที่หน้าตัดประสิทธิผล (D2-2)');
+  h += N('ใช้ A<sub>e</sub> = A<sub>g</sub> และ U = 1.0');
+  h += S('P<sub>n</sub>', 'F<sub>u</sub>A<sub>e</sub>', `${f(k.Fu_ksc,1)} × ${Agc}`, kg(k.Pn_r), 'kg');
+  h += design('<sub>t</sub>P<sub>n</sub>', ['P<sub>n</sub>', k.Pn_r], '0.75', '2.00', kg, 'kg');
+  h += N(k.phi_y<=k.phi_r ? 'กำลังรับแรงดึงควบคุมโดยการคราก' : 'กำลังรับแรงดึงควบคุมโดยการแตกหัก');
+
+  // 4 ─ flexure
+  H('กำลังรับโมเมนต์ดัด', 'AISC 360-22 F11');
+  h += S('M<sub>p</sub>', 'F<sub>y</sub>Z', `${Fy} × ${f(k.Z/1e3,2)} / 100`, km(k.Mp), 'kg·m');
+  h += S('M<sub>y</sub>', 'F<sub>y</sub>S', `${Fy} × ${f(k.S/1e3,2)} / 100`, km(k.My), 'kg·m');
+  h += N('หน้าตัดกลมตันไม่ต้องตรวจ LTB ใช้ F11-1');
+  h += S('M<sub>n</sub>', 'min(M<sub>p</sub>, 1.6M<sub>y</sub>)', `min(${km(k.Mp)}, 1.6 × ${km(k.My)})`, km(k.Mn), 'kg·m');
+  h += design('<sub>b</sub>M<sub>n</sub>', ['M<sub>n</sub>', k.Mn], '0.90', '1.67', km, 'kg·m');
+
+  // 5 ─ shear
+  H('กำลังรับแรงเฉือน', 'AISC 360-22 G6');
+  h += S('F<sub>cr</sub>', '0.6F<sub>y</sub>', `0.6 × ${Fy}`, f(k.Fcr_sh*ksc,1), 'ksc');
+  h += S('V<sub>n</sub>', 'F<sub>cr</sub>A<sub>g</sub>/2', `${f(k.Fcr_sh*ksc,1)} × ${Agc} / 2`, kg(k.Vn), 'kg');
+  h += design('<sub>v</sub>V<sub>n</sub>', ['V<sub>n</sub>', k.Vn], '0.90', '1.67', kg, 'kg');
+
+  // 6 ─ torsion
+  H('กำลังรับแรงบิด', 'AISC 360-22 H3.2');
+  h += S('C', 'πD³/16', `π × ${Dm}³ / 16`, f(k.C/1e3,2), '×10³ mm³');
+  h += S('F<sub>cr</sub>', '0.6F<sub>y</sub>', `0.6 × ${Fy}`, f(k.Fcr_to*ksc,1), 'ksc');
+  h += S('T<sub>n</sub>', 'F<sub>cr</sub>C', `${f(k.Fcr_to*ksc,1)} × ${f(k.C/1e3,2)} / 100`, km(k.Tn), 'kg·m');
+  h += design('<sub>T</sub>T<sub>n</sub>', ['T<sub>n</sub>', k.Tn], '0.90', '1.67', km, 'kg·m');
+
+  // 7 ─ compression
+  H('กำลังรับแรงอัด (โก่งเดาะรอบแกน)', 'AISC 360-22 E3');
+  const inel = k.KLr <= k.lim;
+  h += S('KL/r', '', `${f(k.K,2)} × ${f(k.L,0)} / ${f(k.r,2)}`, f(k.KLr,1));
+  h += S('F<sub>e</sub>', 'π²E/(KL/r)²', `π² × ${Es} / ${f(k.KLr,1)}²`, f(k.Fe*ksc,1), 'ksc');
+  h += CK(`KL/r = ${f(k.KLr,1)} ${inel?'≤':'&gt;'} 4.71√(E/F<sub>y</sub>) = ${f(k.lim,1)} ใช้ ${inel?'E3-2':'E3-3'}`);
+  h += S('F<sub>cr</sub>', inel ? '0.658<sup>F<sub>y</sub>/F<sub>e</sub></sup>F<sub>y</sub>' : '0.877F<sub>e</sub>',
+         inel ? `0.658<sup>${Fy}/${f(k.Fe*ksc,1)}</sup> × ${Fy}` : `0.877 × ${f(k.Fe*ksc,1)}`, f(k.Fcr_co*ksc,1), 'ksc');
+  h += S('P<sub>n</sub>', 'F<sub>cr</sub>A<sub>g</sub>', `${f(k.Fcr_co*ksc,1)} × ${Agc}`, kg(k.Pn_co), 'kg');
+  h += design('<sub>c</sub>P<sub>n</sub>', ['P<sub>n</sub>', k.Pn_co], '0.90', '1.67', kg, 'kg');
+
+  // 8 ─ applied forces
+  H('ตรวจสอบแรงที่กระทำ', 'AISC 360-22 H1.1, G6, H3');
+  const n = f(k.nSec,0), cap = (sym, Rn, fmt) => k.isASD ? [`${sym}/1.67 × n`, `${fmt(Rn)} / 1.67 × ${n}`] : [`0.90${sym} × n`, `0.90 × ${fmt(Rn)} × ${n}`];
+  h += N(`วิธี ${k.isASD?'ASD (Ω = 1.67)':'LRFD (φ = 0.90)'} จำนวนหน้าตัด n = ${n}`);
+  h += N('หน้าตัดกลมสมมาตรรอบแกน จึงใช้โมเมนต์และแรงเฉือนลัพธ์');
+  h += sub('แรงที่กระทำ');
+  h += S('P<sub>r</sub>', '', '', f(k.Pap,0), 'kg');
+  h += S('M<sub>r</sub>', '√(M<sub>x</sub>² + M<sub>y</sub>²)', `√(${f(k.Mxap,1)}² + ${f(k.Myap,1)}²)`, f(k.Mr,1), 'kg·m');
+  h += S('V<sub>r</sub>', '√(V<sub>x</sub>² + V<sub>y</sub>²)', `√(${f(k.Vxap,0)}² + ${f(k.Vyap,0)}²)`, f(k.Vres,0), 'kg');
+  h += S('T<sub>r</sub>', '', '', f(k.Tap,1), 'kg·m');
+  h += sub('กำลังที่ใช้ได้');
+  let c;
+  c = cap('P<sub>n</sub>', k.Pn_co, kg); h += S('P<sub>c</sub>', c[0], c[1], f(k.Pc,0), 'kg');
+  c = cap('M<sub>n</sub>', k.Mn, km); h += S('M<sub>c</sub>', c[0], c[1], f(k.Mc,1), 'kg·m');
+  c = cap('V<sub>n</sub>', k.Vn, kg); h += S('V<sub>c</sub>', c[0], c[1], f(k.Vc,0), 'kg');
+  c = cap('T<sub>n</sub>', k.Tn, km); h += S('T<sub>c</sub>', c[0], c[1], f(k.Tc,1), 'kg·m');
+  const a = k.prr>=0.2;
+  h += sub('แรงอัดร่วมกับโมเมนต์ดัด (H1.1)');
+  h += S('P<sub>r</sub>/P<sub>c</sub>', '', `${f(k.Pap,0)} / ${f(k.Pc,0)}`, f(k.prr,3));
+  h += N(a ? 'P<sub>r</sub>/P<sub>c</sub> ≥ 0.2 ใช้สมการ H1-1a' : 'P<sub>r</sub>/P<sub>c</sub> &lt; 0.2 ใช้สมการ H1-1b');
+  h += S('IR', a ? 'P<sub>r</sub>/P<sub>c</sub> + 8/9(M<sub>r</sub>/M<sub>c</sub>)' : 'P<sub>r</sub>/2P<sub>c</sub> + M<sub>r</sub>/M<sub>c</sub>',
+         a ? `${f(k.Pap,0)}/${f(k.Pc,0)} + 8/9(${f(k.Mr,1)}/${f(k.Mc,1)})` : `${f(k.Pap,0)}/(2 × ${f(k.Pc,0)}) + ${f(k.Mr,1)}/${f(k.Mc,1)}`, f(k.IR,3));
+  h += CK(`IR = ${f(k.IR,3)} ≤ 1.00`, k.IR<=1);
+  h += sub('แรงเฉือน (G6)');
+  h += CK(`V<sub>r</sub>/V<sub>c</sub> = ${f(k.Vres,0)} / ${f(k.Vc,0)} = ${f(k.Vrat,3)} ≤ 1.00`, k.Vrat<=1);
+  h += sub('แรงบิด (H3)');
+  h += CK(`T<sub>r</sub>/T<sub>c</sub> = ${f(k.Tap,1)} / ${f(k.Tc,1)} = ${f(k.Trat,3)} ≤ 1.00`, k.Trat<=1);
+  h += sub('แรงเฉือนร่วมกับแรงบิด (H3.3)');
+  h += N('รวมหน่วยแรงเฉือนสูงสุดจาก V และ T แบบอนุรักษ์');
+  h += CK(`V<sub>r</sub>/V<sub>c</sub> + T<sub>r</sub>/T<sub>c</sub> = ${f(k.Vrat,3)} + ${f(k.Trat,3)} = ${f(k.IR33,3)} ≤ 1.00`, k.IR33<=1);
+  secs[secs.length-1].body += h; h = '';
+
+  // figure (light, pre-rendered so it is decoded before printing)
+  const cv = document.createElement('canvas'); cv.width = 480; cv.height = 480;
+  drawSection(k.D, cv, true);
+  const fig = `<div class="rp-fig"><img alt="" src="${cv.toDataURL('image/png')}"><div class="rp-cap">หน้าตัดเหล็กกลมตัน D = ${Dm} mm</div></div>`;
+
+  // summary
+  const rows = [
+    ['แรงดึง (คราก)', 'D2', k.Pn_y, 0.90, 1.67, kg, 'kg'], ['แรงดึง (แตกหัก)', 'D2', k.Pn_r, 0.75, 2.00, kg, 'kg'],
+    ['โมเมนต์ดัด', 'F11', k.Mn, 0.90, 1.67, km, 'kg·m'], ['แรงเฉือน', 'G6', k.Vn, 0.90, 1.67, kg, 'kg'],
+    ['แรงบิด', 'H3.2', k.Tn, 0.90, 1.67, km, 'kg·m'], ['แรงอัด', 'E3', k.Pn_co, 0.90, 1.67, kg, 'kg'],
+  ];
+  const cks = [['แรงอัดร่วมกับโมเมนต์ดัด', 'H1.1', k.IR], ['แรงเฉือน', 'G6', k.Vrat], ['แรงบิด', 'H3', k.Trat], ['แรงเฉือนร่วมกับแรงบิด', 'H3.3', k.IR33]];
+  const fails = cks.filter(r => !(r[2]<=1)).length;
+  const head = '<tr><th>รายการ</th><th>สัญลักษณ์</th><th>ค่า</th><th>หน่วย</th></tr>';
+  const hd = (q, i) => `<h2 class="rp-h">${i+1} — ${q.t}${q.ref?`<span class="rp-hr2">${q.ref}</span>`:''}</h2>`;
+  const ns = secs.length + 1;
+  const body = `<div class="rp-c2t">${secs.slice(0,2).map((q,i)=>`<div>${hd(q,i)}<table class="rp-tb rp-prop">${head}${q.body}</table></div>`).join('')}</div>` + fig +
+    secs.slice(2).map((q,i)=>hd(q,i+2)+`<div class="rp-bd">${q.body}</div>`).join('') +
+    `<h2 class="rp-h">${ns} — สรุปผล<span class="rp-hr2">AISC 360-22</span></h2>` +
+    `<table class="rp-tb"><tr><th>กำลัง</th><th>มาตรา</th><th>R<sub>n</sub></th><th>φR<sub>n</sub> (LRFD)</th><th>R<sub>n</sub>/Ω (ASD)</th><th>หน่วย</th></tr>` +
+    rows.map(r=>`<tr><td class="l">${r[0]}</td><td>${r[1]}</td><td class="r">${r[5](r[2])}</td><td class="r">${r[5](r[3]*r[2])}</td><td class="r">${r[5](r[2]/r[4])}</td><td>${r[6]}</td></tr>`).join('') + '</table>' +
+    `<table class="rp-tb"><tr><th>ตรวจสอบ (${k.isASD?'ASD':'LRFD'}, n = ${n})</th><th>มาตรา</th><th>อัตราส่วน</th><th>เกณฑ์</th><th>ผล</th></tr>` +
+    cks.map(r=>`<tr><td class="l">${r[0]}</td><td>${r[1]}</td><td class="r">${f(r[2],3)}</td><td>≤ 1.00</td><td>${PF(r[2]<=1)}</td></tr>`).join('') + '</table>' +
+    `<div class="rp-ov">สรุปผลรวม: <span class="${fails?'rp-ng':'rp-ok'}">${fails?'FAIL':'PASS'}</span>${fails?` — ไม่ผ่าน ${fails} รายการ`:' — ผ่านทุกรายการ'}</div>`;
+  const date = new Date().toLocaleDateString('th-TH', {year:'numeric', month:'long', day:'numeric'});
+  const html = `<table class="rp-pg"><thead><tr><td><div class="rp-hd"><div><div class="rp-ttl">SOLID ROUND — Solid Round Bar Design</div><div class="rp-st">STEEL SOLID SECTION — AISC 360-22 (LRFD / ASD)</div></div>` +
+    `<div class="rp-hr">${date}<br>CivilToolsKit — Automated Calculation</div></div></td></tr></thead>` +
+    `<tfoot><tr><td><div class="rp-ft">SOLID ROUND — CivilToolsKit · พิมพ์ ${date} · เอกสารนี้สร้างโดยโปรแกรม โปรดตรวจสอบโดยวิศวกรผู้ควบคุม</div></td></tr></tfoot>` +
+    `<tbody><tr><td>${body}</td></tr></tbody></table>`;
+  if(html !== _bookHTML){ _bookHTML = html; el.innerHTML = html; }
 }
 
 setupInputs();

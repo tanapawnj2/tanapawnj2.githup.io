@@ -173,83 +173,48 @@ tr:hover td{background:rgba(74,144,217,.04)}
 ::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
 
-/* ══ PRINT STYLES ══ */
-@media print {
-  @page{size:A4 portrait;margin:0}
-  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
-  html,body{min-width:0 !important;width:210mm !important;margin:0 !important;padding:0 !important;background:#fff !important}
-  :root{
-    --text:#000 !important;--muted:#333 !important;--dim:#555 !important;
-    --bg:#fff !important;--bg2:#fff !important;--bg3:#f5f5f5 !important;
-    --bg4:#eee !important;--border:#bbb !important;--border2:#999 !important;
-  }
-  .hdr,.sidebar,.layout{display:none !important}
-  #print-overlay{display:block !important}
-  /* SVG inline in print overlay — preserve vector fills, override global transparent rule */
-  #print-overlay svg rect,
-  #print-overlay svg circle,
-  #print-overlay svg polygon,
-  #print-overlay svg ellipse,
-  #print-overlay svg path { background-color:unset !important; }
-  .pr-page{
-    display:flex !important;flex-direction:column;align-items:center;
-    justify-content:flex-start;width:210mm !important;min-height:297mm !important;
-    margin:0 !important;padding:0 !important;page-break-after:always;
-    box-sizing:border-box;background:#fff !important}
-  .pr-page:last-of-type{page-break-after:avoid}
-  .pr-outer{width:196mm !important;margin:6mm 0 !important;box-sizing:border-box;border:1.2px solid #888;background:#fff}
-  .pr-page,.pr-page *{color:#000 !important;background-color:transparent !important}
-  .pr-sec{background:#2563a8 !important;color:#fff !important;margin:6px 0 4px !important}
-  .pr-body{padding:6px 8px !important}
-
-  /* print 2-col grid */
-  .pgrid{display:grid !important;grid-template-columns:1fr 1fr !important;gap:2mm !important;align-items:start !important}
-  .pcol{display:flex !important;flex-direction:column !important;gap:2mm !important}
-  /* SVG charts — must not overflow column */
-  #print-overlay svg{width:100% !important;height:auto !important;display:block !important;max-width:100% !important}
-
-  /* result rows in print */
-  .result-row{padding:2px 0 !important;font-size:7.5pt !important;border-bottom:0.5px solid #ddd !important}
-  .result-label{font-size:7pt !important;color:#333 !important}
-  .result-label em{font-size:6.5pt !important;color:#666 !important}
-  .result-value{font-size:8pt !important;color:#000 !important;font-weight:700 !important}
-  .status-pill{font-size:7pt !important;padding:1px 6px !important}
-  .status-ok{background:#d4f7e7 !important;color:#155a1a !important;border:0.7px solid #7bc99a !important}
-  .status-warn{background:#fff8dc !important;color:#7a4800 !important;border:0.7px solid #c9a84c !important}
-  .status-fail{background:#fde8e8 !important;color:#991111 !important;border:0.7px solid #c97a7a !important}
-
-  /* calc steps in print */
-  .calc-section-header{font-size:7pt !important;padding:3px 9px !important;
-    background:#e8eef8 !important;border-left:3px solid #2563a8 !important;color:#1a3a7a !important}
-  .calc-section-header .step-num{background:#ddd !important;color:#333 !important}
-  .calc-step{padding:3px 9px 2px !important;font-size:7pt !important}
-  .calc-var{font-size:7.5pt !important;color:#000 !important}
-  .calc-eq{font-size:7pt !important;color:#555 !important}
-  .calc-formula-sym{font-size:7pt !important;color:#333 !important}
-  .calc-sub-val{font-size:6.5pt !important;color:#555 !important}
-  .calc-result{font-size:7.5pt !important;color:#000 !important;font-weight:700 !important}
-  .calc-result em{font-size:6.5pt !important;color:#666 !important}
-
-  /* prop groups in print */
-  .prop-group-label{font-size:6.5pt !important;color:#555 !important}
-  .prop-label{font-size:7pt !important;color:#333 !important}
-  .prop-value{font-size:8pt !important;color:#000 !important}
-  .prop-value em{font-size:6.5pt !important}
-
-  /* tables in print */
-  .table-area{max-height:none !important;overflow:visible !important}
-  table{font-size:7pt !important}
-  th{padding:3px 7px !important;font-size:6.5pt !important;background:#ddd !important;color:#000 !important;border-bottom:0.7px solid #aaa !important}
-  td{padding:2px 7px !important;border-bottom:0.5px solid #ddd !important;color:#000 !important}
-  td:first-child{color:#333 !important}
+/* ══ รายการคำนวณสำหรับพิมพ์ (A4) — รูปแบบเดียวกับ PILE DESIGN: หัว/ท้ายกระดาษทุกหน้า หัวข้อมีเลขลำดับ สัญลักษณ์ | = | สูตร / แทนค่า / ผลลัพธ์ ══ */
+.cbk{display:none}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  html,body{background:#fff!important;color:#1f2937!important;min-width:0!important;width:auto!important;min-height:0!important;margin:0!important;padding:0!important}
+  body>*:not(.cbk){display:none!important}
+  .cbk{display:block!important;font-family:'IBM Plex Sans Thai','Noto Sans Thai','Sarabun',sans-serif!important;font-size:10.5px;line-height:1.85;color:#1f2937}
+  .cbk *{font-family:inherit!important}
+  .cbk table{font-family:inherit;font-size:inherit}
+  .cbk thead{position:static;background:none}
+  .cbk .rp-pg{width:100%;border-collapse:collapse}
+  .cbk .rp-pg>thead>tr>td,.cbk .rp-pg>tfoot>tr>td,.cbk .rp-pg>tbody>tr>td{padding:0;border:0;text-align:left;color:inherit;background:none}
+  .cbk .rp-pg>thead{display:table-header-group}.cbk .rp-pg>tfoot{display:table-footer-group}
+  .cbk .rp-pg>thead>tr>td{padding:0 0 3mm}.cbk .rp-pg>tfoot>tr>td{padding:3mm 0 0}
+  .cbk .rp-hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.6px solid #1a365d;padding-bottom:3px}
+  .cbk .rp-ttl{font-size:17px;font-weight:600;color:#1a365d;line-height:1.15}
+  .cbk .rp-st{font-size:7.5px;color:#8a94a6;letter-spacing:.04em}
+  .cbk .rp-hr{text-align:right;font-size:8px;color:#555;line-height:1.5}
+  .cbk .rp-ft{border-top:.6px solid #ccc;font-size:7px;color:#999;text-align:center;padding-top:2px}
+  .cbk .rp-h{display:flex;align-items:baseline;gap:10px;font-size:14px;font-weight:600;color:#5b3cc4;border-bottom:1px solid #1a365d;margin:12px 0 6px;padding-bottom:1px;break-after:avoid}
+  .cbk .rp-pg tbody td>.rp-h:first-child,.cbk .rp-c2t .rp-h{margin-top:0}
+  .cbk .rp-hr2{margin-left:auto;font-size:8px;font-weight:400;color:#7b8494}
+  .cbk .rp-bd{column-count:2;column-gap:7mm;column-rule:.5px solid #e5e7eb;padding:0 2px}
+  .cbk .rp-c2t{display:grid;grid-template-columns:1fr 1fr;gap:7mm;align-items:start}
+  .cbk .rp-fig{column-span:all;break-inside:avoid;text-align:center;margin:4px 0 10px}
+  .cbk .rp-fig img,.cbk .rp-fig svg{display:block;margin:0 auto;max-width:100%}
+  .cbk .rp-cap{font-size:9px;color:#555;margin-top:3px;line-height:1.4}
+  .cbk .rp-eq{display:grid;grid-template-columns:30% 10px 1fr;column-gap:3px;margin:0 0 3px;break-inside:avoid}
+  .cbk .rp-l{text-align:right;color:#1f2937}.cbk .rp-e{text-align:center;color:#666}.cbk .rp-x{overflow-wrap:anywhere;color:#1f2937}.cbk .rp-x b{color:#111}
+  .cbk .rp-sub{font-weight:600;color:#1f2937;font-size:10.5px;margin:4px 0 2px;break-after:avoid}
+  .cbk .rp-nt{font-size:8.5px;color:#7b8494;margin:0 0 3px;line-height:1.5;break-inside:avoid}
+  .cbk .rp-ck{margin:2px 0 6px;color:#1f2937;break-inside:avoid}.cbk .rp-ck b{color:#111}
+  .cbk .rp-ok{color:#2f855a;font-weight:700}.cbk .rp-ng{color:#b91c1c;font-weight:700}.cbk .rp-na{color:#7b8494;font-weight:600}
+  .cbk .rp-tb{width:100%;border-collapse:collapse;font-size:10px;line-height:1.5;margin:2px 0 6px}
+  .cbk .rp-tb th,.cbk .rp-tb td{border:1px solid #d5dde8;padding:3px 7px;text-align:center;color:#1f2937;background:none;white-space:normal;font-size:10px;letter-spacing:0;font-weight:400}
+  .cbk .rp-tb th{background:#eef3f8;color:#1a365d;font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cbk .rp-tb td.l{text-align:left}.cbk .rp-tb td.r{text-align:right}
+  .cbk .rp-tb tr{break-inside:avoid}.cbk .rp-bd .rp-tb,.cbk .rp-c2t .rp-tb{break-inside:avoid}
+  .cbk .rp-prop td.l i{font-style:normal;color:#7b8494;margin-left:8px;font-size:8px}
+  .cbk .rp-prop td:nth-child(n+2){white-space:nowrap}
+  .cbk .rp-ov{border:1.2px solid #1a365d;background:#eef3f8;font-size:11px;font-weight:600;color:#1a365d;padding:5px 10px;margin-top:6px;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
-
-/* ── Print outer components ── */
-.pr-outer{border:1.2px solid #888;margin:0;background:#fff;width:196mm;box-sizing:border-box}
-.pr-hdr-bar{border-bottom:1px solid #aaa;padding:7px 16px;display:flex;justify-content:space-between;align-items:center;font-family:sans-serif}
-.pr-body{padding:10px 14px;font-family:sans-serif}
-.pr-sec{background:#2563a8;color:#fff;font-weight:700;font-size:11.5px;letter-spacing:.04em;padding:4px 10px;margin:8px 0 5px}
-.pr-sub{font-size:7.5pt;color:#555;font-family:sans-serif;margin-bottom:3px}
 </style>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -508,6 +473,7 @@ tr:hover td{background:rgba(74,144,217,.04)}
 </div><!-- /layout -->
 <div class="noti" id="noti" style="display:none"></div>
 
+<div id="calcbook" class="cbk"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 // ── Draw column section onto canvas (print-friendly colours) ──────────
@@ -1160,7 +1126,7 @@ function calculate() {
   let MnX_display = MnX_atP, MnY_display = MnY_atP;
   if (unstable) {
     ratioX = ratioY = biaxVal = 999; biaxOK = false;
-    biaxLabel = 'Pu ≥ 0.75Pc — เสาชะลูดไม่เสถียร';
+    biaxLabel = 'Pu ≥ 0.75Pc เสาชะลูดไม่เสถียร';
   } else if (noMoment) {
     if (demandP >= 0) {
       ratioX = ratioY = biaxVal = demandP / phiPnmax;
@@ -1215,7 +1181,7 @@ function calculate() {
   const ds = i.RB / 10, dbar = i.DB / 10, minDim = Math.min(i.H, i.W);
   const cmT = v => v.toFixed(1) + ' cm';
   const deformed = i.stirrupGrade !== 'SR24';
-  addC('ϕ (คุมด้วยแรงอัด) · Pn,max', `${PHI_C.toFixed(2)} · ${PN_MAX_F.toFixed(2)}Po`, null);
+  addC('ϕ (ควบคุมด้วยแรงอัด), Pn,max', `${PHI_C.toFixed(2)} · ${PN_MAX_F.toFixed(2)}Po`, null);
 
   const dsMin = i.DB > 32 ? 12.7 : 9.5;                                // 25.7.2.2 / 25.7.3.2 (#3 / #4)
   addC(`∅${isSpiral ? 'เกลียว' : 'ปลอก'} ≥ ${dsMin} mm (${i.DB > 32 ? '#4' : '#3'})`, `${i.RB} mm`, i.RB >= dsMin);
@@ -1287,8 +1253,8 @@ function calculate() {
   }
 
   const confOK = confRows.every(r => r.ok !== false);
-  const confTitle = { tied: 'ปลอกเดี่ยว — ACI 25.7.2', cross: 'ปลอก + เหล็กยึดรั้ง — ACI 25.7.2',
-                      spiral: 'ปลอกเกลียว — ACI 25.7.3', seismic: 'ปลอกรัดแผ่นดินไหว — ACI 18.7.5' }[tieType];
+  const confTitle = { tied: 'ปลอกเดี่ยว (ACI 25.7.2)', cross: 'ปลอก + เหล็กยึดรั้ง (ACI 25.7.2)',
+                      spiral: 'ปลอกเกลียว (ACI 25.7.3)', seismic: 'ปลอกรัดแผ่นดินไหว (ACI 18.7.5)' }[tieType];
   document.getElementById('conf-title').textContent = confTitle;
   const pill = ok => ok === null ? '<span class="status-pill" style="opacity:.7">ตรวจในแบบ</span>'
     : `<span class="status-pill ${ok ? 'status-ok' : 'status-fail'}">${ok ? '✓ ผ่าน' : '✗ ไม่ผ่าน'}</span>`;
@@ -1415,8 +1381,8 @@ function calculate() {
     const acc = X ? 'cyan' : 'orange';
     const klr = X ? klrx : klry, Mu0 = X ? Mx_t : My_t, MuD = X ? demandMx : demandMy;
     const f2 = v => Number(v).toFixed(2), f3 = v => Number(v).toFixed(3), f4 = v => Number(v).toFixed(4);
-    const phiTxt = pt => pt.epsT <= ety ? `εt ≤ εty → ϕ = ${PHI_C.toFixed(2)}`
-                       : pt.epsT >= etTC ? `εt ≥ εty+0.003 → ϕ = 0.90`
+    const phiTxt = pt => pt.epsT <= ety ? `εt ≤ εty จึงใช้ ϕ = ${PHI_C.toFixed(2)}`
+                       : pt.epsT >= etTC ? `εt ≥ εty + 0.003 จึงใช้ ϕ = 0.90`
                        : `${PHI_C.toFixed(2)} + ${(0.9 - PHI_C).toFixed(2)}(εt − εty)/0.003`;
     function pointSteps(pt, cFormula, cSub) {
       return [
@@ -1469,7 +1435,7 @@ function calculate() {
       ...pointSteps(P.tcl, '0.003·d / (0.003 + εty + 0.003)', `0.003×${f2(d)}/(0.003+${etTC.toFixed(5)})`),
 
       stepHeader('6. Pure Bending (Pn = 0)'),
-      ...pointSteps(P.pb, 'หาค่า c ที่ทำให้ Pn = 0 (ทำซ้ำ)', 'bisection'),
+      ...pointSteps(P.pb, 'หาค่า c ที่ทำให้ Pn = 0 (แบ่งครึ่งช่วงซ้ำ)', 'bisection'),
 
       stepHeader('7. Pure Tension'),
       stepRow('Pnt', '−Ast × fy / 1000', `−${f2(Ast)} × ${fy} / 1000`, f2(Pnt), 'tons'),
@@ -1477,7 +1443,7 @@ function calculate() {
 
       stepHeader('8. Slenderness (ACI 6.2.5, 6.6.4)'),
       stepRow('kl/r', 'k × L / r', `${i.k} × ${i.L} / ${f2(X ? rx : ry)}`, f2(klr), ''),
-      stepRow('ลิมิต', '34 + 12(M1/M2), M1/M2 = −1 (ปลอดภัยไว้ก่อน)', '34 − 12', limit, ''),
+      stepRow('ค่าจำกัด', '34 + 12(M1/M2), M1/M2 = −1 (สมมติไว้ด้านปลอดภัย)', '34 − 12', limit, ''),
       ...(M.slender && Pu_t > 0 ? [
         stepRow('EI', '0.4·Ec·Ig / (1 + βdns), βdns = 0.6', `0.4×${Ec.toFixed(0)}×${(X ? Ix : Iy).toFixed(0)}/1.6`, M.EI.toExponential(3), 'kg-cm²'),
         stepRow('Pc', 'π²·EI / (k·L)²', `π²×${M.EI.toExponential(3)}/(${i.k}×${i.L})²/1000`, f2(M.Pc), 'tons'),
@@ -1485,10 +1451,10 @@ function calculate() {
         stepRow('M2,min', 'Pu(1.5 + 0.03h) / 100', `${f2(Pu_t)}×(1.5+0.03×${h})/100`, f3(M.Mmin), 't-m'),
         stepRow('Mc', 'δns × max(M2, M2,min)', `${M.delta === Infinity ? '∞' : f3(M.delta)} × ${f3(Math.max(Mu0, M.Mmin))}`, M.delta === Infinity ? '∞' : f3(MuD), 't-m', acc),
       ] : [
-        stepRow('สถานะ', klr <= limit ? 'kl/r ≤ ลิมิต → เสาสั้น ไม่ต้องขยายโมเมนต์' : 'ไม่มีแรงอัด → ไม่ต้องขยายโมเมนต์', '', '', ''),
+        stepRow('สถานะ', klr <= limit ? 'kl/r ≤ ค่าจำกัด จึงเป็นเสาสั้น ไม่ต้องขยายโมเมนต์' : 'ไม่มีแรงอัด จึงไม่ต้องขยายโมเมนต์', '', '', ''),
       ]),
 
-      stepHeader(`9. Shear Capacity — ${ax} (ACI 22.5)`),
+      stepHeader(`9. Shear Capacity แกน ${ax} (ACI 22.5)`),
       stepRow('Av', `${X ? legsX : legsY} ขา × (π/4) × (RB/10)²`, `${X ? legsX : legsY} × (π/4) × ${(i.RB/10).toFixed(1)}²`, f3(S.Av), 'cm²'),
       stepRow('Av,min', "max(0.2√f'c, 3.5)·b·s / fyt", `max(${(0.2*sqfc).toFixed(2)}, 3.5)×${b}×${s_cm}/${i.fys}`, f3(S.Avmin), 'cm²'),
       stepRow('Nu/6Ag', "≤ 0.05f'c (แรงอัดเป็นบวก)", `${i.P}/(6×${Ag})`, f3(S.axial), 'ksc'),
@@ -1502,6 +1468,15 @@ function calculate() {
   }
   document.getElementById('stepsX').innerHTML = buildSteps('X');
   document.getElementById('stepsY').innerHTML = buildSteps('Y');
+
+  // ค่าที่คำนวณแล้วสำหรับรายการคำนวณที่พิมพ์ (อ่านอย่างเดียว)
+  window._RC = { i, Ec, A, Ag, barArea, Ast, Ast_x, Ast_y, Ix, Iy, rx, ry, klrx, klry, fc, fy, Es, beta1, ety, etTC,
+    isSpiral, tieType, PHI_C, PN_MAX_F, nBars, Dch, rBar, Po, Pnmax, phiPnmax, Pnt, phiPnt, AX, AY, curveX, curveY,
+    limit, Pu_t, magX, magY, Mx_t, My_t, demandMx, demandMy, demandP, s_cm, legsX, legsY, sqfc, SX, SY,
+    Vx_tons, Vy_tons, shearOK_x, shearOK_y, MnX_atP, MnY_atP, noMoment, unstable, biaxVal, biaxOK, ratioX, ratioY,
+    biaxN: parseFloat(i.biaxN) || 1.5, confRows, confOK, confTitle,
+    pointLabels: ['Pure Compression','Moment Zero Tension','Balance Failure','Tension Controlled Limit','Pure Bending','Pure Tension'] };
+  scheduleBook();
 
   // CHARTS
   const pointLabels = [
@@ -1659,453 +1634,378 @@ function calculate() {
 // Auto-calculate on load
 window.addEventListener('load', calculate);
 
+// ── รายการคำนวณสำหรับพิมพ์ (A4) ────────────────────────────
+// รูปแบบเดียวกับ PILE DESIGN: หัว/ท้ายกระดาษซ้ำทุกหน้า หัวข้อมีเลขลำดับ สูตร แทนค่า ผลลัพธ์
+// ใช้เฉพาะค่าที่ calculate() คำนวณไว้แล้ว (window._RC) สร้างล่วงหน้าทุกครั้งที่ข้อมูลเปลี่ยน
+let bookT = null, bookDirty = true;
+function scheduleBook() { bookDirty = true; clearTimeout(bookT); bookT = setTimeout(() => { try { buildCalcBook(); } catch (e) { console.error(e); } }, 400); }
+const cbN = (v, dp = 0) => (v == null || !isFinite(v)) ? '—' : Number(v).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+
+function cbChartSVG(axis, lineColor, fillColor, pointColor) {
+  const pd = window._RC;
+  if (!pd) return null;
+  const curve   = axis === 'X' ? pd.curveX  : pd.curveY;
+  const demandM = axis === 'X' ? pd.demandMx : pd.demandMy;
+  const demandP = pd.demandP;
+  const labels  = pd.pointLabels;
+
+  const W = 380, H = 200;
+  const ml = 46, mr = 12, mt = 20, mb = 38;
+  const pw = W - ml - mr, ph = H - mt - mb;
+
+  // Data extents
+  const allX = curve.map(p => p.x);
+  const allY = curve.map(p => p.y);
+  const xMin = 0, xMax = Math.max(...allX) * 1.08;
+  const yMin = Math.min(...allY, demandP) * 1.08;
+  const yMax = Math.max(...allY, demandP) * 1.08;
+
+  const sx = v => ml + (v - xMin) / (xMax - xMin) * pw;
+  const sy = v => mt + ph - (v - yMin) / (yMax - yMin) * ph;
+
+  // Tick helpers
+  function niceStep(range, n) {
+    const rough = range / n;
+    const p = Math.pow(10, Math.floor(Math.log10(rough)));
+    for (const m of [1,2,2.5,5,10]) if (m*p >= rough) return m*p;
+    return p * 10;
+  }
+  function ticks(min, max, n=5) {
+    const s = niceStep(max - min, n);
+    const start = Math.ceil(min / s) * s;
+    const out = [];
+    for (let v = start; v <= max + 1e-9; v += s) out.push(+v.toFixed(6));
+    return out;
+  }
+
+  const xTicks = ticks(xMin, xMax, 6);
+  const yTicks = ticks(yMin, yMax, 6);
+
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 ${W} ${H}" font-family="IBM Plex Mono,monospace" style="display:block;">`;
+  s += `<rect width="${W}" height="${H}" fill="#fff"/>`;
+  s += `<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="${fillColor}" stroke="none"/>`;
+
+  // Grid
+  xTicks.forEach(v => {
+    const x = sx(v);
+    s += `<line x1="${x}" y1="${mt}" x2="${x}" y2="${mt+ph}" stroke="rgba(0,0,0,0.08)" stroke-width="0.7"/>`;
+  });
+  yTicks.forEach(v => {
+    const y = sy(v);
+    s += `<line x1="${ml}" y1="${y}" x2="${ml+pw}" y2="${y}" stroke="rgba(0,0,0,0.08)" stroke-width="0.7"/>`;
+  });
+
+  // Axes
+  s += `<line x1="${ml}" y1="${mt}" x2="${ml}" y2="${mt+ph}" stroke="#555" stroke-width="1"/>`;
+  s += `<line x1="${ml}" y1="${mt+ph}" x2="${ml+pw}" y2="${mt+ph}" stroke="#555" stroke-width="1"/>`;
+
+  // Tick labels
+  xTicks.forEach(v => {
+    const x = sx(v);
+    s += `<line x1="${x}" y1="${mt+ph}" x2="${x}" y2="${mt+ph+4}" stroke="#555" stroke-width="0.8"/>`;
+    s += `<text x="${x}" y="${mt+ph+13}" text-anchor="middle" font-size="9" fill="#333">${v % 1 === 0 ? v : v.toFixed(1)}</text>`;
+  });
+  yTicks.forEach(v => {
+    const y = sy(v);
+    s += `<line x1="${ml-4}" y1="${y}" x2="${ml}" y2="${y}" stroke="#555" stroke-width="0.8"/>`;
+    s += `<text x="${ml-6}" y="${y+3.5}" text-anchor="end" font-size="9" fill="#333">${v % 1 === 0 ? v : v.toFixed(1)}</text>`;
+  });
+
+  // Axis titles
+  s += `<text x="${ml+pw/2}" y="${H-4}" text-anchor="middle" font-size="10" font-weight="600" fill="#222">ϕMn (t-m)</text>`;
+  s += `<text transform="rotate(-90,${ml-38},${mt+ph/2})" x="${ml-38}" y="${mt+ph/2+4}" text-anchor="middle" font-size="10" font-weight="600" fill="#222">ϕPn (t)</text>`;
+
+  // Filled area (polygon)
+  const pts = curve.map(p => `${sx(p.x).toFixed(1)},${sy(p.y).toFixed(1)}`).join(' ');
+  s += `<polygon points="${pts}" fill="${fillColor}" stroke="none" opacity="0.5"/>`;
+
+  // Curve line with tension=0.15 approximation (Catmull-Rom)
+  function catmullRomPath(pts) {
+    if (pts.length < 2) return '';
+    let d = `M ${sx(pts[0].x).toFixed(1)} ${sy(pts[0].y).toFixed(1)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(0, i-1)];
+      const p1 = pts[i];
+      const p2 = pts[i+1];
+      const p3 = pts[Math.min(pts.length-1, i+2)];
+      const t = 0.15;
+      const cp1x = sx(p1.x) + (sx(p2.x) - sx(p0.x)) * t;
+      const cp1y = sy(p1.y) + (sy(p2.y) - sy(p0.y)) * t;
+      const cp2x = sx(p2.x) - (sx(p3.x) - sx(p1.x)) * t;
+      const cp2y = sy(p2.y) - (sy(p3.y) - sy(p1.y)) * t;
+      d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${sx(p2.x).toFixed(1)} ${sy(p2.y).toFixed(1)}`;
+    }
+    return d;
+  }
+  s += `<path d="${catmullRomPath(curve)}" fill="none" stroke="${lineColor}" stroke-width="1.8" stroke-linejoin="round"/>`;
+
+  // Points + labels (first 6 = named points)
+  curve.slice(0, 6).forEach((p, idx) => {
+    const x = sx(p.x), y = sy(p.y);
+    s += `<circle cx="${x}" cy="${y}" r="4.5" fill="${pointColor}" stroke="#fff" stroke-width="1"/>`;
+    const lbl = labels[idx] || '';
+    const lblLen = lbl.length * 5.2; // approx px width at font-size 8.5
+    let tx = x, ty = y, anchor = 'middle', dy = -10;
+    const centerAbove = new Set([1, 3, 4]);
+    if (idx === 5) {
+      // Pure Tension — right of point if space, else left
+      if (x + 8 + lblLen < ml + pw) { tx = x + 8; anchor = 'start'; dy = 4; }
+      else { tx = x - 8; anchor = 'end'; dy = 4; }
+    } else if (idx === 1 || idx === 2) {
+      // ป้ายจุดที่อยู่ใกล้กันวางใต้จุดทางซ้าย เพื่อไม่ให้ทับป้ายข้างเคียง
+      tx = x - 6; anchor = 'end'; dy = 14;
+    } else if (centerAbove.has(idx)) {
+      anchor = 'middle'; dy = -10;
+      // clamp horizontally
+      if (x - lblLen/2 < ml) tx = ml + lblLen/2;
+      if (x + lblLen/2 > ml + pw) tx = ml + pw - lblLen/2;
+    } else {
+      // Default: right of point — flip to left if would overflow
+      if (x + 8 + lblLen > ml + pw) { tx = x - 8; anchor = 'end'; dy = -6; }
+      else { tx = x + 8; anchor = 'start'; dy = -6; }
+    }
+    s += `<text x="${tx.toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="${anchor}" font-size="8.5" fill="#111">${lbl}</text>`;
+  });
+
+  // Zero line
+  if (yMin < 0 && yMax > 0) {
+    const y0 = sy(0);
+    s += `<line x1="${ml}" y1="${y0}" x2="${ml+pw}" y2="${y0}" stroke="#888" stroke-width="0.6" stroke-dasharray="3,2"/>`;
+  }
+
+  // Clip to chart area
+  s = s.replace(`<rect width="${W}" height="${H}" fill="#fff"/>`,
+    `<rect width="${W}" height="${H}" fill="#fff"/>
+     <defs><clipPath id="cp${axis}"><rect x="${ml}" y="${mt}" width="${pw}" height="${ph}"/></clipPath></defs>`);
+  // Wrap fill+line+points in clipPath group
+  // แรงกระทำ (Mu, Pu)
+  if (isFinite(demandM) && isFinite(demandP)) {
+    const dx = sx(Math.min(Math.max(demandM, xMin), xMax)), dy = sy(demandP);
+    s += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="4" fill="#111" stroke="#fff" stroke-width="1"/>`;
+    s += `<text x="${(dx + 7).toFixed(1)}" y="${(dy + 3).toFixed(1)}" font-size="8.5" font-weight="600" fill="#111">(Mu, Pu)</text>`;
+  }
+  s += `</svg>`;
+  return s;
+}
+
+
+function buildCalcBook() {
+  const root = document.getElementById('calcbook'), R = window._RC;
+  if (!root) return;
+  if (!R) { root.innerHTML = ''; bookDirty = false; return; }
+  const i = R.i, fc = R.fc, fy = R.fy, Es = R.Es;
+  const f0 = v => cbN(v, 0), f1 = v => cbN(v, 1), f2 = v => cbN(v, 2), f3 = v => cbN(v, 3), f4 = v => cbN(v, 4), f5 = v => cbN(v, 5);
+  const secs = []; let h = '';
+  const flush = () => { if (secs.length) secs[secs.length - 1].body += h; h = ''; };
+  const H = (title, ref, full) => { flush(); secs.push({ title, ref, body: '', full }); };
+  const L = (v, name, f, val, unit = '') => `<tr><td class="l">${name}${f ? `<i>${f}</i>` : ''}</td><td>${v}</td><td class="r">${val}</td><td>${unit || '—'}</td></tr>`;
+  const S = (v, f, sub, res, unit = '') => { const ls = [f, sub, res !== undefined && res !== '' ? `<b>${res}${unit ? ' ' + unit : ''}</b>` : ''].filter(x => x);
+    return `<div class="rp-eq">${ls.map((x, k) => `<div class="rp-l">${k === 0 ? v : ''}</div><div class="rp-e">=</div><div class="rp-x">${x}</div>`).join('')}</div>`; };
+  const N = t => `<div class="rp-nt">${t}</div>`, sub = t => `<div class="rp-sub">${t}</div>`;
+  const PF = ok => ok === null ? '<span class="rp-na">ตรวจในแบบ</span>' : `<span class="${ok ? 'rp-ok' : 'rp-ng'}">${ok ? 'PASS' : 'FAIL'}</span>`;
+  const CK = (txt, ok) => `<div class="rp-ck">${txt} &nbsp;${PF(ok)}</div>`;
+  const fig = (inner, cap) => `<div class="rp-fig">${inner}<div class="rp-cap">${cap}</div></div>`;
+  const tieTxt = (document.getElementById('tieType').selectedOptions[0] || {}).textContent || '';
+  const bP = i.steelGrade === 'SR24' ? 'RB' : 'DB', sP = i.stirrupGrade === 'SR24' ? 'RB' : 'DB';
+  const summary = [];
+
+  // 1 ─ แรงกระทำ
+  H('แรงกระทำ', 'น้ำหนักประลัย');
+  h += L('P<sub>u</sub>', 'แรงอัดตามแนวแกน', '', f0(i.P), 'kg');
+  h += L('M<sub>ux</sub>', 'โมเมนต์รอบแกน X', '', f0(i.Mx), 'kg·m');
+  h += L('M<sub>uy</sub>', 'โมเมนต์รอบแกน Y', '', f0(i.My), 'kg·m');
+  h += L('V<sub>ux</sub>', 'แรงเฉือนแนว X', '', f0(i.Vx), 'kg');
+  h += L('V<sub>uy</sub>', 'แรงเฉือนแนว Y', '', f0(i.Vy), 'kg');
+  h += L('n', 'เลขชี้กำลัง Bresler', '', f2(R.biaxN), '');
+  h += L('k', 'ตัวคูณความยาวประสิทธิผล', '', f2(i.k), '');
+  h += L('L', 'ความยาวเสา', '', f0(i.L), 'cm');
+
+  // 2 ─ วัสดุและหน้าตัด
+  H('วัสดุและหน้าตัด', '');
+  h += L('H × W', 'ขนาดหน้าตัด', '', `${f0(i.H)} × ${f0(i.W)}`, 'cm');
+  h += L('c<sub>c</sub>', 'ระยะหุ้มคอนกรีต', '', f1(i.cover), 'cm');
+  h += L('f′<sub>c</sub>', 'กำลังอัดคอนกรีต', '', f0(fc), 'ksc');
+  h += L('E<sub>c</sub>', 'โมดูลัสคอนกรีต', '15,100√f′<sub>c</sub>', f0(R.Ec), 'ksc');
+  h += L('f<sub>y</sub>', `เหล็กยืน ${i.steelGrade}`, '', f0(fy), 'ksc');
+  h += L('f<sub>yt</sub>', `เหล็กปลอก ${i.stirrupGrade}`, '', f0(i.fys), 'ksc');
+  h += L('E<sub>s</sub>', 'โมดูลัสเหล็ก', '', f0(Es), 'ksc');
+  h += L('', 'เหล็กยืน', '', R.isSpiral ? `${R.nBars}-${bP}${i.DB}` : `${R.nBars}-${bP}${i.DB} (n<sub>X</sub> = ${i.nX}, n<sub>Y</sub> = ${i.nY})`, '');
+  h += L('', `เหล็กปลอก ${tieTxt}`, '', `${sP}${i.RB} @${f1(R.s_cm)}`, 'cm');
+
+  // 3 ─ คุณสมบัติหน้าตัด
+  H('คุณสมบัติหน้าตัด', 'ACI 318-19 ข้อ 22.2.2.4.3, 21.2.2.1');
+  h += S('A<sub>g</sub>', 'H × W', `${f0(i.H)} × ${f0(i.W)}`, f1(R.A), 'cm²');
+  h += S('A<sub>b</sub>', 'π d<sub>b</sub>² / 4', `π × ${f1(i.DB / 10)}² / 4`, f3(R.barArea), 'cm²');
+  h += S('A<sub>st</sub>', 'จำนวนเหล็ก × A<sub>b</sub>', `${R.nBars} × ${f3(R.barArea)}`, f2(R.Ast), 'cm²');
+  h += S('ρ<sub>g</sub>', 'A<sub>st</sub> / A<sub>g</sub>', `${f2(R.Ast)} / ${f1(R.A)}`, f2(R.Ast / R.A * 100), '%');
+  h += S('I<sub>x</sub>', 'W H³ / 12', `${f0(i.W)} × ${f0(i.H)}³ / 12`, f0(R.Ix), 'cm⁴');
+  h += S('I<sub>y</sub>', 'H W³ / 12', `${f0(i.H)} × ${f0(i.W)}³ / 12`, f0(R.Iy), 'cm⁴');
+  h += S('r<sub>x</sub>', '√(I<sub>x</sub> / A<sub>g</sub>)', `√(${f0(R.Ix)} / ${f1(R.A)})`, f2(R.rx), 'cm');
+  h += S('r<sub>y</sub>', '√(I<sub>y</sub> / A<sub>g</sub>)', `√(${f0(R.Iy)} / ${f1(R.A)})`, f2(R.ry), 'cm');
+  h += S('β<sub>1</sub>', '0.85 − 0.05(f′<sub>c</sub> − 280)/70, 0.65 ≤ β<sub>1</sub> ≤ 0.85', `f′<sub>c</sub> = ${f0(fc)} ksc`, f4(R.beta1));
+  h += S('ε<sub>ty</sub>', 'f<sub>y</sub> / E<sub>s</sub>', `${f0(fy)} / ${f0(Es)}`, f5(R.ety));
+  if (R.isSpiral) h += S('r', 'D<sub>ch</sub>/2 − d<sub>s</sub> − d<sub>b</sub>/2, D<sub>ch</sub> = min(H, W) − 2c<sub>c</sub>', `${f2(R.Dch)}/2 − ${f1(i.RB / 10)} − ${f2(i.DB / 20)}`, f2(R.rBar), 'cm');
+
+  // 4 ─ กำลังรับแรงอัดและแรงดึงตามแนวแกน
+  H('กำลังรับแรงตามแนวแกน', 'ACI 318-19 ข้อ 22.4.2');
+  h += S('P<sub>o</sub>', '0.85f′<sub>c</sub>(A<sub>g</sub> − A<sub>st</sub>) + f<sub>y</sub>A<sub>st</sub>', `[0.85 × ${f0(fc)} × (${f1(R.A)} − ${f2(R.Ast)}) + ${f0(fy)} × ${f2(R.Ast)}] / 1000`, f2(R.Po), 't');
+  h += S('P<sub>n,max</sub>', `${f2(R.PN_MAX_F)} P<sub>o</sub> (${R.isSpiral ? 'ปลอกเกลียว' : 'ปลอกเดี่ยว'})`, `${f2(R.PN_MAX_F)} × ${f2(R.Po)}`, f2(R.Pnmax), 't');
+  h += S('φP<sub>n,max</sub>', `${f2(R.PHI_C)} P<sub>n,max</sub>`, `${f2(R.PHI_C)} × ${f2(R.Pnmax)}`, f2(R.phiPnmax), 't');
+  h += S('P<sub>nt</sub>', '−A<sub>st</sub> f<sub>y</sub>', `−${f2(R.Ast)} × ${f0(fy)} / 1000`, f2(R.Pnt), 't');
+  h += S('φP<sub>nt</sub>', '0.90 P<sub>nt</sub>', `0.90 × ${f2(R.Pnt)}`, f2(R.phiPnt), 't');
+
+  // 5, 6 ─ แผนภาพปฏิสัมพันธ์ แต่ละแกน
+  const PN = ['แรงอัดสูงสุด', 'เหล็กดึงเป็นศูนย์ (c = h)', 'จุดสมดุล (ε<sub>t</sub> = ε<sub>ty</sub>)', 'เริ่มควบคุมด้วยแรงดึง (ε<sub>t</sub> = ε<sub>ty</sub> + 0.003)', 'ดัดล้วน (P<sub>n</sub> = 0)', 'แรงดึงล้วน'];
+  ['X', 'Y'].forEach(ax => {
+    const X = ax === 'X', P = X ? R.AX : R.AY, hh = X ? i.H : i.W, b = X ? i.W : i.H, hN = X ? 'H' : 'W', bN = X ? 'W' : 'H';
+    const d = P.d, dp = P.dp, As1 = X ? R.Ast_y : R.Ast_x, nF = X ? i.nY : i.nX;
+    H(`แผนภาพปฏิสัมพันธ์ ดัดรอบแกน ${ax}`, 'ACI 318-19 ข้อ 22.2, 21.2.2', true);
+    h += '<div class="rp-bd">';
+    h += N(`ความลึกหน้าตัด h = ${hN} = ${f0(hh)} cm ด้านรับแรงอัดกว้าง b = ${bN} = ${f0(b)} cm`);
+    if (R.isSpiral) {
+      h += S('d<sub>t</sub>', `${hN}/2 + r cos θ ของเหล็กเส้นนอกสุด`, '', f2(d), 'cm');
+      h += N(`เหล็ก ${R.nBars} เส้นเรียงเป็นวงกลมรัศมี ${f2(R.rBar)} cm คิดแรงในเหล็กทีละเส้นตามความเครียด`);
+    } else {
+      h += S('d', `${hN} − c<sub>c</sub> − d<sub>s</sub> − d<sub>b</sub>/2`, `${f0(hh)} − ${f1(i.cover)} − ${f1(i.RB / 10)} − ${f2(i.DB / 20)}`, f2(d), 'cm');
+      h += S('d′', 'c<sub>c</sub> + d<sub>s</sub> + d<sub>b</sub>/2', `${f1(i.cover)} + ${f1(i.RB / 10)} + ${f2(i.DB / 20)}`, f2(dp), 'cm');
+      h += S('A<sub>s</sub> = A′<sub>s</sub>', `n<sub>${X ? 'Y' : 'X'}</sub> × A<sub>b</sub> (เหล็กหนึ่งด้าน)`, `${nF} × ${f3(R.barArea)}`, f2(As1), 'cm²');
+    }
+    // ตัวอย่างการคำนวณเต็ม: จุดสมดุล
+    const pt = P.bal;
+    h += sub('ตัวอย่างการคำนวณ จุดสมดุล');
+    h += S('c<sub>b</sub>', '0.003 d / (0.003 + ε<sub>ty</sub>)', `0.003 × ${f2(d)} / (0.003 + ${f5(R.ety)})`, f2(pt.c), 'cm');
+    h += S('a', 'β<sub>1</sub> c ≤ h', `${f4(R.beta1)} × ${f2(pt.c)}`, f2(pt.a), 'cm');
+    h += S('C<sub>c</sub>', '0.85 f′<sub>c</sub> b a', `0.85 × ${f0(fc)} × ${f0(b)} × ${f2(pt.a)} / 1000`, f2(pt.Cc), 't');
+    if (R.isSpiral) {
+      h += S('ΣF<sub>s</sub>', 'Σ A<sub>b</sub>(f<sub>s,i</sub> − 0.85f′<sub>c</sub> ถ้าอยู่ในบล็อกแรงอัด), f<sub>s,i</sub> = 0.003E<sub>s</sub>(c − y<sub>i</sub>)/c ≤ f<sub>y</sub>', '', f2(pt.Fs), 't');
+      h += S('P<sub>n</sub>', 'C<sub>c</sub> + ΣF<sub>s</sub>', `${f2(pt.Cc)} + ${f2(pt.Fs)}`, f2(pt.Pn), 't');
+      h += S('M<sub>n</sub>', `C<sub>c</sub>(${hN}/2 − a/2) + ΣF<sub>s,i</sub>(${hN}/2 − y<sub>i</sub>)`, '', f3(pt.Mn), 't·m');
+    } else {
+      const inB = dp < pt.a, Cs = As1 * (pt.fsC - (inB ? 0.85 * fc : 0)) / 1000, T = As1 * pt.fsT / 1000;
+      h += S('f′<sub>s</sub>', '0.003 E<sub>s</sub>(c − d′)/c ≤ f<sub>y</sub>', `0.003 × ${f0(Es)} × (${f2(pt.c)} − ${f2(dp)}) / ${f2(pt.c)}`, f0(pt.fsC), 'ksc');
+      h += S('f<sub>s</sub>', '0.003 E<sub>s</sub>(d − c)/c ≤ f<sub>y</sub>', `0.003 × ${f0(Es)} × (${f2(d)} − ${f2(pt.c)}) / ${f2(pt.c)}`, f0(pt.fsT), 'ksc');
+      h += S('C<sub>s</sub>', `A′<sub>s</sub>(f′<sub>s</sub>${inB ? ' − 0.85f′<sub>c</sub>' : ''})`, `${f2(As1)} × (${f0(pt.fsC)}${inB ? ` − ${f1(0.85 * fc)}` : ''}) / 1000`, f2(Cs), 't');
+      h += S('T', 'A<sub>s</sub> f<sub>s</sub>', `${f2(As1)} × ${f0(pt.fsT)} / 1000`, f2(T), 't');
+      h += S('P<sub>n</sub>', 'C<sub>c</sub> + C<sub>s</sub> − T', `${f2(pt.Cc)} + ${f2(Cs)} − ${f2(T)}`, f2(pt.Pn), 't');
+      h += S('M<sub>n</sub>', `C<sub>c</sub>(${hN}/2 − a/2) + C<sub>s</sub>(${hN}/2 − d′) + T(d − ${hN}/2)`,
+        `[${f2(pt.Cc)} × (${f2(hh / 2)} − ${f2(pt.a / 2)}) + ${f2(Cs)} × (${f2(hh / 2)} − ${f2(dp)}) + ${f2(T)} × (${f2(d)} − ${f2(hh / 2)})] / 100`, f3(pt.Mn), 't·m');
+    }
+    h += S('ε<sub>t</sub>', '0.003(d<sub>t</sub> − c)/c', `0.003 × (${f2(d)} − ${f2(pt.c)}) / ${f2(pt.c)}`, f5(pt.epsT));
+    h += S('φ', pt.epsT <= R.ety ? 'ε<sub>t</sub> ≤ ε<sub>ty</sub> ควบคุมด้วยแรงอัด' : pt.epsT >= R.etTC ? 'ε<sub>t</sub> ≥ ε<sub>ty</sub> + 0.003 ควบคุมด้วยแรงดึง' : `${f2(R.PHI_C)} + ${f2(0.9 - R.PHI_C)}(ε<sub>t</sub> − ε<sub>ty</sub>)/0.003`, '', f3(pt.phi));
+    h += S('φP<sub>n</sub>', 'φ P<sub>n</sub> ≤ φP<sub>n,max</sub>', `${f3(pt.phi)} × ${f2(pt.Pn)}`, f2(Math.min(pt.phiPn, R.phiPnmax)), 't');
+    h += S('φM<sub>n</sub>', 'φ M<sub>n</sub>', `${f3(pt.phi)} × ${f3(pt.Mn)}`, f3(pt.phiMn), 't·m');
+    h += N(`จุดอื่นคำนวณแบบเดียวกัน จุดเริ่มควบคุมด้วยแรงดึงใช้ c = 0.003d/(0.003 + ε<sub>ty</sub> + 0.003) จุดดัดล้วนหาค่า c ที่ทำให้ P<sub>n</sub> = 0 โดยแบ่งครึ่งช่วงซ้ำ ค่า φP<sub>n</sub> ทุกจุดจำกัดไม่เกิน φP<sub>n,max</sub>`);
+    h += '</div>';
+    const pts = [null, P.mzt, P.bal, P.tcl, P.pb, null], cv = X ? R.curveX : R.curveY;
+    h += `<table class="rp-tb" style="break-inside:avoid"><tr><th>จุด</th><th>c (cm)</th><th>ε<sub>t</sub></th><th>φ</th><th>P<sub>n</sub> (t)</th><th>M<sub>n</sub> (t·m)</th><th>φP<sub>n</sub> (t)</th><th>φM<sub>n</sub> (t·m)</th></tr>` +
+      PN.map((nm, k) => { const q = pts[k];
+        return `<tr><td class="l">${nm}</td>` + (q ? `<td class="r">${f2(q.c)}</td><td class="r">${f5(q.epsT)}</td><td>${f3(q.phi)}</td><td class="r">${f2(q.Pn)}</td><td class="r">${f3(q.Mn)}</td>`
+          : `<td>—</td><td>—</td><td>${k === 0 ? f2(R.PHI_C) : '0.900'}</td><td class="r">${k === 0 ? f2(R.Pnmax) : f2(R.Pnt)}</td><td class="r">0.000</td>`) +
+          `<td class="r">${f2(cv[k].y)}</td><td class="r">${f3(cv[k].x)}</td></tr>`; }).join('') +
+      `<tr><td class="l"><b>แรงกระทำ (P<sub>u</sub>, M<sub>u${ax.toLowerCase()}</sub>)</b></td><td colspan="5"></td><td class="r"><b>${f2(R.demandP)}</b></td><td class="r"><b>${f3(X ? R.demandMx : R.demandMy)}</b></td></tr></table>`;
+    const svg = cbChartSVG(ax, X ? '#1a6aaa' : '#b84400', X ? 'rgba(26,106,170,0.06)' : 'rgba(184,68,0,0.06)', X ? '#1a6aaa' : '#b84400');
+    if (svg) h += fig(`<div style="width:125mm;margin:0 auto">${svg}</div>`, `แผนภาพปฏิสัมพันธ์ φP<sub>n</sub>–φM<sub>n</sub> ดัดรอบแกน ${ax} จุดสีดำคือแรงกระทำ (M<sub>u${ax.toLowerCase()}</sub>, P<sub>u</sub>)`);
+  });
+
+  // 7 ─ ความชะลูด
+  H('ความชะลูด', 'ACI 318-19 ข้อ 6.2.5, 6.6.4');
+  h += S('ค่าจำกัด', '34 + 12(M<sub>1</sub>/M<sub>2</sub>), M<sub>1</sub>/M<sub>2</sub> = −1 (สมมติไว้ด้านปลอดภัย)', '34 − 12', f0(R.limit));
+  ['X', 'Y'].forEach(ax => {
+    const X = ax === 'X', M = X ? R.magX : R.magY, klr = X ? R.klrx : R.klry, hh = X ? i.H : i.W, Ig = X ? R.Ix : R.Iy, Mu0 = X ? R.Mx_t : R.My_t, MuD = X ? R.demandMx : R.demandMy;
+    h += sub(`แกน ${ax}`);
+    h += S('kl/r', 'k L / r', `${f2(i.k)} × ${f0(i.L)} / ${f2(X ? R.rx : R.ry)}`, f2(klr));
+    if (M.slender && R.Pu_t > 0) {
+      h += S('EI', '0.4 E<sub>c</sub>I<sub>g</sub> / (1 + β<sub>dns</sub>), β<sub>dns</sub> = 0.6', `0.4 × ${f0(R.Ec)} × ${f0(Ig)} / 1.6`, M.EI.toExponential(3), 'kg·cm²');
+      h += S('P<sub>c</sub>', 'π² EI / (kL)²', `π² × ${M.EI.toExponential(3)} / (${f2(i.k)} × ${f0(i.L)})² / 1000`, f2(M.Pc), 't');
+      h += S('δ<sub>ns</sub>', 'C<sub>m</sub> / (1 − P<sub>u</sub>/0.75P<sub>c</sub>) ≥ 1, C<sub>m</sub> = 1.0', `1 / (1 − ${f2(R.Pu_t)} / (0.75 × ${f2(M.Pc)}))`, M.delta === Infinity ? '∞' : f3(M.delta));
+      h += S('M<sub>2,min</sub>', 'P<sub>u</sub>(1.5 + 0.03h)', `${f2(R.Pu_t)} × (1.5 + 0.03 × ${f0(hh)}) / 100`, f3(M.Mmin), 't·m');
+      if (M.delta === Infinity) h += CK('P<sub>u</sub> ≥ 0.75P<sub>c</sub> เสาชะลูดไม่เสถียร', false);
+      else h += S('M<sub>c</sub>', 'δ<sub>ns</sub> × max(M<sub>2</sub>, M<sub>2,min</sub>)', `${f3(M.delta)} × ${f3(Math.max(Mu0, M.Mmin))}`, f3(MuD), 't·m');
+    } else {
+      h += N(klr <= R.limit ? `kl/r = ${f2(klr)} ≤ ${f0(R.limit)} จึงเป็นเสาสั้น ไม่ต้องขยายโมเมนต์ M<sub>u${ax.toLowerCase()}</sub> = ${f3(MuD)} t·m` : 'ไม่มีแรงอัด จึงไม่ต้องขยายโมเมนต์');
+    }
+  });
+
+  // 8 ─ แรงอัดร่วมกับโมเมนต์สองแกน
+  H('กำลังรับแรงอัดร่วมกับโมเมนต์ดัดสองแกน', 'Bresler load contour');
+  if (R.unstable) {
+    h += CK('P<sub>u</sub> ≥ 0.75P<sub>c</sub> เสาชะลูดไม่เสถียร ต้องเพิ่มขนาดหน้าตัดหรือลดความยาว', false);
+    summary.push(['แรงอัดร่วมกับโมเมนต์', 'ไม่เสถียร', false]);
+  } else if (R.noMoment) {
+    if (R.demandP >= 0) { h += S('P<sub>u</sub>/φP<sub>n,max</sub>', '', `${f2(R.demandP)} / ${f2(R.phiPnmax)}`, f3(R.biaxVal)); h += CK(`P<sub>u</sub> = ${f2(R.demandP)} ${R.biaxOK ? '≤' : '>'} φP<sub>n,max</sub> = ${f2(R.phiPnmax)} t`, R.biaxOK); }
+    else { h += S('P<sub>u</sub>/φP<sub>nt</sub>', '', `${f2(R.demandP)} / ${f2(R.phiPnt)}`, f3(R.biaxVal)); h += CK(`|P<sub>u</sub>| = ${f2(-R.demandP)} ${R.biaxOK ? '≤' : '>'} |φP<sub>nt</sub>| = ${f2(-R.phiPnt)} t`, R.biaxOK); }
+    summary.push(['แรงตามแนวแกน', f3(R.biaxVal), R.biaxOK]);
+  } else {
+    const out = R.demandP > R.phiPnmax || R.demandP < R.phiPnt;
+    h += N('φM<sub>n</sub> ที่ระดับ P<sub>u</sub> อ่านจากแผนภาพปฏิสัมพันธ์ โดยเทียบเส้นตรงระหว่างจุดหลัก');
+    h += S('φM<sub>nx</sub>', `ที่ P<sub>u</sub> = ${f2(R.demandP)} t`, '', f3(R.MnX_atP), 't·m');
+    h += S('φM<sub>ny</sub>', `ที่ P<sub>u</sub> = ${f2(R.demandP)} t`, '', f3(R.MnY_atP), 't·m');
+    h += S('M<sub>ux</sub>/φM<sub>nx</sub>', '', `${f3(R.demandMx)} / ${f3(R.MnX_atP)}`, f4(R.ratioX));
+    h += S('M<sub>uy</sub>/φM<sub>ny</sub>', '', `${f3(R.demandMy)} / ${f3(R.MnY_atP)}`, f4(R.ratioY));
+    if (out) h += CK(`P<sub>u</sub> = ${f2(R.demandP)} t อยู่นอกช่วง φP<sub>nt</sub> ถึง φP<sub>n,max</sub>`, false);
+    else h += S('ผลรวม', '(M<sub>ux</sub>/φM<sub>nx</sub>)<sup>n</sup> + (M<sub>uy</sub>/φM<sub>ny</sub>)<sup>n</sup>', `${f4(R.ratioX)}<sup>${R.biaxN}</sup> + ${f4(R.ratioY)}<sup>${R.biaxN}</sup>`, f4(R.biaxVal));
+    if (!out) h += CK(`(M<sub>ux</sub>/φM<sub>nx</sub>)<sup>n</sup> + (M<sub>uy</sub>/φM<sub>ny</sub>)<sup>n</sup> = ${f4(R.biaxVal)} ${R.biaxOK ? '≤' : '>'} 1.0`, R.biaxOK);
+    summary.push(['แรงอัดร่วมกับโมเมนต์สองแกน (Bresler)', out ? 'นอกช่วง' : f3(R.biaxVal), R.biaxOK]);
+  }
+
+  // 9 ─ แรงเฉือน
+  H('กำลังรับแรงเฉือน', 'ACI 318-19 ข้อ 22.5');
+  [['X', R.SX, i.W, R.AX.d, R.legsX, R.Vx_tons, R.shearOK_x], ['Y', R.SY, i.H, R.AY.d, R.legsY, R.Vy_tons, R.shearOK_y]].forEach(([ax, Sx, b, d, legs, Vu, ok]) => {
+    h += sub(`แรงเฉือนแนว ${ax} (b = ${f0(b)} cm, d = ${f2(d)} cm)`);
+    h += S('A<sub>v</sub>', `${legs} ขา × π d<sub>s</sub>² / 4`, `${legs} × π × ${f1(i.RB / 10)}² / 4`, f3(Sx.Av), 'cm²');
+    h += S('A<sub>v,min</sub>', 'max(0.2√f′<sub>c</sub>, 3.5) b s / f<sub>yt</sub>', `max(${f2(0.2 * R.sqfc)}, 3.5) × ${f0(b)} × ${f1(R.s_cm)} / ${f0(i.fys)}`, f3(Sx.Avmin), 'cm²');
+    h += S('N<sub>u</sub>/6A<sub>g</sub>', '≤ 0.05f′<sub>c</sub> (แรงอัดเป็นบวก)', `${f0(i.P)} / (6 × ${f1(R.Ag)})`, f3(Sx.axial), 'ksc');
+    h += Sx.method === 'a'
+      ? S('V<sub>c</sub>', '(0.53√f′<sub>c</sub> + N<sub>u</sub>/6A<sub>g</sub>) b d ≤ 1.33√f′<sub>c</sub> b d', `(${f2(0.53 * R.sqfc)} + ${f3(Sx.axial)}) × ${f0(b)} × ${f2(d)} / 1000`, f3(Sx.Vc), 't')
+      : S('V<sub>c</sub>', '(2.12λ<sub>s</sub>(ρ<sub>w</sub>)<sup>1/3</sup>√f′<sub>c</sub> + N<sub>u</sub>/6A<sub>g</sub>) b d เมื่อ A<sub>v</sub> < A<sub>v,min</sub>', `λ<sub>s</sub> = ${f3(Sx.lamS)}, ρ<sub>w</sub> = ${f4(Sx.rhow)}`, f3(Sx.Vc), 't');
+    h += S('V<sub>s</sub>', 'A<sub>v</sub> f<sub>yt</sub> d / s', `${f3(Sx.Av)} × ${f0(i.fys)} × ${f2(d)} / ${f1(R.s_cm)} / 1000`, f3(Sx.Vs), 't');
+    h += S('V<sub>s,max</sub>', '2.12√f′<sub>c</sub> b d', `2.12 × ${f2(R.sqfc)} × ${f0(b)} × ${f2(d)} / 1000`, f3(Sx.VsMax), 't');
+    h += S('φV<sub>n</sub>', '0.75(V<sub>c</sub> + V<sub>s</sub>)', `0.75 × (${f3(Sx.Vc)} + ${f3(Sx.Vs)})`, f3(Sx.phiVn), 't');
+    if (!Sx.sectionOK) h += CK(`V<sub>s</sub> = ${f3(Sx.Vs)} > V<sub>s,max</sub> = ${f3(Sx.VsMax)} t ต้องขยายหน้าตัด`, false);
+    h += CK(`V<sub>u${ax.toLowerCase()}</sub> = ${f3(Vu)} ${Vu <= Sx.phiVn ? '≤' : '>'} φV<sub>n</sub> = ${f3(Sx.phiVn)} t`, Vu <= Sx.phiVn);
+    summary.push([`แรงเฉือนแนว ${ax} V<sub>u</sub>/φV<sub>n</sub>`, f3(Sx.phiVn > 0 ? Vu / Sx.phiVn : 0), ok]);
+  });
+
+  // 10 ─ เหล็กปลอก
+  H('เหล็กปลอกและการยึดรั้ง', R.confTitle, true);
+  h += `<table class="rp-tb" style="break-inside:avoid"><tr><th>รายการตรวจสอบ</th><th>ค่า</th><th>ผล</th></tr>` +
+    R.confRows.map(r => `<tr><td class="l">${r.label}</td><td>${r.value}</td><td>${PF(r.ok)}</td></tr>`).join('') + '</table>';
+  h += N('รายการที่ระบุว่าตรวจในแบบ ให้ผู้ออกแบบตรวจในแบบรายละเอียด');
+  summary.push(['เหล็กปลอกและการยึดรั้ง', R.confOK ? 'ครบ' : 'ไม่ครบ', R.confOK]);
+  flush();
+
+  const fails = summary.filter(s => s[2] === false).length;
+  const hd = (q, k) => `<h2 class="rp-h">${k + 1} — ${q.title}${q.ref ? `<span class="rp-hr2">${q.ref}</span>` : ''}</h2>`;
+  const head = '<tr><th>รายการ</th><th>สัญลักษณ์</th><th>ค่า</th><th>หน่วย</th></tr>';
+  const cv = document.getElementById('sectionPrintCanvas');
+  const secImg = cv && cv.width ? `<img alt="" src="${cv.toDataURL('image/png')}" style="width:62mm;height:62mm;border:.6px solid #d5dde8">` : '';
+  const body = `<div class="rp-c2t">${secs.slice(0, 2).map((q, k) => `<div>${hd(q, k)}<table class="rp-tb rp-prop">${head}${q.body}</table></div>`).join('')}</div>` +
+    (secImg ? fig(secImg, `หน้าตัดเสา ${f0(i.H)} × ${f0(i.W)} cm เหล็กยืน ${R.nBars}-${bP}${i.DB} เหล็กปลอก ${sP}${i.RB} @${f1(R.s_cm)} cm`) : '') +
+    secs.slice(2).map((q, k) => hd(q, k + 2) + (q.full ? q.body : `<div class="rp-bd">${q.body}</div>`)).join('') +
+    `<div style="break-inside:avoid"><h2 class="rp-h">${secs.length + 1} — สรุปผล</h2><table class="rp-tb"><tr><th>รายการตรวจสอบ</th><th>ค่าวิกฤต</th><th>ผล</th></tr>` +
+    summary.map(s => `<tr><td class="l">${s[0]}</td><td>${s[1]}</td><td>${PF(s[2])}</td></tr>`).join('') + '</table>' +
+    `<div class="rp-ov">สรุปผลรวม: <span class="${fails ? 'rp-ng' : 'rp-ok'}">${fails ? 'FAIL' : 'PASS'}</span> ${fails ? `ไม่ผ่าน ${fails} รายการ` : 'ผ่านทุกรายการ'}</div></div>`;
+  const date = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+  root.innerHTML = `<table class="rp-pg"><thead><tr><td><div class="rp-hd"><div><div class="rp-ttl">RC COLUMN — Interaction Diagram</div><div class="rp-st">RC COLUMN ANALYSIS — BIAXIAL BENDING · SLENDERNESS · SHEAR · ACI 318-19</div></div>` +
+    `<div class="rp-hr">${date}<br>CivilToolsKit — Automated Calculation</div></div></td></tr></thead>` +
+    `<tfoot><tr><td><div class="rp-ft">RC COLUMN — CivilToolsKit · พิมพ์ ${date} · เอกสารนี้สร้างโดยโปรแกรม โปรดตรวจสอบโดยวิศวกรผู้ควบคุม</div></td></tr></tfoot>` +
+    `<tbody><tr><td>${body}</td></tr></tbody></table>`;
+  bookDirty = false;
+}
+
 // ── Print ────────────────────────────────────────────────
 function printReport() {
-  const now = new Date();
-  const dateStr = now.toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'});
-
-  function makePrPage(nodes, pageNum, total) {
-    const page = document.createElement('div');
-    page.className = 'pr-page';
-    const outer = document.createElement('div');
-    outer.className = 'pr-outer';
-
-    const hdr = document.createElement('div');
-    hdr.className = 'pr-hdr-bar';
-    hdr.innerHTML = `
-      <div style="font-family:sans-serif;font-size:11.5px;font-weight:700;color:#1a3a7a;letter-spacing:.04em;">
-        RC COLUMN ANALYSIS — INTERACTION DIAGRAM &nbsp;|&nbsp; ACI 318
-      </div>
-      <div style="font-family:sans-serif;font-size:10px;color:#666;">
-        ${dateStr} &nbsp;&nbsp; Page ${pageNum} / ${total}
-      </div>`;
-    outer.appendChild(hdr);
-
-    const body = document.createElement('div');
-    body.className = 'pr-body';
-    nodes.forEach(n => body.appendChild(n));
-    outer.appendChild(body);
-    page.appendChild(outer);
-    return page;
-  }
-
-  // ── Build print params block ──
-  function val(id) { const e = document.getElementById(id); return e ? e.value : '—'; }
-  function row(lbl, v, u='') {
-    return `<div style="display:flex;align-items:baseline;padding:1.5px 0;font-size:7.5pt;gap:4px;">
-      <span style="flex:1;color:#333;">${lbl}</span>
-      <span style="font-weight:700;color:#000;min-width:55px;text-align:right;">${v}</span>
-      <span style="color:#666;width:26px;font-size:7pt;">${u}</span>
-    </div>`;
-  }
-  function secBox(title, html) {
-    return `<div style="margin-bottom:2mm;">
-      <div style="background:#e8eef8;border:0.7px solid #bbb;padding:2px 8px;font-size:7.5pt;font-weight:700;color:#1a3a7a;margin-bottom:2px;">${title}</div>
-      <div style="padding:0 3px;">${html}</div>
-    </div>`;
-  }
-
-  const paramsHTML = `<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm;margin-bottom:3mm;">
-    ${secBox('Applied Forces',
-      row('P (axial)', val('P'), 'kg') +
-      row('Mx (moment-x)', val('Mx'), 'kg-m') +
-      row('My (moment-y)', val('My'), 'kg-m') +
-      row('Vx (shear-x)', val('Vx'), 'kg') +
-      row('Vy (shear-y)', val('Vy'), 'kg') +
-      row('n (biaxial exp.)', val('biaxN'), '')
-    )}
-    ${secBox("Concrete + Column",
-      row("f'c", val('fc'), 'ksc') +
-      row('Es', val('Es'), 'ksc') +
-      row('H (x)', val('H'), 'cm') +
-      row('W (y)', val('W'), 'cm') +
-      row('L (length)', val('L'), 'cm') +
-      row('Covering', val('cover'), 'cm') +
-      row('k', val('k'), '')
-    )}
-    ${secBox('Steel',
-      row('Main Grade', val('steelGrade'), '') +
-      row('DB', val('DB'), 'mm') +
-      row('n(X)', val('nX'), 'เส้น') +
-      row('n(Y)', val('nY'), 'เส้น') +
-      row('Stirrup Grade', val('stirrupGrade'), '') +
-      row('RB', val('RB'), 'mm') +
-      row('Spacing @', val('stirrupSpacing'), 'cm') +
-      row('ชนิดปลอก', document.getElementById('tieType').selectedOptions[0].textContent, '')
-    )}
-  </div>`;
-
-  const paramsDiv = document.createElement('div');
-  paramsDiv.innerHTML = paramsHTML;
-
-  // ── Clone results section ──
-  function cloneResultSec() {
-    const el = document.getElementById('results-section');
-    if (!el) return null;
-    const clone = el.cloneNode(true);
-    clone.style.cssText = 'display:block;margin-bottom:3mm;';
-    // simplify inner sdiv
-    clone.querySelectorAll('.sdiv').forEach(d => {
-      d.style.cssText = 'font-size:7pt;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#555;border-bottom:0.5px solid #ccc;padding-bottom:1px;margin:4px 0 3px;display:block;';
-      d.querySelectorAll('::before,::after').forEach(p => {});
-    });
-    return clone;
-  }
-
-  // ── Clone section SVG ──
-  function cloneSvgSection() {
-    const printCanvas = document.getElementById('sectionPrintCanvas');
-    const steelGrade  = document.getElementById('steelGrade');
-    const gradeTxt    = steelGrade ? steelGrade.value : '';
-
-    const div = document.createElement('div');
-    div.style.cssText = 'display:flex;gap:8mm;align-items:flex-start;margin-bottom:3mm;break-inside:avoid;page-break-inside:avoid;';
-
-    // Use pre-drawn canvas (vector-quality at 2x resolution)
-    const img = document.createElement('img');
-    if (printCanvas) {
-      img.src = printCanvas.toDataURL('image/png');
-    }
-    img.style.cssText = 'width:170px;height:170px;display:block;flex-shrink:0;border:0.7px solid #bbb;';
-    div.appendChild(img);
-
-    const info = document.createElement('div');
-    info.style.cssText = 'font-family:sans-serif;font-size:8pt;color:#111;';
-    info.innerHTML =
-      '<div style="font-weight:800;font-size:9.5pt;color:#1a3a7a;margin-bottom:5px;">Column Cross Section</div>' +
-      '<table style="border-collapse:collapse;font-size:7.5pt;">' +
-      '<tr style="border-bottom:0.5px solid #ddd"><td style="color:#555;padding:2px 14px 2px 0">H (x)</td><td style="font-weight:700;text-align:right">' + val('H') + ' cm</td></tr>' +
-      '<tr style="border-bottom:0.5px solid #ddd"><td style="color:#555;padding:2px 14px 2px 0">W (y)</td><td style="font-weight:700;text-align:right">' + val('W') + ' cm</td></tr>' +
-      '<tr style="border-bottom:0.5px solid #ddd"><td style="color:#555;padding:2px 14px 2px 0">Covering</td><td style="font-weight:700;text-align:right">' + val('cover') + ' cm</td></tr>' +
-      '<tr style="border-bottom:0.5px solid #ddd"><td style="color:#555;padding:2px 14px 2px 0">f\'c</td><td style="font-weight:700;text-align:right">' + val('fc') + ' ksc</td></tr>' +
-      '<tr style="border-bottom:0.5px solid #ddd"><td style="color:#555;padding:2px 14px 2px 0">Main Steel</td><td style="font-weight:700;text-align:right">' + (parseInt(val('nX'))*2 + Math.max(0,(parseInt(val('nY'))-2)*2)) + ' bars ' + gradeTxt + ' DB' + val('DB') + ' mm</td></tr>' +
-      '<tr><td style="color:#555;padding:2px 14px 2px 0">Stirrup</td><td style="font-weight:700;text-align:right">RB' + val('RB') + ' @ ' + val('stirrupSpacing') + ' cm</td></tr>' +
-      '</table>';
-    div.appendChild(info);
-    return div;
-  }
-
-  // ── Clone charts (as image via canvas) ──
-  // ── Build Interaction Diagram as inline SVG (vector, sharp) ──
-  function buildChartSVG(axis, title, lineColor, fillColor, pointColor) {
-    const pd = window._printChartData;
-    if (!pd) return null;
-    const curve   = axis === 'X' ? pd.curveX  : pd.curveY;
-    const demandM = axis === 'X' ? pd.demandMx : pd.demandMy;
-    const demandP = pd.demandP;
-    const labels  = pd.pointLabels;
-
-    const W = 380, H = 200;
-    const ml = 46, mr = 12, mt = 20, mb = 38;
-    const pw = W - ml - mr, ph = H - mt - mb;
-
-    // Data extents
-    const allX = curve.map(p => p.x);
-    const allY = curve.map(p => p.y);
-    const xMin = 0, xMax = Math.max(...allX) * 1.08;
-    const yMin = Math.min(...allY, demandP) * 1.08;
-    const yMax = Math.max(...allY, demandP) * 1.08;
-
-    const sx = v => ml + (v - xMin) / (xMax - xMin) * pw;
-    const sy = v => mt + ph - (v - yMin) / (yMax - yMin) * ph;
-
-    // Tick helpers
-    function niceStep(range, n) {
-      const rough = range / n;
-      const p = Math.pow(10, Math.floor(Math.log10(rough)));
-      for (const m of [1,2,2.5,5,10]) if (m*p >= rough) return m*p;
-      return p * 10;
-    }
-    function ticks(min, max, n=5) {
-      const s = niceStep(max - min, n);
-      const start = Math.ceil(min / s) * s;
-      const out = [];
-      for (let v = start; v <= max + 1e-9; v += s) out.push(+v.toFixed(6));
-      return out;
-    }
-
-    const xTicks = ticks(xMin, xMax, 6);
-    const yTicks = ticks(yMin, yMax, 6);
-
-    let s = `<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 ${W} ${H}" font-family="IBM Plex Mono,monospace" style="display:block;">`;
-    s += `<rect width="${W}" height="${H}" fill="#fff"/>`;
-    s += `<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="${fillColor}" stroke="none"/>`;
-
-    // Grid
-    xTicks.forEach(v => {
-      const x = sx(v);
-      s += `<line x1="${x}" y1="${mt}" x2="${x}" y2="${mt+ph}" stroke="rgba(0,0,0,0.08)" stroke-width="0.7"/>`;
-    });
-    yTicks.forEach(v => {
-      const y = sy(v);
-      s += `<line x1="${ml}" y1="${y}" x2="${ml+pw}" y2="${y}" stroke="rgba(0,0,0,0.08)" stroke-width="0.7"/>`;
-    });
-
-    // Axes
-    s += `<line x1="${ml}" y1="${mt}" x2="${ml}" y2="${mt+ph}" stroke="#555" stroke-width="1"/>`;
-    s += `<line x1="${ml}" y1="${mt+ph}" x2="${ml+pw}" y2="${mt+ph}" stroke="#555" stroke-width="1"/>`;
-
-    // Tick labels
-    xTicks.forEach(v => {
-      const x = sx(v);
-      s += `<line x1="${x}" y1="${mt+ph}" x2="${x}" y2="${mt+ph+4}" stroke="#555" stroke-width="0.8"/>`;
-      s += `<text x="${x}" y="${mt+ph+13}" text-anchor="middle" font-size="9" fill="#333">${v % 1 === 0 ? v : v.toFixed(1)}</text>`;
-    });
-    yTicks.forEach(v => {
-      const y = sy(v);
-      s += `<line x1="${ml-4}" y1="${y}" x2="${ml}" y2="${y}" stroke="#555" stroke-width="0.8"/>`;
-      s += `<text x="${ml-6}" y="${y+3.5}" text-anchor="end" font-size="9" fill="#333">${v % 1 === 0 ? v : v.toFixed(1)}</text>`;
-    });
-
-    // Axis titles
-    s += `<text x="${ml+pw/2}" y="${H-4}" text-anchor="middle" font-size="10" font-weight="600" fill="#222">ϕMn (t-m)</text>`;
-    s += `<text transform="rotate(-90,${ml-38},${mt+ph/2})" x="${ml-38}" y="${mt+ph/2+4}" text-anchor="middle" font-size="10" font-weight="600" fill="#222">ϕPn (t)</text>`;
-
-    // Filled area (polygon)
-    const pts = curve.map(p => `${sx(p.x).toFixed(1)},${sy(p.y).toFixed(1)}`).join(' ');
-    s += `<polygon points="${pts}" fill="${fillColor}" stroke="none" opacity="0.5"/>`;
-
-    // Curve line with tension=0.15 approximation (Catmull-Rom)
-    function catmullRomPath(pts) {
-      if (pts.length < 2) return '';
-      let d = `M ${sx(pts[0].x).toFixed(1)} ${sy(pts[0].y).toFixed(1)}`;
-      for (let i = 0; i < pts.length - 1; i++) {
-        const p0 = pts[Math.max(0, i-1)];
-        const p1 = pts[i];
-        const p2 = pts[i+1];
-        const p3 = pts[Math.min(pts.length-1, i+2)];
-        const t = 0.15;
-        const cp1x = sx(p1.x) + (sx(p2.x) - sx(p0.x)) * t;
-        const cp1y = sy(p1.y) + (sy(p2.y) - sy(p0.y)) * t;
-        const cp2x = sx(p2.x) - (sx(p3.x) - sx(p1.x)) * t;
-        const cp2y = sy(p2.y) - (sy(p3.y) - sy(p1.y)) * t;
-        d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${sx(p2.x).toFixed(1)} ${sy(p2.y).toFixed(1)}`;
-      }
-      return d;
-    }
-    s += `<path d="${catmullRomPath(curve)}" fill="none" stroke="${lineColor}" stroke-width="1.8" stroke-linejoin="round"/>`;
-
-    // Points + labels (first 6 = named points)
-    curve.slice(0, 6).forEach((p, idx) => {
-      const x = sx(p.x), y = sy(p.y);
-      s += `<circle cx="${x}" cy="${y}" r="4.5" fill="${pointColor}" stroke="#fff" stroke-width="1"/>`;
-      const lbl = labels[idx] || '';
-      const lblLen = lbl.length * 5.2; // approx px width at font-size 8.5
-      let tx = x, ty = y, anchor = 'middle', dy = -10;
-      const centerAbove = new Set([1, 3, 4]);
-      if (idx === 5) {
-        // Pure Tension — right of point if space, else left
-        if (x + 8 + lblLen < ml + pw) { tx = x + 8; anchor = 'start'; dy = 4; }
-        else { tx = x - 8; anchor = 'end'; dy = 4; }
-      } else if (centerAbove.has(idx)) {
-        anchor = 'middle'; dy = -10;
-        // clamp horizontally
-        if (x - lblLen/2 < ml) tx = ml + lblLen/2;
-        if (x + lblLen/2 > ml + pw) tx = ml + pw - lblLen/2;
-      } else {
-        // Default: right of point — flip to left if would overflow
-        if (x + 8 + lblLen > ml + pw) { tx = x - 8; anchor = 'end'; dy = -6; }
-        else { tx = x + 8; anchor = 'start'; dy = -6; }
-      }
-      s += `<text x="${tx.toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="${anchor}" font-size="8.5" fill="#111">${lbl}</text>`;
-    });
-
-    // Zero line
-    if (yMin < 0 && yMax > 0) {
-      const y0 = sy(0);
-      s += `<line x1="${ml}" y1="${y0}" x2="${ml+pw}" y2="${y0}" stroke="#888" stroke-width="0.6" stroke-dasharray="3,2"/>`;
-    }
-
-    // Clip to chart area
-    s = s.replace(`<rect width="${W}" height="${H}" fill="#fff"/>`,
-      `<rect width="${W}" height="${H}" fill="#fff"/>
-       <defs><clipPath id="cp${axis}"><rect x="${ml}" y="${mt}" width="${pw}" height="${ph}"/></clipPath></defs>`);
-    // Wrap fill+line+points in clipPath group
-    s += `</svg>`;
-
-    const div = document.createElement('div');
-    div.style.cssText = 'break-inside:avoid;page-break-inside:avoid;';
-    const titleEl = document.createElement('div');
-    titleEl.style.cssText = `background:#e8eef8;border:0.7px solid #bbb;padding:2px 8px;font-size:7.5pt;font-weight:700;color:${lineColor === '#1a6aaa' ? '#1a3a7a' : '#7a3a1a'};margin-bottom:3px;`;
-    titleEl.textContent = title;
-    div.appendChild(titleEl);
-    const svgWrap = document.createElement('div');
-    svgWrap.style.cssText = 'width:100%;overflow:hidden;';
-    svgWrap.innerHTML = s;
-    div.appendChild(svgWrap);
-    return div;
-  }
-
-  function cloneChart(canvasId, title, color) {
-    // Fallback PNG (used if SVG data not available)
-    const canvas = document.getElementById(canvasId);
-    if (!canvas) return null;
-    const div = document.createElement('div');
-    div.style.cssText = 'break-inside:avoid;page-break-inside:avoid;';
-    const titleEl = document.createElement('div');
-    titleEl.style.cssText = `background:#e8eef8;border:0.7px solid #bbb;padding:2px 8px;font-size:7.5pt;font-weight:700;color:${color};margin-bottom:3px;`;
-    titleEl.textContent = title;
-    div.appendChild(titleEl);
-    const img = document.createElement('img');
-    try {
-      const SCALE = 2;
-      const tmp = document.createElement('canvas');
-      tmp.width = canvas.width * SCALE; tmp.height = canvas.height * SCALE;
-      const ctx = tmp.getContext('2d');
-      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, tmp.width, tmp.height);
-      ctx.scale(SCALE, SCALE); ctx.drawImage(canvas, 0, 0);
-      img.src = tmp.toDataURL('image/png');
-    } catch(e) {}
-    img.style.cssText = 'width:100%;height:auto;display:block;';
-    div.appendChild(img);
-    return div;
-  }
-
-  // ── Clone tables (exclude Demand row) ──
-  function cloneTable(tbodyId, title, color) {
-    const tbody = document.getElementById(tbodyId);
-    if (!tbody) return null;
-    const div = document.createElement('div');
-    div.style.cssText = 'break-inside:avoid;page-break-inside:avoid;margin-top:2mm;';
-    const titleEl = document.createElement('div');
-    titleEl.style.cssText = `background:#e8eef8;border:0.7px solid #bbb;padding:2px 8px;font-size:7.5pt;font-weight:700;color:${color};margin-bottom:3px;`;
-    titleEl.textContent = title;
-    div.appendChild(titleEl);
-    const tbl = document.createElement('table');
-    tbl.style.cssText = 'width:100%;border-collapse:collapse;font-size:7pt;font-family:monospace;';
-    tbl.appendChild(tbody.closest('table').querySelector('thead').cloneNode(true));
-    // Clone tbody but remove Demand row
-    const tbodyClone = tbody.cloneNode(true);
-    tbodyClone.querySelectorAll('tr').forEach(row => {
-      if (row.textContent.includes('Demand') || row.classList.contains('td-point')) {
-        row.remove();
-      }
-    });
-    tbl.appendChild(tbodyClone);
-    div.appendChild(tbl);
-    return div;
-  }
-
-  // ── Clone calc steps ──
-  function cloneStepsPartial(id, title, color, nFrom, nTo) {
-    const el = document.getElementById(id);
-    if (!el) return null;
-    const div = document.createElement('div');
-    const titleEl = document.createElement('div');
-    titleEl.style.cssText = `background:#e8eef8;border:0.7px solid #bbb;padding:2px 8px;font-size:7.5pt;font-weight:700;color:${color};margin-bottom:3px;`;
-    titleEl.textContent = title;
-    div.appendChild(titleEl);
-    // Clone only sections with data-n in [nFrom, nTo]
-    const wrapper = document.createElement('div');
-    wrapper.style.cssText = 'font-size:7pt;';
-    const headers = el.querySelectorAll('.calc-section-header');
-    headers.forEach(hdr => {
-      const n = parseInt(hdr.getAttribute('data-n') || '0');
-      if (n >= nFrom && n <= nTo) {
-        wrapper.appendChild(hdr.cloneNode(true));
-        // grab all sibling calc-steps until next header
-        let sib = hdr.nextElementSibling;
-        while (sib && !sib.classList.contains('calc-section-header')) {
-          wrapper.appendChild(sib.cloneNode(true));
-          sib = sib.nextElementSibling;
-        }
-      }
-    });
-    div.appendChild(wrapper);
-    return div;
-  }
-
-  function cloneSteps(id, title, color) {
-    return cloneStepsPartial(id, title, color, 1, 99);
-  }
-
-  // ── Assemble pages ──
-  const overlay = document.createElement('div');
-  overlay.id = 'print-overlay';
-  overlay.style.display = 'none';
-
-  // Page 1: Params + SVG + Results
-  const svgDiv = cloneSvgSection();
-  const resClone = cloneResultSec();
-  const p1nodes = [paramsDiv];
-  if (svgDiv) p1nodes.push(svgDiv);
-  if (resClone) p1nodes.push(resClone);
-  overlay.appendChild(makePrPage(p1nodes, 1, 3));
-
-  // Page 2: Calculation Steps 1–4
-  const p2br = document.createElement('div');
-  p2br.style.cssText = 'page-break-before:always;break-before:page;height:0;';
-  overlay.appendChild(p2br);
-  const stepsGrid = document.createElement('div');
-  stepsGrid.className = 'pgrid';
-  const sx1 = cloneStepsPartial('stepsX', 'ขั้นตอนการคำนวณ — X Axis (①–④)', '#1a3a7a', 1, 4);
-  const sy1 = cloneStepsPartial('stepsY', 'ขั้นตอนการคำนวณ — Y Axis (①–④)', '#7a3a1a', 1, 4);
-  const colSx = document.createElement('div'); colSx.className = 'pcol';
-  const colSy = document.createElement('div'); colSy.className = 'pcol';
-  if (sx1) colSx.appendChild(sx1);
-  if (sy1) colSy.appendChild(sy1);
-  stepsGrid.appendChild(colSx);
-  stepsGrid.appendChild(colSy);
-  overlay.appendChild(makePrPage([stepsGrid], 2, 3));
-
-  // Page 3: Steps 5+ and Interaction Diagrams + Tables
-  const p3br = document.createElement('div');
-  p3br.style.cssText = 'page-break-before:always;break-before:page;height:0;';
-  overlay.appendChild(p3br);
-
-  // Steps 5+ grid
-  const stepsGrid2 = document.createElement('div');
-  stepsGrid2.className = 'pgrid';
-  stepsGrid2.style.marginBottom = '2mm';
-  const sx2 = cloneStepsPartial('stepsX', 'ขั้นตอนการคำนวณ — X Axis (⑤+)', '#1a3a7a', 5, 99);
-  const sy2 = cloneStepsPartial('stepsY', 'ขั้นตอนการคำนวณ — Y Axis (⑤+)', '#7a3a1a', 5, 99);
-  const colSx2 = document.createElement('div'); colSx2.className = 'pcol';
-  const colSy2 = document.createElement('div'); colSy2.className = 'pcol';
-  if (sx2) colSx2.appendChild(sx2);
-  if (sy2) colSy2.appendChild(sy2);
-  stepsGrid2.appendChild(colSx2);
-  stepsGrid2.appendChild(colSy2);
-
-  // Charts + Tables grid
-  const chartGrid = document.createElement('div');
-  chartGrid.className = 'pgrid';
-  const cx = buildChartSVG('X', 'Interaction Diagram — X Axis', '#1a6aaa', 'rgba(26,106,170,0.06)', '#1a6aaa');
-  const cy = buildChartSVG('Y', 'Interaction Diagram — Y Axis', '#b84400', 'rgba(184,68,0,0.06)',   '#b84400');
-  const colCx = document.createElement('div'); colCx.className = 'pcol';
-  const colCy = document.createElement('div'); colCy.className = 'pcol';
-  if (cx) colCx.appendChild(cx);
-  const tx = cloneTable('tableBodyX', 'Table — X Axis', '#1a3a7a');
-  if (tx) colCx.appendChild(tx);
-  if (cy) colCy.appendChild(cy);
-  const ty = cloneTable('tableBodyY', 'Table — Y Axis', '#7a3a1a');
-  if (ty) colCy.appendChild(ty);
-  chartGrid.appendChild(colCx);
-  chartGrid.appendChild(colCy);
-
-  overlay.appendChild(makePrPage([stepsGrid2, chartGrid], 3, 3));
-
-  document.body.appendChild(overlay);
-
-  // Wait for all images to load before printing (SVG→PNG and chart images)
-  const imgs = Array.from(overlay.querySelectorAll('img'));
-  const pending = imgs.filter(i => !i.complete);
-  if (pending.length === 0) {
-    window.print();
-  } else {
-    let loaded = 0;
-    pending.forEach(i => {
-      i.addEventListener('load',  () => { if (++loaded >= pending.length) window.print(); });
-      i.addEventListener('error', () => { if (++loaded >= pending.length) window.print(); });
-    });
-    // safety timeout
-    setTimeout(() => window.print(), 1200);
-  }
-
-  window.addEventListener('afterprint', function onAP() {
-    overlay.remove();
-    window.removeEventListener('afterprint', onAP);
-  }, { once: true });
+  clearTimeout(bookT);
+  if (!window._RC) { try { calculate(); } catch (e) { console.error(e); } }
+  buildCalcBook();
+  const imgs = [...document.querySelectorAll('#calcbook img')].filter(m => !m.complete);
+  let done = false; const go = () => { if (!done) { done = true; window.print(); } };
+  if (!imgs.length) return go();
+  let n = 0;
+  imgs.forEach(m => { const f = () => { if (++n >= imgs.length) go(); }; m.addEventListener('load', f); m.addEventListener('error', f); });
+  setTimeout(go, 1200);
 }
+window.addEventListener('beforeprint', () => { if (bookDirty) { clearTimeout(bookT); try { buildCalcBook(); } catch (e) { console.error(e); } } });
 </script>
 </body>
 </html>

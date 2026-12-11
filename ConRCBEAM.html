@@ -153,6 +153,50 @@ table.sum tr.section td{background:rgba(244,114,182,.08);color:var(--pink);font-
 .lgd{display:flex;gap:14px;flex-wrap:wrap;font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:8px;}
 .lgd span{display:flex;align-items:center;gap:5px;}
 .lgd i{width:14px;height:3px;border-radius:2px;display:inline-block;}
+.cb-btn{margin-left:auto;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;padding:6px 14px;border-radius:6px;border:1px solid var(--accent);background:rgba(0,229,255,.08);color:var(--accent);cursor:pointer;}
+.cb-btn:hover{background:rgba(0,229,255,.16);}
+/* ══ รายการคำนวณสำหรับพิมพ์ (A4) — รูปแบบเดียวกับ PILE DESIGN: หัว/ท้ายกระดาษทุกหน้า หัวข้อมีเลขลำดับ สัญลักษณ์ | = | สูตร / แทนค่า / ผลลัพธ์ ══ */
+.cbk{display:none}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  html,body{background:#fff!important;color:#1f2937!important;min-width:0!important;width:auto!important;min-height:0!important;margin:0!important;padding:0!important}
+  body>*:not(.cbk){display:none!important}
+  .cbk{display:block!important;font-family:'IBM Plex Sans Thai','Noto Sans Thai','Sarabun',sans-serif!important;font-size:10.5px;line-height:1.85;color:#1f2937}
+  .cbk *{font-family:inherit!important}
+  .cbk table{font-family:inherit;font-size:inherit}
+  .cbk thead{position:static;background:none}
+  .cbk .rp-pg{width:100%;border-collapse:collapse}
+  .cbk .rp-pg>thead>tr>td,.cbk .rp-pg>tfoot>tr>td,.cbk .rp-pg>tbody>tr>td{padding:0;border:0;text-align:left;color:inherit;background:none}
+  .cbk .rp-pg>thead{display:table-header-group}.cbk .rp-pg>tfoot{display:table-footer-group}
+  .cbk .rp-pg>thead>tr>td{padding:0 0 3mm}.cbk .rp-pg>tfoot>tr>td{padding:3mm 0 0}
+  .cbk .rp-hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.6px solid #1a365d;padding-bottom:3px}
+  .cbk .rp-ttl{font-size:17px;font-weight:600;color:#1a365d;line-height:1.15}
+  .cbk .rp-st{font-size:7.5px;color:#8a94a6;letter-spacing:.04em}
+  .cbk .rp-hr{text-align:right;font-size:8px;color:#555;line-height:1.5}
+  .cbk .rp-ft{border-top:.6px solid #ccc;font-size:7px;color:#999;text-align:center;padding-top:2px}
+  .cbk .rp-h{display:flex;align-items:baseline;gap:10px;font-size:14px;font-weight:600;color:#5b3cc4;border-bottom:1px solid #1a365d;margin:12px 0 6px;padding-bottom:1px;break-after:avoid}
+  .cbk .rp-pg tbody td>.rp-h:first-child,.cbk .rp-c2t .rp-h{margin-top:0}
+  .cbk .rp-hr2{margin-left:auto;font-size:8px;font-weight:400;color:#7b8494}
+  .cbk .rp-bd{column-count:2;column-gap:7mm;column-rule:.5px solid #e5e7eb;padding:0 2px}
+  .cbk .rp-c2t{display:grid;grid-template-columns:1fr 1fr;gap:7mm;align-items:start}
+  .cbk .rp-fig{column-span:all;break-inside:avoid;text-align:center;margin:4px 0 10px}
+  .cbk .rp-fig img,.cbk .rp-fig svg{display:block;margin:0 auto;max-width:100%}
+  .cbk .rp-cap{font-size:9px;color:#555;margin-top:3px;line-height:1.4}
+  .cbk .rp-eq{display:grid;grid-template-columns:30% 10px 1fr;column-gap:3px;margin:0 0 3px;break-inside:avoid}
+  .cbk .rp-l{text-align:right;color:#1f2937}.cbk .rp-e{text-align:center;color:#666}.cbk .rp-x{overflow-wrap:anywhere;color:#1f2937}.cbk .rp-x b{color:#111}
+  .cbk .rp-sub{font-weight:600;color:#1f2937;font-size:10.5px;margin:4px 0 2px;break-after:avoid}
+  .cbk .rp-nt{font-size:8.5px;color:#7b8494;margin:0 0 3px;line-height:1.5;break-inside:avoid}
+  .cbk .rp-ck{margin:2px 0 6px;color:#1f2937;break-inside:avoid}.cbk .rp-ck b{color:#111}
+  .cbk .rp-ok{color:#2f855a;font-weight:700}.cbk .rp-ng{color:#b91c1c;font-weight:700}.cbk .rp-na{color:#7b8494;font-weight:600}
+  .cbk .rp-tb{width:100%;border-collapse:collapse;font-size:10px;line-height:1.5;margin:2px 0 6px}
+  .cbk .rp-tb th,.cbk .rp-tb td{border:1px solid #d5dde8;padding:3px 7px;text-align:center;color:#1f2937;background:none;white-space:normal;font-size:10px;letter-spacing:0;font-weight:400}
+  .cbk .rp-tb th{background:#eef3f8;color:#1a365d;font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cbk .rp-tb td.l{text-align:left}.cbk .rp-tb td.r{text-align:right}
+  .cbk .rp-tb tr{break-inside:avoid}.cbk .rp-bd .rp-tb,.cbk .rp-c2t .rp-tb{break-inside:avoid}
+  .cbk .rp-prop td.l i{font-style:normal;color:#7b8494;margin-left:8px;font-size:8px}
+  .cbk .rp-prop td:nth-child(n+2){white-space:nowrap}
+  .cbk .rp-ov{border:1.2px solid #1a365d;background:#eef3f8;font-size:11px;font-weight:600;color:#1a365d;padding:5px 10px;margin-top:6px;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 <script type="importmap">
 {
@@ -171,6 +215,7 @@ table.sum tr.section td{background:rgba(244,114,182,.08);color:var(--pink);font-
   <span class="badge">MATRIX STIFFNESS</span>
   <span class="badge" style="background:rgba(244,114,182,.1);color:var(--pink);border-color:rgba(244,114,182,.3);">2-STEP REBAR + 3D + Mn ENVELOPE</span>
   <span class="badge" style="background:rgba(168,255,120,.1);color:var(--accent3);border-color:rgba(168,255,120,.3);">FACTORED Mu/Vu</span>
+  <button class="cb-btn" onclick="printCalcBook()" title="พิมพ์รายการคำนวณ (A4)">⎙ พิมพ์รายการคำนวณ</button>
 </header>
 
 <div class="tabbar">
@@ -185,7 +230,7 @@ table.sum tr.section td{background:rgba(244,114,182,.08);color:var(--pink);font-
     <div class="field"><label>Total Length L (m)</label><input type="number" id="beamL" value="14" step="0.1"></div>
 
     <div class="sec">Section &amp; Material</div>
-    <div class="hint">EI สำหรับวิเคราะห์ indeterminate คำนวณอัตโนมัติจากหน้าตัด + f'c</div>
+    <div class="hint">โปรแกรมคำนวณ EI จากหน้าตัดเต็มและ f'c ให้เอง</div>
     <div class="g2">
       <div class="field"><label>b = W (cm)</label><input type="number" id="dW" value="30" step="1"></div>
       <div class="field"><label>H (cm)</label><input type="number" id="dH" value="60" step="1"></div>
@@ -212,7 +257,7 @@ table.sum tr.section td{background:rgba(244,114,182,.08);color:var(--pink);font-
     <div class="welcome">
       <div style="font-size:34px">&#11035;</div>
       <div>กรอกข้อมูลคาน แล้วกด <b style="color:var(--accent)">ANALYZE BEAM</b></div>
-      <div style="font-size:12px">วิเคราะห์ด้วย Matrix Stiffness Method → ส่งแรงไปออกแบบ RC</div>
+      <div style="font-size:12px">วิเคราะห์ด้วยวิธี Matrix Stiffness แล้วนำแรงไปออกแบบเหล็กเสริมในแท็บ RC DESIGN</div>
     </div>
   </div>
 </div>
@@ -222,7 +267,7 @@ table.sum tr.section td{background:rgba(244,114,182,.08);color:var(--pink);font-
   <div class="col" style="overflow-y:auto">
     <div class="step" style="border-top-color:var(--accent3);padding:11px 14px">
       <div class="step-h"><span class="step-num" style="background:var(--accent3)"></span><div class="step-t">DESIGN PARAMETERS</div></div>
-      <div class="dnote" id="dSecInfo" style="font-size:11px;color:var(--accent3);margin-bottom:8px">หน้าตัด &amp; f'c กำหนดในแท็บ ANALYSIS</div>
+      <div class="dnote" id="dSecInfo" style="font-size:11px;color:var(--accent3);margin-bottom:8px">ขนาดหน้าตัดและ f'c กรอกในแท็บ ANALYSIS</div>
       <div class="g2">
         <div class="field" style="margin:0"><label>cover (cm)</label><input type="number" id="dCov" value="3" step="0.5"></div>
         <div class="field" style="margin:0"><label>layer sp. (cm)</label><input type="number" id="dSl" value="2.5" step="0.5"></div>
@@ -237,13 +282,13 @@ table.sum tr.section td{background:rgba(244,114,182,.08);color:var(--pink);font-
           <select id="dStirGrade"><option value="2400" selected>SR24</option><option value="3000">SD30</option><option value="4000">SD40</option></select></div>
         <div class="field" style="margin:0"></div>
       </div>
-      <div class="dnote" style="margin-top:8px;font-size:10px">⊠ Stirrup (Ø, spacing) กำหนดราย span ราย zone ใน Step 2 · zone แบ่ง L/3</div>
+      <div class="dnote" style="margin-top:8px;font-size:10px">⊠ ขนาดและระยะเรียงเหล็กปลอกกรอกใน Step 2 แยกตามโซน ช่วงละ 3 โซน (L/3)</div>
     </div>
 
     <div class="step s1">
-      <div class="step-h"><span class="step-num">1</span><div class="step-t">MAIN STEEL — ตลอดคาน <span class="step-sub">(ครั้งเดียว)</span></div></div>
+      <div class="step-h"><span class="step-num">1</span><div class="step-t">MAIN STEEL · ตลอดคาน</div></div>
       <div class="side-card top">
-        <div class="side-h"><span class="side-icon">▲</span><span class="side-t">Top Main — เหล็กบนตลอด</span></div>
+        <div class="side-h"><span class="side-icon">▲</span><span class="side-t">Top Main · เหล็กบนตลอดคาน</span></div>
         <div class="layer-grid">
           <div></div><div class="hd">L1</div><div class="hd">L2</div><div class="hd">L3</div>
           <div class="lbl">n</div>
@@ -254,7 +299,7 @@ table.sum tr.section td{background:rgba(244,114,182,.08);color:var(--pink);font-
         </div>
       </div>
       <div class="side-card bot">
-        <div class="side-h"><span class="side-icon">▼</span><span class="side-t">Bot Main — เหล็กล่างตลอด</span></div>
+        <div class="side-h"><span class="side-icon">▼</span><span class="side-t">Bot Main · เหล็กล่างตลอดคาน</span></div>
         <div class="layer-grid">
           <div></div><div class="hd">L1</div><div class="hd">L2</div><div class="hd">L3</div>
           <div class="lbl">n</div>
@@ -268,10 +313,10 @@ table.sum tr.section td{background:rgba(244,114,182,.08);color:var(--pink);font-
 
     <div class="step s2">
       <div class="step-h"><span class="step-num">2</span><div class="step-t">EXTRA STEEL <span class="step-sub">(เพิ่มจาก Main)</span></div></div>
-      <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;color:var(--r);margin-bottom:6px">◆ COLUMN STRIP — ราย Support (M⁻ ต่อเนื่องคร่อม support)</div>
+      <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;color:var(--r);margin-bottom:6px">◆ COLUMN STRIP · เหล็กเสริมที่จุดรองรับ (M⁻) วางคร่อมจุดรองรับ</div>
       <div class="span-tabs" id="sup-tabs"></div>
       <div id="sup-content"></div>
-      <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;color:var(--pink);margin:14px 0 6px;padding-top:10px;border-top:1px dashed var(--border)">◆ MIDDLE STRIP — ราย Span (M⁺ กลางช่วง)</div>
+      <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;color:var(--pink);margin:14px 0 6px;padding-top:10px;border-top:1px dashed var(--border)">◆ MIDDLE STRIP · เหล็กเสริมกลางช่วง (M⁺)</div>
       <div class="span-tabs" id="span-tabs"></div>
       <div id="span-content"></div>
     </div>
@@ -280,10 +325,12 @@ table.sum tr.section td{background:rgba(244,114,182,.08);color:var(--pink);font-
   <div class="results" id="dresults">
     <div class="welcome">
       <div style="font-size:34px">&#9636;</div>
-      <div>ยังไม่มีผลวิเคราะห์ — กลับไปแท็บ <b style="color:var(--accent)">ANALYSIS</b> ก่อน</div>
+      <div>ยังไม่ได้วิเคราะห์คาน ให้กลับไปแท็บ <b style="color:var(--accent)">ANALYSIS</b> แล้วกด ANALYZE BEAM</div>
     </div>
   </div>
 </div>
+
+<div id="calcbook" class="cbk"></div>
 
 <!-- ════════════ PART A : ANALYSIS ENGINE (non-module) ════════════ -->
 <script>
@@ -303,7 +350,7 @@ function computeAutoSegments(L){
   const elInfo = document.getElementById('eiInfo');
   if(elInfo) elInfo.innerHTML = `Ec = ${Math.round(Ec).toLocaleString()} ksc · Ig = ${Math.round(Ig).toLocaleString()} cm⁴ · EI = ${(Ec*Ig*1e-4).toExponential(2)}`;
   const elDS = document.getElementById('dSecInfo');
-  if(elDS) elDS.innerHTML = `หน้าตัด <b>${W}×${H} cm</b> · f'c <b>${fc} ksc</b> (กำหนดในแท็บ ANALYSIS)`;
+  if(elDS) elDS.innerHTML = `หน้าตัด <b>${W}×${H} cm</b> · f'c <b>${fc} ksc</b> (กรอกในแท็บ ANALYSIS)`;
   // 1 segment ครอบคลุมทั้งคาน
   return { 1: {x1:0, x2:L, E:Ec, I:Ig} };
 }
@@ -489,7 +536,7 @@ function matrixSolve(L,segs,supList,loads){
     if(s.type==='vspring'){Kg[2*ni][2*ni]+=(s.kv||0);}
     if(s.type==='pin_r'){Kg[2*ni+1][2*ni+1]+=(s.kt||0);}
   }
-  if(constrained.size<1) return {err:'ต้องมี support อย่างน้อย 1 ตัว'};
+  if(constrained.size<1) return {err:'ต้องมีจุดรองรับอย่างน้อย 1 จุด'};
   const freeDOFs=[];
   for(let i=0;i<nDOF;i++) if(!constrained.has(i)) freeDOFs.push(i);
   const d=new Array(nDOF).fill(0);
@@ -708,12 +755,12 @@ function drawFBDReactions(canvasId,L,rxns){
 function showErrA(m){document.getElementById('aresults').innerHTML='<div class="err">&#9888; '+m+'</div>';}
 function analyze(){
   const L=+document.getElementById('beamL').value;
-  if(isNaN(L)||L<=0) return showErrA('Beam length ต้อง > 0');
+  if(isNaN(L)||L<=0) return showErrA('ความยาวคานต้องมากกว่า 0');
   const W=+document.getElementById('dW').value, H=+document.getElementById('dH').value, fc=+document.getElementById('dFc').value;
-  if(!W||!H||!fc) return showErrA('กรุณากรอก หน้าตัด (W, H) และ f\'c ในกล่อง Section &amp; Material');
+  if(!W||!H||!fc) return showErrA('ยังไม่ได้กรอกขนาดหน้าตัด (W, H) หรือ f\'c');
   const supList=getSupportList().filter(s=>s.type!=='free');
-  if(supList.length===0) return showErrA('กรุณาเพิ่ม support อย่างน้อย 1 ตัว');
-  for(const s of supList) if(s.x<0||s.x>L) return showErrA('Support #'+s.id+' x='+s.x+' อยู่นอกช่วง');
+  if(supList.length===0) return showErrA('ยังไม่มีจุดรองรับ ให้เพิ่มอย่างน้อย 1 จุด');
+  for(const s of supList) if(s.x<0||s.x>L) return showErrA('จุดรองรับ #'+s.id+' ที่ x = '+s.x+' m อยู่นอกความยาวคาน');
   const loads=collectLoads(L);
   const segs = computeAutoSegments(L);  // EI = Ec·Ig คำนวณอัตโนมัติ
   const res=matrixSolve(L,segs,supList,loads);
@@ -746,7 +793,7 @@ function renderAnalysis(){
        '<td style="color:var(--accent2)">'+s.MuPos.toFixed(0)+'</td><td>'+s.xMuPos.toFixed(2)+'</td>'+
        '<td style="color:var(--r)">'+s.MuNeg.toFixed(0)+'</td><td style="color:var(--ok)">'+s.Vu.toFixed(0)+'</td></tr>';
   });
-  h+='</table><div class="dnote">→ ไปแท็บ <b style="color:var(--pink)">RC DESIGN</b> เพื่อกรอกเหล็กเสริมและตรวจ capacity</div></div>';
+  h+='</table><div class="dnote">กรอกเหล็กเสริมและตรวจกำลังต่อในแท็บ <b style="color:var(--pink)">RC DESIGN</b></div></div>';
   document.getElementById('aresults').innerHTML=h;
   drawBeamElement('cv_belem',L,segs||computeAutoSegments(L),supList,window.ANALYSIS.loads);
   drawFBDReactions('cv_fbd',L,res.rxns);
@@ -799,6 +846,7 @@ const data = {
   supports:[]   // column strip (M⁻) ราย support — เหล็กต่อเนื่องคร่อม support
 };
 let activeSpan = 0, activeSupport = 0;
+let lastSum = [], lastDefl = null;   // ผลที่คำนวณแล้ว เก็บไว้ให้รายการคำนวณสำหรับพิมพ์
 const MAT = { Fy:4000, Fys:2400, fc:240, beta1:0.85, phi:0.9, Es:2.04e6 };
 
 // Middle strip ราย span (M⁺ ที่กลางช่วง)
@@ -1029,7 +1077,7 @@ function renderDesignPanel(){
         <div id="d3wrap"><div id="d3msg">กำลังโหลด 3D…</div></div>
       </div>
       <div class="preview-block" id="secx-block">
-        <div class="pv-t">◇ Section Explorer — เลื่อนดูตามความยาวคาน <span class="pill" id="secx-pos">x = 0.00 m</span></div>
+        <div class="pv-t">◇ Section Explorer · เลื่อนดูหน้าตัดตามความยาวคาน <span class="pill" id="secx-pos">x = 0.00 m</span></div>
         <input type="range" id="secx-slider" min="0" max="100" value="50" step="0.5" style="width:100%;accent-color:#38bdf8;margin:4px 0 10px">
         <div class="sec-row">
           <div class="sec-box"><div class="sec-box-t">Cross-Section @ x</div><div class="sec-box-sub" id="secx-cs-sub">—</div><svg id="secx-cs" width="100%" viewBox="0 0 220 280"></svg></div>
@@ -1897,9 +1945,10 @@ function drawSection(svgId, where){
    ───────────────────────────────────────────────────────────── */
 function drawSummary(){
   const violations=[];
+  lastSum=[];
   let html='<tr><th>Location</th><th>Side</th><th>L1 (n·Ø)</th><th>L2</th><th>L3</th><th>ΣAs (cm²)</th><th>Spacing</th></tr>';
   // generic row builder
-  function addRows(label, locTag, rows){
+  function addRows(label, locTag, rows, locTh, stirS){
     rows.forEach(([side,extras,mains,extraTag])=>{
       const checks=[0,1,2].map(i=>{
         const m=mains[i], e=extras[i], bars=[];
@@ -1919,6 +1968,7 @@ function drawSummary(){
       const worst=checks.reduce((w,c)=>{ if(c.N<2)return w; if(!w||c.actualGap<w.actualGap) return c; return w;}, null);
       let stat='—', color='var(--muted)';
       if(worst){ if(worst.ok){stat='✓ '+worst.actualGap.toFixed(2)+' cm'; color='var(--ok)';} else {stat='⚠ '+worst.actualGap.toFixed(2)+' cm'; color='var(--bad)';} }
+      lastSum.push({loc:locTh, side:side.includes('▲')?'บน':'ล่าง', mains, extras, sumAs, worst, stir:stirS});
       checks.forEach((c,i)=>{ if(c.N>=2 && !c.ok) violations.push({span:locTag,zone:label,side,layer:i+1,gap:c.actualGap,N:c.N,Wclear:c.Wclear,sumDia:c.sumDiaCm,items:c.items}); });
       html+=`<tr><td class="warn">${locTag}</td><td class="l">${side}</td><td>${cell(0)}</td><td>${cell(1)}</td><td>${cell(2)}</td><td style="font-weight:700;color:var(--r)">${sumAs.toFixed(2)}</td><td style="color:${color};font-weight:700">${stat}</td></tr>`;
     });
@@ -1929,7 +1979,7 @@ function drawSummary(){
     addRows('Support','Sup '+(j+1), [
       ['▲ Top (M⁻)', su.top, data.main.top, 'col'],
       ['▼ Bot (Comp.)', su.bot, data.main.bot, 'col']
-    ]);
+    ], 'จุดรองรับ '+(j+1), su.stir||{d:9,sp:10});
   });
   // Middle strip — per span
   data.spans.forEach((sp,idx)=>{
@@ -1938,7 +1988,7 @@ function drawSummary(){
     addRows('Midspan','Span '+(idx+1), [
       ['▲ Top (Comp.)', sp.midTop, data.main.top, 'mid'],
       ['▼ Bot (M⁺)', sp.midBot, data.main.bot, 'mid']
-    ]);
+    ], 'กลางช่วง '+(idx+1), sp.midStir||{d:9,sp:15});
   });
   const tbl=document.getElementById('sum-table'); if(tbl) tbl.innerHTML=html;
   drawSpacingPanel(violations);
@@ -1980,7 +2030,7 @@ function drawSpacingPanel(viols){
   const ovl=detectMidSupportOverlap();
   let h='';
   if(viols.length===0){
-    h+='<div style="font-family:Space Mono,monospace;font-size:12px;color:var(--ok);padding:6px 0">✓ ระยะห่าง clear ทุกเลเยอร์ ≥ '+S_MIN.toFixed(1)+' cm (Wclear='+(data.beam.W-2*data.beam.cover-2*data.beam.sDia).toFixed(1)+' cm)</div>';
+    h+='<div style="font-family:Space Mono,monospace;font-size:12px;color:var(--ok);padding:6px 0">✓ ช่องว่างระหว่างเหล็กทุกชั้น ≥ '+S_MIN.toFixed(1)+' cm (Wclear = '+(data.beam.W-2*data.beam.cover-2*data.beam.sDia).toFixed(1)+' cm)</div>';
   } else {
     h+='<table class="sum"><tr><th>Location</th><th>Section</th><th>Layer</th><th>Bars</th><th>Gap (cm)</th></tr>';
     viols.forEach(v=>{
@@ -1988,7 +2038,7 @@ function drawSpacingPanel(viols){
     h+='</table>';
   }
   if(ovl.length>0){
-    h+='<div style="font-family:Space Mono,monospace;font-size:12px;color:#fb923c;padding:10px 0 4px;font-weight:700">⚠ เหล็ก Midspan อาจทับเหล็ก Support (ช่วง x ซ้อน + ตำแหน่ง z ตรงกัน)</div>';
+    h+='<div style="font-family:Space Mono,monospace;font-size:12px;color:#fb923c;padding:10px 0 4px;font-weight:700">⚠ เหล็กกลางช่วงอาจทับเหล็กที่จุดรองรับ เพราะช่วงวางเหล็กซ้อนกันและอยู่ตำแหน่งเดียวกันในหน้าตัด</div>';
     h+='<table class="sum"><tr><th>Span</th><th>ด้าน</th><th>ฝั่ง</th><th>Layer</th><th>Mid</th><th>Support</th></tr>';
     ovl.forEach(o=>{ h+=`<tr><td>Span ${o.span}</td><td class="l">${o.side}</td><td>${o.where} (Sup ${o.sup})</td><td>L${o.layer}</td><td class="l">${o.mid}</td><td class="l">${o.col}</td></tr>`; });
     h+='</table>';
@@ -2296,9 +2346,9 @@ function drawSecxMphiChart(r){
 function failMode(g){
   if(!g||!g.c) return null;
   const ey=MAT.Fy/MAT.Es, et=g.et, tcl=ey+0.003, tol=0.08*ey;
-  if(Math.abs(et-ey)<=tol) return {t:'Balanced Failure', sh:'Balanced', d:'εt ≈ εty — เหล็กรับแรงดึงครากพร้อมคอนกรีตแตกที่ εcu=0.003 (จุดสมดุล ρ≈ρb)', col:'#fb923c'};
-  if(et>ey)  return {t:'Steel Yielding', sh:'Steel Yielding', d:(et>=tcl?'เหล็กรับแรงดึงครากก่อน คอนกรีตยังไม่แตก → Tension-controlled · วิบัติแบบเหนียว (ductile) มีการเตือนล่วงหน้า':'เหล็กรับแรงดึงครากแล้ว แต่อยู่ช่วง Transition (εty<εt<εty+0.003) → φ ลดจาก 0.9'), col:'#4ade80'};
-  return {t:'Concrete Crushing', sh:'Concrete Crushing', d:'คอนกรีตแตกที่ εcu=0.003 ก่อนเหล็กรับแรงดึงคราก → Compression-controlled · วิบัติแบบเปราะ (brittle) ไม่เตือนล่วงหน้า', col:'#ff4d6d'};
+  if(Math.abs(et-ey)<=tol) return {t:'Balanced Failure', sh:'Balanced', d:'εt ≈ εty เหล็กรับแรงดึงครากพร้อมกับคอนกรีตถึง εcu = 0.003 (ใกล้จุดสมดุล ρ ≈ ρb)', col:'#fb923c'};
+  if(et>ey)  return {t:'Steel Yielding', sh:'Steel Yielding', d:(et>=tcl?'เหล็กรับแรงดึงครากก่อนคอนกรีตแตก หน้าตัดควบคุมด้วยแรงดึง วิบัติแบบเหนียว มีการเตือนก่อนพัง':'เหล็กรับแรงดึงครากแล้ว แต่ εt อยู่ช่วงเปลี่ยนผ่าน (εty < εt < εty + 0.003) จึงต้องลด φ ลงจาก 0.90'), col:'#4ade80'};
+  return {t:'Concrete Crushing', sh:'Concrete Crushing', d:'คอนกรีตแตกที่ εcu = 0.003 ก่อนเหล็กรับแรงดึงคราก หน้าตัดควบคุมด้วยแรงอัด วิบัติแบบเปราะ ไม่มีการเตือน', col:'#ff4d6d'};
 }
 function drawSecxStatus(r){
   const el=document.getElementById('secx-status'); if(!el) return;
@@ -2307,7 +2357,7 @@ function drawSecxStatus(r){
   if(gov&&gov.c){
     const ctrl = gov.et>=ey+0.003?['Tension-ctrl','#4ade80']:(gov.et<=ey?['Compression-ctrl','#ff4d6d']:['Transition','#fb923c']);
     const dcrM=gov.phiMn>0?Math.abs(r.Mu)/gov.phiMn:0, fm=failMode(gov);
-    h+=badge('ทิศ governing',(r.Mu>=0?'+M':'−M'),'#fbbf24')+badge('Control',ctrl[0],ctrl[1])+badge('φ',gov.phi.toFixed(3),'#38bdf8')+badge('Mu/φMn',dcrM.toFixed(2),dcrM<=1?'#4ade80':'#ff4d6d');
+    h+=badge('ทิศที่วิกฤต',(r.Mu>=0?'+M':'−M'),'#fbbf24')+badge('Control',ctrl[0],ctrl[1])+badge('φ',gov.phi.toFixed(3),'#38bdf8')+badge('Mu/φMn',dcrM.toFixed(2),dcrM<=1?'#4ade80':'#ff4d6d');
     if(fm) h+=badge('พฤติกรรมวิบัติ',fm.t,fm.col);
   }
   if(govV){ const dcrV=govV.phiVn>0?Math.abs(r.Vu)/govV.phiVn:0; h+=badge('Vu/φVn',dcrV.toFixed(2),dcrV<=1?'#4ade80':'#ff4d6d'); }
@@ -2321,7 +2371,7 @@ function drawSecxReport(r){
   const yld=v=>v===null?'—':(v?'<span style="color:#4ade80">คราก ✓</span>':'<span style="color:#8896b8">ยังไม่คราก</span>');
   const row=(k,p,n,bold)=>`<tr><td class="l">${bold?'<b>'+k+'</b>':k}</td><td>${bold?'<b>'+p+'</b>':p}</td><td>${bold?'<b>'+n+'</b>':n}</td></tr>`;
   const sec=t=>`<tr class="section"><td colspan="3">${t}</td></tr>`;
-  const pf=d=> d==null?'<span style="color:#8896b8">— ไม่ governing</span>':(d<=1?`<b style="color:#4ade80">${d.toFixed(2)} ✓ PASS</b>`:`<b style="color:#ff4d6d">${d.toFixed(2)} ✗ FAIL</b>`);
+  const pf=d=> d==null?'<span style="color:#8896b8">ไม่วิกฤต</span>':(d<=1?`<b style="color:#4ade80">${d.toFixed(2)} ✓ PASS</b>`:`<b style="color:#ff4d6d">${d.toFixed(2)} ✗ FAIL</b>`);
   const fmCell=g=>{ const m=failMode(g); return m?`<b style="color:${m.col}">${m.t}</b>`:'—'; };
   const chip=(l,v)=>`<span style="display:inline-block;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:5px;padding:2px 8px;margin:0 5px 5px 0;font-family:'Space Mono',monospace;font-size:10px;color:#8896b8">${l} <b style="color:#cdd6f4">${v}</b></span>`;
   // ── Header chips ──
@@ -2354,7 +2404,7 @@ function drawSecxReport(r){
   h+='</table>';
   // ── คำอธิบายพฤติกรรมวิบัติ ──
   const gv=r.Mu>=0?P:N, fmg=failMode(gv);
-  if(fmg) h+=`<div style="margin-top:10px;padding:8px 10px;border-left:3px solid ${fmg.col};background:${fmg.col}14;border-radius:0 5px 5px 0;font-size:11px"><b style="color:${fmg.col}">พฤติกรรมวิบัติ (ทิศ governing ${r.Mu>=0?'+M':'−M'}): ${fmg.t}</b><br><span style="color:#9aa6c0">${fmg.d}</span></div>`;
+  if(fmg) h+=`<div style="margin-top:10px;padding:8px 10px;border-left:3px solid ${fmg.col};background:${fmg.col}14;border-radius:0 5px 5px 0;font-size:11px"><b style="color:${fmg.col}">พฤติกรรมวิบัติ (ทิศที่วิกฤต ${r.Mu>=0?'+M':'−M'}): ${fmg.t}</b><br><span style="color:#9aa6c0">${fmg.d}</span></div>`;
   el.innerHTML=h;
 }
 /* ════════════════ Deflection (ACI 318-22) ════════════════ */
@@ -2388,9 +2438,10 @@ function spanFlexSteel(idx){        // +M region: tension=ล่าง, compress
   return {As, d:As>0?Asd/As:0, Asp, dp:Asp>0?Aspd/Asp:0};
 }
 function computeDeflection(){
+  lastDefl=null;
   const tbl=document.getElementById('defl-table'), pill=document.getElementById('defl-pill'); if(!tbl) return;
   const A=window.ANALYSIS;
-  if(!A||!A.res||typeof window.matrixSolve!=='function'){ tbl.innerHTML='<tr><td style="padding:8px;color:#8896b8">— กรุณา Analyze ก่อน —</td></tr>'; if(pill)pill.textContent='—'; return; }
+  if(!A||!A.res||typeof window.matrixSolve!=='function'){ tbl.innerHTML='<tr><td style="padding:8px;color:#8896b8">ยังไม่ได้วิเคราะห์คาน</td></tr>'; if(pill)pill.textContent='—'; return; }
   const gv=id=>{ const e=document.getElementById(id); return e?+e.value:NaN; };
   const yr=gv('defl-yr'); const xi=xiFromYears(isFinite(yr)?yr:5);
   const xiOut=document.getElementById('defl-xi-out'); if(xiOut) xiOut.textContent='ξ='+xi.toFixed(2);
@@ -2408,7 +2459,7 @@ function computeDeflection(){
   });
   const segs={}; spans.forEach((s,i)=>{ segs[i+1]={x1:s.x1,x2:s.x2,E:Ec,I:Ie[i]}; });
   const res2=window.matrixSolve(A.L, segs, A.supList, defServiceLoads(ksvc));
-  if(!res2||!res2.ok){ tbl.innerHTML='<tr><td style="padding:8px;color:#ff4d6d">คำนวณ stiffness ไม่ได้</td></tr>'; return; }
+  if(!res2||!res2.ok){ tbl.innerHTML='<tr><td style="padding:8px;color:#ff4d6d">คำนวณการแอ่นตัวไม่ได้</td></tr>'; return; }
   const xs=res2.xs, M=res2.Marr, n=xs.length;
   const EIx=x=>{ for(let i=0;i<spans.length;i++) if(x>=spans[i].x1-1e-6&&x<=spans[i].x2+1e-6) return Ec*Ie[i]*1e-4; return Ec*Ie[spans.length-1]*1e-4; };
   const th=new Array(n).fill(0), dl=new Array(n).fill(0);
@@ -2419,16 +2470,18 @@ function computeDeflection(){
   let th0=0,dl0=0; if(s2>s1){ th0=-(ip(dl,s2)-ip(dl,s1))/(s2-s1); dl0=-ip(dl,s1)-th0*s1; }
   const defl=xs.map((x,k)=>dl[k]+th0*x+dl0); // m (immediate)
   let rows='<tr><th>Span</th><th>L (m)</th><th>Ie/Ig</th><th>δi (mm)</th><th>λΔ</th><th>δlt (mm)</th><th>δtotal (mm)</th><th>Limit (mm)</th><th>ผล</th></tr>';
-  let worst=0, anyFail=false;
+  let worst=0, anyFail=false; const dRows=[];
   spans.forEach((s,i)=>{
     let dmax=0; for(let k=0;k<n;k++){ if(xs[k]>=s.x1-1e-9&&xs[k]<=s.x2+1e-9) dmax=Math.max(dmax,Math.abs(defl[k])); }
     const di=dmax*1000, rho2=inf[i].st.Asp/(B.W*(inf[i].st.d||1)), lam=xi/(1+50*rho2);
     const dlt=lam*susF*di, dtot=di+dlt, Lsp=(s.x2-s.x1)*1000, lim=Lsp/limN, pass=dtot<=lim;
     if(!pass)anyFail=true; const ratio=lim>0?dtot/lim:0; if(ratio>worst)worst=ratio;
     rows+=`<tr><td>Span ${i+1}</td><td>${(s.x2-s.x1).toFixed(2)}</td><td>${(Ie[i]/Ig).toFixed(2)}</td><td>${di.toFixed(2)}</td><td>${lam.toFixed(2)}</td><td>${dlt.toFixed(2)}</td><td><b>${dtot.toFixed(2)}</b></td><td>${lim.toFixed(2)}<br><span style="font-size:9px;color:#8896b8">L/${limN}</span></td><td>${pass?'<b style="color:#4ade80">PASS</b>':'<b style="color:#ff4d6d">FAIL</b>'}</td></tr>`;
+    dRows.push({L:s.x2-s.x1, Ma:inf[i].Ma, Icr:inf[i].Icr, Ie:Ie[i], As:inf[i].st.As, Asp:inf[i].st.Asp, cracked:inf[i].st.As>0&&inf[i].Ma>(2/3)*Mcr, di, rho2, lam, dlt, dtot, lim, pass});
   });
   tbl.innerHTML=rows;
-  if(pill){ pill.textContent = anyFail? '⚠ เกิน limit (สูงสุด '+(worst*100).toFixed(0)+'%)' : '✓ ผ่าน (สูงสุด '+(worst*100).toFixed(0)+'% ของ limit)';
+  lastDefl={rows:dRows, fr, Mcr, Ig, xi, yr:isFinite(yr)?yr:5, sus:susF, limN, xs, defl, supX};
+  if(pill){ pill.textContent = anyFail? '⚠ เกินค่ายอมให้ (สูงสุด '+(worst*100).toFixed(0)+'%)' : '✓ ผ่าน (สูงสุด '+(worst*100).toFixed(0)+'% ของค่ายอมให้)';
     pill.style.color=anyFail?'var(--bad)':'var(--ok)'; }
   drawDeflCurve(xs, defl, supX);
 }
@@ -2463,9 +2516,9 @@ function drawDeflCurve(xs, defl, supX){
   if(supX&&supX.length>1){ for(let i=0;i<supX.length-1;i++){ let bx=0,bd=0; for(let k=0;k<xs.length;k++){ if(xs[k]>=supX[i]&&xs[k]<=supX[i+1]&&Math.abs(dmm[k])>Math.abs(bd)){bd=dmm[k];bx=xs[k];} }
       if(Math.abs(bd)>0.05){ const px=tX(bx),py=tY(bd); ctx.fillText((bd>0?'↓':'↑')+Math.abs(bd).toFixed(2)+'mm',px,py+(bd>0?14:-7)); } } }
   ctx.fillStyle='#ff6b35'; ctx.textAlign='left'; ctx.font='11px "Space Mono",monospace';
-  ctx.fillText('เส้นแอ่นตัวทันที δi  (↓ = sag ลงล่าง, ↑ = โก่งขึ้น)', ml, mt-12);
+  ctx.fillText('เส้นแอ่นตัวทันที δi (↓ แอ่นลง, ↑ โก่งขึ้น)', ml, mt-12);
 }
-function redrawDeflection(){ try{ computeDeflection(); }catch(e){ const t=document.getElementById('defl-table'); if(t)t.innerHTML='<tr><td style="padding:8px;color:#ff4d6d">err: '+e.message+'</td></tr>'; } }
+function redrawDeflection(){ try{ computeDeflection(); }catch(e){ const t=document.getElementById('defl-table'); if(t)t.innerHTML='<tr><td style="padding:8px;color:#ff4d6d">err: '+e.message+'</td></tr>'; } scheduleBook(); }
 function drawMnEnvelope(){
   const cv=document.getElementById('cv_mn_env'); if(!cv) return;
   const dpr=Math.min(window.devicePixelRatio||1,2);
@@ -2574,7 +2627,7 @@ function drawMnEnvelope(){
     // เตือนหน้าตัดเหล็กแน่นเกิน (ACI 9.3.3.1: εt ≥ 0.004 สำหรับคาน)
     if(isFinite(env.minEt) && env.minEt < 0.004){
       ctx.font='bold 10px "Space Mono",monospace'; ctx.fillStyle='#fb923c'; ctx.textAlign='left';
-      ctx.fillText('⚠ εt,min='+env.minEt.toFixed(4)+' < 0.004 — เหล็กแน่นเกิน (ACI 9.3.3.1) เพิ่มขนาดหน้าตัด', ml+8, mt+34);
+      ctx.fillText('⚠ εt,min='+env.minEt.toFixed(4)+' < 0.004 (ACI 9.3.3.1) เหล็กมากเกินไป ควรเพิ่มขนาดหน้าตัด', ml+8, mt+34);
     }
   }
   ctx.font='10px "Space Mono",monospace';
@@ -2833,6 +2886,292 @@ function drawShearEnvelope(){
   ctx.fillText('+Vu / +φVn ↑',ml+4,mt+12);
   ctx.fillText('−Vu / −φVn ↓',ml+4,mt+ph-4);
 }
+
+/* ════════════════ รายการคำนวณสำหรับพิมพ์ (A4) ════════════════
+   รูปแบบเดียวกับ PILE DESIGN: หัว/ท้ายกระดาษซ้ำทุกหน้า (table thead/tfoot) หัวข้อมีเลขลำดับ
+   แต่ละขั้น = สัญลักษณ์ | = | สูตร / แทนค่า / ผลลัพธ์ · ใช้เฉพาะค่าที่โปรแกรมคำนวณไว้แล้ว
+   สร้างล่วงหน้าทุกครั้งที่ข้อมูลเปลี่ยน รูปจึงพร้อมก่อนสั่งพิมพ์ (ทั้งปุ่มพิมพ์และ Ctrl+P) */
+let bookT=null, bookDirty=true;
+function scheduleBook(){ bookDirty=true; clearTimeout(bookT); bookT=setTimeout(()=>{ try{ buildCalcBook(); }catch(e){ console.error(e); } },400); }
+const cbN=(v,dp=0)=> (v==null||!isFinite(v))?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});
+// รูป canvas พื้นมืด → สำเนาพื้นขาวสำหรับกระดาษ: กลับความสว่างแต่คงสีเดิม (invert + hue-rotate 180°) แล้วยกพื้นให้เป็นสีขาว
+function cbLight(cv){
+  if(!cv||!cv.width||!cv.height) return '';
+  const t=document.createElement('canvas'); t.width=cv.width; t.height=cv.height;
+  const x=t.getContext('2d'); x.fillStyle='#0f1117'; x.fillRect(0,0,t.width,t.height); x.drawImage(cv,0,0);
+  const im=x.getImageData(0,0,t.width,t.height), p=im.data, k=255/236, cl=v=>v<0?0:v>255?255:v;
+  for(let i=0;i<p.length;i+=4){
+    const r=255-p[i], g=255-p[i+1], b=255-p[i+2];
+    p[i]=cl((-0.574*r+1.43*g+0.144*b)*k); p[i+1]=cl((0.426*r+0.43*g+0.144*b)*k); p[i+2]=cl((0.426*r+1.43*g-0.856*b)*k); p[i+3]=255;
+  }
+  x.putImageData(im,0,0);
+  return t.toDataURL('image/png');
+}
+// หน้าตัด SVG พื้นมืด → สีสำหรับกระดาษ
+function cbLightSvg(s){
+  return s.replace(/fill="#1c2030"/g,'fill="#f3f4f6"').replace(/stroke="#a8ff78"/g,'stroke="#222"').replace(/stroke="#c084fc"/g,'stroke="#6d28d9"')
+    .replace(/fill="#38bdf8"/g,'fill="#0369a1"').replace(/fill="#a8ff78"/g,'fill="#15803d"').replace(/fill="#ffd60a"/g,'fill="#b45309"')
+    .replace(/fill="#f472b6"/g,'fill="#be185d"').replace(/fill="#fb7dd2"/g,'fill="#be185d"').replace(/fill="#8896b8"/g,'fill="#333"');
+}
+function cbSection(where, idx){
+  let el=document.getElementById('cbTmpSec');
+  if(!el){ el=document.createElementNS('http://www.w3.org/2000/svg','svg'); el.id='cbTmpSec'; el.style.display='none'; document.body.appendChild(el); }
+  const kS=activeSupport, kP=activeSpan;
+  if(where==='support') activeSupport=idx; else activeSpan=idx;
+  el.innerHTML=''; drawSection('cbTmpSec', where);
+  activeSupport=kS; activeSpan=kP;
+  return cbLightSvg(el.innerHTML);
+}
+// วาดรูปลง canvas ชั่วคราวที่ซ่อนไว้ (กว้างคงที่ 820–900 px ไม่ขึ้นกับขนาดจอ) แล้วแปลงเป็นภาพพื้นขาว
+function cbCanvas(id, draw){
+  const real=document.getElementById(id), t=document.createElement('canvas');
+  t.style.display='none'; document.body.appendChild(t);
+  if(real) real.id=id+'__cb';
+  t.id=id;
+  try{ draw(); }catch(e){ console.error(e); }
+  t.id=''; if(real) real.id=id;
+  const u=t.height>0?cbLight(t):''; t.remove(); return u;
+}
+function buildCalcBook(){
+  const root=document.getElementById('calcbook'); if(!root) return;
+  const A=window.ANALYSIS;
+  if(!A||!A.res||!data.spans.length){ root.innerHTML=''; bookDirty=false; return; }
+  const B=data.beam, fc=MAT.fc, fy=MAT.Fy, fyt=MAT.Fys, Es=MAT.Es, Ec=secxEc(), Ig=B.W*Math.pow(B.H,3)/12;
+  const Ltot=B.L.reduce((a,b)=>a+b,0), scx=Ltot/A.L, ey=fy/Es;
+  const f0=v=>cbN(v,0), f1=v=>cbN(v,1), f2=v=>cbN(v,2), f3=v=>cbN(v,3), f4=v=>cbN(v,4), f5=v=>cbN(v,5);
+  const sel=id=>{ const e=document.getElementById(id); return e&&e.selectedOptions&&e.selectedOptions[0]?e.selectedOptions[0].textContent.trim():''; };
+  const mainG=sel('dMainGrade'), stirG=sel('dStirGrade'), mP=mainG==='SR24'?'RB':'DB', sP=stirG==='SR24'?'RB':'DB';
+  const bar=(n,d)=>`${n}-${mP}${d}`, stir=s=>`${sP}${s.d} @${s.sp} cm`;
+  const secs=[]; let h='';
+  const flush=()=>{ if(secs.length) secs[secs.length-1].body+=h; h=''; };
+  const H=(title,ref,full)=>{ flush(); secs.push({title,ref,body:'',full}); };
+  const L=(v,name,f,val,unit='')=>`<tr><td class="l">${name}${f?`<i>${f}</i>`:''}</td><td>${v}</td><td class="r">${val}</td><td>${unit||'—'}</td></tr>`;
+  const S=(v,f,sub,res,unit='')=>{ const ls=[f,sub,res!==undefined&&res!==''?`<b>${res}${unit?' '+unit:''}</b>`:''].filter(x=>x);
+    return `<div class="rp-eq">${ls.map((x,k)=>`<div class="rp-l">${k===0?v:''}</div><div class="rp-e">=</div><div class="rp-x">${x}</div>`).join('')}</div>`; };
+  const N=t=>`<div class="rp-nt">${t}</div>`, sub=t=>`<div class="rp-sub">${t}</div>`;
+  const PF=ok=>ok===null?'':`<span class="${ok?'rp-ok':'rp-ng'}">${ok?'PASS':'FAIL'}</span>`;
+  const CK=(txt,ok)=>`<div class="rp-ck">${txt} &nbsp;${PF(ok)}</div>`;
+  const fig=(inner,cap,st)=>`<div class="rp-fig"${st?` style="${st}"`:''}>${inner}<div class="rp-cap">${cap}</div></div>`;
+  const img=(id,mh,draw)=>{ const u=cbCanvas(id,draw); return u?`<img alt="" src="${u}" style="width:auto;max-width:100%;max-height:${mh}mm">`:''; };
+  const supXs=A.supList.map(s=>s.x);
+  const TL={pin:'หมุด (Pin)',roller:'ล้อเลื่อน (Roller)',fixed:'ยึดแน่น (Fixed)',vspring:'สปริงแนวดิ่ง',pin_r:'หมุด + สปริงหมุน',free:'อิสระ'};
+  const summary=[];   // [รายการ, ค่าวิกฤต, ok]
+
+  // 1 ─ ข้อมูลคานและวัสดุ
+  H('ข้อมูลคานและวัสดุ','');
+  h+=L('L','ความยาวคานทั้งหมด','',f2(A.L),'m');
+  h+=L('b','ความกว้างคาน','',f1(B.W),'cm')+L('h','ความลึกคาน','',f1(B.H),'cm');
+  h+=L('c<sub>c</sub>','ระยะหุ้มคอนกรีต','',f1(B.cover),'cm')+L('s<sub>l</sub>','ระยะห่างระหว่างชั้นเหล็ก','',f1(B.sl),'cm');
+  h+=L('f′<sub>c</sub>','กำลังอัดคอนกรีต','',f0(fc),'ksc');
+  h+=L('E<sub>c</sub>','โมดูลัสคอนกรีต','15,100√f′<sub>c</sub>',f0(Ec),'ksc');
+  h+=L('f<sub>y</sub>',`เหล็กยืน ${mainG}`,'',f0(fy),'ksc')+L('f<sub>yt</sub>',`เหล็กปลอก ${stirG}`,'',f0(fyt),'ksc');
+  h+=L('E<sub>s</sub>','โมดูลัสเหล็ก','',f0(Es),'ksc');
+  // 2 ─ จุดรองรับและน้ำหนักบรรทุก
+  H('จุดรองรับและน้ำหนักบรรทุก','น้ำหนักประลัย');
+  A.supList.forEach((s,k)=>{
+    h+=L('x',`จุดรองรับ ${k+1} ${TL[s.type]||s.type}`,'',f2(s.x),'m');
+    if(s.type==='vspring') h+=L('k<sub>v</sub>',`สปริงที่จุดรองรับ ${k+1}`,'',f0(s.kv),'kg/m');
+    if(s.type==='pin_r') h+=L('k<sub>θ</sub>',`สปริงหมุนที่จุดรองรับ ${k+1}`,'',f0(s.kt*Math.PI/180),'kg·m/deg');
+  });
+  A.loads.forEach(ld=>{
+    if(ld.type==='point') h+=L('P<sub>u</sub>','แรงกระทำเป็นจุด',`x = ${f2(ld.x)} m`,f0(ld.P),'kg');
+    else if(ld.type==='udl') h+=L('w<sub>u</sub>','น้ำหนักแผ่สม่ำเสมอ',`x = ${f2(ld.x1)}–${f2(ld.x2)} m`,f0(ld.w),'kg/m');
+    else if(ld.type==='trap') h+=L('w<sub>1</sub>, w<sub>2</sub>','น้ำหนักแผ่รูปสี่เหลี่ยมคางหมู',`x = ${f2(ld.x1)}–${f2(ld.x2)} m`,`${f0(ld.w1)}, ${f0(ld.w2)}`,'kg/m');
+    else h+=L('M<sub>u</sub>','โมเมนต์กระทำเป็นจุด',`x = ${f2(ld.x)} m`,f0(ld.M),'kg·m');
+  });
+  if(!A.loads.length) h+=L('—','ไม่มีน้ำหนักบรรทุก','','—','');
+
+  // 3 ─ วิเคราะห์โครงสร้าง
+  H('วิเคราะห์แรงภายในคาน','Matrix Stiffness Method',true);
+  h+='<div class="rp-c2t"><div>';
+  h+=S('I<sub>g</sub>','b h³ / 12',`${f1(B.W)} × ${f1(B.H)}³ / 12`,f0(Ig),'cm⁴');
+  h+=S('EI','E<sub>c</sub> I<sub>g</sub>',`${f0(Ec)} × ${f0(Ig)} × 10⁻⁴`,(Ec*Ig*1e-4).toExponential(3).replace('e+',' × 10^').replace(/\^(\d+)/,'<sup>$1</sup>'),'kg·m²');
+  h+=N('วิเคราะห์ด้วยหน้าตัดเต็ม (I<sub>g</sub>) ตลอดความยาวคาน แรงที่ได้เป็นแรงประลัยเพราะน้ำหนักที่กรอกเป็นน้ำหนักประลัย');
+  h+='</div><div>';
+  h+=`<table class="rp-tb"><tr><th>จุดรองรับ</th><th>x (m)</th><th>R (kg)</th><th>M (kg·m)</th></tr>${A.res.rxns.map((r,k)=>`<tr><td>${k+1}</td><td>${f2(r.x)}</td><td class="r">${f0(r.Fy)}</td><td class="r">${Math.abs(r.Mz)>0.01?f0(-r.Mz):'—'}</td></tr>`).join('')}</table>`;
+  h+=`<table class="rp-tb"><tr><th>ช่วง</th><th>x (m)</th><th>+M<sub>u</sub> (kg·m)</th><th>−M<sub>u</sub> (kg·m)</th><th>V<sub>u</sub> (kg)</th></tr>${A.spans.map(s=>`<tr><td>${s.idx}</td><td>${f2(s.x1)}–${f2(s.x2)}</td><td class="r">${f0(s.MuPos)}</td><td class="r">${f0(s.MuNeg)}</td><td class="r">${f0(s.Vu)}</td></tr>`).join('')}</table>`;
+  h+='</div></div>';
+  const sfd=img('cv_sfd',48,()=>drawDiagram('cv_sfd',A.res.xs,A.res.Varr,A.L,'#00e5ff','Vu (kg)  |  max |V| = '+A.res.maxV.toFixed(0),supXs));
+  const bmd=img('cv_bmd',48,()=>drawDiagram('cv_bmd',A.res.xs,A.res.Marr,A.L,'#ff6b35','Mu (kg·m)  |  +max = '+A.res.maxMp.toFixed(0)+'  −max = '+A.res.minMp.toFixed(0),supXs));
+  if(sfd) h+=fig(sfd,`แผนภาพแรงเฉือน V<sub>u</sub> (kg) |V<sub>u</sub>|<sub>max</sub> = ${f0(A.res.maxV)} kg`);
+  if(bmd) h+=fig(bmd,`แผนภาพโมเมนต์ดัด M<sub>u</sub> (kg·m) +M<sub>u,max</sub> = ${f0(A.res.maxMp)} kg·m, −M<sub>u,max</sub> = ${f0(-A.res.minMp)} kg·m`);
+
+  // 4 ─ เหล็กเสริม
+  H('เหล็กเสริม','',true);
+  const lay=(m,e)=>{ const p=[]; if(m&&m.n>0&&m.d>0)p.push(bar(m.n,m.d)); if(e&&e.n>0&&e.d>0)p.push(bar(e.n,e.d)); return p.join(' + ')||'—'; };
+  { const w=28, hh=w*280/220;
+    const item=(svg,cap)=>`<div style="width:${w+4}mm;text-align:center"><svg viewBox="0 0 220 280" style="width:${w}mm;height:${hh}mm;margin:0 auto">${svg}</svg><div class="rp-cap">${cap}</div></div>`;
+    const row=a=>`<div style="display:flex;justify-content:center;gap:3mm;margin-bottom:1.5mm">${a.join('')}</div>`;
+    h+=fig(row(data.supports.map((s,j)=>item(cbSection('support',j),`จุดรองรับ ${j+1}`)))+
+           row(data.spans.map((s,i)=>item(cbSection('midspan',i),`กลางช่วง ${i+1}`))),
+      'หน้าตัดคาน เหล็กยืนตลอดคาน (น้ำเงิน บน / เขียว ล่าง) เหล็กเสริมพิเศษที่จุดรองรับ (ส้ม) และกลางช่วง (ชมพู)');
+  }
+  let minGap=Infinity;
+  h+=`<table class="rp-tb"><tr><th>ตำแหน่ง</th><th>ด้าน</th><th>ชั้น 1</th><th>ชั้น 2</th><th>ชั้น 3</th><th>ΣA<sub>s</sub> (cm²)</th><th>เหล็กปลอก</th></tr>`;
+  lastSum.forEach((r,k)=>{ if(r.worst&&r.worst.actualGap<minGap) minGap=r.worst.actualGap;
+    const first=k===0||lastSum[k-1].loc!==r.loc, n=lastSum.filter(q=>q.loc===r.loc).length;
+    h+=`<tr>${first?`<td class="l" rowspan="${n}">${r.loc}</td>`:''}<td>${r.side}</td>${[0,1,2].map(i=>`<td>${lay(r.mains[i],r.extras[i])}</td>`).join('')}<td class="r">${f2(r.sumAs)}</td>${first?`<td rowspan="${n}">${stir(r.stir)}</td>`:''}</tr>`; });
+  h+='</table>';
+  h+=N('เหล็กเสริมพิเศษที่จุดรองรับยื่นเข้าช่วงข้างละ L/3 (จุดรองรับภายใน) หรือ L/4 (จุดรองรับริม) เหล็กเสริมพิเศษกลางช่วงวางจาก L/8 ถึง 7L/8 เหล็กปลอกแบ่งช่วงละ 3 โซนเท่ากัน');
+  const Wcl=B.W-2*B.cover-2*B.sDia;
+  h+='<div class="rp-bd">'+S('b<sub>clear</sub>','b − 2c<sub>c</sub> − 2d<sub>s</sub>',`${f1(B.W)} − 2 × ${f1(B.cover)} − 2 × ${f1(B.sDia)}`,f1(Wcl),'cm');
+  if(isFinite(minGap)){ const ok=minGap>=S_MIN-1e-6; h+=CK(`ช่องว่างระหว่างเหล็กชั้นเดียวกัน s<sub>min</sub> = ${f2(minGap)} ${ok?'≥':'<'} ${f1(S_MIN)} cm`,ok); summary.push(['ช่องว่างระหว่างเหล็ก ≥ 2.5 cm',`${f2(minGap)} cm`,ok]); }
+  const ovl=detectMidSupportOverlap();
+  if(ovl.length){ ovl.forEach(o=>{ h+=CK(`เหล็กกลางช่วง ${o.span} ${o.side} ชั้น ${o.layer} (${o.mid}) อาจทับเหล็กจุดรองรับ ${o.sup} (${o.col})`,false); }); summary.push(['เหล็กกลางช่วงทับเหล็กจุดรองรับ',`${ovl.length} ตำแหน่ง`,false]); }
+  h+='</div>';
+
+  // 5 ─ กำลังรับโมเมนต์ดัด
+  H('กำลังรับโมเมนต์ดัด','ACI 318-22 ข้อ 22.2, 21.2.2',true);
+  const crit=[];
+  A.spans.forEach((s,i)=>{
+    if(s.MuPos>1) crit.push({x:s.xMuPos*scx,pos:true,lbl:`กลางช่วง ${i+1}`});
+    let xm=null,mm=0; A.res.xs.forEach((x,k)=>{ if(x>=s.x1-1e-9&&x<=s.x2+1e-9&&A.res.Marr[k]<mm){mm=A.res.Marr[k];xm=x;} });
+    if(xm!=null&&-mm>1){ const xc=xm*scx; if(!crit.some(c=>!c.pos&&Math.abs(c.x-xc)<1)){
+      let j=-1; for(let q=0;q<=B.L.length;q++) if(Math.abs(supportX(q)-xc)<1) j=q;
+      crit.push({x:xc,pos:false,lbl:j>=0?`จุดรองรับ ${j+1}`:`ช่วง ${i+1}`}); } }
+  });
+  crit.sort((a,b)=>a.x-b.x);
+  crit.forEach(c=>{ const r=secxAnalyze(c.x); c.r=r; c.g=c.pos?r.pos:r.neg; c.bars=c.pos?r.bot:r.top; c.Mu=Math.abs(r.Mu); c.rat=c.g&&c.g.phiMn>0?c.Mu/c.g.phiMn:Infinity; });
+  const worked=[true,false].map(sg=>crit.filter(c=>c.pos===sg).sort((a,b)=>b.rat-a.rat)[0]).filter(Boolean);
+  h+='<div class="rp-bd">';
+  h+=S('β<sub>1</sub>','0.85 − 0.05(f′<sub>c</sub> − 280)/70, 0.65 ≤ β<sub>1</sub> ≤ 0.85',`f′<sub>c</sub> = ${f0(fc)} ksc`,f3(MAT.beta1));
+  h+=S('ε<sub>ty</sub>','f<sub>y</sub> / E<sub>s</sub>',`${f0(fy)} / ${f0(Es)}`,f5(ey));
+  h+=N('ตรวจหน้าตัดที่ M<sub>u</sub> สูงสุดของแต่ละช่วงและที่จุดรองรับ แสดงวิธีคำนวณเต็มเฉพาะหน้าตัดที่วิกฤตที่สุดของโมเมนต์บวกและโมเมนต์ลบ หน้าตัดอื่นสรุปในตาราง');
+  worked.forEach(c=>{
+    const g=c.g;
+    h+=sub(`${c.lbl} x = ${f2(c.x/100)} m: M<sub>u</sub> = ${c.pos?'+':'−'}${f0(c.Mu)} kg·m`);
+    if(!g){ h+=CK(`ไม่มีเหล็ก${c.pos?'ล่าง':'บน'}รับแรงดึงที่หน้าตัดนี้`,false); return; }
+    const parts=c.bars.filter(q=>q.As>0).map(q=>{ const full=q.n*Math.PI*(q.d/10)*(q.d/10)/4, k=q.As/full; return bar(q.n,q.d)+(k<0.999?` × ${f2(k)}`:''); });
+    h+=S('A<sub>s</sub>',`เหล็ก${c.pos?'ล่าง':'บน'}รับแรงดึง`,parts.join(' + '),f2(g.As),'cm²');
+    h+=S('d','ระยะถึงศูนย์ถ่วงเหล็กรับแรงดึง','',f2(g.d),'cm');
+    h+=S('d<sub>t</sub>','ระยะถึงเหล็กรับแรงดึงชั้นนอกสุด','',f2(g.dt),'cm');
+    h+=S('a','A<sub>s</sub> f<sub>y</sub> / (0.85 f′<sub>c</sub> b)',`${f2(g.As)} × ${f0(fy)} / (0.85 × ${f0(fc)} × ${f1(B.W)})`,f2(g.a),'cm');
+    h+=S('c','a / β<sub>1</sub>',`${f2(g.a)} / ${f3(MAT.beta1)}`,f2(g.c),'cm');
+    h+=S('ε<sub>t</sub>','0.003(d<sub>t</sub> − c)/c',`0.003 × (${f2(g.dt)} − ${f2(g.c)}) / ${f2(g.c)}`,f5(g.et));
+    h+=S('φ',g.et>=ey+0.003?'ε<sub>t</sub> ≥ ε<sub>ty</sub> + 0.003 ควบคุมด้วยแรงดึง':g.et<=ey?'ε<sub>t</sub> ≤ ε<sub>ty</sub> ควบคุมด้วยแรงอัด':'0.65 + 0.25(ε<sub>t</sub> − ε<sub>ty</sub>)/0.003',
+      g.et>ey&&g.et<ey+0.003?`0.65 + 0.25 × (${f5(g.et)} − ${f5(ey)}) / 0.003`:'',f3(g.phi));
+    h+=S('M<sub>n</sub>','A<sub>s</sub> f<sub>y</sub> (d − a/2)',`${f2(g.As)} × ${f0(fy)} × (${f2(g.d)} − ${f2(g.a)}/2) / 100`,f0(g.Mn),'kg·m');
+    h+=S('φM<sub>n</sub>','φ · M<sub>n</sub>',`${f3(g.phi)} × ${f0(g.Mn)}`,f0(g.phiMn),'kg·m');
+    h+=CK(`M<sub>u</sub> = ${f0(c.Mu)} ${c.Mu<=g.phiMn?'≤':'>'} φM<sub>n</sub> = ${f0(g.phiMn)} kg·m`,c.Mu<=g.phiMn);
+  });
+  h+='</div>';
+  h+=`<table class="rp-tb"><tr><th>หน้าตัด</th><th>x (m)</th><th>M<sub>u</sub> (kg·m)</th><th>A<sub>s</sub> (cm²)</th><th>d (cm)</th><th>a (cm)</th><th>ε<sub>t</sub></th><th>φ</th><th>φM<sub>n</sub> (kg·m)</th><th>M<sub>u</sub>/φM<sub>n</sub></th><th>ผล</th></tr>`+
+    crit.map(c=>{ const g=c.g; return `<tr><td class="l">${c.lbl} (${c.pos?'+M':'−M'})</td><td>${f2(c.x/100)}</td><td class="r">${c.pos?'+':'−'}${f0(c.Mu)}</td>`+
+      (g?`<td class="r">${f2(g.As)}</td><td class="r">${f2(g.d)}</td><td class="r">${f2(g.a)}</td><td class="r">${f5(g.et)}</td><td>${f3(g.phi)}</td><td class="r">${f0(g.phiMn)}</td><td>${f2(c.rat)}</td><td>${PF(c.Mu<=g.phiMn)}</td>`
+         :`<td colspan="7">ไม่มีเหล็กรับแรงดึง</td><td>${PF(false)}</td>`)+'</tr>'; }).join('')+'</table>';
+  // ตลอดความยาวคาน (เงื่อนไขเดียวกับกราฟ Moment Capacity Envelope)
+  const env=computeMnEnvelope(getAllBars()), dem=getRealDemand(), mF=[]; let mMax=0, mGap=0, run=null;
+  dem.xs.forEach((x,i)=>{ const mu=dem.Mu[i], pP=interpAt(env.xs,env.phiMnPos,x), pN=interpAt(env.xs,env.phiMnNeg,x);
+    let f=false,g=0; if(mu>0&&mu>pP){f=true;g=mu-pP;} else if(mu<0&&-mu>pN){f=true;g=-mu-pN;}
+    if(Math.abs(mu)>1){ const cap=mu>0?pP:pN; mMax=Math.max(mMax,cap>0?Math.abs(mu)/cap:Infinity); }
+    if(f){ mGap=Math.max(mGap,g); if(!run) run=[x,x]; else run[1]=x; } else if(run){ mF.push(run); run=null; } });
+  if(run) mF.push(run);
+  h+=CK(mF.length?`M<sub>u</sub> > φM<sub>n</sub> ที่ x = ${mF.map(q=>`${f2(q[0]/100)}–${f2(q[1]/100)}`).join(', ')} m (เกินสูงสุด ${f0(mGap)} kg·m)`:'ตลอดความยาวคาน M<sub>u</sub> ≤ φM<sub>n</sub>',!mF.length);
+  summary.push(['กำลังรับโมเมนต์ดัด M<sub>u</sub>/φM<sub>n</sub>',isFinite(mMax)?f2(mMax):'ไม่มีเหล็ก',!mF.length]);
+  if(isFinite(env.minEt)){ const ok=env.minEt>=0.004; h+=CK(`ε<sub>t,min</sub> = ${f4(env.minEt)} ${ok?'≥':'<'} 0.004 (ACI 318-22 ข้อ 9.3.3.1)`,ok); if(!ok) h+=N('เหล็กรับแรงดึงมากเกินไป ควรเพิ่มขนาดหน้าตัด'); summary.push(['ความเครียดเหล็กดึง ε<sub>t,min</sub> ≥ 0.004',f4(env.minEt),ok]); }
+  const mn=img('cv_mn_env',70,drawMnEnvelope);
+  if(mn) h+=fig(mn,'กำลังรับโมเมนต์ออกแบบ ±φM<sub>n</sub> ตามตำแหน่งเหล็กและระยะฝังยึด เทียบกับ M<sub>u</sub> (เส้นประ) โมเมนต์ลบอยู่ด้านบน');
+
+  // 6 ─ ระยะฝังยึด
+  H('ระยะฝังยึดเหล็กรับแรงดึง','ACI 318-22 ตาราง 25.4.2.3');
+  const ldSeen={};
+  getAllBars().forEach(b=>{ const key=b.side+b.d; if(ldSeen[key]) return; ldSeen[key]=1;
+    const db=b.d/10, psi=b.side==='top'?1.3:1.0, kk=b.d<=20?6.6:5.3;
+    h+=S(`ℓ<sub>d</sub> ${mP}${b.d} ${b.side==='top'?'บน':'ล่าง'}`,`f<sub>y</sub>ψ<sub>t</sub>ψ<sub>e</sub> d<sub>b</sub> / (${kk}λ√f′<sub>c</sub>) ≥ 30 cm`,`${f0(fy)} × ${f1(psi)} × 1.0 × ${f1(db)} / (${kk} × √${f0(fc)})`,f1(getLdCm(b.d,b.side)),'cm'); });
+  h+=N('ψ<sub>t</sub> = 1.3 สำหรับเหล็กบน ψ<sub>e</sub> = 1.0 เหล็กไม่เคลือบ λ = 1.0 คอนกรีตน้ำหนักปกติ กำลังของเหล็กที่ปลายตัดเพิ่มเป็นเส้นตรงภายในระยะ ℓ<sub>d</sub>');
+
+  // 7 ─ กำลังรับแรงเฉือน
+  H('กำลังรับแรงเฉือน','ACI 318-22 ข้อ 22.5',true);
+  const eB=computeShearEnvelope('bot'), eT=computeShearEnvelope('top'), eG=computeShearGoverning(eB,eT), vd=getRealShearDemand(), vs=applyDFromSupport(vd.xs,vd.Vu,eG);
+  const vMax=eG.map(()=>0);
+  vd.xs.forEach((x,i)=>{ const k=eG.findIndex(s=>x>=s.x0-1e-6&&x<=s.x1+1e-6); if(k>=0) vMax[k]=Math.max(vMax[k],Math.abs(vs.Vu_clipped[i])); });
+  const ZN=['ซ้าย','กลาง','ขวา'];
+  const zr=eG.map((sg,k)=>{ const si=Math.floor(k/3), z=k%3, st=z===1?(data.spans[si].midStir||{d:9,sp:15}):((data.supports[z===0?si:si+1]||{}).stir||{d:9,sp:10});
+    return {sg,si,z,st,cap:secxShearCap(B.W,sg.d,st),side:sg===eB[k]?'ล่าง':'บน',vu:vMax[k],ok:vMax[k]<=sg.phiVn,rat:sg.phiVn>0?vMax[k]/sg.phiVn:Infinity}; });
+  const vRat=Math.max(0,...zr.map(q=>q.rat)), vFail=zr.filter(q=>!q.ok).length, ex=zr.slice().sort((a,b)=>b.rat-a.rat)[0];
+  h+='<div class="rp-bd">';
+  h+=S('V<sub>c</sub>','0.53√f′<sub>c</sub> b d');
+  h+=S('V<sub>s</sub>','A<sub>v</sub> f<sub>yt</sub> d / s ≤ 2.12√f′<sub>c</sub> b d');
+  h+=S('φV<sub>n</sub>','0.75 (V<sub>c</sub> + V<sub>s</sub>)');
+  h+=N('A<sub>v</sub> คิดปลอก 2 ขา d ใช้ศูนย์ถ่วงเหล็กรับแรงดึงของโซนนั้น V<sub>u</sub> ในช่วงระยะ d จากจุดรองรับใช้ค่าที่ระยะ d (ACI 318-22 ข้อ 9.4.3.2) แสดงวิธีคำนวณเต็มเฉพาะโซนที่วิกฤตที่สุด');
+  if(ex){ const {sg,st,cap}=ex, dS=(st.d||9)/10;
+    h+=sub(`ช่วง ${ex.si+1} โซน${ZN[ex.z]} x = ${f2(sg.x0/100)}–${f2(sg.x1/100)} m ปลอก ${stir(st)}`);
+    h+=S('d',`ศูนย์ถ่วงเหล็ก${ex.side}`,'',f2(sg.d),'cm');
+    h+=S('A<sub>v</sub>','2 × π d<sub>s</sub>² / 4',`2 × π × ${f1(dS)}² / 4`,f3(cap.Av),'cm²');
+    h+=S('V<sub>c</sub>','0.53√f′<sub>c</sub> b d',`0.53 × √${f0(fc)} × ${f1(B.W)} × ${f2(sg.d)}`,f0(cap.Vc),'kg');
+    h+=S('V<sub>s</sub>','min(A<sub>v</sub> f<sub>yt</sub> d / s, 2.12√f′<sub>c</sub> b d)',`min(${f3(cap.Av)} × ${f0(fyt)} × ${f2(sg.d)} / ${f1(st.sp||10)}, 2.12 × √${f0(fc)} × ${f1(B.W)} × ${f2(sg.d)})`,f0(cap.Vs),'kg');
+    h+=S('φV<sub>n</sub>','0.75 (V<sub>c</sub> + V<sub>s</sub>)',`0.75 × (${f0(cap.Vc)} + ${f0(cap.Vs)})`,f0(sg.phiVn),'kg');
+    h+=CK(`V<sub>u</sub> = ${f0(ex.vu)} ${ex.ok?'≤':'>'} φV<sub>n</sub> = ${f0(sg.phiVn)} kg`,ex.ok);
+  }
+  h+='</div>';
+  h+=`<table class="rp-tb"><tr><th>ช่วง</th><th>โซน</th><th>x (m)</th><th>เหล็กปลอก</th><th>d (cm)</th><th>V<sub>c</sub> (kg)</th><th>V<sub>s</sub> (kg)</th><th>φV<sub>n</sub> (kg)</th><th>V<sub>u</sub> (kg)</th><th>V<sub>u</sub>/φV<sub>n</sub></th><th>ผล</th></tr>`+
+    zr.map(q=>`<tr><td>${q.si+1}</td><td>${ZN[q.z]}</td><td>${f2(q.sg.x0/100)}–${f2(q.sg.x1/100)}</td><td>${stir(q.st)}</td><td class="r">${f2(q.sg.d)}</td><td class="r">${f0(q.cap.Vc)}</td><td class="r">${f0(q.cap.Vs)}</td><td class="r">${f0(q.sg.phiVn)}</td><td class="r">${f0(q.vu)}</td><td>${f2(q.rat)}</td><td>${PF(q.ok)}</td></tr>`).join('')+'</table>';
+  const vimg=img('cv_v_env',56,drawShearEnvelope);
+  if(vimg) h+=fig(vimg,'กำลังรับแรงเฉือนออกแบบ ±φV<sub>n</sub> (เส้นขั้นบันได) เทียบกับ V<sub>u</sub> (เส้นประ) และ V<sub>u</sub> ที่ระยะ d จากจุดรองรับ (เส้นทึบ)');
+  summary.push(['กำลังรับแรงเฉือน V<sub>u</sub>/φV<sub>n</sub>',f2(vRat),!vFail]);
+
+  // 8 ─ การแอ่นตัว
+  const D=lastDefl;
+  if(D&&D.rows.length){
+    H('การแอ่นตัว','ACI 318-22 ข้อ 24.2',true);
+    const dq=D.rows.map((q,i)=>({q,i,rat:q.lim>0?q.dtot/q.lim:0})), dRat=Math.max(0,...dq.map(o=>o.rat)), dFail=D.rows.filter(q=>!q.pass).length;
+    const ex=dq.slice().sort((a,b)=>b.rat-a.rat)[0];
+    h+='<div class="rp-bd">';
+    h+=S('f<sub>r</sub>','2√f′<sub>c</sub>',`2 × √${f0(fc)}`,f2(D.fr),'ksc');
+    h+=S('M<sub>cr</sub>','f<sub>r</sub> I<sub>g</sub> / (h/2)',`${f2(D.fr)} × ${f0(D.Ig)} / (${f1(B.H)}/2) / 100`,f0(D.Mcr),'kg·m');
+    h+=S('n','E<sub>s</sub> / E<sub>c</sub>',`${f0(Es)} / ${f0(Ec)}`,f2(Es/Ec));
+    h+=S('ξ',`น้ำหนักค้าง ${f1(D.yr)} ปี`,'',f2(D.xi));
+    h+=N(`ค่าการแอ่นตัวทันทีได้จากการวิเคราะห์คานต่อเนื่องซ้ำด้วย I<sub>e</sub> ของแต่ละช่วง ภายใต้น้ำหนักบรรทุกที่กรอก คิดน้ำหนักค้าง ${f0(D.sus*100)}% ค่ายอมให้ L/${f0(D.limN)} แสดงวิธีคำนวณเต็มเฉพาะช่วงที่วิกฤตที่สุด`);
+    if(ex){ const q=ex.q;
+      h+=sub(`ช่วง ${ex.i+1} L = ${f2(q.L)} m`);
+      h+=S('M<sub>a</sub>','|M| สูงสุดในช่วง','',f0(q.Ma),'kg·m');
+      if(q.As>0) h+=S('I<sub>cr</sub>','b(kd)³/3 + (n − 1)A′<sub>s</sub>(kd − d′)² + nA<sub>s</sub>(d − kd)²',`A<sub>s</sub> = ${f2(q.As)} cm², A′<sub>s</sub> = ${f2(q.Asp)} cm²`,f0(q.Icr),'cm⁴');
+      h+=q.cracked?S('I<sub>e</sub>','I<sub>cr</sub> / [1 − (⅔M<sub>cr</sub>/M<sub>a</sub>)²(1 − I<sub>cr</sub>/I<sub>g</sub>)]',`${f0(q.Icr)} / [1 − (⅔ × ${f0(D.Mcr)} / ${f0(q.Ma)})² × (1 − ${f0(q.Icr)}/${f0(D.Ig)})]`,f0(q.Ie),'cm⁴')
+                 :S('I<sub>e</sub>',q.As>0?'M<sub>a</sub> ≤ ⅔M<sub>cr</sub> ใช้ I<sub>g</sub>':'ไม่มีเหล็กล่าง ใช้ I<sub>g</sub>','',f0(q.Ie),'cm⁴');
+      h+=S('δ<sub>i</sub>','จากการวิเคราะห์ด้วย E<sub>c</sub>I<sub>e</sub>','',f2(q.di),'mm');
+      h+=S('λ<sub>Δ</sub>','ξ / (1 + 50ρ′)',`${f2(D.xi)} / (1 + 50 × ${f5(q.rho2)})`,f2(q.lam));
+      h+=S('δ<sub>lt</sub>','λ<sub>Δ</sub> × น้ำหนักค้าง × δ<sub>i</sub>',`${f2(q.lam)} × ${f2(D.sus)} × ${f2(q.di)}`,f2(q.dlt),'mm');
+      h+=S('δ<sub>total</sub>','δ<sub>i</sub> + δ<sub>lt</sub>',`${f2(q.di)} + ${f2(q.dlt)}`,f2(q.dtot),'mm');
+      h+=CK(`δ<sub>total</sub> = ${f2(q.dtot)} ${q.pass?'≤':'>'} L/${f0(D.limN)} = ${f2(q.lim)} mm`,q.pass);
+    }
+    h+='</div>';
+    h+=`<table class="rp-tb"><tr><th>ช่วง</th><th>L (m)</th><th>M<sub>a</sub> (kg·m)</th><th>I<sub>cr</sub> (cm⁴)</th><th>I<sub>e</sub> (cm⁴)</th><th>δ<sub>i</sub> (mm)</th><th>λ<sub>Δ</sub></th><th>δ<sub>lt</sub> (mm)</th><th>δ<sub>total</sub> (mm)</th><th>L/${f0(D.limN)} (mm)</th><th>ผล</th></tr>`+
+      dq.map(({q,i})=>`<tr><td>${i+1}</td><td>${f2(q.L)}</td><td class="r">${f0(q.Ma)}</td><td class="r">${f0(q.Icr)}</td><td class="r">${f0(q.Ie)}</td><td class="r">${f2(q.di)}</td><td>${f2(q.lam)}</td><td class="r">${f2(q.dlt)}</td><td class="r">${f2(q.dtot)}</td><td class="r">${f2(q.lim)}</td><td>${PF(q.pass)}</td></tr>`).join('')+'</table>';
+    const dimg=img('defl-canvas',36,()=>drawDeflCurve(D.xs,D.defl,D.supX));
+    if(dimg) h+=fig(dimg,'เส้นการแอ่นตัวทันที δ<sub>i</sub> (mm)');
+    summary.push(['การแอ่นตัว δ<sub>total</sub>/δ<sub>allow</sub>',f2(dRat),!dFail]);
+  }
+  flush();
+
+  const fails=summary.filter(s=>s[2]===false).length;
+  const hd=(q,k)=>`<h2 class="rp-h">${k+1} — ${q.title}${q.ref?`<span class="rp-hr2">${q.ref}</span>`:''}</h2>`;
+  const head='<tr><th>รายการ</th><th>สัญลักษณ์</th><th>ค่า</th><th>หน่วย</th></tr>';
+  const belem=img('cv_belem',48,()=>drawBeamElement('cv_belem',A.L,A.segs||computeAutoSegments(A.L),A.supList,A.loads));
+  const body=`<div class="rp-c2t">${secs.slice(0,2).map((q,k)=>`<div>${hd(q,k)}<table class="rp-tb rp-prop">${head}${q.body}</table></div>`).join('')}</div>`+
+    (belem?fig(belem,'แบบจำลองคาน จุดรองรับและน้ำหนักบรรทุกประลัย'):'')+
+    secs.slice(2).map((q,k)=>hd(q,k+2)+(q.full?q.body:`<div class="rp-bd">${q.body}</div>`)).join('')+
+    `<h2 class="rp-h">${secs.length+1} — สรุปผล</h2><table class="rp-tb"><tr><th>รายการตรวจสอบ</th><th>ค่าวิกฤต</th><th>ผล</th></tr>`+
+    summary.map(s=>`<tr><td class="l">${s[0]}</td><td>${s[1]}</td><td>${PF(s[2])}</td></tr>`).join('')+'</table>'+
+    `<div class="rp-ov">สรุปผลรวม: <span class="${fails?'rp-ng':'rp-ok'}">${fails?'FAIL':'PASS'}</span> ${fails?`ไม่ผ่าน ${fails} รายการ`:'ผ่านทุกรายการ'}</div>`;
+  const date=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+  root.innerHTML=`<table class="rp-pg"><thead><tr><td><div class="rp-hd"><div><div class="rp-ttl">CONTINUOUS BEAM — Reinforced Concrete Beam Design</div><div class="rp-st">CONTINUOUS RC BEAM — MATRIX STIFFNESS ANALYSIS · ACI 318-22</div></div>`+
+    `<div class="rp-hr">${date}<br>CivilToolsKit — Automated Calculation</div></div></td></tr></thead>`+
+    `<tfoot><tr><td><div class="rp-ft">CONTINUOUS BEAM — CivilToolsKit · พิมพ์ ${date} · เอกสารนี้สร้างโดยโปรแกรม โปรดตรวจสอบโดยวิศวกรผู้ควบคุม</div></td></tr></tfoot>`+
+    `<tbody><tr><td>${body}</td></tr></tbody></table>`;
+  bookDirty=false;
+}
+window.buildCalcBook=buildCalcBook;
+window.printCalcBook=function(){
+  if(!window.ANALYSIS){ alert('ยังไม่ได้วิเคราะห์คาน ให้กด ANALYZE BEAM ก่อนพิมพ์'); return; }
+  clearTimeout(bookT); buildCalcBook();
+  const imgs=[...document.querySelectorAll('#calcbook img')].filter(i=>!i.complete);
+  if(!imgs.length) return window.print();
+  let n=0, done=false; const go=()=>{ if(!done){ done=true; window.print(); } };
+  imgs.forEach(i=>{ const f=()=>{ if(++n>=imgs.length) go(); }; i.addEventListener('load',f); i.addEventListener('error',f); });
+  setTimeout(go,1500);
+};
+window.addEventListener('beforeprint',()=>{ if(bookDirty){ clearTimeout(bookT); try{ buildCalcBook(); }catch(e){ console.error(e); } } });
+window.addEventListener('resize',scheduleBook);
 
 // Initial: if analysis already done, render
 if(window.ANALYSIS) window.syncDesignFromAnalysis();

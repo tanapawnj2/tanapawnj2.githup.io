@@ -349,6 +349,7 @@ canvas{width:100%;display:block;border-radius:3px;}
   .dblock{break-inside:avoid;page-break-inside:avoid;margin-bottom:8px!important;}
   canvas{max-width:100%;}
   .tags{flex-wrap:wrap;}
+  .ctk-nav,.mode-tabbar{display:none!important;}
 }
 </style>
 
@@ -616,7 +617,7 @@ function renderCbResults(xs, Marr, slistAll, L, containerId) {
     html += '<div class="cb-span-hd"><span>'+spanLabel+'</span>';
 
     if (!r || r.note) {
-      html += (r&&r.note?'</div><div style="color:var(--muted);font-size:12px;font-family:Space Mono,monospace;">'+r.note+'</div>':'<span class="cb-warn">⚠ ไม่พบข้อมูล</span></div>');
+      html += (r&&r.note?'</div><div style="color:var(--muted);font-size:12px;font-family:Space Mono,monospace;">'+r.note+'</div>':'<span class="cb-warn">⚠ ไม่มีข้อมูลโมเมนต์ในช่วงนี้</span></div>');
       html += '</div>';
       continue;
     }
@@ -647,8 +648,8 @@ function renderCbResults(xs, Marr, slistAll, L, containerId) {
       '<td style="text-align:right;color:var(--sub-text);">—</td></tr>';
   }
 
-  html += '<div class="cb-note">&#9432; แต่ละช่วงแบ่งโดย <strong style="color:var(--accent)">Pin, Roller, Fixed, Pin+Rθ, Roller+Rθ</strong> และ <strong style="color:var(--pink)">Lateral Brace</strong> &nbsp;|&nbsp; ' +
-    'C<sub>b</sub> = 1.0 (conservative), C<sub>b</sub> &gt; 1.0 ช่วยเพิ่ม M<sub>n</sub> สูงสุดไม่เกิน M<sub>p</sub></div>';
+  html += '<div class="cb-note">&#9432; แบ่งช่วงที่จุดรองรับ <strong style="color:var(--accent)">Pin, Roller, Fixed, Pin+Rθ, Roller+Rθ</strong> และ <strong style="color:var(--pink)">Lateral Brace</strong> &nbsp;|&nbsp; ' +
+    'ใช้ C<sub>b</sub> = 1.0 ได้เสมอ ถ้าใช้ค่าที่มากกว่า 1.0 กำลัง M<sub>n</sub> จะเพิ่มขึ้นแต่ต้องไม่เกิน M<sub>p</sub></div>';
   html += '</div>';
   block.innerHTML = html;
 
@@ -1424,6 +1425,10 @@ function renderResults(L,slist,slistAll,loads,res){
     }
   }
   var beamType=document.getElementById('hdr-sub').textContent||document.getElementById('hdr-sub').innerHTML;
+  // keep the inputs/results of this run for the printed calc book
+  var ktDeg={};slistAll.forEach(function(s){if(supports[s.id]&&supports[s.id].kt!=null)ktDeg[s.id]=supports[s.id].kt;});
+  window._beamLast={L:L,slist:slist,slistAll:slistAll,loads:loads,res:res,beamType:beamType,ktDeg:ktDeg,
+    segs:Object.keys(segments).map(function(k){var g=segments[k];return {x1:g.x1,x2:g.x2,E:g.E,I:g.I};}).sort(function(a,b){return a.x1-b.x1;})};
 
   document.getElementById('results').innerHTML=
     '<div class="tags">'+
@@ -2691,7 +2696,7 @@ function printReport() {
   hasML = (mlAnim.steps && mlAnim.steps.length > 0);
 
   if (!hasStatic && !hasML) {
-    alert('กรุณากด Calculate หรือ Analyze Moving Load ก่อนทำการ Print');
+    alert('ยังไม่มีผลคำนวณ ให้กด Calculate หรือ Analyze Moving Load ก่อนพิมพ์');
     return;
   }
 
@@ -2743,12 +2748,12 @@ function printReport() {
 
   dlg.innerHTML =
     '<div style="font-family:Space Mono,monospace;font-size:15px;font-weight:700;color:'+accentC+';letter-spacing:2px;margin-bottom:4px;">&#128424; PRINT OPTIONS</div>' +
-    '<div style="font-size:13px;color:'+dlgMuted+';margin-bottom:14px;">เลือกผลลัพธ์ที่ต้องการรวมในรายงาน</div>' +
+    '<div style="font-size:13px;color:'+dlgMuted+';margin-bottom:14px;">เลือกหัวข้อที่จะพิมพ์ในรายการคำนวณ</div>' +
 
     // ── Static results group ──
     '<div style="background:'+cardBg+';border:1px solid '+cardBdr+';border-radius:9px;padding:10px 6px;margin-bottom:8px;">' +
       '<div style="font-family:Space Mono,monospace;font-size:11px;font-weight:700;color:'+(hasStatic?accentC:disabledTxt)+';letter-spacing:1.5px;padding:0 10px 6px;border-bottom:1px solid '+cardBdr+';margin-bottom:4px;">' +
-        'BEAM ANALYSIS' + (!hasStatic ? ' <span style="font-size:10px;color:'+disabledTxt+';letter-spacing:0;font-weight:400;font-family:sans-serif;"> — กด Calculate ก่อน</span>' : '') +
+        'BEAM ANALYSIS' + (!hasStatic ? ' <span style="font-size:10px;color:'+disabledTxt+';letter-spacing:0;font-weight:400;font-family:sans-serif;"> (ยังไม่ได้กด Calculate)</span>' : '') +
       '</div>' +
       chkRow('pchk-beam', 'Beam Element Diagram', hasStatic, accentC) +
       chkRow('pchk-fbd', 'Free Body Diagram (FBD)', hasStatic, yellowC) +
@@ -2763,7 +2768,7 @@ function printReport() {
     // ── Moving Load group ──
     '<div style="background:'+cardBg+';border:1px solid '+cardBdr+';border-radius:9px;padding:10px 6px;margin-bottom:16px;">' +
       '<div style="font-family:Space Mono,monospace;font-size:11px;font-weight:700;color:'+(hasML?pinkC:disabledTxt)+';letter-spacing:1.5px;padding:0 10px 6px;border-bottom:1px solid '+cardBdr+';margin-bottom:4px;">' +
-        'MOVING LOAD' + (!hasML ? ' <span style="font-size:10px;color:'+disabledTxt+';letter-spacing:0;font-weight:400;font-family:sans-serif;"> — กด Analyze Moving Load ก่อน</span>' : '') +
+        'MOVING LOAD' + (!hasML ? ' <span style="font-size:10px;color:'+disabledTxt+';letter-spacing:0;font-weight:400;font-family:sans-serif;"> (ยังไม่ได้กด Analyze Moving Load)</span>' : '') +
       '</div>' +
       chkRow('pchk-ml', 'All Steps Summary Table', hasML, pinkC) +
     '</div>' +
@@ -2823,275 +2828,320 @@ function printReport() {
 
 
 // ── Actual report generation ──────────────────────────────────
-function doPrintReport(opts) {
-
-  var beamType = document.getElementById('hdr-sub').textContent;
-  var L = document.getElementById('beamL').value;
-  var now = new Date();
-  var dateStr = now.toLocaleDateString('th-TH', {year:'numeric',month:'long',day:'numeric'});
-  var timeStr = now.toLocaleTimeString('th-TH', {hour:'2-digit',minute:'2-digit'});
-
-  // Helper: capture canvases
-  function captureCanvases(el) {
-    var data = {};
-    el.querySelectorAll('canvas').forEach(function(cv) {
-      try { data[cv.id] = cv.toDataURL('image/png'); } catch(e) {}
+// Calc book in the same layout as PILE DESIGN: A4, header/footer repeated on every page
+// (table.rp-pg thead/tfoot), purple numbered headings, symbol | = | formula / substitution / result.
+// Figures are re-drawn with the light palette before capture, so they read on white paper.
+function beamPrintFigures() {
+  var out = {};
+  var d = window._beamLast;
+  var resEl = document.getElementById('results');
+  if (!d || !resEl) return out;
+  var root = document.documentElement;
+  var oldTheme = root.getAttribute('data-theme');
+  var hidden = resEl.offsetWidth === 0, oldDisp = resEl.style.display;
+  var dprDesc = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio'), dprSet = false;
+  function draw() {
+    var discXs = [];
+    for (var si = 0; si < d.slist.length; si++) discXs.push(d.slist[si].x);
+    for (var li = 0; li < d.loads.length; li++) {
+      var ld = d.loads[li];
+      if (ld.type === 'point' || ld.type === 'moment') discXs.push(ld.x);
+      else if (ld.type === 'udl' || ld.type === 'trap') { discXs.push(ld.x1); discXs.push(ld.x2); }
+    }
+    var r = d.res;
+    drawFBD(d.L, d.slist, d.slistAll, d.loads, r.rxns);
+    drawReactions('cr', r.rxns, d.L);
+    drawDiag('cs', r.xs, r.Varr, d.L, '#ef4444', 'V (kg)', discXs);
+    drawDiag('cm', r.xs, r.Marr.map(function(v){ return -v; }), d.L, '#ef4444', 'M (kg·m)', discXs);
+    drawDeflection('cd', r.xs, r.DEF, d.L, r.maxDefAbs, r.xMaxDef, d.slist);
+  }
+  try {
+    if (hidden) resEl.style.display = 'block';
+    root.setAttribute('data-theme', 'light');
+    try {
+      var hi = Math.max(2, window.devicePixelRatio || 1);
+      Object.defineProperty(window, 'devicePixelRatio', { value: hi, configurable: true, writable: true });
+      dprSet = true;
+    } catch (e) {}
+    draw();
+    ['cf', 'cr', 'cs', 'cm', 'cd'].forEach(function(id) {
+      var cv = document.getElementById(id);
+      if (cv) { try { out[id] = cv.toDataURL('image/png'); } catch (e) {} }
     });
-    return data;
+  } catch (e) {
+    out = {};
+  } finally {
+    if (dprSet) { try { if (dprDesc) Object.defineProperty(window, 'devicePixelRatio', dprDesc); else delete window.devicePixelRatio; } catch (e) {} }
+    if (oldTheme === null) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', oldTheme);
+    try { draw(); } catch (e) {}
+    if (hidden) resEl.style.display = oldDisp;
   }
+  return out;
+}
 
-  // Helper: image block
-  function imgBlock(title, canvasId, canvasData, subtitle) {
-    var img = canvasData[canvasId];
-    if (!img) return '';
-    return '<div class="pblock">'
-      + '<div class="ptitle">' + title + (subtitle ? '<span class="psub">' + subtitle + '</span>' : '') + '</div>'
-      + '<img src="' + img + '" style="width:100%;display:block;border-radius:3px;">'
-      + '</div>';
+function doPrintReport(opts) {
+  var now = new Date();
+  var dateStr = now.toLocaleDateString('th-TH', {year:'numeric', month:'long', day:'numeric'});
+  var d = window._beamLast;
+  var hasAnyStatic = !!d && (opts.beam || opts.fbd || opts.sfd || opts.bmd || opts.def || opts.cb || opts.sum || opts.eq);
+
+  // ── helpers (same idea as PILE DESIGN csCalc) ──
+  var n = 0, cbList = null;
+  function H(title, ref) { n++; return '<h2 class="rp-h"><span>' + n + ' — ' + title + '</span>' + (ref ? '<span class="rp-hr2">' + ref + '</span>' : '') + '</h2>'; }
+  function S(v, f, sub, res, unit) {
+    var ls = [f, sub, (res !== undefined && res !== '') ? '<b>' + res + (unit ? ' ' + unit : '') + '</b>' : ''].filter(function(x){ return x; });
+    return '<div class="rp-eq">' + ls.map(function(x, k) {
+      return '<div class="rp-l">' + (k === 0 ? v : '') + '</div><div class="rp-e">=</div><div class="rp-x">' + x + '</div>';
+    }).join('') + '</div>';
   }
+  function N(t) { return '<div class="rp-nt">' + t + '</div>'; }
+  function SB(t) { return '<div class="rp-sub">' + t + '</div>'; }
+  function BD(t) { return t ? '<div class="rp-bd">' + t + '</div>' : ''; }
+  function FIG(src, cap, cls) { return src ? '<div class="rp-fig' + (cls ? ' ' + cls : '') + '"><img src="' + src + '" alt=""><div class="rp-cap">' + cap + '</div></div>' : ''; }
+  function P(name, sym, val, unit) { return '<tr><td class="l">' + name + '</td><td>' + sym + '</td><td class="r">' + val + '</td><td>' + (unit || '—') + '</td></tr>'; }
+  function poly(s) { return s.replace(/²/g, '<sup>2</sup>').replace(/³/g, '<sup>3</sup>').replace(/⁴/g, '<sup>4</sup>'); }
+  var SUPTH = {pin:'Pin (หมุด)', roller:'Roller (ล้อเลื่อน)', fixed:'Fixed (ยึดแน่น)', free:'Free', spring:'Spring', vspring:'สปริงแนวดิ่ง', rspring:'สปริงหมุน',
+               roller_r:'Roller + สปริงหมุน', pin_r:'Pin + สปริงหมุน', ronly:'สปริงหมุนอย่างเดียว', lateral:'ค้ำยันด้านข้าง (Lateral Brace)'};
+  function beamTypeTh(t) {
+    var m;
+    t = (t || '').trim();
+    if (t === 'Cantilever Beam') return 'คานยื่น';
+    if (t === 'Simply Supported Beam') return 'คานช่วงเดียววางบนจุดรองรับธรรมดา';
+    if ((m = t.match(/^Propped Cantilever \(Indet\. (\d+)°\)$/))) return 'คานยื่นมีจุดรองรับปลาย (อินดีเทอร์มิเนต ' + m[1] + ' ขั้น)';
+    if ((m = t.match(/^Fixed-Fixed Beam \(Indet\. (\d+)°\)$/))) return 'คานยึดแน่นสองปลาย (อินดีเทอร์มิเนต ' + m[1] + ' ขั้น)';
+    if ((m = t.match(/^Continuous Beam\s*—\s*(\d+) Supports \(Indet\. (-?\d+)°\)$/))) return 'คานต่อเนื่อง ' + m[1] + ' จุดรองรับ (อินดีเทอร์มิเนต ' + m[2] + ' ขั้น)';
+    if (t === 'Beam Analysis') return 'คาน';
+    return t;
+  }
+  function LTR(i) { return String.fromCharCode(65 + (i % 26)) + (i >= 26 ? Math.floor(i / 26) : ''); }
 
-  var hasAnyStatic = opts.beam || opts.fbd || opts.sfd || opts.bmd || opts.def || opts.cb || opts.sum || opts.eq;
+  var body = '';
+  var figNo = 0;
+  function cap(t) { figNo++; return 'รูปที่ ' + figNo + ' ' + t; }
 
-  // ── Collect STATIC data per checkbox ──
-  var staticContent = '';
   if (hasAnyStatic) {
-    var sEl = document.getElementById('results');
-    var sCvData = captureCanvases(sEl);
+    var r = d.res, L = d.L, rx = r.rxns;
+    var img = beamPrintFigures();
+    var bt = beamTypeTh(d.beamType);
 
-    // Tags + reaction cards (show if any diagram is selected)
-    var sTags = sEl.querySelector('.tags');
-    var sRgrid = sEl.querySelector('.rgrid');
+    // reaction letters by position
+    var rxLetter = function(x) {
+      for (var i = 0; i < rx.length; i++) if (Math.abs(rx[i].x - x) < 1e-9) return LTR(i);
+      return '—';
+    };
+
+    // ── 1 — ข้อมูลคาน ──
+    var head = '<tr><th>รายการ</th><th>สัญลักษณ์</th><th>ค่า</th><th>หน่วย</th></tr>';
+    var gen = P('ความยาวคาน', 'L', L, 'm') +
+      P('ชนิดคาน', '—', bt, '') +
+      P('จำนวนโหนด / ชิ้นส่วน', '—', r.nN + ' / ' + r.nE, '') +
+      P('ขนาดเมทริกซ์ความแข็ง', '[K]', r.nDOF + '×' + r.nDOF, '');
+    var segRows = '<tr><th>ช่วงคาน</th><th>x<sub>1</sub> – x<sub>2</sub> (m)</th><th>E (kg/cm²)</th><th>I (cm⁴)</th></tr>';
+    for (var i = 0; i < d.segs.length; i++) {
+      var sg = d.segs[i];
+      segRows += '<tr><td>' + (i + 1) + '</td><td>' + sg.x1 + ' – ' + sg.x2 + '</td><td class="r">' + sg.E + '</td><td class="r">' + sg.I + '</td></tr>';
+    }
+    var supRows = '<tr><th>จุด</th><th>ชนิดจุดรองรับ</th><th>x (m)</th><th>ค่าสปริง</th></tr>';
+    for (var i = 0; i < d.slistAll.length; i++) {
+      var s = d.slistAll[i], k = '—';
+      if (s.type === 'vspring' || s.type === 'spring') k = 'k<sub>v</sub> = ' + s.kv + ' kg/m';
+      if (s.type === 'rspring' || s.type === 'roller_r' || s.type === 'pin_r' || s.type === 'ronly' || s.type === 'spring')
+        k = (k === '—' ? '' : k + ', ') + 'k<sub>θ</sub> = ' + (d.ktDeg[s.id] != null ? d.ktDeg[s.id] : '—') + ' kg·m/deg';
+      supRows += '<tr><td>' + (s.type === 'lateral' ? '—' : rxLetter(s.x)) + '</td><td class="l">' + (SUPTH[s.type] || s.type) + '</td><td>' + s.x + '</td><td>' + k + '</td></tr>';
+    }
+    var ldRows = '<tr><th>ที่</th><th>ชนิดน้ำหนัก</th><th>ขนาด</th><th>ตำแหน่ง x (m)</th></tr>';
+    for (var i = 0; i < d.loads.length; i++) {
+      var ld = d.loads[i], nm, mag, pos;
+      if (ld.type === 'point') { nm = 'น้ำหนักกระทำเป็นจุด'; mag = 'P = ' + ld.P + ' kg'; pos = ld.x; }
+      else if (ld.type === 'udl') { nm = 'น้ำหนักแผ่สม่ำเสมอ'; mag = 'w = ' + ld.w + ' kg/m'; pos = ld.x1 + ' – ' + ld.x2; }
+      else if (ld.type === 'trap') { nm = 'น้ำหนักแผ่รูปสี่เหลี่ยมคางหมู'; mag = 'w<sub>1</sub> = ' + ld.w1 + ', w<sub>2</sub> = ' + ld.w2 + ' kg/m'; pos = ld.x1 + ' – ' + ld.x2; }
+      else { nm = 'โมเมนต์กระทำ'; mag = 'M = ' + ld.M + ' kg·m'; pos = ld.x; }
+      ldRows += '<tr><td>' + (i + 1) + '</td><td class="l">' + nm + '</td><td>' + mag + '</td><td>' + pos + '</td></tr>';
+    }
+    if (!d.loads.length) ldRows += '<tr><td colspan="4">ไม่มีน้ำหนักบรรทุกคงที่</td></tr>';
+
+    body += H('ข้อมูลคาน', 'หน่วย kg, m') +
+      '<div class="rp-c2t"><div><table class="rp-tb rp-prop">' + head + gen + '</table></div>' +
+      '<div><table class="rp-tb">' + segRows + '</table></div></div>' +
+      '<div class="rp-c2t"><div><table class="rp-tb">' + supRows + '</table></div>' +
+      '<div><table class="rp-tb">' + ldRows + '</table>' + N('น้ำหนักค่าบวกมีทิศลง โมเมนต์ค่าบวกหมุนทวนเข็มนาฬิกา') + '</div></div>';
+    if (opts.beam) body += FIG(img.cf, cap('แบบจำลองคาน จุดรองรับ และน้ำหนักบรรทุก'), 'rp-wide');
+
+    // ── 2 — แรงปฏิกิริยา ──
     if (opts.beam || opts.fbd || opts.sfd || opts.bmd || opts.def) {
-      staticContent += (sTags ? sTags.outerHTML : '');
-      staticContent += (sRgrid ? sRgrid.outerHTML : '');
-    }
-
-    if (opts.beam) staticContent += imgBlock('Beam Element Diagram', 'cf', sCvData);
-    if (opts.fbd)  staticContent += imgBlock('Free Body Diagram — Reactions', 'cr', sCvData);
-    if (opts.sfd)  staticContent += imgBlock('Shear Force Diagram — SFD', 'cs', sCvData);
-    if (opts.bmd)  staticContent += imgBlock('Bending Moment Diagram — BMD', 'cm', sCvData);
-    if (opts.def)  staticContent += imgBlock('Deflection — v(x)', 'cd', sCvData, 'Double Integration M/EI');
-
-    // Cb
-    if (opts.cb) {
-      var sCb = document.getElementById('cb-results-block');
-      if (sCb && sCb.innerHTML.trim()) {
-        staticContent += '<div class="pblock"><div class="ptitle">&#9670; C<sub>b</sub> — Lateral-Torsional Buckling Modification Factor <span class="psub">AISC 360 Eq. F1-1</span></div>' + sCb.innerHTML + '</div>';
+      var t = N('แก้สมการ [K]{d} = {F} ของทั้งคาน (' + r.nDOF + '×' + r.nDOF + ', ' + r.nN + ' โหนด, ' + r.nE + ' ชิ้นส่วน) ได้แรงปฏิกิริยาดังนี้ ค่าบวกมีทิศขึ้น');
+      for (var i = 0; i < rx.length; i++) {
+        var q = rx[i];
+        t += SB('จุด ' + LTR(i) + ' ' + (TLBL[q.type] || q.type) + ' ที่ x = ' + q.x + ' m') + S('R<sub>' + LTR(i) + '</sub>', '', '', q.Fy.toFixed(3), 'kg');
+        if (Math.abs(q.Mz) > 0.001) t += S('M<sub>' + LTR(i) + '</sub>', '', '', (-q.Mz).toFixed(3), 'kg·m');
       }
+      body += H('แรงปฏิกิริยาที่จุดรองรับ', 'Matrix Stiffness Method') + BD(t);
+      if (opts.fbd) body += FIG(img.cr, cap('แรงปฏิกิริยาที่จุดรองรับ (FBD)'));
     }
 
-    // Summary + equations
-    if (opts.sum || opts.eq) {
-      var sumBlock = sEl.querySelector('.dblock:last-of-type');
-      if (sumBlock) {
-        var tbl = sumBlock.querySelector('.sum-table');
-        if (tbl) {
-          var rows = Array.from(tbl.querySelectorAll('tr'));
-          var splitIdx = rows.findIndex(function(r){ return r.textContent.indexOf('Shear Force Equations') >= 0; });
-          if (splitIdx > 0) {
-            if (opts.sum) {
-              var topRows = rows.slice(0, splitIdx).map(function(r){ return r.outerHTML; }).join('');
-              staticContent += '<div class="dblock avoid-break"><div class="dtitle">Summary</div><table class="sum-table">' + topRows + '</table></div>';
-            }
-            if (opts.eq) {
-              var eqRows = rows.slice(splitIdx).map(function(r){ return r.outerHTML; }).join('');
-              staticContent += '<div class="dblock eq-block avoid-break"><div class="dtitle">V(x) &amp; M(x) — Equations</div><table class="sum-table">' + eqRows + '</table></div>';
-            }
-          } else if (opts.sum) {
-            staticContent += sumBlock.outerHTML;
-          }
+    // ── 3 — แรงเฉือนและโมเมนต์ดัด ──
+    if (opts.sfd || opts.bmd || opts.eq) {
+      var sfdSegs = opts.eq ? buildSFDEquations(d.loads, rx, L) : [];
+      var bmdSegs = opts.eq ? buildBMDEquations(d.loads, rx, L) : [];
+      var tv = '', tm = '';
+      for (var i = 0; i < sfdSegs.length; i++)
+        tv += N('ช่วง ' + sfdSegs[i].xa.toFixed(2) + ' ≤ x ≤ ' + sfdSegs[i].xb.toFixed(2) + ' m') + S('V(x)', poly(sfdSegs[i].eq.replace(/^V\(x\)\s*=\s*/, '')));
+      tv += S('|V|<sub>max</sub>', '', '', r.maxV.toFixed(3), 'kg');
+      for (var i = 0; i < bmdSegs.length; i++)
+        tm += N('ช่วง ' + bmdSegs[i].xa.toFixed(2) + ' ≤ x ≤ ' + bmdSegs[i].xb.toFixed(2) + ' m') + S('M(x)', poly(bmdSegs[i].eq.replace(/^M\(x\)\s*=\s*/, '')));
+      tm += S('M<sub>max</sub>(+)', '', '', r.maxMp.toFixed(3), 'kg·m') + S('M<sub>max</sub>(−)', '', '', r.minMp.toFixed(3), 'kg·m');
+      body += H('แรงเฉือนและโมเมนต์ดัด', 'x วัดจากปลายซ้าย หน่วย m') +
+        SB('แรงเฉือน V(x) หน่วย kg') + BD(tv) + (opts.sfd ? FIG(img.cs, cap('แผนภาพแรงเฉือน (SFD)')) : '') +
+        SB('โมเมนต์ดัด M(x) หน่วย kg·m') + N('โมเมนต์บวกทำให้คานแอ่นลง (sagging)') + BD(tm) + (opts.bmd ? FIG(img.cm, cap('แผนภาพโมเมนต์ดัด (BMD)')) : '');
+    }
+
+    // ── 4 — การโก่งตัว ──
+    if (opts.def) {
+      var td = S('δ<sub>max</sub> (ลง)', '', '', Math.abs(r.minDef).toFixed(3), 'mm') + S('ที่ตำแหน่ง x', '', '', r.xMaxDef.toFixed(2), 'm');
+      if (r.maxPosDef > 0.0001) td += S('δ<sub>max</sub> (ขึ้น)', '', '', r.maxPosDef.toFixed(3), 'mm') + S('ที่ตำแหน่ง x', '', '', r.xMaxPosDef.toFixed(2), 'm');
+      body += H('การโก่งตัว', 'อินทิเกรต M/EI สองครั้ง') + BD(td) + FIG(img.cd, cap('การโก่งตัวของคาน v(x)'));
+    }
+
+    // ── 5 — C_b ──
+    if (opts.cb) {
+      var CBS = {pin:1, roller:1, fixed:1, pin_r:1, roller_r:1, lateral:1};
+      var pts = [];
+      for (var i = 0; i < d.slistAll.length; i++) if (CBS[d.slistAll[i].type]) pts.push(d.slistAll[i].x);
+      pts.sort(function(a, b){ return a - b; });
+      pts = pts.filter(function(v, i, a){ return i === 0 || Math.abs(v - a[i-1]) > 1e-9; });
+      if (pts.length >= 2) {
+        var tc2 = S('C<sub>b</sub>', '12.5M<sub>max</sub> / (2.5M<sub>max</sub> + 3M<sub>A</sub> + 4M<sub>B</sub> + 3M<sub>C</sub>)') +
+          N('แบ่งช่วงที่จุดรองรับและค้ำยันด้านข้าง M<sub>A</sub>, M<sub>B</sub>, M<sub>C</sub> คือค่าสัมบูรณ์ของโมเมนต์ที่ ¼, ½ และ ¾ ของช่วง');
+        cbList = [];
+        for (var i = 0; i < pts.length - 1; i++) {
+          var c = calcCbForSpan(r.xs, r.Marr, pts[i], pts[i+1]);
+          tc2 += SB('ช่วงที่ ' + (i + 1) + ' x = ' + pts[i].toFixed(2) + ' – ' + pts[i+1].toFixed(2) + ' m, L<sub>b</sub> = ' + (pts[i+1] - pts[i]).toFixed(3) + ' m');
+          if (!c || c.note || c.Cb === null) { tc2 += N(c && c.note ? c.note + ' จึงไม่คำนวณ C<sub>b</sub>' : 'ไม่มีข้อมูลโมเมนต์ในช่วงนี้'); continue; }
+          tc2 += S('M<sub>max</sub>', '', '', c.Mmax.toFixed(2), 'kg·m') +
+            S('M<sub>A</sub>, M<sub>B</sub>, M<sub>C</sub>', '', '', c.MA.toFixed(2) + ', ' + c.MB.toFixed(2) + ', ' + c.MC.toFixed(2), 'kg·m') +
+            S('C<sub>b</sub>', '12.5×' + c.Mmax.toFixed(2) + ' / (2.5×' + c.Mmax.toFixed(2) + ' + 3×' + c.MA.toFixed(2) + ' + 4×' + c.MB.toFixed(2) + ' + 3×' + c.MC.toFixed(2) + ')', '', c.Cb.toFixed(4));
+          tc2 += N(c.Cb < 1.0 ? 'C<sub>b</sub> ต่ำกว่า 1.0 ควรตรวจรูปโมเมนต์ในช่วงนี้' : c.Cb <= 1.67 ? 'ค่าอยู่ในช่วงปกติ' : c.Cb <= 2.3 ? 'C<sub>b</sub> ค่อนข้างสูง' : 'C<sub>b</sub> สูงกว่า 2.3 ควรตรวจรูปโมเมนต์ในช่วงนี้');
+          cbList.push({i: i + 1, x1: pts[i], x2: pts[i+1], Cb: c.Cb});
         }
+        tc2 += N('ใช้ C<sub>b</sub> = 1.0 ได้เสมอ ถ้าใช้ค่าที่มากกว่า 1.0 กำลัง M<sub>n</sub> จะเพิ่มขึ้นแต่ต้องไม่เกิน M<sub>p</sub>');
+        body += H('ตัวคูณปรับแก้โมเมนต์ C<sub>b</sub>', 'AISC 360 Eq. F1-1') + BD(tc2);
       }
     }
   }
 
-  // ── Collect MOVING LOAD data ──
-  var mlContent = '';
+  // ── Moving load table ──
   if (opts.ml) {
     var stepTblWrap = document.getElementById('ml-step-tbl-wrap');
     if (stepTblWrap && stepTblWrap.innerHTML.trim()) {
-      mlContent += '<div class="pblock ml-step-pblock"><div class="ptitle">&#9776; All Steps Summary Table <span class="psub">Moving Load</span></div>';
-      mlContent += '<div class="ml-step-tbl-wrap">' + stepTblWrap.innerHTML + '</div>';
-      mlContent += '</div>';
+      body += H('น้ำหนักเคลื่อนที่ ผลทุกตำแหน่ง', 'Moving Load') +
+        N('ค่าสูงสุดของแต่ละตำแหน่งน้ำหนัก (step) ค่า x คือตำแหน่งที่เกิดค่าสูงสุด') +
+        '<div class="ml-step-tbl-wrap">' + stepTblWrap.innerHTML + '</div>';
     }
   }
 
-  // ── Report mode label ──
-  var parts = [];
-  if (hasAnyStatic) parts.push('Beam Analysis');
-  if (opts.ml) parts.push('Moving Load Table');
-  var modeLabel = parts.join(' + ') || 'Report';
+  // ── สรุปผล ──
+  if (hasAnyStatic) {
+    var r = d.res, rx = r.rxns;
+    if (opts.sum) {
+      var sr = '';
+      for (var i = 0; i < rx.length; i++) {
+        sr += P('แรงปฏิกิริยา ' + (TLBL[rx[i].type] || rx[i].type) + ' ที่ x = ' + rx[i].x + ' m', 'R<sub>' + LTR(i) + '</sub>', rx[i].Fy.toFixed(5), 'kg');
+        if (Math.abs(rx[i].Mz) > 0.001) sr += P('โมเมนต์ที่จุดรองรับ x = ' + rx[i].x + ' m', 'M<sub>' + LTR(i) + '</sub>', (-rx[i].Mz).toFixed(5), 'kg·m');
+      }
+      sr += P('แรงเฉือนสูงสุด', '|V|<sub>max</sub>', r.maxV.toFixed(5), 'kg') +
+        P('โมเมนต์บวกสูงสุด', 'M<sub>max</sub>(+)', r.maxMp.toFixed(5), 'kg·m') +
+        P('โมเมนต์ลบสูงสุด', 'M<sub>max</sub>(−)', r.minMp.toFixed(5), 'kg·m') +
+        P('การโก่งตัวลงสูงสุด', 'δ<sub>max</sub>', Math.abs(r.minDef).toFixed(5), 'mm') +
+        P('ตำแหน่งที่โก่งตัวลงสูงสุด', 'x', r.xMaxDef.toFixed(4), 'm');
+      if (r.maxPosDef > 0.0001)
+        sr += P('การโก่งตัวขึ้นสูงสุด', 'δ<sub>max</sub>', r.maxPosDef.toFixed(5), 'mm') + P('ตำแหน่งที่โก่งตัวขึ้นสูงสุด', 'x', r.xMaxPosDef.toFixed(4), 'm');
+      if (!cbList) {
+        // C_b not printed above: take the same values from calcCbForSpan
+        var CBS2 = {pin:1, roller:1, fixed:1, pin_r:1, roller_r:1, lateral:1}, p2 = [];
+        for (var i = 0; i < d.slistAll.length; i++) if (CBS2[d.slistAll[i].type]) p2.push(d.slistAll[i].x);
+        p2.sort(function(a, b){ return a - b; });
+        p2 = p2.filter(function(v, i, a){ return i === 0 || Math.abs(v - a[i-1]) > 1e-9; });
+        cbList = [];
+        for (var i = 0; i < p2.length - 1; i++) {
+          var c2 = calcCbForSpan(r.xs, r.Marr, p2[i], p2[i+1]);
+          if (c2 && !c2.note && c2.Cb !== null) cbList.push({i: i + 1, x1: p2[i], x2: p2[i+1], Cb: c2.Cb});
+        }
+      }
+      for (var i = 0; i < cbList.length; i++)
+        sr += P('C<sub>b</sub> ช่วงที่ ' + cbList[i].i + ' (' + cbList[i].x1.toFixed(2) + ' – ' + cbList[i].x2.toFixed(2) + ' m)', 'C<sub>b</sub>', cbList[i].Cb.toFixed(4), '');
+      body += '<div class="rp-end">' + H('สรุปผล') + '<table class="rp-tb rp-prop"><tr><th>รายการ</th><th>สัญลักษณ์</th><th>ค่า</th><th>หน่วย</th></tr>' + sr + '</table>';
+    }
+    body += '<div class="rp-ov">ผลวิเคราะห์: |V|<sub>max</sub> = ' + r.maxV.toFixed(3) + ' kg, M<sub>max</sub> = ' + r.maxM.toFixed(3) +
+      ' kg·m, δ<sub>max</sub> = ' + Math.abs(r.minDef).toFixed(3) + ' mm ที่ x = ' + r.xMaxDef.toFixed(2) + ' m' +
+      '<div class="rp-ovn">โปรแกรมนี้วิเคราะห์แรงภายในและการโก่งตัวเท่านั้น ยังไม่ได้ตรวจกำลังหน้าตัด</div></div>' + (opts.sum ? '</div>' : '');
+  }
 
-  // ── Open print window ──
+  var std = 'MATRIX STIFFNESS METHOD' + (hasAnyStatic ? ' · ' + beamTypeTh(d.beamType) + ' · L = ' + d.L + ' m' : '') + (opts.ml ? ' · MOVING LOAD' : '');
+
+  var css =
+    '@page{size:A4 portrait;margin:12mm}' +
+    '*{box-sizing:border-box}' +
+    'html,body{margin:0;padding:0;background:#fff;color:#1f2937}' +
+    'body{font-family:"IBM Plex Sans Thai","IBM Plex Sans",sans-serif;font-size:10.5px;line-height:1.85}' +
+    '.rp-sheet{max-width:186mm;margin:0 auto}' +
+    '@media screen{html,body{background:#e5e7eb}.rp-sheet{background:#fff;margin:16px auto;padding:12mm;box-shadow:0 2px 10px rgba(0,0,0,.15)}}' +
+    '.rp-pg{width:100%;border-collapse:collapse}.rp-pg>thead>tr>td,.rp-pg>tfoot>tr>td,.rp-pg>tbody>tr>td{padding:0}' +
+    '.rp-pg>thead{display:table-header-group}.rp-pg>tfoot{display:table-footer-group}' +
+    '.rp-pg>thead>tr>td{padding:0 0 3mm}.rp-pg>tfoot>tr>td{padding:3mm 0 0}' +
+    '.rp-hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.6px solid #1a365d;padding-bottom:3px}' +
+    '.rp-ttl{font-size:17px;font-weight:600;color:#1a365d;line-height:1.45}' +
+    '.rp-st{font-size:7.5px;color:#8a94a6;letter-spacing:.04em}' +
+    '.rp-hr{text-align:right;font-size:8px;color:#555;line-height:1.5}' +
+    '.rp-ft{border-top:.6px solid #ccc;font-size:7px;color:#999;text-align:center;padding-top:2px}' +
+    '.rp-h{display:flex;align-items:baseline;gap:10px;font-size:14px;font-weight:600;color:#5b3cc4;border-bottom:1px solid #1a365d;margin:12px 0 6px;padding-bottom:1px;break-after:avoid;page-break-after:avoid}' +
+    '.rp-pg tbody td>.rp-h:first-child{margin-top:0}' +
+    '.rp-hr2{margin-left:auto;font-size:8px;font-weight:400;color:#7b8494}' +
+    '.rp-bd{padding:0 2px;column-count:2;column-gap:7mm;column-rule:.5px solid #e5e7eb}' +
+    '.rp-fig{column-span:all;break-inside:avoid;page-break-inside:avoid;text-align:center;margin:4px 0 10px}' +
+    '.rp-fig img{display:block;margin:0 auto;max-width:100%;max-height:55mm;width:auto}' +
+    '.rp-fig.rp-wide img{max-height:38mm}' +
+    '.rp-cap{font-size:9px;color:#555;margin-top:2px}' +
+    '.rp-c2t{display:grid;grid-template-columns:1fr 1fr;gap:7mm;align-items:start}' +
+    '.rp-eq{display:grid;grid-template-columns:30% 10px 1fr;column-gap:3px;margin:0 0 3px;break-inside:avoid}' +
+    '.rp-l{text-align:right;color:#1f2937}.rp-e{text-align:center;color:#666}.rp-x{overflow-wrap:anywhere;color:#1f2937}.rp-x b{color:#111}' +
+    '.rp-sub{font-weight:600;color:#1f2937;font-size:10.5px;margin:4px 0 2px 0;break-after:avoid;page-break-after:avoid}' +
+    '.rp-nt{font-size:8.5px;color:#7b8494;margin:0 0 3px 0;break-inside:avoid;break-after:avoid}' +
+    '.rp-tb{width:100%;border-collapse:collapse;font-size:10px;line-height:1.5;margin:2px 0 6px}' +
+    '.rp-tb th,.rp-tb td{border:1px solid #d5dde8;padding:3px 7px;text-align:center;color:#1f2937}' +
+    '.rp-tb th{background:#eef3f8;color:#1a365d;font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+    '.rp-tb td.l{text-align:left}.rp-tb td.r{text-align:right}' +
+    '.rp-prop tr{break-inside:avoid}.rp-prop td:nth-child(2),.rp-prop td:nth-child(4){white-space:nowrap}' +
+    '.rp-ov{border:1.2px solid #1a365d;background:#eef3f8;font-size:11px;font-weight:600;color:#1a365d;padding:5px 10px;margin-top:6px;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+    '.rp-end{break-inside:avoid;page-break-inside:avoid}.rp-ovn{font-size:8.5px;font-weight:400;color:#7b8494}' +
+    /* moving load table, restyled like rp-tb */
+    '.ml-step-tbl-wrap{margin-top:2px}' +
+    '.ml-step-tbl{width:100%;border-collapse:collapse;font-size:8.5px;line-height:1.4}' +
+    '.ml-step-tbl thead{display:table-header-group}' +
+    '.ml-step-tbl tr{break-inside:avoid;page-break-inside:avoid}' +
+    '.ml-step-tbl th,.ml-step-tbl td{border:1px solid #d5dde8!important;padding:2px 5px;text-align:center;white-space:nowrap;color:#1f2937}' +
+    '.ml-step-tbl th{background:#eef3f8;color:#1a365d;font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+    '.ml-step-tbl td.t-x{color:#7b8494}' +
+    '.ml-step-tbl sup{color:#b91c1c!important;line-height:0}' +
+    '.ml-step-tbl-wrap>div{font-size:8.5px!important;color:#7b8494!important;font-family:inherit!important}' +
+    '.ml-step-tbl-wrap>div span{color:#b91c1c!important}' +
+    '.print-btn{position:fixed;bottom:22px;right:22px;background:#1a365d;color:#fff;border:none;border-radius:6px;padding:10px 22px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:999}' +
+    '@media print{.print-btn{display:none!important}.rp-sheet{max-width:none}}';
+
   var win = window.open('', '_blank', 'width=1000,height=900');
-  if (!win) { alert('กรุณาอนุญาต Pop-up เพื่อ Print'); return; }
+  if (!win) { alert('เบราว์เซอร์บล็อกหน้าต่าง Pop-up ให้อนุญาต Pop-up ของเว็บนี้ แล้วกดพิมพ์อีกครั้ง'); return; }
 
-  win.document.write('<!DOCTYPE html><html><head>'
-    + '<meta charset="UTF-8">'
-    + '<title>Beam Analysis Report</title>'
-    + '<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">'
-    + '<style>'
-    + '*{margin:0;padding:0;box-sizing:border-box;}'
-    + 'html,body{background:#f4f6fa;color:#1a2035;font-family:Inter,sans-serif;font-size:14px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}'
-
-    /* ── Header ── */
-    + '.rpt-header{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:16px;margin-bottom:20px;border-bottom:3px solid #1a2035;}'
-    + '.rpt-logo{font-family:Space Mono,monospace;font-size:20px;font-weight:700;color:#1a2035;letter-spacing:2px;}'
-    + '.rpt-logo span{color:#0ea5e9;}'
-    + '.rpt-sub{font-size:12px;color:#64748b;margin-top:5px;letter-spacing:.5px;}'
-    + '.rpt-meta{text-align:right;font-size:11px;color:#64748b;line-height:1.9;}'
-    + '.rpt-meta strong{color:#1a2035;font-size:13px;}'
-    + '.badge{display:inline-block;font-family:Space Mono,monospace;font-size:10px;padding:2px 8px;border-radius:20px;background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd;margin-right:4px;margin-top:6px;font-weight:700;letter-spacing:.5px;}'
-
-    /* ── Tag bar ── */
-    + '.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}'
-    + '.tag{font-family:Space Mono,monospace;font-size:11px;padding:4px 10px;border-radius:20px;border:1px solid;font-weight:700;}'
-    + '.tag.s{color:#0369a1;border-color:#bae6fd;background:#e0f2fe;}'
-    + '.tag.mo{color:#c2410c;border-color:#fed7aa;background:#fff7ed;}'
-    + '.tag.pk{color:#be185d;border-color:#fbcfe8;background:#fdf2f8;}'
-    + '.tag.mt{color:#7e22ce;border-color:#e9d5ff;background:#faf5ff;}'
-    + '.tag.id{color:#166534;border-color:#bbf7d0;background:#f0fdf4;}'
-
-    /* ── Reaction cards ── */
-    + '.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:14px;}'
-    + '.rcard{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 13px;border-left:4px solid #f59e0b;box-shadow:0 1px 3px rgba(0,0,0,.06);break-inside:avoid;}'
-    + '.rcard.mc{border-left-color:#ef4444;}'
-    + '.rl{font-size:11px;color:#64748b;letter-spacing:.4px;margin-bottom:3px;font-weight:500;}'
-    + '.rv{font-family:Space Mono,monospace;font-size:17px;color:#92400e;font-weight:700;}'
-    + '.rcard.mc .rv{color:#b91c1c;}'
-    + '.ru{font-size:9px;color:#94a3b8;margin-left:2px;}'
-
-    /* ── Diagram blocks ── */
-    + '.pblock{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;margin-bottom:10px;break-inside:avoid;page-break-inside:avoid;box-shadow:0 1px 3px rgba(0,0,0,.06);}'
-    + '.ptitle{font-family:Space Mono,monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#475569;margin-bottom:10px;font-weight:700;display:flex;align-items:center;gap:8px;}'
-    + '.ptitle::before{content:"";display:inline-block;width:3px;height:14px;background:#0ea5e9;border-radius:2px;}'
-    + '.psub{font-family:Inter,sans-serif;font-size:10px;color:#7e22ce;letter-spacing:.5px;text-transform:none;font-weight:500;padding:1px 7px;border-radius:20px;background:#faf5ff;border:1px solid #e9d5ff;}'
-    + '.pblock img{width:100%;display:block;border-radius:6px;border:1px solid #e2e8f0;}'
-
-    /* ── Summary table ── */
-    + '.dblock{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;margin-bottom:10px;break-inside:avoid;box-shadow:0 1px 3px rgba(0,0,0,.06);}'
-    + '.avoid-break{break-inside:avoid;page-break-inside:avoid;break-before:auto;page-break-before:auto;}'
-    + '.dtitle{font-family:Space Mono,monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#475569;margin-bottom:12px;font-weight:700;display:flex;align-items:center;gap:8px;}'
-    + '.dtitle::before{content:"";display:inline-block;width:3px;height:14px;background:#0ea5e9;border-radius:2px;}'
-    + '.sum-table{width:100%;border-collapse:collapse;font-size:13px;}'
-    + '.sum-table th{text-align:left;padding:6px 10px;border-bottom:2px solid #e2e8f0;color:#475569;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:600;}'
-    + '.sum-table td{padding:7px 10px;border-bottom:1px solid #f1f5f9;color:#1a2035;}'
-    + '.sum-table tr:last-child td{border-bottom:none;}'
-    + '.sum-table td.n{font-family:Space Mono,monospace;color:#0369a1;text-align:right;font-weight:700;}'
-    + '.sum-table td.ng{font-family:Space Mono,monospace;color:#dc2626;text-align:right;font-weight:700;}'
-    + '.sum-table .hr td{background:#f8fafc;}'
-    + 'td[style*="text-align:right"]{font-size:12px;}'
-
-    /* ── Equation rows ── */
-    + 'td span[style*="color:#00e5ff"]{color:#0369a1!important;}'
-    + 'td span[style*="color:#f9a8d4"]{color:#be185d!important;}'
-    + 'td span[style*="color:#a8ff78"]{color:#166534!important;}'
-    + 'td span[style*="color:#ffd60a"]{color:#92400e!important;}'
-    + 'td span[style*="color:#c084fc"]{color:#7e22ce!important;}'
-    + 'td span[style*="color:var(--sub-text2)"]{color:#64748b!important;}'
-    + 'td span[style*="background"]{filter:brightness(0.5) saturate(2)!important;}'
-
-    /* ── Cb block ── */
-    + '.cb-block{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;margin-bottom:10px;break-inside:avoid;box-shadow:0 1px 3px rgba(0,0,0,.06);}'
-    + '.cb-title{font-family:Space Mono,monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#475569;margin-bottom:10px;font-weight:700;}'
-    + '.cb-span-row{background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;padding:10px 12px;margin-bottom:8px;}'
-    + '.cb-span-hd{font-size:12px;color:#7e22ce;margin-bottom:7px;display:flex;justify-content:space-between;font-weight:600;}'
-    + '.cb-val{font-family:Space Mono,monospace;font-size:20px;font-weight:700;color:#166534;}'
-    + '.cb-sub{font-size:11px;color:#64748b;margin-top:2px;}'
-    + '.cb-detail{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px;}'
-    + '.cb-m{text-align:center;background:#f0f9ff;border:1px solid #bae6fd;border-radius:5px;padding:5px 4px;}'
-    + '.cb-ml{font-size:10px;color:#64748b;}'
-    + '.cb-mv{font-family:Space Mono,monospace;font-size:12px;font-weight:700;color:#0369a1;}'
-    + '.cb-note{font-size:11px;color:#64748b;margin-top:6px;padding:4px 8px;background:#faf5ff;border-radius:5px;border-left:3px solid #7e22ce;}'
-    + '.cb-warn{color:#c2410c;font-size:11px;}'
-
-    /* ── inline color overrides from dark theme ── */
-    + '[style*="color:#a8ff78"]{color:#166534!important;}'
-    + '[style*="color:#00e5ff"]{color:#0369a1!important;}'
-    + '[style*="color:#ffd60a"]{color:#92400e!important;}'
-    + '[style*="color:#c084fc"]{color:#7e22ce!important;}'
-    + '[style*="color:#f9a8d4"]{color:#be185d!important;}'
-    + '[style*="color:var(--sub-text2)"]{color:#64748b!important;}'
-    + '[style*="color:var(--sub-text)"]{color:#475569!important;}'
-    + '[style*="color:#e8ecf4"]{color:#1a2035!important;}'
-    + '[style*="color:var(--muted)"]{color:#64748b!important;}'
-    + '[style*="background:rgba(0,229,255"]{background:#e0f2fe!important;}'
-    + '[style*="background:rgba(192,132,252"]{background:#faf5ff!important;}'
-    + '[style*="border-color:rgba(0,229,255"]{border-color:#bae6fd!important;}'
-    + '[style*="border-color:rgba(192,132,252"]{border-color:#e9d5ff!important;}'
-    + '[style*="border-left:2px solid var(--accent4)"]{border-left-color:#7e22ce!important;}'
-    + '[style*="border-left:2px solid var(--accent)"]{border-left-color:#0ea5e9!important;}'
-
-    /* ── Moving Load Step Table (print) ── */
-    + '.ml-step-tbl-wrap{overflow-x:visible;overflow-y:visible;max-height:none;margin-top:4px;}'
-    + '.ml-step-pblock{break-inside:auto;page-break-inside:auto;}'
-    + '.ml-step-pblock .ptitle{break-after:avoid;page-break-after:avoid;}'
-    + '.ml-step-tbl{width:100%;border-collapse:collapse;font-family:Space Mono,monospace;font-size:9px;}'
-    + '.ml-step-tbl thead{display:table-header-group;}'
-    + '.ml-step-tbl tr{break-inside:avoid;page-break-inside:avoid;}'
-    + '.ml-step-tbl th{padding:4px 5px;border-bottom:2px solid #cbd5e1;font-size:8px;letter-spacing:.5px;text-transform:uppercase;text-align:center;white-space:nowrap;background:#f0f9ff;color:#475569;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact;}'
-    + '.ml-step-tbl th.grp-v{color:#0369a1;}'
-    + '.ml-step-tbl th.grp-m{color:#c2410c;}'
-    + '.ml-step-tbl th.grp-d{color:#166534;}'
-    + '.ml-step-tbl th.grp-cb{color:#7e22ce;}'
-    + '.ml-step-tbl td{padding:3px 5px;border-bottom:1px solid #e2e8f0;text-align:center;white-space:nowrap;color:#1a2035;}'
-    + '.ml-step-tbl tr:last-child td{border-bottom:none;}'
-    + '.ml-step-tbl tr:nth-child(even) td{background:#f8fafc;}'
-    + '.ml-step-tbl td.t-step{font-weight:700;color:#64748b;}'
-    + '.ml-step-tbl td.t-v{color:#0369a1;font-weight:600;}'
-    + '.ml-step-tbl td.t-m{color:#c2410c;font-weight:600;}'
-    + '.ml-step-tbl td.t-d{color:#166534;font-weight:600;}'
-    + '.ml-step-tbl td.t-x{color:#64748b;font-size:8px;}'
-    + '.ml-step-tbl td.t-cb{color:#7e22ce;}'
-    + '.ml-step-tbl td.t-cur{background:transparent!important;outline:none!important;}'
-    + 'sup[style*="color:#f472b6"]{color:#be185d!important;}'
-
-    /* ── Print button ── */
-    + '.print-btn{position:fixed;bottom:22px;right:22px;background:#0ea5e9;color:#fff;border:none;border-radius:8px;padding:11px 24px;font-family:Space Mono,monospace;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:1px;box-shadow:0 4px 18px rgba(14,165,233,.35);z-index:999;}'
-    + '.print-btn:hover{background:#0284c7;}'
-    /* ── Running header via real <table><thead> — repeats on every print page ── */
-    + '@page{margin:0;}'
-    + 'html,body{margin:0;padding:0;background:#f4f6fa;}'
-    + 'table.pw{width:100%;border-collapse:collapse;}'
-    + 'thead.pw td{padding:0;background:#f4f6fa;-webkit-print-color-adjust:exact;print-color-adjust:exact;}'
-    + '.site-header{display:flex;justify-content:space-between;align-items:center;background:#f4f6fa;border-bottom:3px solid #1a2035;padding:10px 28px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}'
-    + '.fh-logo{font-family:Space Mono,monospace;font-size:16px;font-weight:700;color:#1a2035;letter-spacing:2px;}'
-    + '.fh-logo span{color:#0ea5e9;}'
-    + '.fh-sub{font-size:11px;color:#64748b;margin-top:2px;}'
-    + '.fh-meta{text-align:right;font-size:11px;color:#64748b;line-height:1.8;}'
-    + '.fh-meta strong{color:#1a2035;display:block;font-size:12px;}'
-    + '.page{max-width:920px;margin:0 auto;padding:20px 28px 40px;}'
-    + '@media print{.print-btn{display:none!important;}}'
-    + '</style>'
-    + '</head><body>'
-
-    + '<table class="pw"><thead class="pw"><tr><td>'
-    + '<div class="site-header">'
-    + '<div>'
-    + '<div class="fh-logo">&#11035; BEAM <span>ANALYSIS</span> REPORT</div>'
-    + '<div class="fh-sub">' + beamType + ' &nbsp;|&nbsp; L = ' + L + ' m &nbsp;|&nbsp; ' + modeLabel + '</div>'
-    + '</div>'
-    + '<div class="fh-meta">'
-    + '<strong>Civil Tools Kit</strong>'
-    + '<span>' + dateStr + ' &nbsp; ' + timeStr + '</span>'
-    + '</div>'
-    + '</div>'
-    + '</td></tr></thead>'
-    + '<tbody><tr><td>'
-
-    + '<div class="page">'
-
-    // ── Static Load content ──
-    + staticContent
-
-    // ── Moving Load content ──
-    + mlContent
-
-    + '</div>'
-    + '</td></tr></tbody></table>'
-    + '<button class="print-btn" onclick="window.print()">&#128424; Print / Save PDF</button>'
-    + '</body></html>');
-
+  win.document.write('<!DOCTYPE html><html lang="th"><head>' +
+    '<meta charset="UTF-8">' +
+    '<title>Beam Analysis — รายการคำนวณ</title>' +
+    '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">' +
+    '<style>' + css + '</style>' +
+    '</head><body><div class="rp-sheet">' +
+    '<table class="rp-pg"><thead><tr><td><div class="rp-hd"><div><div class="rp-ttl">BEAM ANALYSIS — รายการคำนวณวิเคราะห์คาน</div><div class="rp-st">' + std + '</div></div>' +
+    '<div class="rp-hr">' + dateStr + '<br>CivilToolsKit — Automated Calculation</div></div></td></tr></thead>' +
+    '<tfoot><tr><td><div class="rp-ft">BEAM ANALYSIS — CivilToolsKit · พิมพ์ ' + dateStr + ' · เอกสารนี้สร้างโดยโปรแกรม โปรดตรวจสอบโดยวิศวกรผู้ควบคุม</div></td></tr></tfoot>' +
+    '<tbody><tr><td>' + body + '</td></tr></tbody></table>' +
+    '</div><button class="print-btn" onclick="window.print()">พิมพ์ / บันทึก PDF</button>' +
+    '</body></html>');
   win.document.close();
 }
 
@@ -3288,14 +3338,14 @@ var ML_SPEED_LEVELS = [2, 4, 6, 8, 12, 16, 20, 24, 30, 40, 50, 60];
 function analyzeMoving() {
   var L = +document.getElementById('beamL').value;
   if (isNaN(L) || L <= 0) {
-    mlShowMsg('<span style="color:#f87171">&#9888; กรุณาระบุความยาวคาน L &gt; 0</span>'); return;
+    mlShowMsg('<span style="color:#f87171">&#9888; ยังไม่ได้กรอกความยาวคาน L (ต้องมากกว่า 0)</span>'); return;
   }
   var segErr = validateSegments(L);
   if (segErr) { mlShowMsg('<span style="color:#f87171">&#9888; ' + segErr + '</span>'); return; }
   var slist = getSupportList().filter(function(s) { return s.type !== 'free'; });
-  if (slist.length === 0) { mlShowMsg('<span style="color:#f87171">&#9888; กรุณาเพิ่ม Support อย่างน้อย 1 ตัว</span>'); return; }
+  if (slist.length === 0) { mlShowMsg('<span style="color:#f87171">&#9888; ยังไม่มีจุดรองรับ ให้เพิ่ม Support อย่างน้อย 1 จุด</span>'); return; }
   var train = mlGetLoadTrain();
-  if (train.length === 0) { mlShowMsg('<span style="color:#f87171">&#9888; กรุณาระบุ Load อย่างน้อย 1 ตัว</span>'); return; }
+  if (train.length === 0) { mlShowMsg('<span style="color:#f87171">&#9888; ยังไม่ได้กำหนดน้ำหนักเคลื่อนที่ ให้ใส่ Load อย่างน้อย 1 ตัว</span>'); return; }
 
   var step = Math.max(0.01, +document.getElementById('ml-step').value || 0.5);
   var dir  = mlDirection; // 'lr' or 'rl'
@@ -3356,7 +3406,7 @@ function analyzeMoving() {
   }
 
   if (steps.length === 0) {
-    mlShowMsg('<span style="color:#f87171">&#9888; ไม่สามารถสร้าง steps ได้ ตรวจสอบ Step Δx</span>');
+    mlShowMsg('<span style="color:#f87171">&#9888; สร้างตำแหน่งน้ำหนักไม่ได้ ให้ตรวจค่า Step Δx</span>');
     return;
   }
 
@@ -3943,7 +3993,7 @@ function mlRenderStepTable(steps, slist, L) {
 
   wrap.innerHTML = '<table class="ml-step-tbl">'+thead+tbody+'</table>' +
     '<div style="margin-top:6px;font-family:Space Mono,monospace;font-size:10px;color:var(--sub-text2);">' +
-    '<span style="color:#f472b6;font-size:11px">*</span> = ค่าสูงสุดในคอลัมน์นั้น</div>';
+    '<span style="color:#f472b6;font-size:11px">*</span> ค่าสูงสุดของคอลัมน์</div>';
   block.style.display = '';
   mlHighlightStepRow(0, false);
 }

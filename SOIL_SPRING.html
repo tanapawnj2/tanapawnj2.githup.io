@@ -92,23 +92,45 @@ sub{bottom:-.3em}sup{top:-.4em}
 .tbl-tools{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
 .note{font-size:11px;color:rgba(255,255,255,.55);line-height:1.6;margin-top:10px}
 .warn{color:var(--orange)}
-.print-header,.print-footer{display:none}
-.print-only{display:none}
-/* table squeezed onto one A4 page (built on print; also used off-screen to measure) */
-.pt-title{display:flex;align-items:center;gap:8px;background:#e8edf4;border:1px solid #bbb;border-radius:3px;padding:2px 10px;margin-bottom:3mm;
-  font-size:14pt;font-weight:600;color:#222;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.pt-title .sec-tag{font-size:9pt}
-.pt-title small{margin-left:auto;font-size:10.5pt;font-weight:400;color:#555}
-.pt-wrap{display:flex;gap:3mm;align-items:flex-start}
-.pt-wrap table{flex:1;border-collapse:collapse;font-size:11.5pt;line-height:1.15;color:#222}
-.pt-wrap th,.pt-wrap td{border:1px solid #c9d2de;padding:0 4px;text-align:right;white-space:nowrap}
-.pt-wrap th{background:#e8edf4;color:#1a365d;font-weight:600;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* printed calc book: same layout as PILE DESIGN, light for white paper; hidden on screen, shown in print */
+#calcBook{display:none;background:#fff;color:#1f2937;font-family:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif;font-size:10.5px;line-height:1.85}
+.rp-pg{width:100%;border-collapse:collapse}.rp-pg>thead>tr>td,.rp-pg>tfoot>tr>td,.rp-pg>tbody>tr>td{padding:0}
+.rp-pg>thead{display:table-header-group}.rp-pg>tfoot{display:table-footer-group}
+.rp-pg>thead>tr>td{padding:0 0 3mm}.rp-pg>tfoot>tr>td{padding:3mm 0 0}
+.rp-hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.6px solid #1a365d;padding-bottom:3px}
+.rp-ttl{font-size:17px;font-weight:600;color:#1a365d;line-height:1.15}
+.rp-st{font-size:7.5px;color:#8a94a6;letter-spacing:.04em}
+.rp-hr{text-align:right;font-size:8px;color:#555;line-height:1.5}
+.rp-ft{border-top:.6px solid #ccc;font-size:7px;color:#999;text-align:center;padding-top:2px}
+.rp-h{display:flex;align-items:baseline;gap:10px;font-size:14px;font-weight:600;color:#5b3cc4;border-bottom:1px solid #1a365d;margin:12px 0 6px;padding-bottom:1px;break-after:avoid}
+.rp-pg tbody td>.rp-h:first-child,.rp-c2t .rp-h,#cbP2>.rp-h:first-child{margin-top:0}
+.rp-hr2{margin-left:auto;font-size:8px;font-weight:400;color:#7b8494}
+.rp-bd{padding:0 2px;column-count:2;column-gap:7mm;column-rule:.5px solid #e5e7eb}
+.rp-fig{column-span:all;break-inside:avoid;text-align:center;margin:4px 0 10px}
+.rp-fig svg.rp-pile{display:block;margin:0 auto;width:150mm;max-width:100%;height:auto;max-height:165mm}
+.rp-cap{font-size:9px;color:#555;margin-top:3px}
+.rp-c2t{display:grid;grid-template-columns:1fr 1fr;gap:7mm;align-items:start}
+.rp-eq{display:grid;grid-template-columns:30% 10px 1fr;column-gap:3px;margin:0 0 3px;break-inside:avoid}
+.rp-l{text-align:right}.rp-e{text-align:center;color:#666}.rp-x{overflow-wrap:anywhere}.rp-x b{color:#111}
+.rp-sub{font-weight:600;margin:4px 0 2px;break-after:avoid}
+.rp-nt{font-size:8.5px;color:#7b8494;margin:0 0 3px;break-inside:avoid}
+.rp-tb{width:100%;border-collapse:collapse;font-size:10px;line-height:1.5;margin:2px 0 6px}
+.rp-tb th,.rp-tb td{border:1px solid #d5dde8;padding:3px 7px;text-align:center}
+.rp-tb th{background:#eef3f8;color:#1a365d;font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp-tb td.l{text-align:left}.rp-tb td.r{text-align:right}.rp-tb tr{break-inside:avoid}
+.rp-prop td:nth-child(n+3){white-space:nowrap}
+.rp-ov{border:1.2px solid #1a365d;background:#eef3f8;color:#1a365d;padding:5px 10px;font-size:11px;font-weight:600;margin-top:6px;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#cbP2{break-before:page}#cbTbl{margin-top:4mm}#cbTbl.own{break-before:page;margin-top:0}
+/* spring table squeezed onto the page (built on print; also measured off-screen) */
+.pt-in{break-inside:avoid}
+.pt-wrap{display:flex;gap:3mm;align-items:flex-start;margin:2px 0 4px}
+.pt-wrap table{flex:1;border-collapse:collapse;font-size:10px;line-height:1.3;color:#1f2937}
+.pt-wrap th,.pt-wrap td{border:1px solid #d5dde8;padding:0 5px;text-align:right;white-space:nowrap}
+.pt-wrap th{background:#eef3f8;color:#1a365d;font-weight:600;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pt-wrap td.c{text-align:center}
 .pt-wrap tr.end td{color:#b45309;font-weight:600}
 .pt-wrap tr.zero td{color:#888}
-.pt-sum{margin-top:2mm;font-size:11.5pt;color:#1a365d}
-.pt-measure{position:absolute!important;left:-20000px!important;top:0!important;display:block!important;width:186mm;
-  font-family:'TH Sarabun New','CTK Greek','Sarabun',sans-serif}
+.pt-measure{position:absolute!important;left:-20000px!important;top:0!important;display:block!important;width:186mm}
 @media (max-width:900px){
   .layout{flex-direction:column}
   .sidebar{position:static;width:100%;min-width:0;height:auto;border-right:none;border-bottom:1px solid var(--border)}
@@ -120,36 +142,11 @@ sub{bottom:-.3em}sup{top:-.4em}
 @font-face{font-family:'CTK Greek';src:local('Segoe UI'),local('Tahoma'),local('Arial');unicode-range:U+0370-03FF;size-adjust:72%}
 @media print{
   @page{size:A4 portrait;margin:12mm}
-  .hdr,.sidebar,.btn-print,.tbl-tools,.ctk-nav{display:none!important}
-  body{background:#fff!important;color:#222!important;font-family:'TH Sarabun New','CTK Greek','Sarabun',sans-serif!important;font-size:14pt}
+  .hdr,.sidebar,.btn-print,.ctk-nav{display:none!important}
+  body{background:#fff!important;color:#1f2937!important}
   .layout{display:block}.main{padding:0;max-width:none}
-  .fig-one{max-width:150mm}
-  .fig-one svg{max-height:175mm}   /* long piles: whole figure still fits the first page */
-  .calc-grid{grid-template-columns:1fr 1fr!important;gap:4mm}
-  .sec-body{padding:3mm}
-  .print-header{display:flex!important;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1a365d;padding-bottom:4px;margin-bottom:5mm}
-  .print-header .ph-left{font-size:18pt;font-weight:700;color:#1a365d;line-height:1.1}
-  .print-header .ph-left small{display:block;font-size:10pt;font-weight:400;color:#555;letter-spacing:.08em;text-transform:uppercase}
-  .print-header .ph-right{font-size:10.5pt;color:#555;text-align:right;line-height:1.25}
-  .sec-block{border-color:#bbb;background:#fff;break-inside:avoid;margin-bottom:4mm}
-  .sec-block.fill{display:none!important}
-  .print-only{display:block!important;break-before:page;page-break-before:always}
-  .sec-hdr{background:#e8edf4!important;border-color:#bbb;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .sec-tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .sec-title{color:#222;font-size:13pt}.sec-ref{color:#666}
-  .fig-box{background:#fff;border-color:#bbb}
-  .legend,.note{color:#444}
-  .calc-line .k{color:#555}.calc-line b{color:#1a365d}
-  .result-big{background:#eef4fb;border-color:#4a90d9;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .result-big .lbl,.result-big .alt{color:#555}.result-big .val{color:#1a365d}
-  .result-big .val small{color:#555}
-  .tbl-wrap{max-height:none;overflow:visible;border-color:#bbb}
-  .res-tbl{font-family:'TH Sarabun New','CTK Greek','Sarabun',sans-serif;font-size:12pt}
-  .res-tbl th{background:#e8edf4;color:#1a365d;position:static;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .res-tbl td{border-color:#ddd;color:#222}
-  .res-tbl tr.end td{color:#b45309}
-  .res-tbl tr.clay td:nth-child(3),.res-tbl tr.sand td:nth-child(3){color:#222}
-  .print-footer{display:flex!important;justify-content:space-between;font-size:10pt;color:#777;border-top:1px solid #bbb;padding-top:3px;margin-top:4mm}
+  .main>*:not(#calcBook){display:none!important}
+  #calcBook{display:block}
 }
 </style>
 <script type="module" src="site-nav.js"></script>
@@ -176,16 +173,16 @@ sub{bottom:-.3em}sup{top:-.4em}
   </div>
 
   <div class="sg">
-    <div class="sg-title">Bearing at Tip — สปริงปลายเสาเข็ม</div>
+    <div class="sg-title">สปริงปลายเสาเข็ม (Bearing at Tip)</div>
     <div class="inp-row"><span class="lbl">Q<sub>a</sub> (ปลายเสา)</span><span class="sym">=</span><input id="Qa" type="number" value="15" step="0.5"><span class="unit">t/m²</span></div>
     <div class="inp-row"><span class="lbl">Reduction Factor</span><span class="sym">=</span><input id="RF" type="number" value="0.75" step="0.05"><span class="unit"></span></div>
     <div class="inp-row"><span class="lbl">Allow. settlement d</span><span class="sym">=</span><input id="dAllow" type="number" value="25" step="1"><span class="unit">mm</span></div>
-    <div class="inp-hint">Q<sub>a</sub> = แรงแบกทานที่ปลายเสาเข็มที่ยอมให้ (end bearing)<br>K<sub>s</sub> = Q<sub>a</sub> · A · RF / d &nbsp;·&nbsp; A = B² (สี่เหลี่ยม) หรือ πB²/4 (กลม)</div>
+    <div class="inp-hint">Q<sub>a</sub> คือแรงแบกทานที่ยอมให้ที่ปลายเสาเข็ม<br>K<sub>s</sub> = Q<sub>a</sub>·A·RF / d โดย A = B² สำหรับเสาสี่เหลี่ยม, πB²/4 สำหรับเสากลม</div>
   </div>
 
   <div class="sg">
-    <div class="sg-title">Bearing at Lateral — สปริงด้านข้าง</div>
-    <div class="inp-hint" style="margin:0">Clay: k<sub>s</sub> = 67·S<sub>u</sub>/B &nbsp;·&nbsp; Sand: k<sub>s</sub> = n<sub>h</sub>·z/B<br>K = k<sub>s</sub>·B·ΔL &nbsp;(จุดบนสุดและปลายเสาใช้ ΔL/2)</div>
+    <div class="sg-title">สปริงด้านข้าง (Lateral)</div>
+    <div class="inp-hint" style="margin:0">ดินเหนียว k<sub>s</sub> = 67·S<sub>u</sub>/B, ดินทราย k<sub>s</sub> = n<sub>h</sub>·z/B<br>K = k<sub>s</sub>·B·ΔL จุดบนสุดและปลายเสาใช้ ΔL/2</div>
   </div>
 
   <div class="sg">
@@ -195,23 +192,18 @@ sub{bottom:-.3em}sup{top:-.4em}
       <tbody id="layBody"></tbody>
     </table>
     <button class="lay-btn" id="addLayer" type="button">+ เพิ่มชั้นดิน</button>
-    <div class="inp-hint" style="margin-top:8px">ดินเหนียวใส่ S<sub>u</sub> = กำลังรับแรงเฉือนแบบไม่ระบายน้ำ (kg/m²)<br>
-      ดินทรายใส่ n<sub>h</sub> = สัมประสิทธิ์ของโมดูลัสปฏิกิริยาดินด้านข้าง (kg/m³) — ไม่ใช่ความหนาแน่นสัมพัทธ์<br>
-      ค่า n<sub>h</sub> โดยประมาณ (Terzaghi, 1955) แห้ง / ใต้น้ำ:<br>
-      &nbsp;· ทรายหลวม ≈ 224,000 / 133,000<br>
-      &nbsp;· ทรายแน่นปานกลาง ≈ 673,000 / 449,000<br>
-      &nbsp;· ทรายแน่น ≈ 1,795,000 / 1,091,000<br>
-      ถ้าชั้นดินรวมสั้นกว่าเสาเข็ม จะใช้ชั้นล่างสุดต่อลงไป</div>
+    <div class="inp-hint" style="margin-top:8px">ดินเหนียวใส่ S<sub>u</sub> กำลังรับแรงเฉือนแบบไม่ระบายน้ำ (kg/m²)<br>
+      ดินทรายใส่ n<sub>h</sub> สัมประสิทธิ์โมดูลัสปฏิกิริยาดินด้านข้าง (kg/m³) ไม่ใช่ความหนาแน่นสัมพัทธ์<br>
+      n<sub>h</sub> โดยประมาณ แห้ง / ใต้น้ำ (Terzaghi, 1955)<br>
+      ทรายหลวม ≈ 224,000 / 133,000<br>
+      ทรายแน่นปานกลาง ≈ 673,000 / 449,000<br>
+      ทรายแน่น ≈ 1,795,000 / 1,091,000<br>
+      ถ้าชั้นดินรวมสั้นกว่าเสาเข็ม โปรแกรมใช้ชั้นล่างสุดต่อลงไป</div>
   </div>
 </div>
 
 <!-- ════════ MAIN ════════ -->
 <div class="main">
-  <div class="print-header">
-    <div class="ph-left">Soil Spring — Convert Soil Bearing to Spring<small>Tip spring &amp; lateral soil springs</small></div>
-    <div class="ph-right"><span id="pDate"></span><br>CivilToolsKit — Automated Calculation</div>
-  </div>
-
   <div class="sec-block">
     <div class="sec-hdr"><span class="sec-tag tag-blue">Figure</span><span class="sec-title">เสาเข็มในชั้นดิน และสปริงดินแต่ละจุด</span><span class="sec-ref" id="figRef">—</span></div>
     <div class="sec-body">
@@ -219,15 +211,15 @@ sub{bottom:-.3em}sup{top:-.4em}
       <div class="legend">
         <span><i style="background:var(--clay)"></i>Clay (ดินเหนียว)</span>
         <span><i style="background:var(--sand)"></i>Sand (ดินทราย)</span>
-        <span><i style="background:#22d3ee"></i>สปริงด้านข้าง K (ความหนาเส้นตามค่า K)</span>
-        <span><i style="background:#f0883e"></i>สปริงปลายเสา K<sub>s</sub> / จุดปลายใช้ ΔL/2</span>
+        <span><i style="background:#22d3ee"></i>สปริงด้านข้าง K เส้นหนาตามค่า K</span>
+        <span><i style="background:#f0883e"></i>สปริงปลายเสา K<sub>s</sub> และจุดบนสุดกับปลายเสาที่ใช้ ΔL/2</span>
       </div>
     </div>
   </div>
 
   <div class="calc-grid">
     <div class="sec-block">
-      <div class="sec-hdr"><span class="sec-tag tag-orange">Tip</span><span class="sec-title">Bearing at Tip — สปริงแนวดิ่งที่ปลายเสาเข็ม</span></div>
+      <div class="sec-hdr"><span class="sec-tag tag-orange">Tip</span><span class="sec-title">สปริงแนวดิ่งที่ปลายเสาเข็ม (Bearing at Tip)</span></div>
       <div class="sec-body" id="tipCalc"></div>
     </div>
     <div class="sec-block">
@@ -249,13 +241,11 @@ sub{bottom:-.3em}sup{top:-.4em}
           <tbody id="resBody"></tbody>
         </table>
       </div>
-      <div class="note">อ้างอิง: ดินเหนียว k<sub>s</sub> = 67·S<sub>u</sub>/B (Davisson, 1970) · ดินทราย k<sub>s</sub> = n<sub>h</sub>·z/B (Terzaghi, 1955) โดย n<sub>h</sub> คือสัมประสิทธิ์ของโมดูลัสปฏิกิริยาดินด้านข้าง (kg/m³) · สปริงปลายเสา K<sub>s</sub> = Q<sub>a</sub>·A·RF / d (A = B² สำหรับเสาเข็มสี่เหลี่ยม, πB²/4 สำหรับเสาเข็มกลม)</div>
+      <div class="note">อ้างอิง ดินเหนียว k<sub>s</sub> = 67·S<sub>u</sub>/B (Davisson, 1970) ดินทราย k<sub>s</sub> = n<sub>h</sub>·z/B (Terzaghi, 1955) สปริงปลายเสา K<sub>s</sub> = Q<sub>a</sub>·A·RF / d</div>
     </div>
   </div>
 
-  <div id="printTbl" class="print-only"></div>
-
-  <div class="print-footer"><span>Soil Spring Report</span><span id="pDate2"></span><span>CivilToolsKit</span></div>
+  <div id="calcBook"></div>
 </div>
 </div>
 
@@ -364,8 +354,8 @@ function render() {
     <div class="calc-line"><span class="k">จำนวนจุดสปริง</span><span>= <b>${nodes.length}</b> จุด</span></div>
     <div class="calc-line"><span class="k">K สูงสุด</span><span>= <b>${fmt(Kmax)}</b> kg/m</span></div>
     <div class="calc-line"><span class="k">ΣK ทุกจุด</span><span>= <b>${fmt(Ksum)}</b> kg/m</span></div>
-    ${soilDepth + 1e-9 < L ? `<div class="calc-line warn">⚠ ชั้นดินรวม ${fmt(soilDepth, 2)} m สั้นกว่าเสาเข็ม — ใช้ชั้นล่างสุดต่อลงไปถึง ${fmt(L, 2)} m</div>` : ''}
-    <div class="result-big"><div class="lbl">K ต่อจุดภายใน (ตัวอย่างที่ปลายเสา)</div>
+    ${soilDepth + 1e-9 < L ? `<div class="calc-line warn">ชั้นดินรวม ${fmt(soilDepth, 2)} m สั้นกว่าเสาเข็ม จึงใช้ชั้นล่างสุดต่อลงไปถึง ${fmt(L, 2)} m</div>` : ''}
+    <div class="result-big"><div class="lbl">K ที่จุดปลายเสา</div>
       <div class="val">${nodes.length ? fmt(nodes[nodes.length - 1].K) : '—'}<small>kg/m @ z = ${nodes.length ? fmt(L, 2) : '—'} m</small></div>
       <div class="alt">จุดบนสุดและปลายเสาใช้ความยาวรับแรง ΔL/2</div></div>`;
 
@@ -375,7 +365,8 @@ function render() {
       <td>${fmt(n.z, 2)}</td><td>${fmt(n.v)}</td><td>${fmt(n.ks)}</td><td>${fmt(n.trib, 3)}</td><td>${fmt(n.K)}</td><td>${fmt(n.K / 1000, 2)}</td>
     </tr>`).join('');
   $('figRef').textContent = `${nodes.length} nodes · ΔL = ${fmt(dL, 2)} m`;
-  drawPile();
+  drawPile($('figPile'), PAL_DARK);
+  buildBook();
 }
 
 /* ── figure 1: pile in soil with springs ── */
@@ -391,13 +382,13 @@ function zigzag(x1, y1, x2, y2, n, amp) {   // spring polyline between two point
   pts.push([x2 - ux * lead, y2 - uy * lead], [x2, y2]);
   return pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ');
 }
-function ground(g, x, y, vertical, size) {   // fixed support hatch
+function ground(g, x, y, vertical, size, col = '#9aa6bd') {   // fixed support hatch
   if (vertical) {
-    g.appendChild(el('line', { x1: x, y1: y - size, x2: x, y2: y + size, stroke: '#9aa6bd', 'stroke-width': 1.5 }));
-    for (let k = -size; k < size; k += 4) g.appendChild(el('line', { x1: x, y1: y + k, x2: x + 4, y2: y + k + 4, stroke: '#9aa6bd', 'stroke-width': 1 }));
+    g.appendChild(el('line', { x1: x, y1: y - size, x2: x, y2: y + size, stroke: col, 'stroke-width': 1.5 }));
+    for (let k = -size; k < size; k += 4) g.appendChild(el('line', { x1: x, y1: y + k, x2: x + 4, y2: y + k + 4, stroke: col, 'stroke-width': 1 }));
   } else {
-    g.appendChild(el('line', { x1: x - size, y1: y, x2: x + size, y2: y, stroke: '#9aa6bd', 'stroke-width': 1.5 }));
-    for (let k = -size; k < size; k += 4) g.appendChild(el('line', { x1: x + k, y1: y, x2: x + k + 4, y2: y + 4, stroke: '#9aa6bd', 'stroke-width': 1 }));
+    g.appendChild(el('line', { x1: x - size, y1: y, x2: x + size, y2: y, stroke: col, 'stroke-width': 1.5 }));
+    for (let k = -size; k < size; k += 4) g.appendChild(el('line', { x1: x + k, y1: y, x2: x + k + 4, y2: y + 4, stroke: col, 'stroke-width': 1 }));
   }
 }
 // both figures share one vertical scale, tall enough for one labelled spring every ≥ 17 px
@@ -408,8 +399,13 @@ function figScale() {
   const H = Math.min(4000, Math.max(520, isFinite(minGap) ? 17 * depth / minGap : 520));
   return { top, bot: top + H, H, depth };
 }
-function drawPile() {
-  const svg = $('figPile'); svg.innerHTML = '';
+/* figure palettes: dark for the screen, light copy for the printed calc book */
+const PAL_DARK = { clay: '#5b4636', sand: '#7d6743', soilOp: .55, layLine: '#334166', txt: '#ffffff', txtDim: 'rgba(255,255,255,.6)', gnd: '#9aa6bd',
+  pileFill: '#cfd6e2', pileLine: '#ffffff', lat: '#22d3ee', tip: '#f0883e', lead: 'rgba(255,255,255,.35)', noK: '#9aa6bd' };
+const PAL_LIGHT = { clay: '#ead9c6', sand: '#f4e8c8', soilOp: 1, layLine: '#8a94a6', txt: '#1a2233', txtDim: '#555e6e', gnd: '#55617a',
+  pileFill: '#dde2ea', pileLine: '#1a2233', lat: '#0e7490', tip: '#b45309', lead: '#9aa3b2', noK: '#8a94a6' };
+function drawPile(svg, P) {
+  svg.innerHTML = '';
   const { nodes, L, Ks, B } = R;
   if (!nodes.length) return;
   const { top, bot, H } = figScale();
@@ -420,112 +416,168 @@ function drawPile() {
   let zt = 0;
   layers.forEach((l, i) => {
     const zb = zt + l.h;
-    svg.appendChild(el('rect', { x: 40, y: y(zt), width: 590, height: Math.max(0, y(Math.min(zb, depth)) - y(zt)), fill: l.type === 'clay' ? '#5b4636' : '#7d6743', opacity: .55 }));
-    svg.appendChild(el('line', { x1: 40, y1: y(zb), x2: 630, y2: y(zb), stroke: '#334166', 'stroke-dasharray': '4 3' }));
-    const lbl = el('text', { x: 624, y: y(zt) + 15, 'text-anchor': 'end', fill: '#ffffff', 'font-size': 11, 'font-family': 'IBM Plex Mono' }, `${l.type === 'clay' ? 'CLAY' : 'SAND'}  ${l.type === 'clay' ? 'Su' : 'nh'} = ${fmt(l.v)}`);
+    svg.appendChild(el('rect', { x: 40, y: y(zt), width: 590, height: Math.max(0, y(Math.min(zb, depth)) - y(zt)), fill: l.type === 'clay' ? P.clay : P.sand, opacity: P.soilOp }));
+    svg.appendChild(el('line', { x1: 40, y1: y(zb), x2: 630, y2: y(zb), stroke: P.layLine, 'stroke-dasharray': '4 3' }));
+    const lbl = el('text', { x: 624, y: y(zt) + 15, 'text-anchor': 'end', fill: P.txt, 'font-size': 11, 'font-family': 'IBM Plex Mono' }, `${l.type === 'clay' ? 'CLAY' : 'SAND'}  ${l.type === 'clay' ? 'Su' : 'nh'} = ${fmt(l.v)}`);
     svg.appendChild(lbl);
-    svg.appendChild(el('text', { x: 624, y: y(zt) + 29, 'text-anchor': 'end', fill: 'rgba(255,255,255,.6)', 'font-size': 10, 'font-family': 'IBM Plex Mono' }, `${fmt(zt, 2)} – ${fmt(zb, 2)} m`));
+    svg.appendChild(el('text', { x: 624, y: y(zt) + 29, 'text-anchor': 'end', fill: P.txtDim, 'font-size': 10, 'font-family': 'IBM Plex Mono' }, `${fmt(zt, 2)} – ${fmt(zb, 2)} m`));
     zt = zb;
   });
   // ground line
-  svg.appendChild(el('line', { x1: 30, y1: top, x2: 640, y2: top, stroke: '#9aa6bd', 'stroke-width': 2 }));
-  for (let x = 30; x < 640; x += 10) svg.appendChild(el('line', { x1: x, y1: top, x2: x - 6, y2: top - 6, stroke: '#9aa6bd', 'stroke-width': 1 }));
-  svg.appendChild(el('text', { x: 34, y: top - 12, fill: '#9aa6bd', 'font-size': 10, 'font-family': 'IBM Plex Mono' }, 'GL ±0.00'));
+  svg.appendChild(el('line', { x1: 30, y1: top, x2: 640, y2: top, stroke: P.gnd, 'stroke-width': 2 }));
+  for (let x = 30; x < 640; x += 10) svg.appendChild(el('line', { x1: x, y1: top, x2: x - 6, y2: top - 6, stroke: P.gnd, 'stroke-width': 1 }));
+  svg.appendChild(el('text', { x: 34, y: top - 12, fill: P.gnd, 'font-size': 10, 'font-family': 'IBM Plex Mono' }, 'GL ±0.00'));
   // depth axis
   const step = depth <= 4 ? 0.5 : depth <= 10 ? 1 : depth <= 25 ? 2 : 5;
   for (let z = 0; z <= depth + 1e-9; z += step) {
-    svg.appendChild(el('line', { x1: 40, y1: y(z), x2: 46, y2: y(z), stroke: '#9aa6bd' }));
-    svg.appendChild(el('text', { x: 36, y: y(z) + 3, 'text-anchor': 'end', fill: '#9aa6bd', 'font-size': 9, 'font-family': 'IBM Plex Mono' }, fmt(z, 1)));
+    svg.appendChild(el('line', { x1: 40, y1: y(z), x2: 46, y2: y(z), stroke: P.gnd }));
+    svg.appendChild(el('text', { x: 36, y: y(z) + 3, 'text-anchor': 'end', fill: P.gnd, 'font-size': 9, 'font-family': 'IBM Plex Mono' }, fmt(z, 1)));
   }
   // pile
-  svg.appendChild(el('rect', { x: pcx - pw / 2, y: top - 14, width: pw, height: y(L) - top + 14, fill: '#cfd6e2', stroke: '#ffffff', 'stroke-width': 1.2 }));
-  svg.appendChild(el('text', { x: pcx, y: top - 20, 'text-anchor': 'middle', fill: '#fff', 'font-size': 11, 'font-family': 'IBM Plex Mono' }, `B = ${fmt(B, 3)} m · L = ${fmt(L, 2)} m`));
+  svg.appendChild(el('rect', { x: pcx - pw / 2, y: top - 14, width: pw, height: y(L) - top + 14, fill: P.pileFill, stroke: P.pileLine, 'stroke-width': 1.2 }));
+  svg.appendChild(el('text', { x: pcx, y: top - 20, 'text-anchor': 'middle', fill: P.txt, 'font-size': 11, 'font-family': 'IBM Plex Mono' }, `B = ${fmt(B, 3)} m · L = ${fmt(L, 2)} m`));
   // lateral springs — a spring symbol only where K was calculated (K > 0), each with its value
   nodes.forEach(n => {
-    const yy = y(n.z), col = n.type ? '#f0883e' : '#22d3ee';
+    const yy = y(n.z), col = n.type ? P.tip : P.lat;
     const g = el('g', {});
     if (n.K > 0) {
       const w = 0.8 + 3.2 * n.K / Kmax;
       g.appendChild(el('polyline', { points: zigzag(pcx - pw / 2, yy, pcx - pw / 2 - 92, yy, 6, 4), fill: 'none', stroke: col, 'stroke-width': w, 'stroke-linejoin': 'round' }));
-      ground(g, pcx - pw / 2 - 92, yy, true, 6);
+      ground(g, pcx - pw / 2 - 92, yy, true, 6, P.gnd);
     }
-    g.appendChild(el('circle', { cx: pcx - pw / 2, cy: yy, r: 2.4, fill: n.K > 0 ? col : '#9aa6bd' }));
-    g.appendChild(el('line', { x1: pcx + pw / 2, y1: yy, x2: pcx + pw / 2 + 10, y2: yy, stroke: 'rgba(255,255,255,.35)' }));
-    g.appendChild(el('text', { x: pcx + pw / 2 + 14, y: yy + 3.5, fill: n.K > 0 ? col : '#9aa6bd', 'font-size': 10, 'font-family': 'IBM Plex Mono' },
+    g.appendChild(el('circle', { cx: pcx - pw / 2, cy: yy, r: 2.4, fill: n.K > 0 ? col : P.noK }));
+    g.appendChild(el('line', { x1: pcx + pw / 2, y1: yy, x2: pcx + pw / 2 + 10, y2: yy, stroke: P.lead }));
+    g.appendChild(el('text', { x: pcx + pw / 2 + 14, y: yy + 3.5, fill: n.K > 0 ? col : P.noK, 'font-size': 10, 'font-family': 'IBM Plex Mono' },
       `${n.no}. z = ${fmt(n.z, 2)} m · K = ${fmt(n.K)}${n.K > 0 ? '' : ' (ไม่มีสปริง)'}`));
     svg.appendChild(g);
   });
   // tip spring (vertical)
   const yt = y(L);
   const gt = el('g', {});
-  gt.appendChild(el('polyline', { points: zigzag(pcx, yt, pcx, yt + 52, 6, 7), fill: 'none', stroke: '#f0883e', 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
-  ground(gt, pcx, yt + 52, false, 14);
-  gt.appendChild(el('text', { x: pcx + 18, y: yt + 34, fill: '#f0883e', 'font-size': 11, 'font-weight': 700, 'font-family': 'IBM Plex Mono' }, `Ks = ${fmt(Ks)} kg/m`));
+  gt.appendChild(el('polyline', { points: zigzag(pcx, yt, pcx, yt + 52, 6, 7), fill: 'none', stroke: P.tip, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
+  ground(gt, pcx, yt + 52, false, 14, P.gnd);
+  gt.appendChild(el('text', { x: pcx + 18, y: yt + 34, fill: P.tip, 'font-size': 11, 'font-weight': 700, 'font-family': 'IBM Plex Mono' }, `Ks = ${fmt(Ks)} kg/m`));
   svg.appendChild(gt);
   svg.setAttribute('viewBox', `0 0 660 ${Math.max(640, yt + 80)}`);
 }
 
-/* ── print colours: redraw figures for white paper ── */
-function setPrintPalette(on) {
-  document.querySelectorAll('#figPile text').forEach(t => {
-    if (on) {
-      t.dataset.f = t.getAttribute('fill');
-      const m = { '#22d3ee': '#0e7490', '#f0883e': '#b45309' }[t.dataset.f];
-      if (m) t.setAttribute('fill', m);
-      else if (/^#fff|rgba\(255|#9aa6bd/.test(t.dataset.f)) t.setAttribute('fill', '#1a2233');
-    }
-    else if (t.dataset.f) t.setAttribute('fill', t.dataset.f);
-  });
-  document.querySelectorAll('#figPile line').forEach(l => {
-    if (on) { l.dataset.s = l.getAttribute('stroke'); if (l.dataset.s === '#1c2333' || l.dataset.s === '#222c3c') l.setAttribute('stroke', '#e3e8f0'); if (l.dataset.s === '#9aa6bd') l.setAttribute('stroke', '#55617a'); }
-    else if (l.dataset.s) l.setAttribute('stroke', l.dataset.s);
-  });
-  document.querySelectorAll('#figPile polyline').forEach(p => {
-    if (on) { p.dataset.s = p.getAttribute('stroke'); if (p.dataset.s === '#22d3ee') p.setAttribute('stroke', '#0e7490'); }
-    else if (p.dataset.s) p.setAttribute('stroke', p.dataset.s);
-  });
+/* ── printed calc book (same layout as PILE DESIGN): built with the results, shown only in print ── */
+function buildBook() {
+  const { Qa, RF, dmm, d, Ks, B, L, dL, nodes, soilDepth, shape, A } = R;
+  const date = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+  const S = (v, f, sub, res, unit = '') => {
+    const ls = [f, sub, res !== undefined && res !== '' ? `<b>${res}${unit ? ' ' + unit : ''}</b>` : ''].filter(x => x);
+    return `<div class="rp-eq">${ls.map((x, k) => `<div class="rp-l">${k === 0 ? v : ''}</div><div class="rp-e">=</div><div class="rp-x">${x}</div>`).join('')}</div>`;
+  };
+  const Lr = (v, name, val, unit = '') => `<tr><td class="l">${name}</td><td>${v}</td><td class="r">${val}</td><td>${unit || '—'}</td></tr>`;
+  const N = t => `<div class="rp-nt">${t}</div>`;
+  const sub = t => `<div class="rp-sub">${t}</div>`;
+  const hd = (k, t, ref) => `<h2 class="rp-h">${k} — ${t}${ref ? `<span class="rp-hr2">${ref}</span>` : ''}</h2>`;
+  const head = '<tr><th>รายการ</th><th>สัญลักษณ์</th><th>ค่า</th><th>หน่วย</th></tr>';
+  const Ksum = nodes.reduce((s, n) => s + n.K, 0);
+  const Kmax = nodes.reduce((m, n) => Math.max(m, n.K), 0);
+
+  // 1, 2 ─ inputs
+  const t1 = Lr('', 'รูปหน้าตัด', shape === 'circ' ? 'กลม' : 'สี่เหลี่ยม') + Lr('B', shape === 'circ' ? 'เส้นผ่านศูนย์กลาง' : 'ความกว้าง', fmt(B, 3), 'm')
+    + Lr('L', 'ความยาวเสาเข็ม', fmt(L, 2), 'm') + Lr('ΔL', 'ระยะแบ่งจุดสปริง', fmt(dL, 2), 'm')
+    + Lr('Q<sub>a</sub>', 'แรงแบกทานที่ยอมให้ที่ปลายเสา', fmt(Qa, 2), 't/m²') + Lr('RF', 'ตัวคูณลดค่า', fmt(RF, 2)) + Lr('d', 'การทรุดตัวที่ยอมให้', fmt(dmm, 1), 'mm');
+  let zt = 0;
+  const t2 = layers.map((l, i) => { const r = `<tr><td>${i + 1}</td><td class="l">${l.type === 'clay' ? 'ดินเหนียว' : 'ดินทราย'}</td><td>${fmt(zt, 2)} – ${fmt(zt + l.h, 2)}</td><td class="r">${l.type === 'clay' ? 'S<sub>u</sub>' : 'n<sub>h</sub>'} = ${fmt(l.v)}</td></tr>`; zt += l.h; return r; }).join('');
+  let h = `<div class="rp-c2t"><div>${hd(1, 'ข้อมูลเสาเข็ม')}<table class="rp-tb rp-prop">${head}${t1}</table></div>`
+    + `<div>${hd(2, 'ชั้นดิน')}<table class="rp-tb rp-prop"><tr><th>#</th><th>ชนิด</th><th>ความลึก (m)</th><th>S<sub>u</sub> (kg/m²) / n<sub>h</sub> (kg/m³)</th></tr>${t2}</table>`
+    + (soilDepth + 1e-9 < L ? N(`ชั้นดินรวมลึก ${fmt(soilDepth, 2)} m สั้นกว่าเสาเข็ม จึงใช้ชั้นล่างสุดต่อลงไปถึง ${fmt(L, 2)} m`) : '') + '</div></div>';
+  h += `<div class="rp-fig"><svg id="figPileP" class="rp-pile"></svg><div class="rp-cap">เสาเข็มในชั้นดินและสปริงดินแต่ละจุด หน่วย K เป็น kg/m เส้นสปริงหนาตามค่า K</div></div>`;
+
+  // 3 ─ tip spring
+  let p2 = hd(3, 'สปริงแนวดิ่งที่ปลายเสาเข็ม', 'K<sub>s</sub> = Q<sub>a</sub>·A·RF / d') + '<div class="rp-bd">';
+  p2 += S('Q<sub>a</sub>', `${fmt(Qa, 2)} t/m²`, '', fmt(Qa * 1000), 'kg/m²');
+  p2 += S('A', shape === 'circ' ? 'πB²/4' : 'B × B', shape === 'circ' ? `π × ${fmt(B, 3)}² / 4` : `${fmt(B, 3)} × ${fmt(B, 3)}`, fmt(A, 4), 'm²');
+  p2 += S('d', `${fmt(dmm, 1)} mm`, '', fmt(d, 3), 'm');
+  p2 += S('K<sub>s</sub>', 'Q<sub>a</sub>·A·RF / d', `${fmt(Qa * 1000)} × ${fmt(A, 4)} × ${fmt(RF, 2)} / ${fmt(d, 3)}`, fmt(Ks), 'kg/m');
+  p2 += N(`K<sub>s</sub> = ${fmt(Ks / 1000, 2)} t/m = ${fmt(Ks * 9.80665 / 1000, 1)} kN/m`);
+  p2 += '</div>';
+
+  // 4 ─ lateral springs (formula + one worked point per soil type)
+  p2 += hd(4, 'สปริงด้านข้าง', 'Davisson (1970) · Terzaghi (1955)') + '<div class="rp-bd">';
+  p2 += S('k<sub>s</sub>', 'ดินเหนียว 67·S<sub>u</sub>/B', 'ดินทราย n<sub>h</sub>·z/B');
+  p2 += S('K', 'k<sub>s</sub>·B·ΔL');
+  p2 += N('จุดบนสุดและปลายเสาใช้ความยาวรับแรง ΔL/2');
+  const ex = t => nodes.find(n => n.soil === t && n.K > 0 && !n.type) || nodes.find(n => n.soil === t && n.K > 0), exC = ex('clay'), exS = ex('sand');
+  if (exC) {
+    p2 += sub(`ตัวอย่าง จุดที่ ${exC.no} z = ${fmt(exC.z, 2)} m ดินเหนียว`);
+    p2 += S('k<sub>s</sub>', '67·S<sub>u</sub>/B', `67 × ${fmt(exC.v)} / ${fmt(B, 3)}`, fmt(exC.ks), 'kg/m³');
+    p2 += S('K', 'k<sub>s</sub>·B·ΔL', `${fmt(exC.ks)} × ${fmt(B, 3)} × ${fmt(exC.trib, 3)}`, fmt(exC.K), 'kg/m');
+  }
+  if (exS) {
+    p2 += sub(`ตัวอย่าง จุดที่ ${exS.no} z = ${fmt(exS.z, 2)} m ดินทราย`);
+    p2 += S('k<sub>s</sub>', 'n<sub>h</sub>·z/B', `${fmt(exS.v)} × ${fmt(exS.z, 2)} / ${fmt(B, 3)}`, fmt(exS.ks), 'kg/m³');
+    p2 += S('K', 'k<sub>s</sub>·B·ΔL', `${fmt(exS.ks)} × ${fmt(B, 3)} × ${fmt(exS.trib, 3)}`, fmt(exS.K), 'kg/m');
+  }
+  p2 += '</div>';
+
+  // 5 ─ summary, 6 ─ table of every spring (filled in and fitted on print; own page when it would get too small)
+  const last = nodes[nodes.length - 1];
+  p2 += hd(5, 'สรุปผล') + `<table class="rp-tb rp-prop">${head}`
+    + Lr('K<sub>s</sub>', 'สปริงแนวดิ่งที่ปลายเสาเข็ม', fmt(Ks), 'kg/m')
+    + Lr('n', 'จำนวนจุดสปริงด้านข้าง', nodes.length, 'จุด')
+    + Lr('K<sub>max</sub>', 'สปริงด้านข้างสูงสุด', fmt(Kmax), 'kg/m')
+    + (last ? Lr('K<sub>tip</sub>', `สปริงด้านข้างที่ปลายเสา z = ${fmt(last.z, 2)} m`, fmt(last.K), 'kg/m') : '')
+    + Lr('ΣK', 'ผลรวมสปริงด้านข้างทุกจุด', fmt(Ksum), 'kg/m') + '</table>'
+    + `<div class="rp-ov">สปริงปลายเสา K<sub>s</sub> = ${fmt(Ks)} kg/m &nbsp;·&nbsp; สปริงด้านข้าง ${nodes.length} จุด ΣK = ${fmt(Ksum)} kg/m</div>`;
+  const tb = hd(6, 'ค่าสปริงดินทุกจุด', `${nodes.length} จุด · ΔL = ${fmt(dL, 2)} m · K = k<sub>s</sub>·B·ΔL`) + '<div id="printTbl"></div>';
+
+  $('calcBook').innerHTML = `<table class="rp-pg"><thead><tr><td><div class="rp-hd"><div><div class="rp-ttl">SOIL SPRING — Convert Soil Bearing to Spring</div><div class="rp-st">TIP SPRING &amp; LATERAL SOIL SPRINGS — DAVISSON (1970) / TERZAGHI (1955)</div></div>`
+    + `<div class="rp-hr">${date}<br>CivilToolsKit — Automated Calculation</div></div></td></tr></thead>`
+    + `<tfoot><tr><td><div class="rp-ft">SOIL SPRING — CivilToolsKit · พิมพ์ ${date} · เอกสารนี้สร้างโดยโปรแกรม โปรดตรวจสอบโดยวิศวกรผู้ควบคุม</div></td></tr></tfoot>`
+    + `<tbody><tr><td>${h}<div id="cbP2">${p2}<div id="cbTbl">${tb}</div></div></td></tr></tbody></table>`;
+  drawPile($('figPileP'), PAL_LIGHT);
 }
+
 /* ── print table: all rows on ONE A4 page ──
-   ≤ 45 rows → 1 table; longer → 2 or 3 tables side by side; then zoom so the
-   whole block fits the printable area (A4 297 mm − 24 mm margins − page title). */
+   ≤ 45 rows → 1 table; longer → 2 or 3 tables side by side; then zoom so that page 2
+   (tip spring + lateral springs + summary + table) fits one page. If the table would get
+   too small that way, it moves to its own page. */
 function buildPrintTable() {
   const box = $('printTbl'), N = R.nodes;
+  if (!box) return;
   const k = N.length <= 45 ? 1 : N.length <= 110 ? 2 : N.length <= 200 ? 3 : 4;
   const per = Math.ceil(N.length / k);
   const full = k === 1;   // 1 table → every column; side by side → the essential ones
   const head = full
-    ? '<tr><th>No.</th><th>Type</th><th>Soil</th><th>z (m)</th><th>S<sub>u</sub> / n<sub>h</sub></th><th>k<sub>s</sub> (kg/m³)</th><th>Trib. (m)</th><th>K (kg/m)</th><th>K (t/m)</th></tr>'
-    : '<tr><th>No.</th><th>Soil</th><th>z (m)</th><th>k<sub>s</sub> (kg/m³)</th><th>K (kg/m)</th></tr>';
+    ? '<tr><th>No.</th><th>ตำแหน่ง</th><th>ดิน</th><th>z (m)</th><th>S<sub>u</sub> / n<sub>h</sub></th><th>k<sub>s</sub> (kg/m³)</th><th>ΔL (m)</th><th>K (kg/m)</th><th>K (t/m)</th></tr>'
+    : '<tr><th>No.</th><th>ดิน</th><th>z (m)</th><th>k<sub>s</sub> (kg/m³)</th><th>K (kg/m)</th></tr>';
+  const pos = t => t === 'Top' ? 'บนสุด' : t === 'Tip' ? 'ปลายเสา' : '—';
+  const soil = s => s === 'clay' ? 'Clay' : 'Sand';
   const row = n => full
-    ? `<tr class="${n.type ? 'end' : ''}${n.K > 0 ? '' : ' zero'}"><td class="c">${n.no}</td><td class="c">${n.type || '—'}</td><td class="c">${n.soil === 'clay' ? 'Clay' : 'Sand'}</td><td>${fmt(n.z, 2)}</td><td>${fmt(n.v)}</td><td>${fmt(n.ks)}</td><td>${fmt(n.trib, 3)}</td><td>${fmt(n.K)}</td><td>${fmt(n.K / 1000, 2)}</td></tr>`
-    : `<tr class="${n.type ? 'end' : ''}${n.K > 0 ? '' : ' zero'}"><td class="c">${n.no}${n.type ? ' ' + n.type : ''}</td><td class="c">${n.soil === 'clay' ? 'Clay' : 'Sand'}</td><td>${fmt(n.z, 2)}</td><td>${fmt(n.ks)}</td><td>${fmt(n.K)}</td></tr>`;
+    ? `<tr class="${n.type ? 'end' : ''}${n.K > 0 ? '' : ' zero'}"><td class="c">${n.no}</td><td class="c">${pos(n.type)}</td><td class="c">${soil(n.soil)}</td><td>${fmt(n.z, 2)}</td><td>${fmt(n.v)}</td><td>${fmt(n.ks)}</td><td>${fmt(n.trib, 3)}</td><td>${fmt(n.K)}</td><td>${fmt(n.K / 1000, 2)}</td></tr>`
+    : `<tr class="${n.type ? 'end' : ''}${n.K > 0 ? '' : ' zero'}"><td class="c">${n.no}</td><td class="c">${soil(n.soil)}</td><td>${fmt(n.z, 2)}</td><td>${fmt(n.ks)}</td><td>${fmt(n.K)}</td></tr>`;
   let tables = '';
   for (let c = 0; c < k; c++) tables += `<table><thead>${head}</thead><tbody>${N.slice(c * per, (c + 1) * per).map(row).join('')}</tbody></table>`;
-  const Ksum = N.reduce((s, n) => s + n.K, 0);
-  box.innerHTML = `<div class="pt-in">
-    <div class="pt-title"><span class="sec-tag tag-green">Table</span>Soil Spring Stiffness ตามความลึก<small>${N.length} จุด · ΔL = ${fmt(R.dL, 2)} m · K = k<sub>s</sub>·B·ΔL</small></div>
-    <div class="pt-wrap">${tables}</div>
-    <div class="pt-sum">ΣK = ${fmt(Ksum)} kg/m · สปริงปลายเสา K<sub>s</sub> = ${fmt(R.Ks)} kg/m${full ? '' : ' · ตารางย่อ: ดูค่า S<sub>u</sub>/n<sub>h</sub> และความยาวรับแรงจากหน้าเว็บหรือ CSV'}</div>
-  </div>`;
-  // measure off-screen at print width/font and shrink until it fits one page
+  box.innerHTML = `<div class="pt-in"><div class="pt-wrap">${tables}</div>${full ? '' : '<div class="rp-nt">ตารางแบบย่อ ค่า S<sub>u</sub>/n<sub>h</sub> และความยาวรับแรงดูได้ในหน้าโปรแกรมหรือไฟล์ CSV</div>'}</div>`;
+  // measure off-screen at print width and shrink the table until page 2 fits one page
   // (repeat: borders and padding do not shrink linearly at small zoom)
-  const inner = box.firstElementChild, mm = 96 / 25.4;
-  // 30 mm kept for the page footer; ×0.95 because print layout runs a few % taller than the screen measurement
-  const availH = (297 - 24 - 30) * mm * 0.95;   // the box itself is 186 mm wide while measuring
-  box.classList.add('pt-measure');
-  let z = 1; inner.style.zoom = 1;
-  for (let it = 0; it < 8; it++) {
-    const fh = availH / inner.getBoundingClientRect().height;
-    const fw = inner.scrollWidth > inner.clientWidth + 1 ? inner.clientWidth / inner.scrollWidth : 1;
-    const f = Math.min(fh, fw);
-    if (f >= 1) break;
-    z = Math.max(0.05, z * f * 0.995);
-    inner.style.zoom = z.toFixed(4);
-  }
-  box.classList.remove('pt-measure');
+  const book = $('calcBook'), p2 = $('cbP2'), tb = $('cbTbl'), inner = box.firstElementChild, mm = 96 / 25.4;
+  book.classList.add('pt-measure');
+  tb.classList.remove('own');
+  const hf = book.querySelector('.rp-pg>thead').getBoundingClientRect().height + book.querySelector('.rp-pg>tfoot').getBoundingClientRect().height;
+  // ×0.95 because print layout runs a few % taller than the screen measurement
+  const page = ((297 - 24) * mm - hf) * 0.95;
+  const fit = wrap => {
+    let z = 1; inner.style.zoom = 1;
+    for (let it = 0; it < 8; it++) {
+      const fh = (page - (wrap.getBoundingClientRect().height - inner.getBoundingClientRect().height)) / inner.getBoundingClientRect().height;
+      const fw = inner.scrollWidth > inner.clientWidth + 1 ? inner.clientWidth / inner.scrollWidth : 1;
+      const f = Math.min(fh, fw);
+      if (f >= 1) break;
+      z = Math.max(0.05, z * f * 0.995);
+      inner.style.zoom = z.toFixed(4);
+    }
+    return z;
+  };
+  if (fit(p2) < 0.6) { tb.classList.add('own'); fit(tb); }
+  book.classList.remove('pt-measure');
 }
-window.addEventListener('beforeprint', () => { setPrintPalette(true); buildPrintTable(); });
-window.addEventListener('afterprint', () => setPrintPalette(false));
+window.addEventListener('beforeprint', buildPrintTable);
 $('btn-print').addEventListener('click', () => window.print());
 
 /* ── CSV export ── */
@@ -533,15 +585,13 @@ $('copyCsv').addEventListener('click', async () => {
   const head = 'No,Type,Soil,Depth (m),Su (kg/m2) / nh (kg/m3),ks (kg/m3),Trib (m),K (kg/m)';
   const rows = R.nodes.map(n => [n.no, n.type, n.soil, n.z.toFixed(3), n.v, n.ks.toFixed(1), n.trib.toFixed(3), n.K.toFixed(1)].join(','));
   const csv = [head, ...rows, '', `Tip spring Ks (kg/m),${R.Ks.toFixed(1)}`].join('\n');
-  try { await navigator.clipboard.writeText(csv); $('copyMsg').textContent = '✓ คัดลอกแล้ว — วางใน Excel ได้เลย'; }
+  try { await navigator.clipboard.writeText(csv); $('copyMsg').textContent = 'คัดลอกแล้ว วางใน Excel ได้เลย'; }
   catch (e) { $('copyMsg').textContent = 'คัดลอกไม่ได้ในเบราว์เซอร์นี้'; }
   setTimeout(() => { $('copyMsg').textContent = ''; }, 2500);
 });
 
 ['Qa', 'RF', 'dAllow', 'B', 'Lp', 'dL'].forEach(id => $(id).addEventListener('input', calc));
 $('shape').addEventListener('change', calc);
-const ds = new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
-$('pDate').textContent = ds; $('pDate2').textContent = ds;
 renderLayers(); calc();
 </script>
 </body></html>

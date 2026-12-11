@@ -126,130 +126,50 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 .calc-val{font-size:14px;font-weight:700;color:#fff;font-family:var(--sans)}
 .calc-unit{font-size:10px;color:rgba(255,255,255,0.5);font-family:var(--sans)}
 
-/* ══ PRINT ══════════════════════════════════════════════════════ */
-@media print {
-  @page { size: A4 portrait; margin: 0; }
-  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-  html, body { min-width:0 !important; width:210mm !important; margin:0 !important; padding:0 !important;
-    background:#fff !important; }
-  .hdr,.sidebar,.layout,.pr-screen-only { display:none !important; }
-  .pr-page {
-    display:flex !important;
-    flex-direction:column;
-    align-items:center;
-    justify-content:flex-start;
-    width:210mm !important;
-    min-height:297mm !important;
-    margin:0 !important; padding:0 !important;
-    page-break-after: always;
-    box-sizing:border-box;
-    background:#fff !important;
-  }
-  .pr-page:last-of-type { page-break-after: avoid; }
-  .pr-outer {
-    width:196mm !important;
-    margin:8mm 0 !important;
-    box-sizing:border-box;
-    border:1.2px solid #888;
-    background:#fff;
-  }
-  .pr-sec { page-break-after: avoid; }
-  /* Page 3 — tighter spacing to fit all content */
-  #pp3 .pr-body { padding:8px 16px !important; }
-  #pp3 .pr-sec  { padding:3px 10px !important; margin:6px 0 4px !important; font-size:11px !important; }
-  #pp3 .pr-so   { padding:3px 10px !important; margin:3px 0 !important; font-size:12px !important; }
-  #pp3 .pr-so-val { font-size:14px !important; }
-  #pp3 .pr-lv   { padding:1px 0 !important; font-size:12px !important; }
-  #pp3 .pr-eq-block { margin:1px 0 2px !important; }
-  #pp3 .pr-eq-row { font-size:12px !important; padding:0 !important; }
-  #pp3 .pr-tbl  { margin:3px 0 !important; font-size:10.5px !important; }
-  #pp3 .pr-tbl th, #pp3 .pr-tbl td { padding:2px 5px !important; }
-  #pp3 .pr-2col { gap:0 16px !important; }
-  #pp3 .pr-outer { margin:5mm 0 !important; }
+/* ═══ รายการคำนวณสำหรับพิมพ์ (calc book) — รูปแบบเดียวกับ PILE DESIGN:
+   หัว/ท้ายกระดาษซ้ำทุกหน้า (table thead/tfoot), หัวข้อม่วงมีเลข, สัญลักษณ์ | = | สูตร / แทนค่า / ผลลัพธ์ ═══ */
+#calcBook{display:none}
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  html,body{min-width:0!important;width:auto!important;margin:0!important;padding:0!important;background:#fff!important}
+  body>*:not(#calcBook){display:none!important}
+  #calcBook{display:block!important;color:#1f2937;font-size:10.5px;line-height:1.85}
+  #calcBook,#calcBook *{font-family:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif!important}
+  #calcBook sub,#calcBook sup{font-size:.72em;font-weight:600;line-height:0;position:relative;vertical-align:baseline}
+  #calcBook sub{bottom:-.3em}#calcBook sup{top:-.4em}
+  .rp-pg{width:100%;border-collapse:collapse}.rp-pg>thead>tr>td,.rp-pg>tfoot>tr>td,.rp-pg>tbody>tr>td{padding:0}
+  .rp-pg>thead{display:table-header-group}.rp-pg>tfoot{display:table-footer-group}
+  .rp-pg>thead>tr>td{padding:0 0 3mm}.rp-pg>tfoot>tr>td{padding:3mm 0 0}
+  .rp-hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.6px solid #1a365d;padding-bottom:3px}
+  .rp-ttl{font-size:17px;font-weight:600;color:#1a365d;line-height:1.5}
+  .rp-st{font-size:7.5px;color:#8a94a6;letter-spacing:.04em}
+  .rp-hr{text-align:right;font-size:8px;color:#555;line-height:1.5}
+  .rp-ft{border-top:.6px solid #ccc;font-size:7px;color:#999;text-align:center;padding-top:2px}
+  .rp-h{display:flex;align-items:baseline;gap:10px;font-size:14px;font-weight:600;color:#5b3cc4;border-bottom:1px solid #1a365d;margin:12px 0 6px;padding-bottom:1px;break-after:avoid}
+  .rp-pg tbody td>.rp-h:first-child,.rp-c2t>div>.rp-h:first-child{margin-top:0}
+  .rp-hr2{margin-left:auto;font-size:8px;font-weight:400;color:#7b8494}
+  .rp-bd{padding:0 2px;column-count:2;column-gap:7mm;column-rule:.5px solid #e5e7eb}
+  .rp-fig{column-span:all;break-inside:avoid;text-align:center;margin:4px 0 10px}
+  .rp-fig img,.rp-fig svg{display:block;margin:0 auto;max-width:100%;max-height:78mm;width:auto;height:auto}
+  .rp-cap{font-size:9px;color:#555;margin-top:2px}
+  .rp-c2t .rp-fig{margin:10px 0 0}.rp-c2t .rp-fig img,.rp-c2t .rp-fig svg{max-height:72mm}
+  .rp-kp{break-inside:avoid}
+  .rp-c2t{display:grid;grid-template-columns:1fr 1fr;gap:7mm;align-items:start}
+  .rp-eq{display:grid;grid-template-columns:30% 10px 1fr;column-gap:3px;margin:0 0 3px;break-inside:avoid}
+  .rp-l{text-align:right;color:#1f2937}.rp-e{text-align:center;color:#666}.rp-x{overflow-wrap:anywhere;color:#1f2937}
+  .rp-x b{color:#111}
+  .rp-sub{font-weight:600;color:#1f2937;font-size:10.5px;margin:4px 0 2px 0;break-after:avoid}
+  .rp-nt{font-size:8.5px;color:#7b8494;margin:0 0 3px 0;break-inside:avoid}
+  .rp-ck{color:#1f2937;margin:2px 0 6px 0;break-inside:avoid}.rp-ck b{color:#111}
+  .rp-ok{color:#2f855a;font-weight:700}.rp-ng{color:#b91c1c;font-weight:700}.rp-na{color:#7b8494;font-weight:600}
+  .rp-tb{width:100%;border-collapse:collapse;font-size:10px;line-height:1.5;margin:2px 0 6px}
+  .rp-tb th,.rp-tb td{border:1px solid #d5dde8;padding:3px 7px;text-align:center;color:#1f2937}
+  .rp-tb th{background:#eef3f8;color:#1a365d;font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rp-tb td.l{text-align:left}.rp-tb td.r{text-align:right}
+  .rp-tb tr{break-inside:avoid}.rp-prop td:nth-child(n+2){white-space:nowrap}
+  .rp-prop td.l i{font-style:normal;color:#7b8494;margin-left:8px;font-size:8px}
+  .rp-ov{border:1.2px solid #1a365d;background:#eef3f8;font-size:11px;font-weight:600;color:#1a365d;padding:5px 10px;margin-top:6px;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
-@media screen {
-  .pr-page { display:none; }
-}
-
-/* Screen preview */
-.pr-page {
-  width:210mm; margin:20px auto; padding:8mm 7mm;
-  font-family:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif;
-  font-size:13px; color:#000; background:#ccc; box-sizing:border-box;
-  display:none; flex-direction:column; align-items:center;
-}
-/* outer border */
-.pr-outer { border:1.2px solid #888; margin:0; background:#fff; width:196mm; box-sizing:border-box; }
-/* top title bar */
-.pr-hdr-bar { border-bottom:1px solid #aaa; padding:9px 18px; text-align:center; font-size:13.5px; color:#555; }
-/* content area */
-.pr-body { padding:14px 20px; }
-/* section header — purple/pink bg */
-.pr-sec {
-  background:#b070b8; color:#fff; font-weight:700; font-size:12.5px;
-  letter-spacing:.04em; padding:5px 12px; margin:12px 0 7px;
-}
-.pr-sec2 { background:#c070a0; } /* slightly different pink */
-/* label-value row: "symbol = value unit" */
-.pr-lv { display:flex; align-items:baseline; padding:3px 0; gap:8px; font-size:13px; }
-.pr-lv-sym { width:26px; font-weight:600; flex-shrink:0; }
-.pr-lv-name { flex:1; color:#333; }
-.pr-lv-eq { width:14px; text-align:center; color:#666; flex-shrink:0; }
-.pr-lv-val { font-weight:700; min-width:90px; text-align:right; flex-shrink:0; }
-.pr-lv-unit { color:#555; font-size:10.5px; width:40px; flex-shrink:0; }
-/* equation step rows */
-.pr-eq-block { padding:3px 0 6px 32px; }
-.pr-eq-row { display:flex; align-items:baseline; gap:10px; padding:2px 0; font-size:13px; }
-.pr-eq-lhs { min-width:115px; font-style:italic; }
-.pr-eq-op  { width:12px; text-align:center; color:#666; }
-.pr-eq-rhs { flex:1; }
-.pr-eq-val { font-weight:700; min-width:80px; }
-.pr-eq-unit{ color:#555; font-size:11px; }
-/* "So" result box — pink bg */
-.pr-so {
-  background:#fce8ec; border:1px solid #e0a0a8; border-left:3px solid #c8506a;
-  display:inline-flex; align-items:baseline; gap:6px;
-  padding:5px 14px; margin:6px 0 4px; font-size:13px;
-}
-.pr-so-lbl { color:#555; }
-.pr-so-sym { font-style:italic; font-weight:700; }
-.pr-so-eq  { color:#444; }
-.pr-so-val { font-weight:800; font-size:16px; color:#000; }
-.pr-so-unit{ color:#555; font-size:10.5px; }
-/* 2-column grid */
-.pr-2col { display:grid; grid-template-columns:1fr 1fr; gap:0 24px; }
-.pr-3col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 12px; }
-/* section properties grid with box outline */
-.pr-propgrid { display:grid; grid-template-columns:1fr 1fr; border:0.7px solid #bbb; }
-.pr-propbox { padding:5px 10px; border-right:0.7px solid #bbb; border-bottom:0.7px solid #bbb; }
-.pr-propbox:nth-child(even) { border-right:none; }
-.pr-propbox-lbl { font-size:9px; color:#555; }
-.pr-propbox-val { font-size:13px; font-weight:700; }
-.pr-propbox-unit{ font-size:9px; color:#777; }
-/* table */
-.pr-tbl { width:100%; border-collapse:collapse; font-size:11.5px; margin:6px 0; }
-.pr-tbl th { background:#ddd; padding:4px 8px; border:0.7px solid #aaa; text-align:center; font-weight:600; font-size:11.5px; }
-.pr-tbl td { padding:4px 8px; border:0.7px solid #bbb; text-align:center; font-size:11.5px; }
-.pr-tbl td.lft { text-align:left; }
-/* canvas for section drawing */
-.pr-canvas-wrap { display:flex; justify-content:center; align-items:center; padding:6px 0; }
-/* input summary table */
-.pr-input-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:0.7px solid #bbb; margin-bottom:6px; }
-.pr-input-cell { padding:4px 10px; border-right:0.7px solid #bbb; border-bottom:0.7px solid #bbb; }
-.pr-input-cell:nth-child(3n){ border-right:none; }
-.pr-input-lbl { font-size:9px; color:#555; }
-.pr-input-val { font-size:11px; font-weight:700; }
-
-/* Page-specific sizing */
-#pp1 .pr-body { padding:10px 16px; }
-#pp1 .pr-lv { padding:1.5px 0; font-size:12px; }
-#pp1 .pr-eq-row { font-size:12px; padding:1px 0; }
-#pp1 .pr-sec { padding:4px 10px; margin:8px 0 5px; font-size:11.5px; }
-#pp1 .pr-lv-unit { font-size:10px; }
-#pp1 .pr-divider { margin:5px 0; }
-#pp1 .pr-hdr-bar { padding:7px 16px; }
-/* divider line */
-.pr-divider { border:none; border-top:0.8px solid #bbb; margin:8px 0; }
 </style>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -491,7 +411,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="fx_Pt">—</span><span class="calc-unit">kg</span></span></div>
       </div>
       <div class="calc-block">
-        <div class="calc-line1"><span class="cl-body">F<sub>cre-x</sub> = C<sub>b</sub>·π²·E·d·I<sub>yc</sub> / [2·S<sub>f</sub>·(K<sub>y</sub>L<sub>y</sub>)²], I<sub>yc</sub> = I<sub>y</sub>/2 → M<sub>cre-x</sub> = F<sub>cre-x</sub>·S<sub>fx</sub> (F2.1.2 point-symmetric)</span></div>
+        <div class="calc-line1"><span class="cl-body">F<sub>cre-x</sub> = C<sub>b</sub>·π²·E·d·I<sub>yc</sub> / [2·S<sub>f</sub>·(K<sub>y</sub>L<sub>y</sub>)²], I<sub>yc</sub> = I<sub>y</sub>/2 จึงได้ M<sub>cre-x</sub> = F<sub>cre-x</sub>·S<sub>fx</sub> (F2.1.2 point-symmetric)</span></div>
         <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="fx_Mcre_sub">—</span></div>
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="fx_Mcre">—</span><span class="calc-unit">kg-m</span></span></div>
       </div>
@@ -539,7 +459,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="fy_Pex">—</span><span class="calc-unit">kg</span></span></div>
       </div>
       <div class="calc-block">
-        <div class="calc-line1"><span class="cl-body">ดัดรอบแกน y (แกนรอง ขนานเอว) — ไม่คิด LTB · M<sub>ne-y</sub> = M<sub>y-y</sub></span></div>
+        <div class="calc-line1"><span class="cl-body">ดัดรอบแกน y (แกนรอง ขนานเอว) ไม่คิด LTB จึงใช้ M<sub>ne-y</sub> = M<sub>y-y</sub></span></div>
         <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="fy_Mcre_sub">—</span></div>
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="fy_Mcre">—</span><span class="calc-unit">kg-m</span></span></div>
       </div>
@@ -925,325 +845,28 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 
 </div><!-- /layout -->
 
-<!-- ══ PRINT PAGES ══ -->
+<!-- ══ รายการคำนวณสำหรับพิมพ์ (แสดงเฉพาะตอนพิมพ์) ══ -->
+<div id="calcBook"><table class="rp-pg"><thead><tr><td><div class="rp-hd"><div><div class="rp-ttl">Z Section with Lip — ตรวจสอบกำลังหน้าตัด</div><div class="rp-st">COLD-FORMED LIPPED Z-SECTION — AISI S100</div></div><div class="rp-hr"><span class="bk-date"></span><br>CivilToolsKit — Automated Calculation</div></div></td></tr></thead><tfoot><tr><td><div class="rp-ft">Z Section with Lip — CivilToolsKit · พิมพ์ <span class="bk-date"></span> · เอกสารนี้สร้างโดยโปรแกรม โปรดตรวจสอบโดยวิศวกรผู้ควบคุม</div></td></tr></tfoot><tbody><tr><td>
+<div class="rp-c2t"><div><h2 class="rp-h">1 — ข้อมูลออกแบบ</h2><table class="rp-tb rp-prop"><tr><th>รายการ</th><th>สัญลักษณ์</th><th>ค่า</th><th>หน่วย</th></tr><tr><td class="l">ความลึกหน้าตัด</td><td>H</td><td class="r" id="p1_H"></td><td>mm</td></tr><tr><td class="l">ความกว้างปีก</td><td>W</td><td class="r" id="p1_W"></td><td>mm</td></tr><tr><td class="l">ความยาวขอบพับ</td><td>C</td><td class="r" id="p1_C"></td><td>mm</td></tr><tr><td class="l">ความหนา</td><td>t</td><td class="r" id="p1_t"></td><td>mm</td></tr><tr><td class="l">รัศมีมุมดัด</td><td>r</td><td class="r" id="p1_r"></td><td>mm</td></tr><tr><td class="l">กำลังคราก</td><td>F<sub>y</sub></td><td class="r" id="p1_Fy"></td><td>ksc</td></tr><tr><td class="l">โมดูลัสยืดหยุ่น</td><td>E</td><td class="r" id="p1_E"></td><td>ksc</td></tr><tr><td class="l">โมดูลัสเฉือน</td><td>G</td><td class="r" id="p1_G"></td><td>ksc</td></tr><tr><td class="l">ระยะค้ำยัน แกน x</td><td>L<sub>x</sub></td><td class="r" id="p1_Lx"></td><td>cm</td></tr><tr><td class="l">ระยะค้ำยัน แกน y</td><td>L<sub>y</sub></td><td class="r" id="p1_Ly"></td><td>cm</td></tr><tr><td class="l">ระยะค้ำยันการบิด</td><td>L<sub>t</sub></td><td class="r" id="p1_Lt"></td><td>cm</td></tr><tr><td class="l">ตัวคูณความยาว แกน x</td><td>K<sub>x</sub></td><td class="r" id="p1_Kx"></td><td>—</td></tr><tr><td class="l">ตัวคูณความยาว แกน y</td><td>K<sub>y</sub></td><td class="r" id="p1_Ky"></td><td>—</td></tr><tr><td class="l">ตัวคูณความยาว การบิด</td><td>K<sub>t</sub></td><td class="r" id="p1_Kt"></td><td>—</td></tr><tr><td class="l">ตัวคูณโมเมนต์</td><td>C<sub>b</sub></td><td class="r" id="p1_Cb"></td><td>—</td></tr></table></div><div><h2 class="rp-h">2 — คุณสมบัติหน้าตัด</h2><table class="rp-tb rp-prop"><tr><th>รายการ</th><th>สัญลักษณ์</th><th>ค่า</th><th>หน่วย</th></tr><tr><td class="l">พื้นที่หน้าตัด</td><td>A</td><td class="r" id="p1_A"></td><td>mm²</td></tr><tr><td class="l">โมเมนต์ความเฉื่อย แกน x</td><td>I<sub>x</sub></td><td class="r" id="p1_Ix"></td><td>mm⁴</td></tr><tr><td class="l">โมเมนต์ความเฉื่อย แกน y</td><td>I<sub>y</sub></td><td class="r" id="p1_Iy"></td><td>mm⁴</td></tr><tr><td class="l">ผลคูณความเฉื่อย</td><td>I<sub>xy</sub></td><td class="r" id="p1_Ixy"></td><td>mm⁴</td></tr><tr><td class="l">ค่าคงที่การบิด</td><td>J</td><td class="r" id="p1_J"></td><td>mm⁴</td></tr><tr><td class="l">ค่าคงที่การบิดเบี้ยว</td><td>C<sub>w</sub></td><td class="r" id="p1_Cw"></td><td>mm⁶</td></tr><tr><td class="l">รัศมีไจเรชันเชิงขั้ว</td><td>r<sub>o</sub></td><td class="r" id="p1_ro"></td><td>mm</td></tr><tr><td class="l">มุมแกนหลักรอง</td><td>θ</td><td class="r" id="p1_theta"></td><td>°</td></tr></table><div class="rp-fig"><div id="pr-canvas"></div><div class="rp-cap">หน้าตัด Z Section with Lip (มิติเป็น mm) เส้นประคือแกนหลัก</div></div></div></div>
+<h2 class="rp-h">3 — ความแข็งเชิงหมุนและหน่วยแรงโก่งเดาะแบบบิดเบี้ยว<span class="rp-hr2">AISI S100 App.1</span></h2><div class="rp-bd">
+<div class="rp-eq"><div class="rp-l">k<sub>Φfe</sub></div><div class="rp-e">=</div><div class="rp-x">ความแข็งเชิงหมุนยืดหยุ่นที่ปีกให้แก่รอยต่อปีก-เอว</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p1_kfe"></span> kg</b></div></div><div class="rp-eq"><div class="rp-l">k<sub>Φwe</sub></div><div class="rp-e">=</div><div class="rp-x">ความแข็งเชิงหมุนยืดหยุ่นที่เอวให้แก่รอยต่อปีก-เอว</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p1_kwe"></span> kg</b></div></div><div class="rp-eq"><div class="rp-l">k<sub>Φ</sub></div><div class="rp-e">=</div><div class="rp-x">ความแข็งเชิงหมุนจากการยึดต่อเนื่อง (ไม่คิด)</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b>0.00 kg</b></div></div><div class="rp-eq"><div class="rp-l">k<sub>Φfg</sub></div><div class="rp-e">=</div><div class="rp-x">ความแข็งเชิงหมุนเชิงเรขาคณิตที่ปีกต้องการ</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p1_kfg"></span> mm²</b></div></div><div class="rp-eq"><div class="rp-l">k<sub>Φwg</sub></div><div class="rp-e">=</div><div class="rp-x">ความแข็งเชิงหมุนเชิงเรขาคณิตที่เอวต้องการ</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p1_kwg"></span> mm²</b></div></div><div class="rp-eq"><div class="rp-l">L<sub>m</sub></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p1_Lm"></span> mm</b></div></div><div class="rp-eq"><div class="rp-l">L<sub>crd</sub></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p1_Lcrd"></span> mm</b></div></div><div class="rp-eq"><div class="rp-l">L<sub>d</sub></div><div class="rp-e">=</div><div class="rp-x">min(L<sub>m</sub>, L<sub>crd</sub>)</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p1_Ld"></span> mm</b></div></div><div class="rp-eq"><div class="rp-l">F<sub>crd</sub></div><div class="rp-e">=</div><div class="rp-x">(k<sub>Φfe</sub> + k<sub>Φwe</sub> + k<sub>Φ</sub>) / (k<sub>Φfg</sub> + k<sub>Φwg</sub>)</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><span id="p1_Fcrd_sub"></span></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p1_Fcrd"></span> ksc</b></div></div></div>
+<h2 class="rp-h">4 — กำลังดัด: การครากและการโก่งเดาะด้านข้าง<span class="rp-hr2">AISI S100 F2</span></h2><div class="rp-bd">
+<div class="rp-sub">แกนหลัก x</div><div class="rp-eq"><div class="rp-l">S<sub>fx</sub></div><div class="rp-e">=</div><div class="rp-x">I<sub>x</sub> / (H/2)</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><span id="p2_Sfx_sub"></span></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Sfx"></span> cm³</b></div></div><div class="rp-eq"><div class="rp-l">M<sub>y,x</sub></div><div class="rp-e">=</div><div class="rp-x">S<sub>fx</sub>F<sub>y</sub> / 100</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Myx"></span> kg-m</b></div></div><div class="rp-eq"><div class="rp-l">P<sub>ey</sub></div><div class="rp-e">=</div><div class="rp-x">π²EI<sub>y</sub> / (K<sub>y</sub>L<sub>y</sub>)²</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><span id="p2_Pey_sub"></span></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Pey"></span> kg</b></div></div><div class="rp-eq"><div class="rp-l">P<sub>t</sub></div><div class="rp-e">=</div><div class="rp-x">[GJ + π²EC<sub>w</sub>/(K<sub>t</sub>L<sub>t</sub>)²] / r<sub>o</sub>²</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Pt"></span> kg</b></div></div><div class="rp-eq"><div class="rp-l">M<sub>cre,x</sub></div><div class="rp-e">=</div><div class="rp-x">F<sub>cre,x</sub>S<sub>fx</sub></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><span id="p2_Mcrex_sub"></span></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Mcrex"></span> kg-m</b></div></div><div class="rp-nt">F<sub>cre,x</sub> = C<sub>b</sub>π²Ed(I<sub>y</sub>/2) / [2S<sub>fx</sub>(K<sub>y</sub>L<sub>y</sub>)²]</div><div class="rp-eq"><div class="rp-l">F<sub>cre,x</sub></div><div class="rp-e">=</div><div class="rp-x">M<sub>cre,x</sub> × 100 / S<sub>fx</sub></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><span id="p2_Fcrex_sub"></span></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Fcrex"></span> ksc</b></div></div><div class="rp-eq"><div class="rp-l">F<sub>n,x</sub></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Fnx"></span> ksc</b></div></div><div class="rp-eq"><div class="rp-l">M<sub>ne,x</sub></div><div class="rp-e">=</div><div class="rp-x">S<sub>fx</sub>F<sub>n,x</sub> / 100</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Mnex"></span> kg-m</b></div></div><div class="rp-sub">แกนรอง y</div><div class="rp-eq"><div class="rp-l">S<sub>fy</sub></div><div class="rp-e">=</div><div class="rp-x">I<sub>y</sub> / W</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><span id="p2_Sfy_sub"></span></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Sfy"></span> cm³</b></div></div><div class="rp-eq"><div class="rp-l">M<sub>y,y</sub></div><div class="rp-e">=</div><div class="rp-x">S<sub>fy</sub>F<sub>y</sub> / 100</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Myy"></span> kg-m</b></div></div><div class="rp-eq"><div class="rp-l">P<sub>ex</sub></div><div class="rp-e">=</div><div class="rp-x">π²EI<sub>x</sub> / (K<sub>x</sub>L<sub>x</sub>)²</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><span id="p2_Pex_sub"></span></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Pex"></span> kg</b></div></div><div class="rp-nt">ดัดรอบแกนรองไม่เกิดการโก่งเดาะด้านข้าง จึงไม่คิด M<sub>cre,y</sub> และ F<sub>cre,y</sub></div><div class="rp-eq"><div class="rp-l">F<sub>n,y</sub></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Fny"></span> ksc</b></div></div><div class="rp-eq"><div class="rp-l">M<sub>ne,y</sub></div><div class="rp-e">=</div><div class="rp-x">S<sub>fy</sub>F<sub>n,y</sub> / 100</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Mney"></span> kg-m</b></div></div></div>
+<h2 class="rp-h">5 — กำลังดัด: การโก่งเดาะเฉพาะที่<span class="rp-hr2">AISI S100 F3.2 (DSM)</span></h2><div class="rp-bd">
+<div class="rp-sub">แกนหลัก x</div><div class="rp-eq"><div class="rp-l">M<sub>crl,x</sub></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Mcrlx"></span> kg-m</b></div></div><div class="rp-eq"><div class="rp-l">λ<sub>l,x</sub></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_llx"></span></b></div></div><div class="rp-eq"><div class="rp-l">M<sub>nl,x</sub></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Mnlx"></span> kg-m</b></div></div><div class="rp-sub">แกนรอง y</div><div class="rp-eq"><div class="rp-l">M<sub>crl,y</sub></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Mcrly"></span> kg-m</b></div></div><div class="rp-eq"><div class="rp-l">λ<sub>l,y</sub></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_lly"></span></b></div></div><div class="rp-eq"><div class="rp-l">M<sub>nl,y</sub></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Mnly"></span> kg-m</b></div></div></div>
+<h2 class="rp-h">6 — กำลังดัด: การโก่งเดาะแบบบิดเบี้ยว<span class="rp-hr2">AISI S100 F4</span></h2><div class="rp-bd">
+<div class="rp-sub">แกนหลัก x</div><div class="rp-eq"><div class="rp-l">M<sub>crd,x</sub></div><div class="rp-e">=</div><div class="rp-x">S<sub>fx</sub>F<sub>crd</sub> / 100</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><span id="p2_Mcrdx_sub"></span></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Mcrdx"></span> kg-m</b></div></div><div class="rp-eq"><div class="rp-l">λ<sub>d,x</sub></div><div class="rp-e">=</div><div class="rp-x">√(M<sub>y,x</sub> / M<sub>crd,x</sub>)</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><span id="p2_ldx_sub"></span></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_ldx"></span></b> <span id="p2_ldx_cond"></span> 0.673</div></div><div class="rp-eq"><div class="rp-l">M<sub>nd,x</sub></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Mndx"></span> kg-m</b></div></div><div class="rp-sub">แกนรอง y</div><div class="rp-eq"><div class="rp-l">M<sub>crd,y</sub></div><div class="rp-e">=</div><div class="rp-x">S<sub>fy</sub>F<sub>crd</sub> / 100</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><span id="p2_Mcrdy_sub"></span></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Mcrdy"></span> kg-m</b></div></div><div class="rp-eq"><div class="rp-l">λ<sub>d,y</sub></div><div class="rp-e">=</div><div class="rp-x">√(M<sub>y,y</sub> / M<sub>crd,y</sub>)</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><span id="p2_ldy_sub"></span></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_ldy"></span></b> <span id="p2_ldy_cond"></span> 0.673</div></div><div class="rp-eq"><div class="rp-l">M<sub>nd,y</sub></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Mndy"></span> kg-m</b></div></div><div class="rp-sub">กำลังดัดระบุ</div><div class="rp-eq"><div class="rp-l">M<sub>n,x</sub></div><div class="rp-e">=</div><div class="rp-x">min(M<sub>ne,x</sub>, M<sub>nl,x</sub>, M<sub>nd,x</sub>)</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Mnx_gov"></span> kg-m</b></div></div><div class="rp-eq"><div class="rp-l">M<sub>n,y</sub></div><div class="rp-e">=</div><div class="rp-x">min(M<sub>ne,y</sub>, M<sub>nl,y</sub>, M<sub>nd,y</sub>)</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p2_Mny_gov"></span> kg-m</b></div></div></div>
+<h2 class="rp-h">7 — การโก่งเดาะเฉพาะที่ (Direct Strength Method)<span class="rp-hr2">AISI S100 2.3.1.1, E3.2</span></h2><table class="rp-tb"><tr><th>ชิ้นส่วน</th><th>w (mm)</th><th>w/t</th><th>k รับแรงอัด</th><th>F<sub>crl</sub> รับแรงอัด (ksc)</th><th>k รับแรงดัด x</th><th>F<sub>crl</sub> รับแรงดัด (ksc)</th></tr><tr><td class="l">ขอบพับ (lip)</td><td id="p3_wLip"></td><td id="p3_lLip"></td><td id="p3_kcLip"></td><td id="p3_fcLip"></td><td id="p3_kfLip"></td><td id="p3_ffLip"></td></tr><tr><td class="l">ปีก (flange)</td><td id="p3_wFl"></td><td id="p3_lFl"></td><td id="p3_kcFl"></td><td id="p3_fcFl"></td><td id="p3_kfFl"></td><td id="p3_ffFl"></td></tr><tr><td class="l">เอว (web)</td><td id="p3_wWeb"></td><td id="p3_lWeb"></td><td id="p3_kcWeb"></td><td id="p3_fcWeb"></td><td id="p3_kfWeb"></td><td id="p3_ffWeb"></td></tr></table><div class="rp-bd">
+<div class="rp-eq"><div class="rp-l">P<sub>crl</sub></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_Pcrl"></span> kg</b></div></div><div class="rp-eq"><div class="rp-l">P<sub>ne</sub></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_Pn_global"></span> kg</b></div></div><div class="rp-eq"><div class="rp-l">λ<sub>l</sub></div><div class="rp-e">=</div><div class="rp-x">√(P<sub>ne</sub> / P<sub>crl</sub>)</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_llc"></span></b> (เทียบ 0.776)</div></div><div class="rp-eq"><div class="rp-l">P<sub>nl</sub></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_Pnl"></span> kg</b></div></div></div>
+<h2 class="rp-h">8 — กำลังรับแรงอัด: โก่งเดาะทั้งชิ้นและแบบบิดเบี้ยว<span class="rp-hr2">AISI S100 E2, E3, E5</span></h2><div class="rp-bd">
+<div class="rp-sub">โก่งเดาะแบบบิด</div><div class="rp-eq"><div class="rp-l">F<sub>cre,t</sub></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_Fcrex"></span> ksc</b></div></div><div class="rp-eq"><div class="rp-l">λ<sub>c,x</sub></div><div class="rp-e">=</div><div class="rp-x">√(F<sub>y</sub> / F<sub>cre,x</sub>)</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><span id="p3_lcx_sub"></span></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_lcx"></span></b> <span id="p3_lcx_cond"></span> 1.5</div></div><div class="rp-eq"><div class="rp-l">F<sub>n,x</sub></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_Fncx"></span> ksc</b></div></div><div class="rp-eq"><div class="rp-l">P<sub>ne,x</sub></div><div class="rp-e">=</div><div class="rp-x">A<sub>g</sub>F<sub>n,x</sub></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_Pnex"></span> kg</b></div></div><div class="rp-sub">โก่งเดาะแบบดัด แกนหลักรอง</div><div class="rp-eq"><div class="rp-l">F<sub>cre,2</sub></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_Fcrey"></span> ksc</b></div></div><div class="rp-eq"><div class="rp-l">λ<sub>c,y</sub></div><div class="rp-e">=</div><div class="rp-x">√(F<sub>y</sub> / F<sub>cre,y</sub>)</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><span id="p3_lcy_sub"></span></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_lcy"></span></b> <span id="p3_lcy_cond"></span> 1.5</div></div><div class="rp-eq"><div class="rp-l">F<sub>n,y</sub></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_Fncy"></span> ksc</b></div></div><div class="rp-eq"><div class="rp-l">P<sub>ne,y</sub></div><div class="rp-e">=</div><div class="rp-x">A<sub>g</sub>F<sub>n,y</sub></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_Pney"></span> kg</b></div></div><div class="rp-sub">โก่งเดาะแบบบิดเบี้ยว</div><div class="rp-eq"><div class="rp-l">P<sub>y</sub></div><div class="rp-e">=</div><div class="rp-x">A<sub>g</sub>F<sub>y</sub></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><span id="p3_Py_sub"></span></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_Py"></span> kg</b></div></div><div class="rp-eq"><div class="rp-l">P<sub>crd</sub></div><div class="rp-e">=</div><div class="rp-x">A<sub>g</sub>F<sub>crd</sub></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><span id="p3_Pcrd_sub"></span></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_Pcrd"></span> kg</b></div></div><div class="rp-nt">L<sub>m</sub> = <span id="p3_Lm"></span> mm, L<sub>crd</sub> = <span id="p3_Lcrd"></span> mm, L<sub>d</sub> = <span id="p3_Ld"></span> mm</div><div class="rp-eq"><div class="rp-l">λ<sub>d</sub></div><div class="rp-e">=</div><div class="rp-x">√(P<sub>y</sub> / P<sub>crd</sub>)</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><span id="p3_ld_sub"></span></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_ld"></span></b> <span id="p3_ld_cond"></span> 0.561</div></div><div class="rp-eq"><div class="rp-l">P<sub>nd</sub></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_Pnd"></span> kg</b></div></div><div class="rp-sub">กำลังอัดระบุ</div><div class="rp-eq"><div class="rp-l">P<sub>n</sub></div><div class="rp-e">=</div><div class="rp-x">min(P<sub>ne</sub>, P<sub>nl</sub>, P<sub>nd</sub>)</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_Pn_gov"></span> kg</b></div></div></div>
+<h2 class="rp-h">9 — กำลังรับแรงเฉือนของเอว<span class="rp-hr2">AISI S100 G2.1</span></h2><div class="rp-bd">
+<div class="rp-eq"><div class="rp-l">A<sub>w</sub></div><div class="rp-e">=</div><div class="rp-x">ht / 100 (h = ความยาวช่วงตรงของเอว)</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_Aw"></span> cm²</b></div></div><div class="rp-eq"><div class="rp-l">V<sub>y</sub></div><div class="rp-e">=</div><div class="rp-x">0.6A<sub>w</sub>F<sub>y</sub></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_Vy"></span> kg</b></div></div><div class="rp-eq"><div class="rp-l">k<sub>v</sub></div><div class="rp-e">=</div><div class="rp-x">5.34</div></div><div class="rp-eq"><div class="rp-l">V<sub>cr</sub></div><div class="rp-e">=</div><div class="rp-x">π²Ek<sub>v</sub>(h/10)(t/10) / [12(1 − ν²)(h/t)²]</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_Vcr"></span> kg</b></div></div><div class="rp-eq"><div class="rp-l">λ<sub>v</sub></div><div class="rp-e">=</div><div class="rp-x">√(V<sub>y</sub> / V<sub>cr</sub>)</div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_lv"></span></b> <span id="p3_lv_cond"></span></div></div><div class="rp-eq"><div class="rp-l">V<sub>n</sub></div><div class="rp-e">=</div><div class="rp-x"><b><span id="p3_Vn"></span> kg</b></div></div></div>
+<h2 class="rp-h">10 — ตรวจสอบแรงกระทำร่วม<span class="rp-hr2">AISI S100 H1.2 / H2</span></h2><div class="rp-bd">
+<div class="rp-ck"><b>แรงกระทำ (<span id="bk_code"></span>)</b> &nbsp;M<sub>x</sub> = <span id="bk_Mx"></span> kg·m, M<sub>y</sub> = <span id="bk_My"></span> kg·m, P = <span id="bk_P"></span> kg, V<sub>y</sub> = <span id="bk_Vy"></span> kg, n = <span id="bk_n"></span></div><div class="rp-sub">แรงอัดร่วมกับแรงดัด (H1.2)</div><div class="rp-kp"><div class="rp-eq"><div class="rp-l">IR<sub>PM</sub></div><div class="rp-e">=</div><div class="rp-x"><span id="bk_pm_f"></span></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><span id="bk_pm_sub"></span></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="bk_pm"></span></b></div></div><div class="rp-ck">IR<sub>PM</sub> = <span id="bk_pm_c"></span> ≤ 1.00 &nbsp;<span id="bk_pm_pf"></span></div></div><div class="rp-sub">แรงดัดร่วมกับแรงเฉือน (H2)</div><div class="rp-kp"><div class="rp-eq"><div class="rp-l">IR<sub>MV</sub></div><div class="rp-e">=</div><div class="rp-x"><span id="bk_mv_f"></span></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><span id="bk_mv_sub"></span></div><div class="rp-l"></div><div class="rp-e">=</div><div class="rp-x"><b><span id="bk_mv"></span></b></div></div><div class="rp-ck">IR<sub>MV</sub> = <span id="bk_mv_c"></span> ≤ 1.00 &nbsp;<span id="bk_mv_pf"></span></div></div></div>
+<h2 class="rp-h">11 — สรุปผล</h2><table class="rp-tb rp-prop"><tr><th>รายการ</th><th>สัญลักษณ์</th><th colspan="2">ค่า</th></tr><tr><td class="l">กำลังดัดระบุ แกน x</td><td>M<sub>n,x</sub></td><td class="r" colspan="2"><span id="p3_Mnx_gov"></span> kg-m</td></tr><tr><td class="l">กำลังดัดระบุ แกน y</td><td>M<sub>n,y</sub></td><td class="r" colspan="2"><span id="p3_Mny_gov"></span> kg-m</td></tr><tr><td class="l">กำลังอัดระบุ</td><td>P<sub>n</sub></td><td class="r" colspan="2"><span id="p3_Pn_gov2"></span> kg</td></tr><tr><td class="l">กำลังเฉือนระบุ</td><td>V<sub>n</sub></td><td class="r" colspan="2"><span id="p3_Vn2"></span> kg</td></tr><tr><td class="l">แรงอัดร่วมกับแรงดัด (H1.2)</td><td>IR<sub>PM</sub></td><td class="r" colspan="2"><span id="bk_pm_s"></span> <span id="bk_pm_s2"></span></td></tr><tr><td class="l">แรงดัดร่วมกับแรงเฉือน (H2)</td><td>IR<sub>MV</sub></td><td class="r" colspan="2"><span id="bk_mv_s"></span> <span id="bk_mv_s2"></span></td></tr></table><div class="rp-ov" id="bk_ov"></div>
 
-<!-- PAGE 1 -->
-<div class="pr-page" id="pp1">
-<div class="pr-outer">
-<div class="pr-hdr-bar">Z Section With Lip — AISI S100 &nbsp;|&nbsp; Beam Section Analysis</div>
-<div class="pr-body">
-<!-- Material + Inputs -->
-  <div class="pr-sec">Material Properties &amp; Parameters</div>
-  <div class="pr-2col" style="margin-bottom:6px">
-    <div>
-      <div class="pr-lv"><span class="pr-lv-sym">E</span><span class="pr-lv-name">Modulus of Elasticity</span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_E"></span><span class="pr-lv-unit">ksc</span></div>
-      <div class="pr-lv"><span class="pr-lv-sym">G</span><span class="pr-lv-name">Shear Modulus</span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_G"></span><span class="pr-lv-unit">ksc</span></div>
-      <div class="pr-lv"><span class="pr-lv-sym">Fy</span><span class="pr-lv-name">Yield Strength</span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_Fy"></span><span class="pr-lv-unit">ksc</span></div>
-    </div>
-    <div>
-      <div class="pr-lv"><span class="pr-lv-sym">Kx</span><span class="pr-lv-name"></span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_Kx"></span><span class="pr-lv-unit"></span></div>
-      <div class="pr-lv"><span class="pr-lv-sym">Ky</span><span class="pr-lv-name"></span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_Ky"></span><span class="pr-lv-unit"></span></div>
-      <div class="pr-lv"><span class="pr-lv-sym">Kt</span><span class="pr-lv-name"></span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_Kt"></span><span class="pr-lv-unit"></span></div>
-      <div class="pr-lv"><span class="pr-lv-sym">Cb</span><span class="pr-lv-name"></span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_Cb"></span><span class="pr-lv-unit"></span></div>
-    </div>
-  </div>
-
-  <!-- Section + Drawing -->
-  <div class="pr-sec">Section Properties</div>
-  <div style="display:grid;grid-template-columns:1fr 320px;gap:0 18px;align-items:start">
-    <div>
-      <div class="pr-lv"><span class="pr-lv-sym">H</span><span class="pr-lv-name">Depth of Section</span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_H"></span><span class="pr-lv-unit">mm</span></div>
-      <div class="pr-lv"><span class="pr-lv-sym">W</span><span class="pr-lv-name">Width of Section</span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_W"></span><span class="pr-lv-unit">mm</span></div>
-      <div class="pr-lv"><span class="pr-lv-sym">C</span><span class="pr-lv-name">Lip Length</span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_C"></span><span class="pr-lv-unit">mm</span></div>
-      <div class="pr-lv"><span class="pr-lv-sym">t</span><span class="pr-lv-name">Thickness</span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_t"></span><span class="pr-lv-unit">mm</span></div>
-      <div class="pr-lv"><span class="pr-lv-sym">r</span><span class="pr-lv-name">Corner Radius</span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_r"></span><span class="pr-lv-unit">mm</span></div>
-      <hr class="pr-divider">
-      <div class="pr-lv"><span class="pr-lv-sym">A</span><span class="pr-lv-name">Section Area</span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_A"></span><span class="pr-lv-unit">mm²</span></div>
-      <div class="pr-lv"><span class="pr-lv-sym">Ix</span><span class="pr-lv-name">Moment of Inertia X</span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_Ix"></span><span class="pr-lv-unit">mm⁴</span></div>
-      <div class="pr-lv"><span class="pr-lv-sym">Iy</span><span class="pr-lv-name">Moment of Inertia Y</span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_Iy"></span><span class="pr-lv-unit">mm⁴</span></div>
-      <div class="pr-lv"><span class="pr-lv-sym">Ixy</span><span class="pr-lv-name">Product of Inertia</span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_Ixy"></span><span class="pr-lv-unit">mm⁴</span></div>
-      <div class="pr-lv"><span class="pr-lv-sym">J</span><span class="pr-lv-name">St.Venant Torsion Constant</span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_J"></span><span class="pr-lv-unit">mm⁴</span></div>
-      <div class="pr-lv"><span class="pr-lv-sym">Cw</span><span class="pr-lv-name">Warping Constant</span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_Cw"></span><span class="pr-lv-unit">mm⁶</span></div>
-      <div class="pr-lv"><span class="pr-lv-sym">ro</span><span class="pr-lv-name">Polar Radius of Gyration</span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_ro"></span><span class="pr-lv-unit">mm</span></div>
-      <div class="pr-lv"><span class="pr-lv-sym">θ</span><span class="pr-lv-name">Angle — Minor Principal Axis</span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_theta"></span><span class="pr-lv-unit">°</span></div>
-      <hr class="pr-divider">
-      <div class="pr-lv"><span class="pr-lv-sym">Lx</span><span class="pr-lv-name">Unbraced Length X</span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_Lx"></span><span class="pr-lv-unit">cm</span></div>
-      <div class="pr-lv"><span class="pr-lv-sym">Ly</span><span class="pr-lv-name">Unbraced Length Y</span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_Ly"></span><span class="pr-lv-unit">cm</span></div>
-      <div class="pr-lv"><span class="pr-lv-sym">Lt</span><span class="pr-lv-name">Unbraced Length Torsion</span><span class="pr-lv-eq">=</span><span class="pr-lv-val" id="p1_Lt"></span><span class="pr-lv-unit">cm</span></div>
-    </div>
-    <div style="border:0.7px solid #bbb;padding:4px">
-      <div id="pr-canvas" style="width:310px;height:340px;display:block;line-height:0"></div>
-    </div>
-  </div>
-
-  <!-- kΦ -->
-  <div class="pr-sec">Distortional Buckling — Rotational Stiffness</div>
-  <div class="pr-lv"><span style="width:50px;font-style:italic">k<sub>Φfe</sub></span><span style="flex:1">= Elastic Rotational stiffness provided by flange to the flange/web juncture</span></div>
-  <div class="pr-eq-block"><div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val" id="p1_kfe"></span><span class="pr-eq-unit">kg</span></div></div>
-  <div class="pr-lv"><span style="width:50px;font-style:italic">k<sub>Φwe</sub></span><span style="flex:1">= Elastic Rotational stiffness provided by the web to flange/web juncture</span></div>
-  <div class="pr-eq-block"><div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val" id="p1_kwe"></span><span class="pr-eq-unit">kg</span></div></div>
-  <div class="pr-lv"><span style="width:50px;font-style:italic">k<sub>Φ</sub></span><span style="flex:1">= Continuous Rotational stiffness (restrains rotation about flange/web juncture)</span></div>
-  <div class="pr-eq-block"><div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val">0.00</span><span class="pr-eq-unit">kg</span></div></div>
-  <div class="pr-lv"><span style="width:50px;font-style:italic">k<sub>Φfg</sub></span><span style="flex:1">= Geometric rotational stiffness demanded by flange from flange/web juncture</span></div>
-  <div class="pr-eq-block"><div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val" id="p1_kfg"></span><span class="pr-eq-unit">mm²</span></div></div>
-  <div class="pr-lv"><span style="width:50px;font-style:italic">k<sub>Φwg</sub></span><span style="flex:1">= Geometric rotational stiffness demanded by web from flange/web juncture</span></div>
-  <div class="pr-eq-block"><div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val" id="p1_kwg"></span><span class="pr-eq-unit">mm²</span></div></div>
-  <div style="margin-top:4px">
-    <div class="pr-eq-row"><span style="font-style:italic;width:36px">F<sub>crd</sub></span><span class="pr-eq-op">=</span><span>(k<sub>Φfe</sub>+k<sub>Φwe</sub>+k<sub>Φ</sub>)/(k<sub>Φfg</sub>+k<sub>Φwg</sub>)</span></div>
-    <div class="pr-eq-block">
-      <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p1_Fcrd_sub"></span></div>
-      <div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val" id="p1_Fcrd"></span><span class="pr-eq-unit">ksc</span></div>
-    </div>
-  </div>
-  <div style="margin-top:3px"><span style="font-size:8.5px;color:#666">Lm = <b id="p1_Lm"></b> mm &nbsp;|&nbsp; Lcrd = <b id="p1_Lcrd"></b> mm &nbsp;|&nbsp; Ld = min(Lm,Lcrd) = <b id="p1_Ld"></b> mm</span></div>
-
-</div><!-- /pr-body -->
-</div><!-- /pr-outer -->
-</div><!-- /pr-page -->
-
-<!-- PAGE 2 -->
-<div class="pr-page" id="pp2">
-<div class="pr-outer">
-<div class="pr-hdr-bar">Z Section With Lip — AISI S100 &nbsp;|&nbsp; Beam Section Analysis</div>
-<div class="pr-body">
-<!-- Flexure LTB -->
-  <div class="pr-sec">Flexural Yielding and Lateral Torsional Buckling</div>
-  <div class="pr-2col">
-    <div>
-      <div style="font-weight:700;margin-bottom:3px">S<sub>fx</sub> = Ix / (H/2) / 1000</div>
-      <div class="pr-eq-block">
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p2_Sfx_sub"></span></div>
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val" id="p2_Sfx"></span><span class="pr-eq-unit">cm³</span></div>
-      </div>
-      <div style="margin-top:3px">M<sub>y-x</sub> = Ix × Fy / 10000 / 100</div>
-      <div class="pr-eq-block"><div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val" id="p2_Myx"></span><span class="pr-eq-unit">kg-m</span></div></div>
-      <div>P<sub>ey</sub> = π²EIy / (KyLy)²</div>
-      <div class="pr-eq-block">
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p2_Pey_sub"></span></div>
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val" id="p2_Pey"></span><span class="pr-eq-unit">kg</span></div>
-      </div>
-      <div>P<sub>t</sub> = 1/ro²[GJ + π²ECw/(KtLt)²]</div>
-      <div class="pr-eq-block"><div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val" id="p2_Pt"></span><span class="pr-eq-unit">kg</span></div></div>
-      <div>M<sub>cre-x</sub> = Fcre-x·Sfx, Fcre-x = Cb·π²·E·d·(Iy/2)/(2·Sfx·(KyLy)²)</div>
-      <div class="pr-eq-block">
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p2_Mcrex_sub"></span></div>
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val" id="p2_Mcrex"></span><span class="pr-eq-unit">kg-m</span></div>
-      </div>
-      <div>F<sub>cre-x</sub> = Mcre-x / Sfx</div>
-      <div class="pr-eq-block">
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p2_Fcrex_sub"></span></div>
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val" id="p2_Fcrex"></span><span class="pr-eq-unit">ksc</span></div>
-      </div>
-      <div>F<sub>n-x</sub> = <span id="p2_Fnx"></span> ksc</div>
-      <div class="pr-so" style="margin-top:4px">
-        <span class="pr-so-lbl">M<sub>ne-x</sub> = Sfx·Fn-x / 100 =</span>
-        <span class="pr-so-val" id="p2_Mnex"></span><span class="pr-so-unit">kg-m</span>
-      </div>
-    </div>
-    <div>
-      <div style="font-weight:700;margin-bottom:3px">S<sub>fy</sub> = Iy / B / 1000</div>
-      <div class="pr-eq-block">
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p2_Sfy_sub"></span></div>
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val" id="p2_Sfy"></span><span class="pr-eq-unit">cm³</span></div>
-      </div>
-      <div>M<sub>y-y</sub> = Iy × Fy / 10000 / 100</div>
-      <div class="pr-eq-block"><div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val" id="p2_Myy"></span><span class="pr-eq-unit">kg-m</span></div></div>
-      <div>P<sub>ex</sub> = π²EIx / (KxLx)²</div>
-      <div class="pr-eq-block">
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p2_Pex_sub"></span></div>
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val" id="p2_Pex"></span><span class="pr-eq-unit">kg</span></div>
-      </div>
-      <div>M<sub>cre-y</sub> — ไม่คิด LTB (ดัดรอบแกนรอง)</div>
-      <div class="pr-eq-block">
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p2_Mcrey_sub"></span></div>
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val" id="p2_Mcrey"></span><span class="pr-eq-unit">kg-m</span></div>
-      </div>
-      <div>F<sub>cre-y</sub> = Mcre-y / Sfy</div>
-      <div class="pr-eq-block">
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p2_Fcrey_sub"></span></div>
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val" id="p2_Fcrey"></span><span class="pr-eq-unit">ksc</span></div>
-      </div>
-      <div>F<sub>n-y</sub> = <span id="p2_Fny"></span> ksc</div>
-      <div class="pr-so" style="margin-top:4px">
-        <span class="pr-so-lbl">M<sub>ne-y</sub> = Sfy·Fn-y / 100 =</span>
-        <span class="pr-so-val" id="p2_Mney"></span><span class="pr-so-unit">kg-m</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Flexure Local -->
-  <div class="pr-sec pr-sec2">Flexural Local Buckling — DSM F3.2</div>
-  <div class="pr-2col">
-    <div>
-      <div>M<sub>crl-x</sub> = <b id="p2_Mcrlx"></b> kg-m · λ<sub>l</sub> = <b id="p2_llx"></b></div>
-      <div class="pr-so" style="margin-top:4px">
-        <span class="pr-so-lbl">M<sub>nl-x</sub> =</span>
-        <span class="pr-so-val" id="p2_Mnlx"></span><span class="pr-so-unit">kg-m</span>
-      </div>
-    </div>
-    <div>
-      <div>M<sub>crl-y</sub> = <b id="p2_Mcrly"></b> kg-m · λ<sub>l</sub> = <b id="p2_lly"></b></div>
-      <div class="pr-so" style="margin-top:4px">
-        <span class="pr-so-lbl">M<sub>nl-y</sub> =</span>
-        <span class="pr-so-val" id="p2_Mnly"></span><span class="pr-so-unit">kg-m</span>
-      </div>
-    </div>
-  </div>
-
-<!-- Flexure Distortional -->
-  <div class="pr-sec">Flexural Distortional Buckling</div>
-  <div class="pr-2col">
-    <div>
-      <div>M<sub>crd-x</sub> = Sfx × Fcrd / 100</div>
-      <div class="pr-eq-block">
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p2_Mcrdx_sub"></span></div>
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val" id="p2_Mcrdx"></span><span class="pr-eq-unit">kg-m</span></div>
-      </div>
-      <div>λ<sub>dx</sub> = √(My-x / Mcrd-x)</div>
-      <div class="pr-eq-block">
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p2_ldx_sub"></span></div>
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p2_ldx"></span> &nbsp;<span id="p2_ldx_cond"></span>&nbsp; 0.673</div>
-      </div>
-      <div class="pr-so"><span class="pr-so-lbl">M<sub>nd-x</sub> =</span><span class="pr-so-val" id="p2_Mndx"></span><span class="pr-so-unit">kg-m</span></div>
-    </div>
-    <div>
-      <div>M<sub>crd-y</sub> = Sfy × Fcrd / 100</div>
-      <div class="pr-eq-block">
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p2_Mcrdy_sub"></span></div>
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val" id="p2_Mcrdy"></span><span class="pr-eq-unit">kg-m</span></div>
-      </div>
-      <div>λ<sub>dy</sub> = √(My-y / Mcrd-y)</div>
-      <div class="pr-eq-block">
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p2_ldy_sub"></span></div>
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p2_ldy"></span> &nbsp;<span id="p2_ldy_cond"></span>&nbsp; 0.673</div>
-      </div>
-      <div class="pr-so"><span class="pr-so-lbl">M<sub>nd-y</sub> =</span><span class="pr-so-val" id="p2_Mndy"></span><span class="pr-so-unit">kg-m</span></div>
-    </div>
-  </div>
-  <div style="margin-top:5px;display:flex;gap:16px">
-    <div class="pr-so"><span class="pr-so-lbl" style="font-weight:700">So &nbsp; M<sub>n-x</sub> =</span><span class="pr-so-val" id="p2_Mnx_gov"></span><span class="pr-so-unit">kg-m</span></div>
-    <div class="pr-so"><span class="pr-so-lbl" style="font-weight:700">So &nbsp; M<sub>n-y</sub> =</span><span class="pr-so-val" id="p2_Mny_gov"></span><span class="pr-so-unit">kg-m</span></div>
-  </div>
-
-</div><!-- /pr-body -->
-</div><!-- /pr-outer -->
-</div><!-- /pr-page -->
-
-<!-- PAGE 3 -->
-<div class="pr-page" id="pp3">
-<div class="pr-outer">
-<div class="pr-hdr-bar">Z Section With Lip — AISI S100 &nbsp;|&nbsp; Beam Section Analysis</div>
-<div class="pr-body">
-<!-- Compression Local -->
-  <div class="pr-sec">Local Buckling — Direct Strength Method (element model) — 2.3.1.1, E3.2</div>
-  <table class="pr-tbl" style="margin:6px 0">
-    <thead><tr><th class="lft">Element</th><th>w (mm)</th><th>w/t</th><th>k อัด</th><th>Fcrl อัด (ksc)</th><th>k ดัด-x</th><th>Fcrl ดัด (ksc)</th></tr></thead>
-    <tbody>
-      <tr><td class="lft">Lip</td><td id="p3_wLip"></td><td id="p3_lLip"></td><td id="p3_kcLip"></td><td id="p3_fcLip"></td><td id="p3_kfLip"></td><td id="p3_ffLip"></td></tr>
-      <tr><td class="lft">Flange</td><td id="p3_wFl"></td><td id="p3_lFl"></td><td id="p3_kcFl"></td><td id="p3_fcFl"></td><td id="p3_kfFl"></td><td id="p3_ffFl"></td></tr>
-      <tr><td class="lft">Web</td><td id="p3_wWeb"></td><td id="p3_lWeb"></td><td id="p3_kcWeb"></td><td id="p3_fcWeb"></td><td id="p3_kfWeb"></td><td id="p3_ffWeb"></td></tr>
-    </tbody>
-  </table>
-  <div>P<sub>crl</sub> = <b id="p3_Pcrl"></b> kg &nbsp; λ<sub>l</sub> = √(Pne/Pcrl) = <b id="p3_llc"></b> (0.776) &nbsp; Pne = <span id="p3_Pn_global"></span> kg</div>
-  <div class="pr-so"><span class="pr-so-lbl">P<sub>nl</sub> =</span><span class="pr-so-val" id="p3_Pnl"></span><span class="pr-so-unit">kg</span></div>
-
-  <!-- Compression Distortional -->
-  <div class="pr-sec">Compression Distortional Buckling</div>
-  <div class="pr-2col">
-    <div>
-      <div>P<sub>y</sub> = Ag·Fy</div>
-      <div class="pr-eq-block">
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p3_Py_sub"></span></div>
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val" id="p3_Py"></span><span class="pr-eq-unit">kg</span></div>
-      </div>
-      <div>L<sub>m</sub> = <b id="p3_Lm"></b> mm &nbsp;&nbsp; L<sub>crd</sub> = <b id="p3_Lcrd"></b> mm &nbsp;&nbsp; L<sub>d</sub> = <b id="p3_Ld"></b> mm</div>
-    </div>
-    <div>
-      <div>P<sub>crd</sub> = Ag·Fcrd</div>
-      <div class="pr-eq-block">
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p3_Pcrd_sub"></span></div>
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val" id="p3_Pcrd"></span><span class="pr-eq-unit">kg</span></div>
-      </div>
-      <div>λ<sub>d</sub> = √(Py / Pcrd)</div>
-      <div class="pr-eq-block">
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p3_ld_sub"></span></div>
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p3_ld"></span>&nbsp;<span id="p3_ld_cond"></span>&nbsp;0.561</div>
-      </div>
-      <div class="pr-so"><span class="pr-so-lbl">P<sub>nd</sub> =</span><span class="pr-so-val" id="p3_Pnd"></span><span class="pr-so-unit">kg</span></div>
-    </div>
-  </div>
-  <div class="pr-so" style="margin-top:3px">
-    <span class="pr-so-lbl" style="font-weight:700">So &nbsp; F<sub>n</sub> = min(Pey,Pex,Pt,Pn,Pnl,Pnd) / Ag =</span>
-    <span class="pr-so-val" id="p3_Pn_gov"></span><span class="pr-so-unit">kg</span>
-  </div>
-
-<!-- Compression Global -->
-  <div class="pr-sec">Compression Yielding — Global Buckling</div>
-  <div class="pr-2col">
-    <div>
-      <div>F<sub>cre,t</sub> (torsional) = <b id="p3_Fcrex"></b> ksc</div>
-      <div>λ<sub>c-x</sub> = √(Fy/Fcre-x)</div>
-      <div class="pr-eq-block">
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p3_lcx_sub"></span></div>
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p3_lcx"></span>&nbsp;<span id="p3_lcx_cond"></span>&nbsp;1.5</div>
-      </div>
-      <div>F<sub>n-x</sub> = <b id="p3_Fncx"></b> ksc</div>
-      <div class="pr-so"><span class="pr-so-lbl">P<sub>ne-x</sub> = Ag·Fn-x =</span><span class="pr-so-val" id="p3_Pnex"></span><span class="pr-so-unit">kg</span></div>
-    </div>
-    <div>
-      <div>F<sub>cre,2</sub> (flexural, minor principal) = <b id="p3_Fcrey"></b> ksc</div>
-      <div>λ<sub>c-y</sub> = √(Fy/Fcre-y)</div>
-      <div class="pr-eq-block">
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p3_lcy_sub"></span></div>
-        <div class="pr-eq-row"><span class="pr-eq-op">=</span><span id="p3_lcy"></span>&nbsp;<span id="p3_lcy_cond"></span>&nbsp;1.5</div>
-      </div>
-      <div>F<sub>n-y</sub> = <b id="p3_Fncy"></b> ksc</div>
-      <div class="pr-so"><span class="pr-so-lbl">P<sub>ne-y</sub> = Ag·Fn-y =</span><span class="pr-so-val" id="p3_Pney"></span><span class="pr-so-unit">kg</span></div>
-    </div>
-  </div>
-
-  <!-- Shear + Summary -->
-  <div class="pr-sec pr-sec2" style="margin-top:6px">Shear Strength of Webs</div>
-  <div class="pr-2col" style="gap:0 28px">
-    <!-- Shear left -->
-    <div>
-      <div class="pr-lv"><span style="width:36px;font-style:italic">Aw</span><span class="pr-lv-eq">=</span><span>H × t / 100 = <b id="p3_Aw"></b> cm²</span></div>
-      <div class="pr-lv"><span style="width:36px;font-style:italic">Vy</span><span class="pr-lv-eq">=</span><span>0.6·Aw·Fy = <b id="p3_Vy"></b> kg</span></div>
-      <div class="pr-lv"><span style="width:36px;font-style:italic">kv</span><span class="pr-lv-eq">=</span><span>5.34</span></div>
-      <div class="pr-lv"><span style="width:36px;font-style:italic">Vcr</span><span class="pr-lv-eq">=</span><span>π²Ekv(h/10)(t/10) / [12(1-ν²)(h/t)²]</span></div>
-      <div class="pr-eq-block"><div class="pr-eq-row"><span class="pr-eq-op">=</span><span class="pr-eq-val" id="p3_Vcr"></span><span class="pr-eq-unit">kg</span></div></div>
-      <div style="font-size:12px">λ<sub>v</sub> = √(Vy/Vcr) = <b id="p3_lv"></b> &nbsp;<span id="p3_lv_cond"></span></div>
-      <div class="pr-so" style="margin-top:6px"><span class="pr-so-lbl" style="font-weight:700">So &nbsp; V<sub>n</sub> =</span><span class="pr-so-val" id="p3_Vn"></span><span class="pr-so-unit">kg</span></div>
-    </div>
-    <!-- Summary right -->
-    <div>
-      <div style="font-weight:700;font-size:13px;margin-bottom:6px">Summary — Governing Strength</div>
-      <table style="width:100%;border-collapse:collapse;font-size:13px">
-        <tbody>
-          <tr style="border-bottom:1px solid #ddd">
-            <td style="padding:6px 4px">M<sub>n-x</sub></td>
-            <td style="padding:6px 4px;text-align:right;font-weight:700"><span id="p3_Mnx_gov"></span> kg-m</td>
-          </tr>
-          <tr style="border-bottom:1px solid #ddd">
-            <td style="padding:6px 4px">M<sub>n-y</sub></td>
-            <td style="padding:6px 4px;text-align:right;font-weight:700"><span id="p3_Mny_gov"></span> kg-m</td>
-          </tr>
-          <tr style="border-bottom:2px solid #aaa">
-            <td style="padding:6px 4px">P<sub>n</sub></td>
-            <td style="padding:6px 4px;text-align:right;font-weight:700"><span id="p3_Pn_gov2"></span> kg</td>
-          </tr>
-          <tr>
-            <td style="padding:6px 4px">V<sub>n</sub></td>
-            <td style="padding:6px 4px;text-align:right;font-weight:700"><span id="p3_Vn2"></span> kg</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-</div><!-- /pr-body -->
-</div><!-- /pr-outer -->
-</div><!-- /pr-page -->
+</td></tr></tbody></table></div>
 
 <script>
 const PI=Math.PI;
@@ -1871,7 +1494,7 @@ function calculate(){
   const fn_sub_x=Fcre_x>=Fn278?`${Fy}`:Fcre_x>Fn056?`(10/9)×${Fy}×[1−10×${Fy}/(36×${f(Fcre_x,0)})]`:`${f(Fcre_x,0)}`;
   h('fx_Fn_cond',fn_cond_x);h('fx_Fn_formula',fn_form_x);t('fx_Fn_sub2',fn_sub_x);s('fx_Fn',Fn_x,0);
   s('fx_Mne',Mne_x);
-  const llTxt = (l) => l <= 0.776 ? `λ<sub>l</sub> = ${f(l,3)} ≤ 0.776 → M<sub>nl</sub> = M<sub>ne</sub>` : `λ<sub>l</sub> = ${f(l,3)} > 0.776 → ลดกำลังจากการโก่งเฉพาะที่`;
+  const llTxt = (l) => l <= 0.776 ? `λ<sub>l</sub> = ${f(l,3)} ≤ 0.776 จึงใช้ M<sub>nl</sub> = M<sub>ne</sub>` : `λ<sub>l</sub> = ${f(l,3)} > 0.776 จึงลดกำลังจากการโก่งเฉพาะที่`;
   t('fx_Mcrl_sub',`${f(Sfx,2)} × ${f(Fcrl_fx,0)} / 100`);s('fx_Mcrl',Mcrlx);h('fx_ll_cond',llTxt(ll_x));s('fx_Mnl',Mnlx);
 
   // Flexure Y
@@ -1926,7 +1549,7 @@ function calculate(){
   });
   t('l_Pcrl_sub',`${f(Ag_cm2,3)} × ${f(Fcrl_c,0)}`);s('l_Pcrl',Pcrl,0);
   t('l_ll_sub',`√(${f(Pn,0)} / ${f(Pcrl,0)})`);s('l_ll',ll_c,3);
-  h('l_Pnl_cond', ll_c<=0.776 ? `λ<sub>l</sub> = ${f(ll_c,3)} ≤ 0.776 → P<sub>nl</sub> = P<sub>ne</sub>` : `λ<sub>l</sub> = ${f(ll_c,3)} > 0.776 → P<sub>nl</sub> = [1−0.15(P<sub>crl</sub>/P<sub>ne</sub>)<sup>0.4</sup>](P<sub>crl</sub>/P<sub>ne</sub>)<sup>0.4</sup>P<sub>ne</sub>`);
+  h('l_Pnl_cond', ll_c<=0.776 ? `λ<sub>l</sub> = ${f(ll_c,3)} ≤ 0.776 จึงใช้ P<sub>nl</sub> = P<sub>ne</sub>` : `λ<sub>l</sub> = ${f(ll_c,3)} > 0.776 จึงใช้ P<sub>nl</sub> = [1−0.15(P<sub>crl</sub>/P<sub>ne</sub>)<sup>0.4</sup>](P<sub>crl</sub>/P<sub>ne</sub>)<sup>0.4</sup>P<sub>ne</sub>`);
   t('l_Pnl_sub', ll_c<=0.776 ? `${f(Pn,0)}` : `[1−0.15×(${f(Pcrl,0)}/${f(Pn,0)})^0.4]×(${f(Pcrl,0)}/${f(Pn,0)})^0.4×${f(Pn,0)}`);
   s('l_Pnl_gov',Pnl,0);
   const Mnlx_final = Mnlx, Mnly_final = Mnly;
@@ -1935,13 +1558,13 @@ function calculate(){
   // Compression global
   s('cx_Fcre',Fcre_cx,0);
   t('cx_lc_sub',`√(${Fy} / ${f(Fcre_cx,0)})`);s('cx_lc',lc_x,3);
-  h('cx_lc_cond',lc_x<=1.5?`λ<sub>c-x</sub>=${f(lc_x,3)} ≤ 1.5 → Inelastic`:`λ<sub>c-x</sub>=${f(lc_x,3)} > 1.5 → Elastic`);
+  h('cx_lc_cond',lc_x<=1.5?`λ<sub>c-x</sub>=${f(lc_x,3)} ≤ 1.5 จึงเป็น Inelastic`:`λ<sub>c-x</sub>=${f(lc_x,3)} > 1.5 จึงเป็น Elastic`);
   t('cx_Fn_formula',lc_x<=1.5?`Fn=0.658^(λc²)×Fy`:`Fn=0.877×Fy/λc²`);
   t('cx_Fn_sub',lc_x<=1.5?`0.658^(${f(lc_x,3)}²)×${Fy}`:`0.877×${Fy}/${f(lc_x,3)}²`);
   s('cx_Fn',Fn_cx,0);t('cx_Pne_sub',`${f(A/100,2)}×${f(Fn_cx,0)}`);s('cx_Pne',Pne_x,0);
   s('cy_Fcre',Fcre_cy,0);
   t('cy_lc_sub',`√(${Fy} / ${f(Fcre_cy,0)})`);s('cy_lc',lc_y,3);
-  h('cy_lc_cond',lc_y<=1.5?`λ<sub>c-y</sub>=${f(lc_y,3)} ≤ 1.5 → Inelastic`:`λ<sub>c-y</sub>=${f(lc_y,3)} > 1.5 → Elastic`);
+  h('cy_lc_cond',lc_y<=1.5?`λ<sub>c-y</sub>=${f(lc_y,3)} ≤ 1.5 จึงเป็น Inelastic`:`λ<sub>c-y</sub>=${f(lc_y,3)} > 1.5 จึงเป็น Elastic`);
   t('cy_Fn_formula',lc_y<=1.5?`Fn=0.658^(λc²)×Fy`:`Fn=0.877×Fy/λc²`);
   t('cy_Fn_sub',lc_y<=1.5?`0.658^(${f(lc_y,3)}²)×${Fy}`:`0.877×${Fy}/${f(lc_y,3)}²`);
   s('cy_Fn',Fn_cy,0);t('cy_Pne_sub',`${f(A/100,2)}×${f(Fn_cy,0)}`);s('cy_Pne',Pne_y,0);s('cy_Pn',Pn,0);
@@ -1953,7 +1576,7 @@ function calculate(){
   t('dt_PyPcrd_sub',`Py=${f(A/100,2)}×${Fy}  |  Pcrd=${f(A/100,2)}×${f(Fcrd,0)}`);
   s('dt_Py',Py,0);s('dt_Pcrd',Pcrd,0);
   t('dt_ld_sub',`√(${f(Py,0)} / ${f(Pcrd,0)})`);s('dt_ld',ld,3);
-  t('dt_ld_cond',ld<=0.561?`λd=${f(ld,3)} ≤ 0.561 → Pnd=Py=${f(Py,0)} kg`:`λd=${f(ld,3)} > 0.561 → Pnd=[1−0.25×(${f(Pcrd,0)}/${f(Py,0)})^0.6]×...`);
+  t('dt_ld_cond',ld<=0.561?`λd=${f(ld,3)} ≤ 0.561 จึงใช้ Pnd=Py=${f(Py,0)} kg`:`λd=${f(ld,3)} > 0.561 จึงใช้ Pnd=[1−0.25×(${f(Pcrd,0)}/${f(Py,0)})^0.6]×...`);
   h('dt_Pnd_formula',ld<=0.561?`P<sub>nd</sub>=P<sub>y</sub>`:`P<sub>nd</sub>=[1−0.25·(P<sub>crd</sub>/P<sub>y</sub>)<sup>0.6</sup>]·(P<sub>crd</sub>/P<sub>y</sub>)<sup>0.6</sup>·P<sub>y</sub>`);
   h('dt_Pnd_sub',ld<=0.561?`${f(Py,0)}`:`[1−0.25×(${f(Pcrd,0)}/${f(Py,0)})<sup>0.6</sup>]×(${f(Pcrd,0)}/${f(Py,0)})<sup>0.6</sup>×${f(Py,0)}`);
   s('dt_Pnd',Pnd,0);s('dt_Pnd_gov',Pnd,0);
@@ -1970,7 +1593,7 @@ function calculate(){
   t('sh_Vy_sub',`0.6×${f(Aw,3)}×${Fy}`);s('sh_Vy',Vy,0);
   t('sh_Vcr_sub',`π²×${f(E,0)}×${kv}×${f(Aw,3)}/[12×0.91×(${f(hw,2)}/${tt})²]`);s('sh_Vcr',Vcr,0);
   t('sh_lv_sub',`√(${f(Vy,0)}/${f(Vcr,0)})`);s('sh_lv',lv,3);
-  t('sh_lv_cond',lv<=0.815?`λv=${f(lv,3)} ≤ 0.815 → Vn=Vy`:(lv<=1.227?`0.815 < λv=${f(lv,3)} ≤ 1.227 → Vn=0.815√(Vcr·Vy)`:`λv=${f(lv,3)} > 1.227 → Vn=Vcr`));
+  t('sh_lv_cond',lv<=0.815?`λv=${f(lv,3)} ≤ 0.815 จึงใช้ Vn=Vy`:(lv<=1.227?`0.815 < λv=${f(lv,3)} ≤ 1.227 จึงใช้ Vn=0.815√(Vcr·Vy)`:`λv=${f(lv,3)} > 1.227 จึงใช้ Vn=Vcr`));
   h('sh_Vn_formula',lv<=0.815?`V<sub>n</sub>=V<sub>y</sub>`:(lv<=1.227?`V<sub>n</sub>=0.815√(V<sub>cr</sub>·V<sub>y</sub>)`:`V<sub>n</sub>=V<sub>cr</sub>`));
   h('sh_Vn_sub',lv<=0.815?`${f(Vy,0)}`:(lv<=1.227?`0.815×√(${f(Vcr,0)}×${f(Vy,0)})`:`${f(Vcr,0)}`));
   s('sh_Vn',Vn,0);s('sh_Vn_gov',Vn,0);
@@ -2090,9 +1713,10 @@ function calculate(){
   ps('p3_Fncx',Fn_cx,0);ps('p3_Fncy',Fn_cy,0);ps('p3_Pnex',Pne_x,0);ps('p3_Pney',Pne_y,0);
   // Page 3 — Shear
   ps('p3_Aw',Aw,3);ps('p3_Vy',Vy,0);ps('p3_Vcr',Vcr,0);
-  ps('p3_lv',lv,3);pt('p3_lv_cond',lv<=0.815?'≤ 0.815 → Vn = Vy':(lv<=1.227?'≤ 1.227 → Vn = 0.815√(Vcr·Vy)':'> 1.227 → Vn = Vcr'));ps('p3_Vn',Vn,0);ps('p3_Vn2',Vn,0);
+  ps('p3_lv',lv,3);pt('p3_lv_cond',lv<=0.815?'≤ 0.815 จึงได้ Vn = Vy':(lv<=1.227?'≤ 1.227 จึงได้ Vn = 0.815√(Vcr·Vy)':'> 1.227 จึงได้ Vn = Vcr'));ps('p3_Vn',Vn,0);ps('p3_Vn2',Vn,0);
   // Page 3 — Summary
   ps('p3_Mnx_gov',mnx_min);ps('p3_Mny_gov',mny_min);ps('p3_Pn_gov2',pn_min,0);
+  fillBook();
 
   drawSection('sectionCanvas',H,B,C,r,tt,theta);
 }
@@ -2105,6 +1729,36 @@ if(window.ResizeObserver){
 }
 window.addEventListener('resize',calculate);
 window.addEventListener('load',()=>{setupInputs();setupTabs();calculate();});
+
+// ── รายการคำนวณสำหรับพิมพ์: วันที่ ผลตรวจแรงกระทำร่วม (คัดจากแถบด้านซ้าย) และสรุปผล ──
+function fillBook(){
+  const g=id=>document.getElementById(id);
+  const tx=id=>{const e=g(id);return e?e.textContent.trim():'';};
+  const put=(id,v)=>{const e=g(id);if(e)e.textContent=v;};
+  const date=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+  document.querySelectorAll('#calcBook .bk-date').forEach(e=>e.textContent=date);
+  ['Mx','My','P','Vy','n'].forEach(k=>{const e=g('inp_'+k);put('bk_'+k,e?e.value:'');});
+  if(g('p3_Pn_gov_s'))put('p3_Pn_gov_s',tx('p3_Pn_gov'));
+  const asd=tx('ck_code')==='ASD';
+  put('bk_code',asd?'ASD':'LRFD');
+  const F={
+    pm:asd?'Ω<sub>c</sub>P/P<sub>n</sub> + Ω<sub>b</sub>M<sub>x</sub>/M<sub>n,x</sub> + Ω<sub>b</sub>M<sub>y</sub>/M<sub>n,y</sub>'
+          :'P/φ<sub>c</sub>P<sub>n</sub> + M<sub>x</sub>/φ<sub>b</sub>M<sub>n,x</sub> + M<sub>y</sub>/φ<sub>b</sub>M<sub>n,y</sub>',
+    mv:asd?'√[(Ω<sub>b</sub>M<sub>x</sub>/M<sub>nlo,x</sub>)² + (Ω<sub>v</sub>V<sub>y</sub>/V<sub>n</sub>)²]'
+          :'√[(M<sub>x</sub>/φ<sub>b</sub>M<sub>nlo,x</sub>)² + (V<sub>y</sub>/φ<sub>v</sub>V<sub>n</sub>)²]'
+  };
+  let fails=0;
+  ['pm','mv'].forEach(k=>{
+    const ok=tx('ck_'+k+'_st')==='OK'; if(!ok)fails++;
+    const r=tx('ck_'+k);
+    const f=g('bk_'+k+'_f'); if(f)f.innerHTML=F[k];
+    put('bk_'+k+'_sub',tx('ck_'+k+'_sub').replace(/\s*\[[^\]]*\]\s*$/,''));
+    put('bk_'+k,r);put('bk_'+k+'_c',r);put('bk_'+k+'_s',r);
+    ['_pf','_s2'].forEach(s=>{const e=g('bk_'+k+s);if(e){e.textContent=ok?'PASS':'FAIL';e.className=ok?'rp-ok':'rp-ng';}});
+  });
+  const ov=g('bk_ov');
+  if(ov)ov.innerHTML='สรุปผลรวม: <span class="'+(fails?'rp-ng':'rp-ok')+'">'+(fails?'FAIL':'PASS')+'</span> &nbsp;'+(fails?'ไม่ผ่าน '+fails+' รายการ':'ผ่านทุกรายการ');
+}
 </script>
 </div></div>
 </body>
