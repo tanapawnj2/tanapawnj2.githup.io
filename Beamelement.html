@@ -3733,10 +3733,15 @@ function mlDrawAnimFrame(idx) {
         ctx.beginPath(); ctx.moveTo(sx + hi*4 - 4, by + bh); ctx.lineTo(sx + hi*4 + 4, by + bh + hatchH); ctx.stroke();
       }
     }
+    var mlLblY = by + bh + 32;
+    if (['vspring','spring','rspring','ronly','pin_r','roller_r'].indexOf(s.type) >= 0) {
+      // springs: same symbols as the static Beam Element Diagram
+      mlLblY = drawSpringSupport(ctx, s.type, sx, by, bh, col, SCOL2['roller']) - 6;
+    }
     // x label
     ctx.fillStyle = col;
     ctx.font = '9px Space Mono,monospace'; ctx.textAlign = 'center';
-    ctx.fillText('x=' + s.x + 'm', sx, by + bh + 32);
+    ctx.fillText('x=' + s.x + 'm', sx, mlLblY);
   }
 
   // ── Beam length label ──
