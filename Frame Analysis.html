@@ -1935,6 +1935,7 @@ function printReport(){
     +'<style>'+RP_CSS+'</style></head><body>'
     +book
     +'<button class="print-btn" onclick="window.print()">พิมพ์ / บันทึก PDF</button>'
+    +'<script src="'+new URL('print-cols.js',location.href).href+'"><\/script>'   // iPhone/Safari: จัด 2 คอลัมน์ตอนพิมพ์
     +'</body></html>');
   win.document.close();
 }
