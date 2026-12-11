@@ -243,6 +243,33 @@ sub{bottom:-.3em}sup{top:-.4em}
   .rp-prop tr,.rp-sum tr{break-inside:avoid}.rp-prop td:nth-child(n+2){white-space:nowrap}
   .rp-ov{border:1.2px solid #1a365d;background:#eef3f8;padding:5px 10px;font-size:11px;font-weight:600;color:#1a365d;margin-top:6px;break-inside:avoid}
 }
+/* ── มือถือ: เรียงเป็นแนวเดียว ใช้คู่กับ mobile-tabs.js (บนคอมไม่มีผล) ── */
+@media screen and (max-width:900px){
+  .hdr{padding:0 12px;gap:8px}
+  .hdr-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;min-width:0}
+  .hdr-dot{display:none}
+  .hdr-logo{white-space:nowrap;padding:3px 6px;flex-shrink:0}
+  .btn-print{padding:8px 12px;white-space:nowrap;flex-shrink:0}
+  .layout{display:block}
+  .sidebar{width:auto;min-width:0;position:static;height:auto;overflow:visible;border-right:none}
+  .main{padding:10px}
+  #tabbar .tab-btn[data-tab="footing"]{display:none}
+  .tab-btn{padding:10px 14px;font-size:12px}
+  .sec-block{overflow-x:auto}
+  .sec-hdr{flex-wrap:wrap}
+  .sec-ref{margin-left:0}
+  .rep-grid{grid-template-columns:1fr}
+  .rep-col{border-right:none;border-bottom:1px solid var(--border)}
+  .draw-grid{grid-template-columns:1fr}
+  .draw-box[style*="grid-column"]{grid-column:auto!important}
+  .inp-row input,.inp-row select,.lay-tbl input,.lay-tbl select{font-size:16px}
+  .lay-btn{padding:9px 14px}
+  .col-form .inp-row .lbl{width:120px}
+  .lay-tbl input{min-width:64px}
+  .lay-tbl select{min-width:110px}
+  .sum-tbl{min-width:480px}
+  .sum-tbl td{padding:5px 7px}
+}
 </style>
 <script type="module" src="site-nav.js"></script>
 </head>
@@ -2420,5 +2447,22 @@ function exportDAE3D(){
 const _daeBtn=document.getElementById('btnDae'); if(_daeBtn) _daeBtn.onclick=exportDAE3D;
 init();
 if(window._F3D) window._render3D();
+</script>
+<script src="mobile-tabs.js"></script>
+<script>
+// แท็บมือถือ: ข้อมูล + ส่วนของแท็บฐานราก + แท็บสุดท้ายรวมแถบแท็บเดิม (ชั้นดิน / เสาตอม่อแต่ละต้น)
+(function(){
+  const sb=document.querySelectorAll('#mainFooting > .sec-block');
+  initMobileTabs({after:'.hdr', top:52, tabs:[{label:'ข้อมูล', el:'.sidebar'}].concat(
+    ['Columns','Drawing','Section 3D','Resultant','Flexure','Shear','Settlement','สรุป']
+      .map((label,i)=>({label, el:sb[i]})),
+    [{label:'ชั้นดิน/เสา', el:['#tabbar','#mainSoil','#colTabs']}])});
+  const btns=document.querySelectorAll('.mtabs button'), last=btns.length-1;
+  const sync=i=>{ if(!window.matchMedia('screen and (max-width:900px)').matches) return;
+    if(i===last){ if(activeTab==='footing') switchTab('soil'); }
+    else if(i>0 && activeTab!=='footing') switchTab('footing'); };
+  btns.forEach((b,i)=>b.addEventListener('click',()=>sync(i)));
+  btns.forEach((b,i)=>{ if(b.classList.contains('on')) sync(i); });
+})();
 </script>
 </body></html>

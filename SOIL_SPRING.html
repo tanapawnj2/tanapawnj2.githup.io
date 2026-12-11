@@ -106,6 +106,7 @@ sub{bottom:-.3em}sup{top:-.4em}
 .rp-pg tbody td>.rp-h:first-child,.rp-c2t .rp-h,#cbP2>.rp-h:first-child{margin-top:0}
 .rp-hr2{margin-left:auto;font-size:8px;font-weight:400;color:#7b8494}
 .rp-bd{padding:0 2px;column-count:2;column-gap:7mm;column-rule:.5px solid #e5e7eb}
+.rp-bd>.rp-tb{break-inside:avoid}
 .rp-fig{column-span:all;break-inside:avoid;text-align:center;margin:4px 0 10px}
 .rp-fig svg.rp-pile{display:block;margin:0 auto;width:150mm;max-width:100%;height:auto;max-height:165mm}
 .rp-cap{font-size:9px;color:#555;margin-top:3px}
@@ -147,6 +148,25 @@ sub{bottom:-.3em}sup{top:-.4em}
   .layout{display:block}.main{padding:0;max-width:none}
   .main>*:not(#calcBook){display:none!important}
   #calcBook{display:block}
+}
+/* ── มือถือ: เรียงเป็นแนวเดียว ใช้คู่กับ mobile-tabs.js (บนคอมไม่มีผล) ── */
+@media screen and (max-width:900px){
+  .hdr{padding:0 10px;gap:8px}
+  .hdr-title{font-size:13px;min-width:0}
+  .hdr-dot{display:none}
+  .btn-print{padding:6px 10px;white-space:nowrap}
+  .layout{display:block}
+  .sidebar{width:auto;min-width:0;position:static;height:auto;overflow:visible;border-right:none}
+  .main{padding:10px}
+  .calc-grid{grid-template-columns:1fr}
+  .sec-hdr{flex-wrap:wrap}
+  .sec-ref{margin-left:0}
+  .calc-line .k{min-width:0}
+  .tbl-wrap{max-height:none}
+  .inp-row .lbl{width:118px}
+  .inp-row input,.inp-row select,.lay-tbl input,.lay-tbl select{font-size:16px}
+  .lay-tbl th:nth-child(2){width:78px}
+  .lay-btn{padding:9px 16px}
 }
 </style>
 <script type="module" src="site-nav.js"></script>
@@ -517,13 +537,13 @@ function buildBook() {
 
   // 5 ─ summary, 6 ─ table of every spring (filled in and fitted on print; own page when it would get too small)
   const last = nodes[nodes.length - 1];
-  p2 += hd(5, 'สรุปผล') + `<table class="rp-tb rp-prop">${head}`
+  p2 += hd(5, 'สรุปผล') + `<div class="rp-bd"><table class="rp-tb rp-prop">${head}`
     + Lr('K<sub>s</sub>', 'สปริงแนวดิ่งที่ปลายเสาเข็ม', fmt(Ks), 'kg/m')
     + Lr('n', 'จำนวนจุดสปริงด้านข้าง', nodes.length, 'จุด')
     + Lr('K<sub>max</sub>', 'สปริงด้านข้างสูงสุด', fmt(Kmax), 'kg/m')
     + (last ? Lr('K<sub>tip</sub>', `สปริงด้านข้างที่ปลายเสา z = ${fmt(last.z, 2)} m`, fmt(last.K), 'kg/m') : '')
     + Lr('ΣK', 'ผลรวมสปริงด้านข้างทุกจุด', fmt(Ksum), 'kg/m') + '</table>'
-    + `<div class="rp-ov">สปริงปลายเสา K<sub>s</sub> = ${fmt(Ks)} kg/m &nbsp;·&nbsp; สปริงด้านข้าง ${nodes.length} จุด ΣK = ${fmt(Ksum)} kg/m</div>`;
+    + `<div class="rp-ov">สปริงปลายเสา K<sub>s</sub> = ${fmt(Ks)} kg/m &nbsp;·&nbsp; สปริงด้านข้าง ${nodes.length} จุด ΣK = ${fmt(Ksum)} kg/m</div></div>`;
   const tb = hd(6, 'ค่าสปริงดินทุกจุด', `${nodes.length} จุด · ΔL = ${fmt(dL, 2)} m · K = k<sub>s</sub>·B·ΔL`) + '<div id="printTbl"></div>';
 
   $('calcBook').innerHTML = `<table class="rp-pg"><thead><tr><td><div class="rp-hd"><div><div class="rp-ttl">SOIL SPRING — Convert Soil Bearing to Spring</div><div class="rp-st">TIP SPRING &amp; LATERAL SOIL SPRINGS — DAVISSON (1970) / TERZAGHI (1955)</div></div>`
@@ -593,5 +613,14 @@ $('copyCsv').addEventListener('click', async () => {
 ['Qa', 'RF', 'dAllow', 'B', 'Lp', 'dL'].forEach(id => $(id).addEventListener('input', calc));
 $('shape').addEventListener('change', calc);
 renderLayers(); calc();
+</script>
+<script src="mobile-tabs.js"></script>
+<script>
+initMobileTabs({after:'.hdr', top:52, tabs:[
+  {label:'ข้อมูล', el:'.sidebar'},
+  {label:'รูปเสาเข็ม', el:document.querySelectorAll('.main > .sec-block')[0]},
+  {label:'Tip', el:document.querySelectorAll('.calc-grid > .sec-block')[0]},
+  {label:'Lateral', el:document.querySelectorAll('.calc-grid > .sec-block')[1]},
+  {label:'ตาราง K', el:document.querySelectorAll('.main > .sec-block')[1]}]});
 </script>
 </body></html>

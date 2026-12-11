@@ -119,6 +119,8 @@ footer{text-align:center;padding:2rem;font-size:11px;font-family:var(--mono);col
 .rp-pg tbody td>.rp-h:first-child{margin-top:0}
 .rp-hr2{margin-left:auto;font-size:8px;font-weight:400;color:#7b8494}
 .rp-c2t{display:grid;grid-template-columns:1fr 1fr;gap:7mm;align-items:start}
+.rp-bd{padding:0 2px;column-count:2;column-gap:7mm;column-rule:.5px solid #e5e7eb}
+.rp-bd>.rp-tb{break-inside:avoid}
 .rp-fig{break-inside:avoid;text-align:center;margin:4px 0 8px}
 .rp-fig img{display:block;margin:0 auto;max-width:100%;max-height:72mm}
 .rp-cap{font-size:9px;color:#555;margin-top:3px}
@@ -139,6 +141,26 @@ footer{text-align:center;padding:2rem;font-size:11px;font-family:var(--mono);col
   main{padding:0;max-width:none}
   main>*:not(#calcBook){display:none!important}
   #calcBook{display:block}
+}
+/* ── มือถือ: เรียงเป็นแนวเดียว ใช้คู่กับ mobile-tabs.js (บนคอมไม่มีผล) ── */
+@media screen and (max-width:900px){
+  header{padding:0 10px}
+  .hi{gap:8px}
+  .logo{min-width:0;overflow:hidden;white-space:nowrap}
+  .badge,.ls{display:none}
+  .card [style*="grid-template-columns:min(200px,35%) 1fr"]{grid-template-columns:minmax(0,1fr)!important;gap:1rem!important}
+  .card [style*="grid-template-columns:min(200px,35%) 1fr"] img{max-width:200px;margin:0 auto}
+  .g2col{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .card:has(> div:nth-child(1).mt-hide):has(.canvas-wrap.mt-hide):has(.metrics-side.mt-hide){display:none}
+  .btn-print{white-space:nowrap;padding:8px 10px}
+  main{padding:12px 10px}
+  .card{padding:1rem}
+  .scatter-metrics{grid-template-columns:1fr}
+  .metrics-side{flex-direction:row;flex-wrap:wrap}
+  .metrics-side .metric{flex:1 1 140px}
+  .cs{margin-top:0;padding:.85rem}
+  .sf,.sc{max-width:100%;overflow-x:auto;overflow-wrap:anywhere}
+  .fr input{font-size:16px}
 }
 </style>
 <script type="module" src="site-nav.js"></script>
@@ -398,10 +420,10 @@ function buildBook(v){
   st+='<div class="rp-sub">น้ำหนักรวม</div>';
   st+=S('W',['W<sub>1</sub> + W<sub>2</sub> + W<sub>ปะกับ</sub>',`${fmt(p1)} + ${fmt(p2)} + ${fmt(pk)}`],fmt(tot),'kg');
   h+=`<div class="rp-c2t"><div>${st}</div><div class="rp-fig"><img alt="" src="${v.img}"><div class="rp-cap">รูปตุ้มตามขนาดที่กรอก มุมมองสามมิติ ตัวเลขเป็นขนาด (cm)</div></div></div>`;
-  h+=hd(3,'สรุปผล')+`<table class="rp-tb rp-prop">${head}`
+  h+=hd(3,'สรุปผล')+`<div class="rp-bd"><table class="rp-tb rp-prop">${head}`
     +Lr('W<sub>1</sub>','น้ำหนักส่วนที่ 1',fmt(p1),'kg')+Lr('W<sub>2</sub>','น้ำหนักส่วนที่ 2',fmt(p2),'kg')
     +Lr('W<sub>ปะกับ</sub>','น้ำหนักปะกับตุ้ม',fmt(pk),'kg')+Lr('W','น้ำหนักตุ้มรวม',fmt(tot),'kg')+'</table>'
-    +`<div class="rp-ov">น้ำหนักตุ้มรวม W = ${fmt(tot)} kg</div>`;
+    +`<div class="rp-ov">น้ำหนักตุ้มรวม W = ${fmt(tot)} kg</div></div>`;
   document.getElementById('calcBook').innerHTML=`<table class="rp-pg"><thead><tr><td><div class="rp-hd"><div><div class="rp-ttl">WEIGHT OF PILING HAMMER — น้ำหนักตุ้มตอกเสาเข็ม</div><div class="rp-st">STEEL HAMMER — ρ = 7,850 kg/m³ · REV.02</div></div>`
     +`<div class="rp-hr">${date}<br>CivilToolsKit — Automated Calculation</div></div></td></tr></thead>`
     +`<tfoot><tr><td><div class="rp-ft">WEIGHT OF PILING HAMMER — CivilToolsKit · พิมพ์ ${date} · เอกสารนี้สร้างโดยโปรแกรม โปรดตรวจสอบโดยวิศวกรผู้ควบคุม</div></td></tr></tfoot>`
@@ -430,6 +452,14 @@ function resizeCanvas(){
 }
 window.addEventListener('resize',resizeCanvas);
 setTimeout(resizeCanvas,150);
+</script>
+<script src="mobile-tabs.js"></script>
+<script>
+initMobileTabs({after:'header', top:56, tabs:[
+  {label:'ข้อมูล', el:['main > .sl', 'main > .card > div:nth-child(1)', 'main > .card > div:nth-child(2)']},
+  {label:'รูปตุ้ม', el:'.canvas-wrap'},
+  {label:'น้ำหนัก', el:'.metrics-side'},
+  {label:'คำนวณ', el:'main > .cs'}]});
 </script>
 </body>
 </html>

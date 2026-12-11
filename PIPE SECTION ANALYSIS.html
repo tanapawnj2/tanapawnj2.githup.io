@@ -2,7 +2,7 @@
 <!-- saved from url=(0080)https://tanapawnj2.github.io/tanapawnj2.githup.io/PIPE%20SECTION%20ANALYSIS.html -->
 <html lang="th"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
-<meta name="viewport" content="width=1280, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Round HSS (AISC 360-22)</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -164,6 +164,33 @@ canvas{display:block;border-radius:4px;background:#0f1117}
   .rp-prop{max-width:none;width:100%}
   .rp-bd{column-gap:7mm;column-rule:.5px solid #e5e7eb}.rp-c2t{gap:7mm}.rp-prop td.l i{color:#7b8494!important;font-size:8px}
   .rp-ov{border-color:#1a365d;background:#eef3f8!important;font-size:11px;color:#1a365d!important;padding:5px 10px;margin-top:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+/* ── มือถือ: เรียงเป็นแนวเดียว ใช้คู่กับ mobile-tabs.js (บนคอมไม่มีผล) ── */
+@media screen and (max-width:900px){
+  html{min-width:0}
+  .hdr{min-width:0;padding:0 12px;gap:8px}
+  .hdr-title{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+  .hdr-dot,#user-name{display:none}
+  .hdr-logo{white-space:nowrap;padding:3px 6px}
+  .hdr button{padding:6px 10px!important;margin-left:0!important;white-space:nowrap}
+  .hdr button:first-of-type{margin-left:auto!important}
+  .layout{display:block;min-width:0}
+  .sidebar{width:auto;min-width:0;position:static;height:auto;overflow:visible;border-right:none}
+  .sidebar .tabs{position:static}
+  .main{width:auto;min-width:0;padding:10px}
+  .sec-block{width:auto;min-width:0;overflow-x:auto}
+  .sec-hdr{flex-wrap:wrap}
+  .sec-ref{margin-left:0}
+  .rep-grid{grid-template-columns:1fr}
+  .rep-col{border-right:none;border-bottom:1px solid var(--border)}
+  .rep-col:last-child{border-bottom:none}
+  .main [style*="grid-template-columns:1fr 1fr"],.main [style*="repeat(3,1fr)"]{grid-template-columns:1fr!important}
+  .main [style*="border-right:1px solid var(--border)"]{border-right:none!important;border-bottom:1px solid var(--border)}
+  .main [style*="padding-right:14px"]{padding-right:0!important}
+  .main [style*="padding-left:14px"]{padding-left:0!important}
+  #sectionCanvas{width:100%!important;height:auto!important;aspect-ratio:1/1}
+  .inp-row input,.inp-row select{font-size:16px!important}
+  .tab-btn{font-size:12px;padding:13px 6px}
 }
 </style>
 <script type="module">
@@ -1181,6 +1208,12 @@ if(pb){
   pb.removeAttribute('onclick');
   pb.addEventListener('click', function(){ preparePrint(); setTimeout(()=>{ window.print(); }, 150); });
 }
+</script>
+<script src="mobile-tabs.js"></script>
+<script>
+initMobileTabs({after:'.hdr', top:52, tabs:[{label:'ข้อมูล', el:'.sidebar'}].concat(
+  ['รูปหน้าตัด','Properties','Classify','D2 Tension','F8 Flexure','G5 Shear','H3.1 Torsion','E3 Compr','สรุป']
+    .map((label,i)=>({label, el:document.querySelectorAll('.main > .sec-block')[i]})))});
 </script>
 
 

@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=1280, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C Channel Section With Lip (AISI S100)</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -219,6 +219,30 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 .calc-lbl{color:var(--muted);font-size:11px}
 .calc-val{font-size:14px;font-weight:700;color:#fff;font-family:var(--sans)}
 .calc-unit{font-size:10px;color:rgba(255,255,255,0.5);font-family:var(--sans)}
+/* ── มือถือ: เรียงเป็นแนวเดียว ใช้คู่กับ mobile-tabs.js (บนคอมไม่มีผล) ── */
+@media screen and (max-width:900px){
+  html{min-width:0}
+  .hdr{min-width:0;padding:0 10px;gap:6px}
+  .hdr-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;min-width:0;flex:1 1 auto}
+  .hdr-dot,#user-name{display:none}
+  .hdr-logo{white-space:nowrap;padding:3px 6px;flex-shrink:0}
+  .hdr>button{padding:6px 10px!important;white-space:nowrap;flex-shrink:0}
+  .layout{display:block;min-width:0}
+  .sidebar{width:auto;min-width:0;position:static;height:auto;overflow:visible;border-right:none}
+  .tabs{position:static}
+  .main{width:auto;min-width:0;padding:10px}
+  .sec-block{width:auto;min-width:0;overflow-x:auto}
+  .sec-hdr{flex-wrap:wrap}
+  .sec-ref{margin-left:0}
+  .rep-grid{grid-template-columns:1fr}
+  .rep-col{border-right:none;border-bottom:1px solid var(--border)}
+  .main [style*="grid-template-columns:1fr 1fr"],.main [style*="repeat(3,1fr)"]{grid-template-columns:1fr!important}
+  .main [style*="border-right:1px solid var(--border)"]{border-right:none!important;border-bottom:1px solid var(--border)}
+  .inp-row input,.inp-row select{font-size:16px}
+  .tab-btn{font-size:12px;padding:13px 6px}
+  #sectionCanvas{width:100%!important;height:auto!important;aspect-ratio:4/3}
+  .main > .sec-block:has(> .sec-hdr.mt-hide){border:none;background:none;margin-bottom:0;overflow:visible}
+}
 </style>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -1925,5 +1949,19 @@ function fillBook(){
 
 </td></tr></tbody></table></div>
 
+<script src="mobile-tabs.js"></script>
+<script>
+(function(){
+  // แท็บบนมือถือ: ข้อมูล + ส่วนผลลัพธ์ (sec-block ที่มีป้ายเดียวกันรวมเป็นแท็บเดียว)
+  // sec-block ที่ 2 (Section Properties) ครอบ sec-block ที่เหลือไว้ข้างใน จึงใช้เฉพาะลูกของมันเองที่ไม่ใช่ sec-block
+  const own=b=>b.querySelector(':scope > .sec-block')?[...b.children].filter(c=>!c.classList.contains('sec-block')):b;
+  const blocks=[...document.querySelectorAll('.main .sec-block')].map(own), tabs=[{label:'ข้อมูล', el:'.sidebar'}];
+  ['หน้าตัด','หน้าตัด','kΦ','Flexure','Flex-Dist','Local','Compr','Compr-Dist','Shear','สรุป'].forEach((label,i)=>{
+    const last=tabs[tabs.length-1];
+    if(last.label===label) last.el=[].concat(last.el,blocks[i]); else tabs.push({label, el:blocks[i]});
+  });
+  initMobileTabs({after:'.hdr', top:52, tabs});
+})();
+</script>
 </body>
 </html>

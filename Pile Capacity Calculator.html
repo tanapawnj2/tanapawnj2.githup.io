@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAPACITY PILE CALCULATOR | Effective stress calculator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1383,6 +1383,8 @@
     .rp-hr2{margin-left:auto;font-size:8px;font-weight:400;color:#7b8494!important}
     .rp-bd{column-count:2;column-gap:7mm;column-rule:.5px solid #e5e7eb;padding:0 2px}
     .rp-bl{margin-bottom:5px;break-inside:avoid}
+    .rp-bd.rp-flow>.rp-bl{break-inside:auto}
+    .rp-bd>.rp-tb{break-inside:avoid}
     .rp-c2t{display:grid;grid-template-columns:1fr 1fr;gap:7mm;align-items:start}
     .rp-eq{display:grid;grid-template-columns:30% 10px 1fr;column-gap:3px;margin:0 0 3px;break-inside:avoid}
     .rp-l{text-align:right;color:#1f2937!important}.rp-e{text-align:center;color:#666!important}.rp-x{overflow-wrap:anywhere;color:#1f2937!important}.rp-x b{color:#111!important}
@@ -1401,6 +1403,26 @@
     .rp-figs{display:flex;gap:6mm;break-inside:avoid}.rp-figs>.rp-fig{flex:1;min-width:0}
     .rp-cap{font-size:9px;color:#555!important;margin-top:2px}
     .rp-ov{border:1.2px solid #1a365d;background:#eef3f8!important;padding:5px 10px;font-size:11px;font-weight:600;color:#1a365d!important;margin-top:6px;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+  /* ── มือถือ: เรียงเป็นแนวเดียว ใช้คู่กับ mobile-tabs.js (บนคอมไม่มีผล) ── */
+  @media screen and (max-width:900px){
+    .hdr{padding:0 10px;gap:8px}
+    .hdr-title{font-size:13px;min-width:0;flex:1 1 auto}
+    .hdr-dot,.hdr-sub,.hdr-logo,#user-name{display:none}
+    .hdr button{padding:6px 10px!important;white-space:nowrap}
+    .container.layout{display:block}
+    .sidebar{width:auto;min-width:0;position:static;height:auto;overflow:visible;border-right:none}
+    .main{padding:10px}
+    /* แท็บของแอปเอง (01–06) ย้ายไปอยู่ในแถบแท็บมือถือ: แสดงทุกแผง แล้วให้ mobile-tabs เลือก */
+    #tabNav{display:none}
+    .tab-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+    .panel{padding:14px!important}
+    .panel-header{margin:-14px -14px 12px!important;flex-wrap:wrap}
+    .tab-panel .diagram-section{margin-top:0}
+    .layer-inputs.basic-row,.layer-inputs.clay-row{grid-template-columns:1fr 1fr}
+    .bc-grid{grid-template-columns:1fr}
+    .table-wrapper{overflow-x:auto}
+    .sidebar input,.sidebar select,.main input,.main select{font-size:16px!important}
   }
 </style>
 <script type="module">
@@ -5653,7 +5675,7 @@ function renderPrintHtml(ctx) {
       bcSum = [[`ระยะจม 10 ครั้งสุดท้ายที่ยอมให้ (${BC.methodLbl})`, 'S<sub>10</sub>', A.ok ? f1(A.S10) : 'ตุ้มเบาเกินไป', A.ok ? 'mm' : ''],
                [`กำลังที่ยอมให้จากระยะจมที่วัดได้ ${f1(BC.set10)} mm`, 'Q<sub>allow</sub>', f2(B.Qa), 'kN'], ['คิดเป็นตัน', 'Q<sub>allow</sub>', f2(B.Qa / 9.81), 'ton']];
     }
-    h9 += `<div class="rp-bd">${b}</div>`;
+    h9 += `<div class="rp-bd rp-flow">${b}</div>`;
   }
 
   // ── summary ──
@@ -5689,8 +5711,8 @@ function renderPrintHtml(ctx) {
     hd(++k, 'กำลังรับน้ำหนักของเสาเข็มเดี่ยว') + `<div class="rp-bd">${h7}</div>` +
     (group ? hd(++k, 'กลุ่มเสาเข็ม', 'Converse-Labarre' + (blk ? ' · Block failure' : '')) + `<div class="rp-bd">${h8}</div>` : '') +
     (BC ? hd(++k, 'การตอกเสาเข็มและระยะจม 10 ครั้งสุดท้าย', BC.ref) + h9 : '') +
-    hd(++k, 'สรุปผล') + `<table class="rp-tb rp-prop">${head}${sumRows.map(r => L(r[0], r[1], r[2], r[3])).join('')}</table>` +
-    `<div class="rp-ov">${ov}</div>`;
+    hd(++k, 'สรุปผล') + `<div class="rp-bd"><table class="rp-tb rp-prop">${head}${sumRows.map(r => L(r[0], r[1], r[2], r[3])).join('')}</table>` +
+    `<div class="rp-ov">${ov}</div></div>`;
 
   const date = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
   const html = `<table class="rp-pg"><thead><tr><td><div class="rp-hd"><div><div class="rp-ttl">PILE CAPACITY — Effective Stress Method</div>` +
@@ -5714,6 +5736,17 @@ document.getElementById('printBtn').addEventListener('click', () => {
       console.warn('Print cancelled:', err);
     });
 });
+</script>
+<script src="mobile-tabs.js"></script>
+<script>
+initMobileTabs({after:'.hdr', top:52, tabs:[
+  {label:'ข้อมูล', el:'.sidebar'},
+  {label:'Soil Layers', el:'#tabContent2'},
+  {label:'Profile', el:'#tabContent3'},
+  {label:'Ref Curves', el:'#tabContent4'},
+  {label:'Pile Profiles', el:'#tabContent5'},
+  {label:'Capacity', el:'#tabContent6'},
+  {label:'Blow Count', el:'#tabContent7'}]});
 </script>
 </body>
 </html>

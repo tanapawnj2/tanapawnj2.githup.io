@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=1280, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CB Section Properties — Cellular Beam</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -176,6 +176,9 @@ canvas{display:block;border-radius:4px;background:#0f1117}
   .sdiv{display:block!important;font-size:10.5px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:#1f2937!important;margin:4px 0 2px!important;break-after:avoid!important;page-break-after:avoid!important}
   .sdiv::before,.sdiv::after{display:none!important}
   .rep-col>.sdiv:first-child{margin-top:0!important}
+  /* ตารางค่าควบคุม M_n (3 คอลัมน์) ก็เรียง 2 คอลัมน์เหมือน .rep-grid: ตารางซ้าย ค่าที่ใช้ขวา */
+  .rep-col-full:has(#gov_y),.rep-col-full:has(#govy_y){column-count:2;column-gap:7mm;column-rule:.5px solid #e5e7eb}
+  .rep-col-full:has(#gov_y)>.sum-tbl,.rep-col-full:has(#govy_y)>.sum-tbl{break-inside:avoid;page-break-inside:avoid}
 
   /* hand-calc lines: symbol | = | formula / substitution / result */
   .calc-block{border:none!important;margin:0 0 3px!important;break-inside:avoid;page-break-inside:avoid}
@@ -251,6 +254,34 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 .btn-3d:hover{background:var(--cyan);color:#000;border-color:var(--cyan)}
 .d3tg.off{opacity:.4}
 @media print{ #d3wrap,#d3ctrl{display:none!important} .sec-block:has(#d3wrap){display:none!important} #material_waste{display:none!important} #hole_fill_ui{display:none!important} }
+/* ── มือถือ: เรียงเป็นแนวเดียว ใช้คู่กับ mobile-tabs.js (บนคอมไม่มีผล) ── */
+@media screen and (max-width:900px){
+  html{min-width:0}
+  .hdr{min-width:0;padding:0 12px;gap:8px}
+  .hdr-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;min-width:0}
+  .hdr-dot,#user-name{display:none}
+  .hdr-logo{white-space:nowrap;padding:3px 6px}
+  .hdr button{padding:6px 10px!important;white-space:nowrap}
+  .layout{display:block;min-width:0}
+  .sidebar{width:auto;min-width:0;position:static;height:auto;overflow:visible;border-right:none}
+  .tab-bar{position:static}
+  .tab-btn{font-size:12px;padding:13px 6px}
+  .main{width:auto;min-width:0;padding:10px}
+  .main .rp-pg{table-layout:fixed}
+  .sec-block{width:auto;min-width:0;overflow-x:auto}
+  .sec-hdr{flex-wrap:wrap}
+  .sec-ref{margin-left:0}
+  .cb-band{margin:4px 0 12px!important}
+  .rep-grid{grid-template-columns:1fr}
+  .rep-col{border-right:none;border-bottom:1px solid var(--border)}
+  .rep-col:last-child{border-bottom:none}
+  .calc-line1,.calc-line2,.calc-line3{grid-template-columns:22% 16px 1fr}
+  .cl-body{overflow-wrap:anywhere}
+  #sectionCanvas,#elevCanvas{max-width:100%;height:auto!important}
+  #d3wrap{height:320px!important}
+  .inp-row input,.inp-row select,.bin{font-size:16px}
+  .sum-tbl td{padding:5px 6px}
+}
 </style>
 <script type="importmap">
 {
@@ -5272,6 +5303,27 @@ function setupCursorRotate(){
 
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', setup);
 else setup();
+</script>
+<script src="mobile-tabs.js"></script>
+<script>
+(function(){
+  const td = document.querySelector('.main .rp-pg > tbody > tr > td');
+  const kids = Array.from(td.children).filter(e => e.matches('.sec-block,.cb-band'));
+  const band = kids.filter(e => e.matches('.cb-band'));
+  const blk = q => { const e = document.querySelector(q); return e && e.closest('.sec-block'); };
+  const from = (a, b) => kids.slice(kids.indexOf(a), b ? kids.indexOf(b) : undefined);
+  initMobileTabs({after:'.hdr', top:52, tabs:[
+    {label:'ข้อมูล', el:'.sidebar'},
+    {label:'3 มิติ', el:[blk('#d3wrap'), '#material_waste']},
+    {label:'รูปตัด/ด้านข้าง', el:[blk('#sectionCanvas'), blk('#elevCanvas'), '#beam_diagrams']},
+    {label:'คุณสมบัติ', el:from(blk('#g_hs'), band[0])},
+    {label:'ดัดแกนหลัก', el:from(band[0], band[1])},
+    {label:'ดัดแกนรอง', el:from(band[1], band[2])},
+    {label:'Vierendeel', el:from(band[2], band[4])},
+    {label:'กำลังระบุ', el:from(band[4], band[5])},
+    {label:'สรุปผล', el:['#warn-block'].concat(from(band[5]))}
+  ]});
+})();
 </script>
 </body>
 </html>

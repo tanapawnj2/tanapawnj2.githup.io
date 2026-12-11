@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=1280, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RC Column Analysis: Interaction Diagram</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -214,6 +214,28 @@ tr:hover td{background:rgba(74,144,217,.04)}
   .cbk .rp-prop td.l i{font-style:normal;color:#7b8494;margin-left:8px;font-size:8px}
   .cbk .rp-prop td:nth-child(n+2){white-space:nowrap}
   .cbk .rp-ov{border:1.2px solid #1a365d;background:#eef3f8;font-size:11px;font-weight:600;color:#1a365d;padding:5px 10px;margin-top:6px;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+/* ── มือถือ: เรียงเป็นแนวเดียว ใช้คู่กับ mobile-tabs.js (บนคอมไม่มีผล) ── */
+@media screen and (max-width:900px){
+  html{min-width:0}
+  .hdr{min-width:0;padding:0 12px;gap:8px}
+  .hdr-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;min-width:0}
+  .hdr-dot,#user-name{display:none}
+  .hdr-logo{white-space:nowrap;padding:3px 6px}
+  .hdr button{padding:6px 10px!important;white-space:nowrap;flex-shrink:0}
+  .layout{display:block;min-width:0}
+  .sidebar{width:auto;min-width:0;position:static;height:auto;overflow:visible;border-right:none}
+  .main{padding:10px}
+  .sec-hdr{flex-wrap:wrap}
+  .section-panel{flex-direction:column;align-items:center;padding:12px;gap:12px}
+  .section-info{flex-direction:column;width:100%}
+  .prop-group{border-right:none;border-bottom:1px solid var(--border)}
+  .prop-group:last-child{border-bottom:none}
+  .main [style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}
+  .main [style*="border-right:1px solid var(--border)"]{border-right:none!important;border-bottom:1px solid var(--border)}
+  .table-area{overflow-x:auto;max-height:none}
+  #stepsX,#stepsY{overflow-x:auto}
+  input[type=number],select{font-size:16px}
 }
 </style>
 <script type="module">
@@ -1981,10 +2003,12 @@ function buildCalcBook() {
   const secImg = cv && cv.width ? `<img alt="" src="${cv.toDataURL('image/png')}" style="width:62mm;height:62mm;border:.6px solid #d5dde8">` : '';
   const body = `<div class="rp-c2t">${secs.slice(0, 2).map((q, k) => `<div>${hd(q, k)}<table class="rp-tb rp-prop">${head}${q.body}</table></div>`).join('')}</div>` +
     (secImg ? fig(secImg, `หน้าตัดเสา ${f0(i.H)} × ${f0(i.W)} cm เหล็กยืน ${R.nBars}-${bP}${i.DB} เหล็กปลอก ${sP}${i.RB} @${f1(R.s_cm)} cm`) : '') +
-    secs.slice(2).map((q, k) => hd(q, k + 2) + (q.full ? q.body : `<div class="rp-bd">${q.body}</div>`)).join('') +
+    secs.slice(2, -1).map((q, k) => hd(q, k + 2) + (q.full ? q.body : `<div class="rp-bd">${q.body}</div>`)).join('') +
+    // หัวข้อเหล็กปลอก (ตารางสั้น) วางคู่กับสรุปผล ซ้าย/ขวา แบบเดียวกับตารางข้อมูลหน้าแรก
+    `<div class="rp-c2t" style="margin-top:12px"><div style="break-inside:avoid">${hd(secs[secs.length - 1], secs.length - 1)}${secs[secs.length - 1].body}</div>` +
     `<div style="break-inside:avoid"><h2 class="rp-h">${secs.length + 1} — สรุปผล</h2><table class="rp-tb"><tr><th>รายการตรวจสอบ</th><th>ค่าวิกฤต</th><th>ผล</th></tr>` +
     summary.map(s => `<tr><td class="l">${s[0]}</td><td>${s[1]}</td><td>${PF(s[2])}</td></tr>`).join('') + '</table>' +
-    `<div class="rp-ov">สรุปผลรวม: <span class="${fails ? 'rp-ng' : 'rp-ok'}">${fails ? 'FAIL' : 'PASS'}</span> ${fails ? `ไม่ผ่าน ${fails} รายการ` : 'ผ่านทุกรายการ'}</div></div>`;
+    `<div class="rp-ov">สรุปผลรวม: <span class="${fails ? 'rp-ng' : 'rp-ok'}">${fails ? 'FAIL' : 'PASS'}</span> ${fails ? `ไม่ผ่าน ${fails} รายการ` : 'ผ่านทุกรายการ'}</div></div></div>`;
   const date = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
   root.innerHTML = `<table class="rp-pg"><thead><tr><td><div class="rp-hd"><div><div class="rp-ttl">RC COLUMN — Interaction Diagram</div><div class="rp-st">RC COLUMN ANALYSIS — BIAXIAL BENDING · SLENDERNESS · SHEAR · ACI 318-19</div></div>` +
     `<div class="rp-hr">${date}<br>CivilToolsKit — Automated Calculation</div></div></td></tr></thead>` +
@@ -2006,6 +2030,21 @@ function printReport() {
   setTimeout(go, 1200);
 }
 window.addEventListener('beforeprint', () => { if (bookDirty) { clearTimeout(bookT); try { buildCalcBook(); } catch (e) { console.error(e); } } });
+</script>
+<script src="mobile-tabs.js"></script>
+<script>
+initMobileTabs({after:'.hdr', top:52, tabs:[{label:'ข้อมูล', el:'.sidebar'}].concat(
+  ['หน้าตัด','Properties','Diagrams','Tables','ขั้นตอน']
+    .map((label,i)=>({label, el:document.querySelectorAll('.main > .sec-block')[i]})))});
+// มือถือ: กราฟ Chart.js (responsive:false) ถูกสร้างตอนแท็บซ่อนอยู่ ปรับขนาดใหม่เมื่อแท็บแสดง
+window.addEventListener('resize', () => {
+  if (!matchMedia('screen and (max-width:900px)').matches) return;
+  [window._chartX, window._chartY].forEach(c => {
+    if (!c) return;
+    const w = c.canvas.parentElement.clientWidth;
+    if (w && Math.abs(w - c.width) > 1) c.resize(w, 300);
+  });
+});
 </script>
 </body>
 </html>

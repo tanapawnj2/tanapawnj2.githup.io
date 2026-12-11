@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=1280, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Continuous Beam V1: Analysis &amp; Design</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -196,6 +196,27 @@ table.sum tr.section td{background:rgba(244,114,182,.08);color:var(--pink);font-
   .cbk .rp-prop td.l i{font-style:normal;color:#7b8494;margin-left:8px;font-size:8px}
   .cbk .rp-prop td:nth-child(n+2){white-space:nowrap}
   .cbk .rp-ov{border:1.2px solid #1a365d;background:#eef3f8;font-size:11px;font-weight:600;color:#1a365d;padding:5px 10px;margin-top:6px;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+/* ── มือถือ: เรียงเป็นแนวเดียว ใช้คู่กับ mobile-tabs.js (บนคอมไม่มีผล) ── */
+@media screen and (max-width:900px){
+  body{min-width:0}
+  header{flex-wrap:nowrap;padding:8px 12px;gap:8px}
+  header h1{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  #hsub,header .badge{display:none}
+  .cb-btn{white-space:nowrap;flex-shrink:0;padding:8px 12px}
+  .tabbar{padding:0 8px;overflow-x:auto}
+  .tab{padding:11px 12px;letter-spacing:1px;white-space:nowrap}
+  #stage-analysis,#stage-design{grid-template-columns:minmax(0,1fr);min-height:0}
+  .stage>.col{position:static;max-height:none;overflow:visible!important;border-right:none;border-bottom:1px solid var(--border)}
+  .results{padding:10px;max-width:none}
+  .dblock,.preview-block{padding:12px 10px;overflow-x:auto}
+  .sec-row{grid-template-columns:minmax(0,1fr)}
+  #d3wrap{height:300px}
+  .ctrl-row label{white-space:nowrap}
+  input[type=number],select,.layer-cell input,.mini-grid input{font-size:16px}
+  input[data-bind][style*="font-size"]{font-size:16px!important}
+  #svgSec-A,#svgSec-B,#secx-cs{max-width:220px}
+  .addbtn,.runbtn,.btn,.span-tab{min-height:36px}
 }
 </style>
 <script type="importmap">
@@ -3012,9 +3033,9 @@ function buildCalcBook(){
     const first=k===0||lastSum[k-1].loc!==r.loc, n=lastSum.filter(q=>q.loc===r.loc).length;
     h+=`<tr>${first?`<td class="l" rowspan="${n}">${r.loc}</td>`:''}<td>${r.side}</td>${[0,1,2].map(i=>`<td>${lay(r.mains[i],r.extras[i])}</td>`).join('')}<td class="r">${f2(r.sumAs)}</td>${first?`<td rowspan="${n}">${stir(r.stir)}</td>`:''}</tr>`; });
   h+='</table>';
-  h+=N('เหล็กเสริมพิเศษที่จุดรองรับยื่นเข้าช่วงข้างละ L/3 (จุดรองรับภายใน) หรือ L/4 (จุดรองรับริม) เหล็กเสริมพิเศษกลางช่วงวางจาก L/8 ถึง 7L/8 เหล็กปลอกแบ่งช่วงละ 3 โซนเท่ากัน');
+  h+='<div class="rp-bd">'+N('เหล็กเสริมพิเศษที่จุดรองรับยื่นเข้าช่วงข้างละ L/3 (จุดรองรับภายใน) หรือ L/4 (จุดรองรับริม) เหล็กเสริมพิเศษกลางช่วงวางจาก L/8 ถึง 7L/8 เหล็กปลอกแบ่งช่วงละ 3 โซนเท่ากัน');
   const Wcl=B.W-2*B.cover-2*B.sDia;
-  h+='<div class="rp-bd">'+S('b<sub>clear</sub>','b − 2c<sub>c</sub> − 2d<sub>s</sub>',`${f1(B.W)} − 2 × ${f1(B.cover)} − 2 × ${f1(B.sDia)}`,f1(Wcl),'cm');
+  h+=S('b<sub>clear</sub>','b − 2c<sub>c</sub> − 2d<sub>s</sub>',`${f1(B.W)} − 2 × ${f1(B.cover)} − 2 × ${f1(B.sDia)}`,f1(Wcl),'cm');
   if(isFinite(minGap)){ const ok=minGap>=S_MIN-1e-6; h+=CK(`ช่องว่างระหว่างเหล็กชั้นเดียวกัน s<sub>min</sub> = ${f2(minGap)} ${ok?'≥':'<'} ${f1(S_MIN)} cm`,ok); summary.push(['ช่องว่างระหว่างเหล็ก ≥ 2.5 cm',`${f2(minGap)} cm`,ok]); }
   const ovl=detectMidSupportOverlap();
   if(ovl.length){ ovl.forEach(o=>{ h+=CK(`เหล็กกลางช่วง ${o.span} ${o.side} ชั้น ${o.layer} (${o.mid}) อาจทับเหล็กจุดรองรับ ${o.sup} (${o.col})`,false); }); summary.push(['เหล็กกลางช่วงทับเหล็กจุดรองรับ',`${ovl.length} ตำแหน่ง`,false]); }
@@ -3066,9 +3087,11 @@ function buildCalcBook(){
     if(Math.abs(mu)>1){ const cap=mu>0?pP:pN; mMax=Math.max(mMax,cap>0?Math.abs(mu)/cap:Infinity); }
     if(f){ mGap=Math.max(mGap,g); if(!run) run=[x,x]; else run[1]=x; } else if(run){ mF.push(run); run=null; } });
   if(run) mF.push(run);
+  h+='<div class="rp-bd">';
   h+=CK(mF.length?`M<sub>u</sub> > φM<sub>n</sub> ที่ x = ${mF.map(q=>`${f2(q[0]/100)}–${f2(q[1]/100)}`).join(', ')} m (เกินสูงสุด ${f0(mGap)} kg·m)`:'ตลอดความยาวคาน M<sub>u</sub> ≤ φM<sub>n</sub>',!mF.length);
   summary.push(['กำลังรับโมเมนต์ดัด M<sub>u</sub>/φM<sub>n</sub>',isFinite(mMax)?f2(mMax):'ไม่มีเหล็ก',!mF.length]);
   if(isFinite(env.minEt)){ const ok=env.minEt>=0.004; h+=CK(`ε<sub>t,min</sub> = ${f4(env.minEt)} ${ok?'≥':'<'} 0.004 (ACI 318-22 ข้อ 9.3.3.1)`,ok); if(!ok) h+=N('เหล็กรับแรงดึงมากเกินไป ควรเพิ่มขนาดหน้าตัด'); summary.push(['ความเครียดเหล็กดึง ε<sub>t,min</sub> ≥ 0.004',f4(env.minEt),ok]); }
+  h+='</div>';
   const mn=img('cv_mn_env',70,drawMnEnvelope);
   if(mn) h+=fig(mn,'กำลังรับโมเมนต์ออกแบบ ±φM<sub>n</sub> ตามตำแหน่งเหล็กและระยะฝังยึด เทียบกับ M<sub>u</sub> (เส้นประ) โมเมนต์ลบอยู่ด้านบน');
 
@@ -3175,6 +3198,17 @@ window.addEventListener('resize',scheduleBook);
 
 // Initial: if analysis already done, render
 if(window.ANALYSIS) window.syncDesignFromAnalysis();
+</script>
+<script src="mobile-tabs.js"></script>
+<script>
+// แอปมีแท็บ ANALYSIS / RC DESIGN อยู่แล้ว: แท็บมือถือแยก "ข้อมูล" กับ "ผลลัพธ์" ภายในแท็บที่เลือกอยู่
+initMobileTabs({after:'.tabbar', top:41, tabs:[
+  {label:'ข้อมูล', el:'.stage > .col'},
+  {label:'ผลลัพธ์', el:['#aresults','#dresults']}]});
+// มือถือ: กด ANALYZE BEAM แล้วไปที่แท็บผลลัพธ์ทันที
+document.querySelector('.runbtn').addEventListener('click', () => {
+  if (matchMedia('screen and (max-width:900px)').matches && window.ANALYSIS) document.querySelectorAll('.mtabs button')[1].click();
+});
 </script>
 </body>
 </html>

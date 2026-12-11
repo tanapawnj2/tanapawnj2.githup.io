@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=1300, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2D Frame Analyzer</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -225,6 +225,35 @@ select option{background:var(--surf2);}
 .rv.fy{color:var(--yellow);}
 .rv.fx{color:var(--cyan);}
 .rv.mz{color:var(--orange);}
+/* ── มือถือ: เรียงเป็นแนวเดียว ใช้คู่กับ mobile-tabs.js (บนคอมไม่มีผล) ── */
+@media screen and (max-width:900px){
+  html,body{height:auto;overflow:visible}
+  header{padding:0 8px;gap:6px}
+  header h1{font-size:13px;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+  #hdr-type,.hbadge,#user-name{display:none!important}
+  #solve-btn{margin-left:0;padding:8px 8px;font-size:11px;flex-shrink:0}
+  header>div[style*="margin-left:auto"]{margin-left:0!important;gap:5px!important;flex-shrink:0}
+  #btn-theme,#btn-print,#btn-logout{padding:8px 6px!important;letter-spacing:0!important;font-size:11px!important;white-space:nowrap}
+  .app{display:block;height:auto}
+  .sidebar{border-right:none;overflow:visible}
+  .side-panel{overflow:visible}
+  .stab{padding:12px 2px;font-size:11px}
+  input[type=number],select{font-size:16px;padding:7px 8px}
+  .crem{font-size:18px;padding:4px 8px;top:3px;right:4px}
+  .addbtn{padding:10px;font-size:13px}
+  .canvas-wrap{overflow:visible}
+  .toolbar{height:auto;flex-wrap:wrap;padding:6px 8px;gap:6px}
+  .tbtn,#animBtn{padding:7px 10px;font-size:11px}
+  .tsep{display:none}
+  .tstat{margin-left:0;flex-basis:100%}
+  #diagScaleRange,#animSpeed{width:90px}
+  .cv-outer{flex:none;height:62vh;min-height:320px}
+  .results,.results:not(.on){display:block;height:auto;border-top:none;background:transparent}
+  .rtabs{display:none}
+  .rtab-body{display:block;overflow-x:auto;padding:10px}
+  .results:not(.on) .rtab-body>*{display:none}
+  .results:not(.on) .rtab-body::before{content:'กด ▶ CALCULATE เพื่อดูผลการวิเคราะห์';color:var(--muted);font-size:13px}
+}
 </style>
 <script type="module" src="site-nav.js"></script>
 </head>
@@ -1844,15 +1873,14 @@ function printReport(){
 
   // 5 ─ joint displacements
   b+=HD('การเคลื่อนตัวที่จุดต่อ','');
-  b+=TB(['จุดต่อ','u (m)','v (m)','θ (rad)'],nIds.map(function(id){var k=res.nIdx[id];return TR([TDc('n'+id),fN(res.D[k*3],5),fN(res.D[k*3+1],5),fN(res.D[k*3+2],5)]);}));
-  b+=FIG(imgDef,'รูปการโก่งตัว (ขยายสเกลเพื่อให้เห็นรูปร่าง)');
+  b+='<div class="rp-c2t"><div>'+TB(['จุดต่อ','u (m)','v (m)','θ (rad)'],nIds.map(function(id){var k=res.nIdx[id];return TR([TDc('n'+id),fN(res.D[k*3],5),fN(res.D[k*3+1],5),fN(res.D[k*3+2],5)]);}))+'</div>'
+    +'<div>'+FIG(imgDef,'รูปการโก่งตัว (ขยายสเกลเพื่อให้เห็นรูปร่าง)')+'</div></div>';
 
   // 6 ─ reactions + equilibrium
   var eq=frameEquilibrium(res), okX=Math.abs(eq.Fx)<0.1, okY=Math.abs(eq.Fy)<0.1, okM=Math.abs(eq.Mz)<0.5, eqOk=okX&&okY&&okM;
   b+=HD('แรงปฏิกิริยาและการตรวจสมดุล','ΣF = 0, ΣM = 0');
-  b+=TB(['จุดต่อ','ชนิด','R<sub>x</sub> (kg)','R<sub>y</sub> (kg)','M<sub>z</sub> (kg·m)'],res.rxns.map(function(r){return TR([TDc('n'+r.node),TDl(SUPN[r.tk]||r.tk),fN(r.Fx,2),fN(r.Fy,2),fN(r.Mz,2)]);}));
   function PF(ok){return '<span class="'+(ok?'rp-ok':'rp-ng')+'">'+(ok?'PASS':'FAIL')+'</span>';}
-  bd='';
+  bd='<div style="break-inside:avoid">'+TB(['จุดต่อ','ชนิด','R<sub>x</sub> (kg)','R<sub>y</sub> (kg)','M<sub>z</sub> (kg·m)'],res.rxns.map(function(r){return TR([TDc('n'+r.node),TDl(SUPN[r.tk]||r.tk),fN(r.Fx,2),fN(r.Fy,2),fN(r.Mz,2)]);}))+'</div>';
   bd+=N('รวมแรงปฏิกิริยากับน้ำหนักที่กระทำทั้งหมด โมเมนต์คิดรอบจุดกำเนิด (0, 0)');
   bd+='<div class="rp-ck">ΣF<sub>x</sub> = <b>'+fN(eq.Fx,3)+'</b> kg, |ΣF<sub>x</sub>| &lt; 0.1 &nbsp;'+PF(okX)+'</div>';
   bd+='<div class="rp-ck">ΣF<sub>y</sub> = <b>'+fN(eq.Fy,3)+'</b> kg, |ΣF<sub>y</sub>| &lt; 0.1 &nbsp;'+PF(okY)+'</div>';
@@ -1910,6 +1938,18 @@ function printReport(){
     +'</body></html>');
   win.document.close();
 }
+</script>
+<script src="mobile-tabs.js"></script>
+<script>
+window.addEventListener('load',function(){
+  initMobileTabs({after:'header', top:0, tabs:[
+    {label:'ข้อมูล', el:'.sidebar'},
+    {label:'Frame', el:['.toolbar','.cv-outer']},
+    {label:'Reactions', el:'#rb-reactions'},
+    {label:'Member Forces', el:'#rb-members'},
+    {label:'Displacement', el:'#rb-displacements'},
+    {label:'Summary', el:'#rb-summary'}]});
+});
 </script>
 </body>
 </html>

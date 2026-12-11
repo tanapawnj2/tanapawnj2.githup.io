@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=1280, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beam Analysis (Matrix Stiffness Method)</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -350,6 +350,30 @@ canvas{width:100%;display:block;border-radius:3px;}
   canvas{max-width:100%;}
   .tags{flex-wrap:wrap;}
   .ctk-nav,.mode-tabbar{display:none!important;}
+}
+/* ── มือถือ: เรียงเป็นแนวเดียว ใช้คู่กับ mobile-tabs.js (บนคอมไม่มีผล) ── */
+@media screen and (max-width:900px){
+  body{min-width:0}
+  header{padding:10px 12px;gap:8px;flex-wrap:nowrap}
+  header h1{font-size:15px;white-space:nowrap}
+  #hdr-sub{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+  .mbadge,.ibadge,#user-name{display:none!important}
+  header>div[style*="margin-left:auto"]{gap:6px!important;flex-shrink:0}
+  header button{padding:6px 8px!important;white-space:nowrap}
+  .mode-tabbar{padding:0 8px}
+  .mode-tab{padding:11px 12px}
+  .main{display:block;min-height:0;overflow-x:visible}
+  .col-left,.col-loads{min-width:0;border-left:none;border-right:none}
+  .col-props,.col-supports,.col-loads{overflow:visible}
+  .results{padding:12px 10px;min-height:0}
+  .dblock,.cb-block{overflow-x:auto}
+  .welcome,.ml-welcome{min-height:260px}
+  input[type=number],select,.lf input,.axle-fields input,.ml-spacing-row .field input{font-size:16px}
+  .tbtn,.ml-preset-btn{font-size:11px;padding:9px 3px}
+  .abtn,.add-supp,.ml-abtn{padding:10px 7px}
+  .srem,.xbtn{padding:4px 10px}
+  .cb-detail{grid-template-columns:repeat(2,1fr)}
+  .ml-ctrl-speed{margin-left:0}
 }
 </style>
 
@@ -4208,5 +4232,20 @@ function mlShowMsg(html) {
 
 </script>
 <div class="cv-tooltip" id="cv-tooltip"></div>
+<script src="mobile-tabs.js"></script>
+<script>
+initMobileTabs({after:'#mode-tabbar', top:0, tabs:[
+  {label:'ข้อมูล', el:'.col-props'},
+  {label:'Supports', el:'.col-supports'},
+  {label:'Loads', el:'#col-loads'},
+  {label:'ผลลัพธ์', el:['#results','#ml-results']}]});
+// มือถือ: กด Calculate / PRINT แล้วไปแท็บผลลัพธ์ก่อน เพราะกราฟวาดตามความกว้างของกล่องผลลัพธ์ที่ต้องมองเห็นอยู่
+document.addEventListener('click', function (e) {
+  if (!matchMedia('screen and (max-width:900px)').matches) return;
+  if (!e.target.closest('.calc-btn,.ml-calc-btn,#btn-print')) return;
+  var b = document.querySelectorAll('.mtabs button')[3];
+  if (b && !b.classList.contains('on')) b.click();
+}, true);
+</script>
 </body>
 </html>

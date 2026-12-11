@@ -257,6 +257,27 @@ input.bad{border-color:#e05252!important}
   .rp-bd{column-gap:7mm;column-rule:.5px solid #e5e7eb}.rp-c2t{gap:7mm}.rp-prop td.l i{color:#7b8494!important;font-size:8px}
   .rp-ov{border-color:#1a365d;background:#eef3f8!important;font-size:11px;color:#1a365d!important;padding:5px 10px;margin-top:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* ── มือถือ: เรียงเป็นแนวเดียว ใช้คู่กับ mobile-tabs.js (บนคอมไม่มีผล) ── */
+@media screen and (max-width:900px){
+  .hdr-title{min-width:0;font-size:12px}
+  .hdr-dot{display:none}
+  .btn-print{padding:6px 8px;letter-spacing:0;white-space:nowrap;flex-shrink:0}
+  #btn-print-dwg{margin-left:4px!important}
+  .main>#tabs{height:0;margin:0;border:0;overflow:hidden;visibility:hidden}
+  .layout{align-items:stretch}
+  .main{width:100%;max-width:none}
+  .ck{min-width:600px}
+  .lc{min-width:640px}
+  #calcSteps .rp-bd{column-count:1}
+  #calcSteps .rp-c2t{grid-template-columns:minmax(0,1fr)}
+  #calcSteps .rp-tb{display:block;overflow-x:auto}
+  .sec-block{overflow-x:auto}
+  .sec-hdr{flex-wrap:wrap}
+  .sec-ref{margin-left:0}
+  .inp-row input,.inp-row select,.lc input,.tb-grid input,.tb-grid select,.tb-grid textarea{font-size:16px}
+  .mode-sw button{padding:10px 4px}
+  .btn{padding:9px 14px}
+}
 </style>
 <script type="module" src="site-nav.js"></script>
 <script src="pile-design-calc.js"></script>
@@ -1770,6 +1791,32 @@ Object.values(modeSnap || {}).forEach(sn => { if (sn && !(+sn.spCover >= PC.COVE
 setMethod($('method').value);
 window.fillBars(); fillFpuSel(+$('fpuMPa').value); setMode($('mode').value === 'rc' ? 'rc' : 'ps', false);
 renderCases(); showShapeRows(); updateNow();
+</script>
+<script src="mobile-tabs.js"></script>
+<script>
+initMobileTabs({after:'.hdr', top:52, tabs:[
+  {label:'ข้อมูล', el:'.sidebar'},
+  {label:'น้ำหนัก', el:'.main > .sec-block'},
+  {label:'สรุปผล', el:['#warnBox','#resRow']},
+  {label:'หน้าตัด', el:'#panel-sec'},
+  {label:'รายการคำนวณ', el:'#panel-calc'},
+  {label:'หน่วยแรง', el:'#panel-wsd'},
+  {label:'USD P–M', el:'#panel-usd'},
+  {label:'เหล็กปลอก', el:'#panel-det'},
+  {label:'แบบก่อสร้าง', el:'#panel-draw'}]});
+// มือถือ: แท็บด้านบนแทนแท็บเดิมของโปรแกรม กดแล้วเปิดแผงเดียวกันในแท็บเดิมด้วย
+(function () {
+  var map = [null, null, null, 'sec', 'calc', 'wsd', 'usd', 'det', 'draw'];
+  var mq = matchMedia('screen and (max-width:900px)');
+  var bs = document.querySelectorAll('.mtabs button');
+  if (bs.length !== map.length) return;
+  bs[6].classList.add('m-usd');            // ซ่อนแท็บ USD เมื่อเลือกวิธี WSD เหมือนแท็บเดิม
+  function sync(i) { if (map[i] && mq.matches) document.querySelector('#tabs [data-tab=' + map[i] + ']').click(); }
+  bs.forEach(function (b, i) { b.addEventListener('click', function () { sync(i); }); });
+  var on = document.querySelector('.mtabs button.on');
+  if (on && on.offsetParent === null && mq.matches) bs[0].click();
+  else bs.forEach(function (b, i) { if (b.classList.contains('on')) sync(i); });
+})();
 </script>
 </body>
 </html>
