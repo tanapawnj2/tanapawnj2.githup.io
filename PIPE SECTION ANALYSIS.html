@@ -1217,4 +1217,12 @@ initMobileTabs({after:'.hdr', top:52, tabs:[{label:'ข้อมูล', el:'.si
 </script>
 
 
+<!-- ตัวเลือกขนาดหน้าตัดจากตารางมาตรฐาน -->
+<script src="steel-sections.js"></script>
+<script src="section-picker.js"></script>
+<script>
+initSectionPicker({
+    families:['CHS'], before:'inp_D', fields:{D:'inp_D',t:'inp_tnom'}, recalc:function(){calculate();}
+});
+</script>
 </body></html>

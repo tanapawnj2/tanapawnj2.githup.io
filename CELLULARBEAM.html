@@ -5325,5 +5325,13 @@ else setup();
   ]});
 })();
 </script>
+<!-- ตัวเลือกขนาดหน้าตัดจากตารางมาตรฐาน -->
+<script src="steel-sections.js"></script>
+<script src="section-picker.js"></script>
+<script>
+initSectionPicker({
+    families:['H'], before:'inp_H', fields:{d:'inp_H',bf:'inp_B',tw:'inp_tw',tf:'inp_tf'}, recalc:function(){calculate();}
+});
+</script>
 </body>
 </html>

@@ -1203,5 +1203,13 @@ initMobileTabs({after:'.hdr', top:52, tabs:[{label:'ข้อมูล', el:'.si
   ['รูปหน้าตัด','Properties','Classify','F2 Flex-X','F6 Flex-Y','Shear','E3 Compr','สรุป']
     .map((label,i)=>({label, el:document.querySelectorAll('.main > .sec-block')[i]})))});
 </script>
+<!-- ตัวเลือกขนาดหน้าตัดจากตารางมาตรฐาน -->
+<script src="steel-sections.js"></script>
+<script src="section-picker.js"></script>
+<script>
+initSectionPicker({
+    families:['H','I'], before:'inp_d', fields:{d:'inp_d',bf:'inp_bf',tw:'inp_tw',tf:'inp_tf'}, recalc:function(){calculate();}
+});
+</script>
 </body>
 </html>

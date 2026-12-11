@@ -1796,5 +1796,15 @@ function fillBook(){
   initMobileTabs({after:'.hdr', top:52, tabs});
 })();
 </script>
+<!-- ตัวเลือกขนาดหน้าตัดจากตารางมาตรฐาน -->
+<script src="steel-sections.js"></script>
+<script src="section-picker.js"></script>
+<script>
+initSectionPicker({
+    families:['LipZ'], before:'inp_H', fields:{H:'inp_H',B:'inp_B',C:'inp_C',t:'inp_t'},
+    after:function(v){ document.getElementById('inp_r').value = v.t; },   // ตารางไม่ระบุ r จึงตั้ง r = t
+    recalc:function(){calculate();}
+});
+</script>
 </body>
 </html>

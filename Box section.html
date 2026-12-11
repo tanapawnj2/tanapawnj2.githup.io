@@ -1856,5 +1856,15 @@ calc();
   initMobileTabs({after:'.hdr', top:52, tabs});
 })();
 </script>
+<!-- ตัวเลือกขนาดหน้าตัดจากตารางมาตรฐาน -->
+<script src="steel-sections.js"></script>
+<script src="section-picker.js"></script>
+<script>
+initSectionPicker({
+    families:['RHS'], before:'inp_H', fields:{H:'inp_H',B:'inp_B',t:'inp_t'},
+    after:function(v){ setShape(v.H === v.B ? 'SQ' : 'RECT'); },
+    recalc:function(){calc();}
+});
+</script>
 </body>
 </html>
