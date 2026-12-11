@@ -502,12 +502,12 @@ canvas{width:100%;display:block;border-radius:3px;}
 <div class="results static-results" id="results">
   <div class="welcome">
     <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
-      <rect x="8" y="30" width="48" height="4" rx="2" fill="#00e5ff" opacity=".6"/>
-      <circle cx="10" cy="34" r="4" stroke="#ffd60a" stroke-width="2" fill="none"/>
-      <circle cx="32" cy="34" r="4" stroke="#ffd60a" stroke-width="2" fill="none"/>
-      <polygon points="54,29 48,39 60,39" stroke="#ffd60a" stroke-width="2" fill="none"/>
-      <line x1="32" y1="12" x2="32" y2="30" stroke="#ff4d6d" stroke-width="2"/>
-      <polygon points="32,30 29,22 35,22" fill="#ff4d6d"/>
+      <rect x="8" y="30" width="48" height="4" rx="2" style="fill:var(--accent)" opacity=".6"/>
+      <circle cx="10" cy="34" r="4" style="stroke:var(--r)" stroke-width="2" fill="none"/>
+      <circle cx="32" cy="34" r="4" style="stroke:var(--r)" stroke-width="2" fill="none"/>
+      <polygon points="54,29 48,39 60,39" style="stroke:var(--r)" stroke-width="2" fill="none"/>
+      <line x1="32" y1="12" x2="32" y2="30" style="stroke:var(--err-col)" stroke-width="2"/>
+      <polygon points="32,30 29,22 35,22" style="fill:var(--err-col)"/>
     </svg>
     <p style="font-size:17px;">Enter data and click <strong style="color:var(--accent)">Calculate</strong><br>
     <span style="font-size:15px;font-family:'Space Mono',monospace;color:var(--accent4)">Multi-Support Continuous Beam</span></p>
@@ -521,9 +521,9 @@ canvas{width:100%;display:block;border-radius:3px;}
       <!-- Beam -->
       <rect x="4" y="26" width="64" height="4" rx="2" style="fill:var(--ml)" opacity=".5"/>
       <!-- Pin support left -->
-      <polygon points="12,30 8,40 16,40" stroke="#ffd60a" stroke-width="1.5" fill="none"/>
+      <polygon points="12,30 8,40 16,40" style="stroke:var(--r)" stroke-width="1.5" fill="none"/>
       <!-- Roller support right -->
-      <circle cx="56" cy="36" r="4" stroke="#00e5ff" stroke-width="1.5" fill="none"/>
+      <circle cx="56" cy="36" r="4" style="stroke:var(--accent)" stroke-width="1.5" fill="none"/>
       <!-- Moving load arrow (animated feel) -->
       <line x1="30" y1="8" x2="30" y2="26" style="stroke:var(--ml)" stroke-width="2"/>
       <polygon points="30,26 27,18 33,18" style="fill:var(--ml)"/>
@@ -765,7 +765,8 @@ function TC(){
     gridLine:   v('cv-grid'),
     axisLine:   v('cv-axis'),
     dashLine:   v('cv-dash'),
-    pin: yel, roller: acc, fixed: acc3, free: err, lateral: pink,
+    // สีจุดรองรับ: แต่ละชนิดต่างกันชัดเจน และอ่านออกบนพื้นทั้งสองธีม
+    pin: yel, roller: acc4, fixed: acc3, free: err, lateral: pink, vspring: acc, ronly: acc2, pin_r: yel, roller_r: acc4,
     accent: acc, accent2: acc2, accent3: acc3, accent4: acc4, pink: pink, yellow: yel,
     ptLoad:     err,
     udlStroke:  acc,
@@ -775,8 +776,8 @@ function TC(){
     momentStroke: acc4,
     momentFill: acc4,
     curve:      v('curve'),
-    segColors:  [acc, acc3, yel, pink, acc4, acc2, '#38bdf8', '#fb923c', '#34d399', '#e879f9'],
-    segStroke:  [acc3, acc, acc4, yel, pink, acc2, '#0891b2', '#b45309', '#059669', '#9333ea'],
+    segColors:  [acc3, acc, acc4, yel, pink, acc2],
+    segStroke:  [acc3, acc, acc4, yel, pink, acc2],
     labelBg:    v('cv-label-bg'),
   };
 }
@@ -784,7 +785,7 @@ function TC(){
 var SCOL_DYNAMIC = function(){ var t=TC(); return {pin:t.pin,roller:t.roller,fixed:t.fixed,free:t.free,lateral:t.lateral}; };
 
 const SCOL_STATIC={pin:'#ffd60a',roller:'#00e5ff',fixed:'#a8ff78',free:'#ff4d6d',lateral:'#f9a8d4'};
-function SCOL_GET(){var t=TC();return{pin:t.pin,roller:t.roller,fixed:t.fixed,free:t.free,lateral:t.lateral};};
+function SCOL_GET(){var t=TC();return{pin:t.pin,roller:t.roller,fixed:t.fixed,free:t.free,lateral:t.lateral,vspring:t.vspring,ronly:t.ronly,rspring:t.ronly,pin_r:t.pin_r,roller_r:t.roller_r};};
 
 function addSupport(type,xVal){
   type=type||'pin'; xVal=xVal!=null?xVal:0;
@@ -1507,7 +1508,7 @@ function drawReactions(id, rxns, L) {
   var cv = document.getElementById(id);
   if (!cv) return;
   var dpr = window.devicePixelRatio || 1;
-  var W = cv.parentElement.offsetWidth - 32;
+  var W = window._beamPrintW || cv.parentElement.offsetWidth - 32;
   var H = 200;
   cv.width = W * dpr; cv.height = H * dpr;
   cv.style.width = W + 'px'; cv.style.height = H + 'px';
@@ -1549,7 +1550,7 @@ function drawReactions(id, rxns, L) {
   for (var i = 0; i < rxns.length; i++) {
     var r = rxns[i];
     var sx = px(r.x);
-    var col = SCOL_GET()[r.type] || '#ffd60a';
+    var col = SCOL_GET()[r.type] || TC().pin;
 
     // ── Vertical reaction arrow ──
     if (Math.abs(r.Fy) > 0.001) {
@@ -1649,7 +1650,7 @@ function drawReactions(id, rxns, L) {
 function drawFBD(L,slist,slistAll,loads,rxns){
   var cv=document.getElementById('cf');
   var dpr=window.devicePixelRatio||1;
-  var W=cv.parentElement.offsetWidth-32;
+  var W=window._beamPrintW||cv.parentElement.offsetWidth-32;
   cv.width=W*dpr; cv.height=168*dpr;
   cv.style.width=W+'px'; cv.style.height='168px';
   var ctx=cv.getContext('2d');
@@ -1825,7 +1826,7 @@ function drawFBD(L,slist,slistAll,loads,rxns){
 
   // Support symbols (below beam, no labels, no reactions)
   for(var si=0;si<slist.length;si++){
-    var s=slist[si]; var sx=px(s.x); var col=SCOL_GET()[s.type]||'#ffd60a';
+    var s=slist[si]; var sx=px(s.x); var col=SCOL_GET()[s.type]||TC().pin;
     ctx.strokeStyle=col; ctx.lineWidth=1.5;
     if(s.type==='pin'){
       var tw=11,th=17;
@@ -1930,6 +1931,7 @@ function drawFBD(L,slist,slistAll,loads,rxns){
               (s.type==='spring'||s.type==='vspring')?by+bh+50:
               (s.type==='rspring'||s.type==='ronly'||s.type==='pin_r')?by+bh+22:
               s.type==='lateral'?by+bh+28:by+bh+33;
+    ctx.fillStyle=col; ctx.textAlign='center';   // label in the support's own colour
     ctx.fillText(s.x+'m',sx,yLbl);
   }
 
@@ -1997,7 +1999,7 @@ function drawReactions(id, rxns, L) {
   var cv = document.getElementById(id);
   if (!cv) return;
   var dpr = window.devicePixelRatio || 1;
-  var W = cv.parentElement.offsetWidth - 32;
+  var W = window._beamPrintW || cv.parentElement.offsetWidth - 32;
   var H = 260;
   cv.width = W*dpr; cv.height = H*dpr;
   cv.style.width = W+'px'; cv.style.height = H+'px';
@@ -2027,6 +2029,7 @@ function drawReactions(id, rxns, L) {
         }
         if (!hit) break;
         y += (h + 2) * lb.dir;   // moment labels move up, force labels move down
+        if (y - h < 0) { lb.dir = 1; y = lb.y; }   // no room above: go the other way
       }
       placed.push({x:x0, y:y, w:w, h:h});
       ctx.fillStyle = tc.labelBg; ctx.fillRect(x0 - 2, y - h + 3, w + 4, h);
@@ -2242,6 +2245,7 @@ function drawLabels(ctx,pts,pad,z0,sx,sy,col,W,above,fmt){
   var tc=TC();
   fmt=fmt||function(v){return v.toFixed(3);};
   ctx.font='bold 12px Space Mono,monospace';
+  var _box=[];
   for(var i=0;i<pts.length;i++){
     var p=pts[i];
     var px2=pad+p.x*sx;
@@ -2263,15 +2267,24 @@ function drawLabels(ctx,pts,pad,z0,sx,sy,col,W,above,fmt){
       var isPos=p.y>=0;
       var ly=isPos?py2-7:py2+14;
       var ly2=isPos?py2-17:py2+23;
+      // ถ้าป้ายชนป้ายเดิม ให้ขยับออกห่างเส้นกราฟทีละ 22px
+      var _w=Math.max(ctx.measureText(lbl).width, 50), _cx=Math.min(Math.max(px2,_w/2+4),W-_w/2-4);
+      for(var _k=0;_k<6;_k++){
+        var _top=Math.min(ly,ly2)-11,_bot=Math.max(ly,ly2)+2,_hit=false;
+        for(var _m=0;_m<_box.length;_m++){var b=_box[_m]; if(_cx-_w/2<b.r+3&&_cx+_w/2>b.l-3&&_top<b.b&&_bot>b.t){_hit=true;break;}}
+        if(!_hit) break;
+        ly+=isPos?-22:22; ly2+=isPos?-22:22;
+      }
+      _box.push({l:_cx-_w/2,r:_cx+_w/2,t:Math.min(ly,ly2)-11,b:Math.max(ly,ly2)+2});
       ctx.fillStyle=tc.udlArrow;
-      var edgeMargin=pad+10;
-      if(px2<edgeMargin){
+      var _lw=ctx.measureText(lbl).width;
+      if(px2-_lw/2<pad+2){
         // Near left edge: align left, shift right of dot
         ctx.textAlign='left';
         ctx.fillText(lbl,px2+5,ly);
         ctx.fillStyle=tc.accent;ctx.font='10px Space Mono,monospace';
         ctx.fillText(p.x.toFixed(2)+'m',px2+5,ly2);
-      } else if(px2>W-edgeMargin){
+      } else if(px2+_lw/2>W-4){
         // Near right edge: align right, shift left of dot
         ctx.textAlign='right';
         ctx.fillText(lbl,px2-5,ly);
@@ -2288,18 +2301,31 @@ function drawLabels(ctx,pts,pad,z0,sx,sy,col,W,above,fmt){
   }
 }
 
+
+// จอแคบ: ตัวเลขแกน x ใช้ระยะห่างแบบ "ตัวเลขกลม" (1, 2, 2.5, 5 ...) ให้ห่างกันอย่างน้อย ~40px
+function _xTicks(L, pw){
+  var nx = Math.min(10, Math.floor(L) + 1), out = [], i;
+  if (pw / nx >= 34) { for (i = 0; i <= nx; i++) out.push({v: L*i/nx, t: (L*i/nx).toFixed(1)}); return out; }
+  var raw = L / Math.max(1, Math.floor(pw / 40)), st = [0.1,0.2,0.25,0.5,1,2,2.5,5,10,20,25,50,100,200,250,500], step = st[st.length-1];
+  for (i = 0; i < st.length; i++) if (st[i] >= raw) { step = st[i]; break; }
+  var dec = step % 1 === 0 ? 0 : (step * 10) % 1 === 0 ? 1 : 2;
+  for (var v = 0; v <= L + 1e-9; v += step) out.push({v: v, t: (+v.toFixed(6)).toFixed(dec)});
+  var last = out[out.length-1].v;
+  if (L - last > 1e-9) { if (L - last < 0.6*step) out.pop(); out.push({v: L, t: (+L.toFixed(3)).toString()}); }
+  return out;
+}
 // ---- Diagram with critical point labels ----
 function drawDiag(id,xs,ys,L,col,lbl,discXs){
   discXs=discXs||[];
   var cv=document.getElementById(id);
   var dpr=window.devicePixelRatio||1;
-  var W=cv.parentElement.offsetWidth-32;
+  var W=window._beamPrintW||cv.parentElement.offsetWidth-32;
   cv.width=W*dpr; cv.height=260*dpr;
   cv.style.width=W+'px'; cv.style.height='260px';
   var ctx=cv.getContext('2d');
   ctx.scale(dpr,dpr);
   var tc=TC();
-  var pad=90,tp=32,bp=48,pw=W-pad*2,ph=260-tp-bp,z0=tp+ph/2;
+  var _nw=W<520, pad=_nw?64:90, padR=_nw?24:90, tp=32,bp=48,pw=W-pad-padR,ph=260-tp-bp,z0=tp+ph/2;
   var maxA=Math.max.apply(null,ys.map(Math.abs).concat([0.001]));
   // Reserve 26px top+bottom inside plot for labels, so curve never clips edge
   var margin=26;
@@ -2311,9 +2337,9 @@ function drawDiag(id,xs,ys,L,col,lbl,discXs){
     var y1=z0-(ph/2-margin)*i/4,y2=z0+(ph/2-margin)*i/4;
     ctx.beginPath();ctx.moveTo(pad,y1);ctx.lineTo(pad+pw,y1);ctx.stroke();
     ctx.beginPath();ctx.moveTo(pad,y2);ctx.lineTo(pad+pw,y2);ctx.stroke();
-    var v=(maxA*i/4).toFixed(2);
+    var v=(maxA*i/4).toFixed(_nw?0:2);
     ctx.fillStyle=tc.textDark;ctx.font='10px Space Mono,monospace';ctx.textAlign='right';
-    ctx.fillText(v,pad-4,y1+3);ctx.fillText('-'+v,pad-4,y2+3);
+    if(!_nw||i%2===0){ctx.fillText(v,pad-4,y1+3);ctx.fillText('-'+v,pad-4,y2+3);}
   }
   ctx.setLineDash([]);
   ctx.fillStyle=tc.textDark;ctx.font='10px Space Mono,monospace';ctx.textAlign='right';ctx.fillText('0',pad-4,z0+3);
@@ -2343,11 +2369,11 @@ function drawDiag(id,xs,ys,L,col,lbl,discXs){
 
   // X labels
   ctx.fillStyle=tc.textDark;ctx.font='10px Space Mono,monospace';ctx.textAlign='center';
-  var nx=Math.min(10,Math.floor(L)+1);
-  for(var i=0;i<=nx;i++){var xv=L*i/nx;ctx.fillText(xv.toFixed(1),pad+xv*sx,tp+ph+14);}
+  var _tk=_xTicks(L,pw);
+  for(var i=0;i<_tk.length;i++){ctx.fillText(_tk[i].t,pad+_tk[i].v*sx,tp+ph+14);}
   ctx.fillText('x (m)',pad+pw/2,tp+ph+42);
   ctx.save();ctx.fillStyle=tc.textDark;ctx.font='10px Space Mono,monospace';ctx.textAlign='center';
-  ctx.translate(12,tp+ph/2);ctx.rotate(-Math.PI/2);ctx.fillText(lbl,0,0);ctx.restore();
+  ctx.translate(_nw?8:12,tp+ph/2);ctx.rotate(-Math.PI/2);ctx.fillText(lbl,0,0);ctx.restore();
   // Attach tooltip
   attachTooltip(id,xs,ys,{pad:pad,z0:z0,sx:sx,sy:sy,L:L,yLabel:lbl,yFmt:function(v){return v.toFixed(3);}});
 }
@@ -2356,13 +2382,13 @@ function drawDiag(id,xs,ys,L,col,lbl,discXs){
 function drawDeflection(id,xs,DEF,L,maxDefAbs,xMaxDef,slist){
   var cv=document.getElementById(id);
   var dpr=window.devicePixelRatio||1;
-  var W=cv.parentElement.offsetWidth-32;
+  var W=window._beamPrintW||cv.parentElement.offsetWidth-32;
   cv.width=W*dpr; cv.height=260*dpr;
   cv.style.width=W+'px'; cv.style.height='260px';
   var ctx=cv.getContext('2d');
   ctx.scale(dpr,dpr);
   var tc=TC();
-  var pad=90,tp=22,bp=48,pw=W-pad*2,ph=260-tp-bp;
+  var _nw=W<520, pad=_nw?64:90, padR=_nw?24:90, tp=22,bp=48,pw=W-pad-padR,ph=260-tp-bp;
   var sx=pw/L,N=xs.length-1;
   var maxA=Math.max(maxDefAbs,0.001);
   var col=TC().curve;
@@ -2389,7 +2415,7 @@ function drawDeflection(id,xs,DEF,L,maxDefAbs,xMaxDef,slist){
       var y=baseY+absNeg*sy*i/nDiv;
       ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(pad+pw,y);ctx.stroke();
       ctx.fillStyle=tc.textDark;ctx.font='10px Space Mono,monospace';ctx.textAlign='right';
-      ctx.fillText('-'+(absNeg*i/nDiv).toFixed(3),pad-4,y+3);
+      if(absNeg*sy/nDiv>=13||(i===nDiv&&absNeg*sy>=13)) ctx.fillText('-'+(absNeg*i/nDiv).toFixed(3),pad-4,y+3);
     }
   }
   if(hasPos){
@@ -2397,7 +2423,7 @@ function drawDeflection(id,xs,DEF,L,maxDefAbs,xMaxDef,slist){
       var y=baseY-absPos*sy*i/nDiv;
       ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(pad+pw,y);ctx.stroke();
       ctx.fillStyle=tc.textDark;ctx.font='10px Space Mono,monospace';ctx.textAlign='right';
-      ctx.fillText('+'+(absPos*i/nDiv).toFixed(3),pad-4,y+3);
+      if(absPos*sy/nDiv>=13||(i===nDiv&&absPos*sy>=13)) ctx.fillText('+'+(absPos*i/nDiv).toFixed(3),pad-4,y+3);
     }
   }
   ctx.setLineDash([]);
@@ -2485,11 +2511,11 @@ function drawDeflection(id,xs,DEF,L,maxDefAbs,xMaxDef,slist){
 
   // X labels
   ctx.fillStyle=tc.textDark;ctx.font='10px Space Mono,monospace';ctx.textAlign='center';
-  var nx=Math.min(10,Math.floor(L)+1);
-  for(var i=0;i<=nx;i++){var xv=L*i/nx;ctx.fillText(xv.toFixed(1),pad+xv*sx,tp+ph+14);}
+  var _tk=_xTicks(L,pw);
+  for(var i=0;i<_tk.length;i++){ctx.fillText(_tk[i].t,pad+_tk[i].v*sx,tp+ph+14);}
   ctx.fillText('x (m)',pad+pw/2,tp+ph+42);
   ctx.save();ctx.fillStyle=tc.textDark;ctx.font='10px Space Mono,monospace';ctx.textAlign='center';
-  ctx.translate(12,tp+ph/2);ctx.rotate(-Math.PI/2);ctx.fillText('v (mm)',0,0);ctx.restore();
+  ctx.translate(_nw?8:12,tp+ph/2);ctx.rotate(-Math.PI/2);ctx.fillText('v (mm)',0,0);ctx.restore();
   // Attach tooltip
   attachTooltip(id,xs,DEF,{pad:pad,z0:baseY,sx:sx,sy:sy,L:L,yLabel:'v',yFmt:function(v){return v.toFixed(3)+' mm';}});
 }
@@ -2903,6 +2929,8 @@ function beamPrintFigures() {
       Object.defineProperty(window, 'devicePixelRatio', { value: hi, configurable: true, writable: true });
       dprSet = true;
     } catch (e) {}
+    // รูปสำหรับพิมพ์วาดที่ความกว้าง 824px เท่ากันทุกเครื่อง (มือถือไม่ได้รูปสั้นตามจอ)
+    window._beamPrintW = 824;
     draw();
     ['cf', 'cr', 'cs', 'cm', 'cd'].forEach(function(id) {
       var cv = document.getElementById(id);
@@ -2911,6 +2939,7 @@ function beamPrintFigures() {
   } catch (e) {
     out = {};
   } finally {
+    window._beamPrintW = 0;
     if (dprSet) { try { if (dprDesc) Object.defineProperty(window, 'devicePixelRatio', dprDesc); else delete window.devicePixelRatio; } catch (e) {} }
     if (oldTheme === null) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', oldTheme);
     try { draw(); } catch (e) {}
@@ -3668,11 +3697,11 @@ function mlDrawAnimFrame(idx) {
   }
 
   // ── Support symbols ──
-  var _t2 = TC(); var SCOL2 = { pin:_t2.pin, roller:_t2.roller, fixed:_t2.pink, vspring:_t2.accent3, rspring:_t2.accent4, pin_r:_t2.accent2, roller_r:_t2.roller, ronly:_t2.accent4, lateral:_t2.textMuted };
+  var SCOL2 = SCOL_GET();
   for (var si = 0; si < slist.length; si++) {
     var s = slist[si];
     var sx = px(s.x);
-    var col = SCOL2[s.type] || '#ffd60a';
+    var col = SCOL2[s.type] || TC().pin;
     ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1.5;
     if (s.type === 'pin') {
       var tw = 11, th2 = 17;
