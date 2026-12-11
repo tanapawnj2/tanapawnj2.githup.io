@@ -268,9 +268,7 @@ input.bad{border-color:#e05252!important}
   .main{width:100%;max-width:none}
   .ck{min-width:600px}
   .lc{min-width:640px}
-  #calcSteps .rp-bd{column-count:1}
-  #calcSteps .rp-c2t{grid-template-columns:minmax(0,1fr)}
-  #calcSteps .rp-tb{display:block;overflow-x:auto}
+  #calcSteps{width:720px;max-width:none}   /* 2 คอลัมน์เหมือนกระดาษ แล้วย่อให้พอดีจอ (ดู fitCalc) */
   .sec-block{overflow-x:auto}
   .sec-hdr{flex-wrap:wrap}
   .sec-ref{margin-left:0}
@@ -1811,8 +1809,20 @@ initMobileTabs({after:'.hdr', top:52, tabs:[
   var bs = document.querySelectorAll('.mtabs button');
   if (bs.length !== map.length) return;
   bs[6].classList.add('m-usd');            // ซ่อนแท็บ USD เมื่อเลือกวิธี WSD เหมือนแท็บเดิม
-  function sync(i) { if (map[i] && mq.matches) document.querySelector('#tabs [data-tab=' + map[i] + ']').click(); }
+  function sync(i) { if (map[i] && mq.matches) document.querySelector('#tabs [data-tab=' + map[i] + ']').click(); if (typeof fitCalc === 'function') fitCalc(); }
   bs.forEach(function (b, i) { b.addEventListener('click', function () { sync(i); }); });
+  // รายการคำนวณ: จัด 2 คอลัมน์ที่กว้าง 720px แล้วย่อให้พอดีความกว้างจอ ซูมด้วยนิ้วเพื่ออ่านได้
+  var cs = document.getElementById('calcSteps');
+  function fitCalc() {
+    if (!cs) return;
+    if (!mq.matches) { cs.style.zoom = ''; return; }
+    var ps = getComputedStyle(cs.parentElement);
+    var w = cs.parentElement.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight);
+    cs.style.zoom = '';
+    if (w > 0) cs.style.zoom = Math.min(1, w / Math.max(720, cs.scrollWidth));
+  }
+  window.addEventListener('resize', fitCalc);
+  fitCalc();
   var on = document.querySelector('.mtabs button.on');
   if (on && on.offsetParent === null && mq.matches) bs[0].click();
   else bs.forEach(function (b, i) { if (b.classList.contains('on')) sync(i); });
