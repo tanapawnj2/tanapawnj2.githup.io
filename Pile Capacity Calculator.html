@@ -1513,10 +1513,8 @@
           <input type="number" id="bcEr" value="20" step="0.5" min="0"></div>
         <div class="input-group"><label>น้ำหนักหมวกครอบ dolly ทั่ง <span class="unit">ton</span></label>
           <input type="number" id="bcHelmet" value="0.5" step="0.05" min="0"></div>
-        <div class="input-group"><label>ความยาวเสาเข็มทั้งต้น <span class="unit">m</span></label>
-          <input type="number" id="bcLp" step="0.5" min="0" placeholder="เว้นว่าง = ความลึกเสาเข็ม"></div>
-        <div class="input-group"><label>E ของเสาเข็ม <span class="unit">MPa</span></label>
-          <input type="number" id="bcE" value="14000" step="500" min="1"></div>
+        <div class="input-group"><label>กำลังอัดคอนกรีตเสาเข็ม f′c (ทรงกระบอก) <span class="unit">ksc</span></label>
+          <input type="number" id="bcFc" value="320" step="10" min="1"></div>
         <div class="input-group"><label>ระยะจม 10 ครั้งที่วัดได้ <span class="unit">mm</span></label>
           <input type="number" id="bcSet10" value="25" step="1" min="0"></div>
         <div class="input-group bc-chk">
@@ -4431,8 +4429,9 @@ function bcCompute() {
   const wSel = document.getElementById('bcWSel').value;
   const Wt = Math.max((wSel === 'custom' ? bcVal('bcW') : parseFloat(wSel)) || 0, 0), hm = Math.max(bcVal('bcH') || 0, 0), Er = Math.max(bcVal('bcEr') || 0, 0);
   const helmetT = Math.max(bcVal('bcHelmet') || 0, 0);
-  const lpIn = bcVal('bcLp'); const Lp = lpIn > 0 ? lpIn : selectedPile.depth;
-  const Ep = Math.max(bcVal('bcE') || 0, 1);
+  const Lp = selectedPile.depth;   // pile length = pile depth entered in the sidebar
+  const fcK = Math.max(bcVal('bcFc') || 0, 1), fcM = fcK * 0.0980665;   // ksc -> MPa
+  const Ep = 4700 * Math.sqrt(fcM);   // ACI 318 19.2.2, normal-weight concrete, MPa
   const set10 = Math.max(bcVal('bcSet10') || 0, 0);
 
   // pile cross-section (concrete only) and weight
@@ -4482,7 +4481,7 @@ function bcCompute() {
   if (FSd == null) fsNote = rock ? 'CP4 ตาราง 6 ไม่ให้ค่า FS สำหรับหินที่แรงต้านลดลงเมื่อตอกซ้ำ ต้องทดสอบน้ำหนักบรรทุก'
                                  : 'CP4 ตาราง 6 ไม่ให้ใช้สูตรตอกเสาเข็มกับดินเหนียวอ่อน ต้องทดสอบน้ำหนักบรรทุก';
 
-  const r = { method, hammer, cushion, rock, redrive, Wt, hm, Er, helmetT, Lp, Ep, set10, An, aSrc, wpm, wSrc,
+  const r = { method, hammer, cushion, rock, redrive, Wt, hm, Er, helmetT, Lp, Ep, fcK, fcM, set10, An, aSrc, wpm, wSrc,
     W, Ppile, Phel, P, Pu, e, hk, Eh, eta, etaCase, ccRow, C0, soil, FSd, fsNote, SC, tipInfo,
     methodLbl: method === 'hiley' ? 'Hiley' : 'Danish',
     ref: method === 'hiley' ? 'Hiley · CP4 (1954) ข้อ 3.82 ภาคผนวก B, C ตาราง 6, 8' : 'Danish · Olson &amp; Flaate (1967) · FS ตาม CP4 ตาราง 6' };
@@ -4514,7 +4513,7 @@ function bcCompute() {
 let _bcInit = false;
 function bcInitInputs() {
   if (_bcInit) return; _bcInit = true;
-  ['bcMethod', 'bcHammer', 'bcCushion', 'bcWSel', 'bcW', 'bcH', 'bcEr', 'bcHelmet', 'bcLp', 'bcE', 'bcSet10', 'bcRedrive', 'bcRock'].forEach(id => {
+  ['bcMethod', 'bcHammer', 'bcCushion', 'bcWSel', 'bcW', 'bcH', 'bcEr', 'bcHelmet', 'bcFc', 'bcSet10', 'bcRedrive', 'bcRock'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', renderBlowCount);
   });
@@ -4529,7 +4528,6 @@ function renderBlowCount() {
   document.getElementById('bcErWrap').style.display = dbl ? '' : 'none';
   const wCustom = document.getElementById('bcWSel').value === 'custom';
   document.getElementById('bcW').style.display = wCustom ? '' : 'none';
-  const lp = document.getElementById('bcLp'); if (lp) lp.placeholder = `เว้นว่าง = ${selectedPile.depth.toFixed(2)} m`;
   const r = bcCompute();
   if (!r) { out.innerHTML = '<div class="bc-msg">คำนวณกำลังรับน้ำหนักเสาเข็มให้ได้ก่อน (ตรวจความลึกและชั้นดิน)</div>'; return; }
   const f1 = v => v.toFixed(1), f2 = v => v.toFixed(2), f3 = v => v.toFixed(3);
@@ -4547,6 +4545,7 @@ function renderBlowCount() {
     `P = ${f2(r.Ppile)} + ${f2(r.Phel)} = <b>${f2(r.P)} kN</b> (${f2(r.P / 9.81)} ton)${r.rock ? ` · ปลายถึงหิน ใช้ 0.5P = ${f2(r.Pu)} kN` : ''}<br>` +
     (r.hammer === 'double' ? `E<sub>h</sub> = ${f2(r.hk[0])} × ${f2(r.Er)} kN·m = <b>${f1(r.Eh)} kN·mm</b><br>`
                            : `E<sub>h</sub> = k<sub>h</sub> · W · h = ${f2(r.hk[0])} × ${f2(r.W)} × ${f1(r.hm * 1000)} = <b>${f1(r.Eh)} kN·mm</b><br>`) +
+    `E = 4,700 √f′c = 4,700 × √(${r.fcK.toFixed(0)} ksc × 0.0981 = ${f2(r.fcM)} MPa) = <b>${r.Ep.toFixed(0)} MPa</b> (ACI 318 ข้อ 19.2.2)<br>` +
     (hil ? `η = (W + Pe²)/(W + P)${r.etaCase === 'W < Pe' ? ' − ((W − Pe)/(W + P))²' : ''} = <b>${f3(r.eta)}</b> (${r.etaCase})<br>`
          : `C<sub>0</sub> = √(2 · E<sub>h</sub> · L / (A · E)) = <b>${f2(r.C0)} mm</b><br>`) + `</div>`;
   if (!r.applicable) { out.innerHTML = h + `<div class="bc-msg bc-ng">${r.fsNote || 'ข้อมูลตุ้มหรือหน้าตัดไม่ครบ'}</div>`; return; }
@@ -5608,8 +5607,8 @@ function renderPrintHtml(ctx) {
       L('น้ำหนักตุ้ม', 'W', `${f2(BC.Wt)} ton = ${f2(BC.W)}`, 'kN') +
       (BC.hammer === 'double' ? L('พลังงานพิกัดต่อครั้ง', 'E<sub>r</sub>', f2(BC.Er), 'kN·m') : L('ระยะยกตุ้ม', 'h', f2(BC.hm), 'm')) +
       L('น้ำหนักหมวกครอบ dolly ทั่ง', '', `${f2(BC.helmetT)} ton = ${f2(BC.Phel)}`, 'kN') +
-      L('ความยาวเสาเข็มทั้งต้น', 'L', f2(BC.Lp), 'm') + L('พื้นที่หน้าตัดคอนกรีต', 'A', f4(BC.An), 'm²') +
-      L('โมดูลัสยืดหยุ่นเสาเข็ม', 'E', BC.Ep.toFixed(0), 'MPa') + L('ระยะจม 10 ครั้งที่วัดได้', '', f1(BC.set10), 'mm');
+      L('ความยาวเสาเข็ม (= ความลึก)', 'L', f2(BC.Lp), 'm') + L('พื้นที่หน้าตัดคอนกรีต', 'A', f4(BC.An), 'm²') +
+      L('กำลังอัดคอนกรีตเสาเข็ม (ทรงกระบอก)', 'f′c', `${BC.fcK.toFixed(0)} ksc = ${f2(BC.fcM)}`, 'MPa') + L('ระยะจม 10 ครั้งที่วัดได้', '', f1(BC.set10), 'mm');
     h9 += `<div class="rp-c2t"><div><table class="rp-tb rp-prop">${head}${t9}</table></div><div class="rp-fig">${svg}<div class="rp-cap">ตุ้ม หมวกครอบ และเสาเข็ม</div></div></div>`;
     let b = '';
     b += BL('ค่าจากตาราง',
@@ -5617,6 +5616,7 @@ function renderPrintHtml(ctx) {
       (hil ? S('e', `CP4 ภาคผนวก B ${BC.e[1]}`, '', f2(BC.e[0]), '') : '') +
       S('FS<sub>d</sub>', `CP4 ตาราง 6 ${BC.soil}${BC.redrive ? ' แรงต้านลดลงเมื่อตอกซ้ำ' : ''}`, '', BC.FSd != null ? f2(BC.FSd) : 'ใช้ไม่ได้', ''));
     b += BL('น้ำหนักและพลังงาน',
+      S('E', '4,700 √f′c (ACI 318 ข้อ 19.2.2)', `4,700 × √${f2(BC.fcM)}`, BC.Ep.toFixed(0), 'MPa') +
       S('w', BC.wSrc, '', f3(BC.wpm), 'kN/m') +
       S('P', 'w · L + น้ำหนักหมวกครอบ', `${f3(BC.wpm)} × ${f2(BC.Lp)} + ${f2(BC.Phel)}`, f2(BC.P), 'kN') + S('', '', `${f2(BC.P)} / 9.81`, f2(BC.P / 9.81), 'ton') +
       (BC.rock ? S('P′', '0.5 P (ปลายถึงหิน)', `0.5 × ${f2(BC.P)}`, f2(BC.Pu), 'kN') : '') +
