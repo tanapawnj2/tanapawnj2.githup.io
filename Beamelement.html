@@ -1646,6 +1646,53 @@ function drawReactions(id, rxns, L) {
 }
 
 
+// ── Spring support symbols: coil (vertical spring), spiral (rotational spring) ──
+function _sprGround(ctx, x, y, half, col){
+  ctx.strokeStyle=col; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(x-half,y); ctx.lineTo(x+half,y); ctx.stroke();
+  ctx.lineWidth=1; ctx.strokeStyle=col+'88';
+  for(var k=0;k<=Math.floor(half*2/5);k++){ var hx=x-half+2+k*5; ctx.beginPath(); ctx.moveTo(hx,y); ctx.lineTo(hx-4,y+5); ctx.stroke(); }
+}
+function _sprCoil(ctx, x, y0, y1, w, n, col, lw){
+  // side view of a helical coil (loops), short straight leads at both ends
+  var lead=4, L=y1-y0-2*lead, b=3.2, N=n*28; ctx.strokeStyle=col; ctx.lineWidth=lw;
+  ctx.beginPath(); ctx.moveTo(x,y0); ctx.lineTo(x,y0+lead);
+  for(var i=0;i<=N;i++){ var t=i/N, th=2*Math.PI*n*t; ctx.lineTo(x+w*Math.sin(th), y0+lead+(L-2*b)*t+b*(1-Math.cos(th))); }
+  ctx.lineTo(x,y1-lead); ctx.lineTo(x,y1); ctx.stroke();
+}
+function _sprSpiral(ctx, cx, cy, r0, r1, turns, a0, col, lw){
+  // spiral from radius r0 to r1; returns the outer end point
+  ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.beginPath(); var N=80, px, py;
+  for(var i=0;i<=N;i++){ var t=i/N, r=r0+(r1-r0)*t, a=a0+2*Math.PI*turns*t; px=cx+r*Math.cos(a); py=cy+r*Math.sin(a); if(i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py); }
+  ctx.stroke(); return [px,py];
+}
+// draws vspring / ronly / rspring / pin_r / roller_r at node x=sx; returns the y for the position label
+function drawSpringSupport(ctx, type, sx, by, bh, col, rcol){
+  var y0=by+bh, cy=by+bh/2, gy=null;
+  ctx.save();
+  if(type==='vspring'||type==='spring'){
+    _sprCoil(ctx,sx,y0,y0+32,6,4,col,1.6); _sprGround(ctx,sx,y0+32,11,col);
+    ctx.restore(); return by+bh+50;
+  }
+  if(type==='pin_r'){
+    ctx.strokeStyle=col; ctx.fillStyle=col+'33'; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(sx,y0); ctx.lineTo(sx-9,y0+15); ctx.lineTo(sx+9,y0+15); ctx.closePath(); ctx.fill(); ctx.stroke();
+    _sprGround(ctx, sx, y0+15, 12, col); gy=y0+15;
+  } else if(type==='roller_r'){
+    ctx.strokeStyle=rcol; ctx.fillStyle=rcol+'22'; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.arc(sx,y0+7,7,0,2*Math.PI); ctx.fill(); ctx.stroke();
+    ctx.fillStyle=rcol; ctx.beginPath(); ctx.arc(sx,y0+7,2,0,2*Math.PI); ctx.fill();
+    _sprGround(ctx, sx, y0+15, 12, rcol); gy=y0+15;
+  }
+  // spiral wound around the node, ending on its right side; its tail drops straight to the ground
+  var e=_sprSpiral(ctx,sx,cy,2.5,13,1.75,-2*Math.PI*1.75,col,1.7);
+  var gy2 = gy===null ? y0+22 : gy;
+  ctx.beginPath(); ctx.moveTo(e[0],e[1]); ctx.lineTo(e[0],gy2); ctx.stroke();
+  if(gy===null) _sprGround(ctx,e[0],gy2,8,col); else { ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(sx+10,gy2); ctx.lineTo(e[0]+4,gy2); ctx.stroke(); }
+  ctx.fillStyle=col; ctx.beginPath(); ctx.arc(sx,cy,2.2,0,2*Math.PI); ctx.fill();
+  ctx.restore();
+  return (type==='roller_r'||type==='pin_r') ? by+bh+34 : by+bh+38;
+}
 // ---- Beam Element Diagram (supports + loads, no reactions) ----
 function drawFBD(L,slist,slistAll,loads,rxns){
   var cv=document.getElementById('cf');
@@ -1867,46 +1914,8 @@ function drawFBD(L,slist,slistAll,loads,rxns){
       ctx.restore();
       ctx.strokeStyle=col;ctx.lineWidth=2.5;var ax=isL?wx+ww:wx;
       ctx.beginPath();ctx.moveTo(ax,by-2);ctx.lineTo(ax,by+bh+2);ctx.stroke();
-    } else if(s.type==='vspring'||s.type==='spring'){
-      // Vertical Spring: zigzag below beam
-      var sprH=28, sprY=by+bh, col2=col;
-      ctx.strokeStyle=col2;ctx.lineWidth=1.8;
-      ctx.beginPath();
-      ctx.moveTo(sx,sprY);
-      var nz=5,zw=5,zh=sprH/nz;
-      for(var zi=0;zi<nz;zi++){
-        ctx.lineTo(sx+(zi%2===0?zw:-zw),sprY+(zi+0.5)*zh);
-      }
-      ctx.lineTo(sx,sprY+sprH);
-      ctx.stroke();
-      // Ground line
-      ctx.beginPath();ctx.moveTo(sx-8,sprY+sprH);ctx.lineTo(sx+8,sprY+sprH);ctx.stroke();
-      ctx.lineWidth=1;ctx.strokeStyle=col2+'88';
-      for(var k=0;k<4;k++){ctx.beginPath();ctx.moveTo(sx-8+k*5,sprY+sprH);ctx.lineTo(sx-11+k*5,sprY+sprH+5);ctx.stroke();}
-    } else if(s.type==='rspring'||s.type==='ronly'||s.type==='pin_r'||s.type==='roller_r'){
-      // Draw base support first
-      if(s.type==='roller_r'){
-        ctx.fillStyle=SCOL_GET()['roller']||col;
-        ctx.beginPath();ctx.arc(sx,by+bh+6,6,0,Math.PI*2);ctx.stroke();
-        ctx.strokeStyle=col;ctx.lineWidth=1.2;
-        ctx.beginPath();ctx.moveTo(sx-10,by+bh+12);ctx.lineTo(sx+10,by+bh+12);ctx.stroke();
-      } else if(s.type==='pin_r'){
-        ctx.strokeStyle=col;ctx.fillStyle=col+'44';ctx.lineWidth=1.5;
-        ctx.beginPath();ctx.moveTo(sx,by+bh);ctx.lineTo(sx-8,by+bh+14);ctx.lineTo(sx+8,by+bh+14);ctx.closePath();ctx.fill();ctx.stroke();
-        ctx.beginPath();ctx.moveTo(sx-10,by+bh+14);ctx.lineTo(sx+10,by+bh+14);ctx.stroke();
-      } else {
-        // ronly/rspring: just ground line
-        ctx.strokeStyle=col;ctx.lineWidth=1.2;
-        ctx.beginPath();ctx.moveTo(sx-10,by+bh+8);ctx.lineTo(sx+10,by+bh+8);ctx.stroke();
-        ctx.strokeStyle=col+'88';ctx.lineWidth=1;
-        for(var k=0;k<4;k++){ctx.beginPath();ctx.moveTo(sx-8+k*5,by+bh+8);ctx.lineTo(sx-11+k*5,by+bh+14);ctx.stroke();}
-      }
-      // Rotational spring arc
-      var ar=14;
-      ctx.strokeStyle=col;ctx.lineWidth=1.8;
-      ctx.beginPath();ctx.arc(sx,by+bh/2,ar,0.2*Math.PI,1.8*Math.PI);ctx.stroke();
-      ctx.fillStyle=col;
-      ctx.beginPath();ctx.moveTo(sx+ar,by+bh/2);ctx.lineTo(sx+ar-5,by+bh/2-4);ctx.lineTo(sx+ar-5,by+bh/2+4);ctx.closePath();ctx.fill();
+    } else if(['vspring','spring','rspring','ronly','pin_r','roller_r'].indexOf(s.type)>=0){
+      var sprLbl=drawSpringSupport(ctx,s.type,sx,by,bh,col,SCOL_GET()['roller']);
     } else if(s.type==='lateral'){
       // Lateral Brace Only: vertical dashed line through beam + X marker + "LB" label
       var lbCol=SCOL_GET()['lateral']||'#f9a8d4';
@@ -1926,7 +1935,8 @@ function drawFBD(L,slist,slistAll,loads,rxns){
       ctx.fill();ctx.stroke();
       ctx.restore();
     }
-    var yLbl=s.type==='fixed'?by+bh+22:
+    var yLbl=['vspring','spring','rspring','ronly','pin_r','roller_r'].indexOf(s.type)>=0?sprLbl:
+              s.type==='fixed'?by+bh+22:
               (s.type==='roller'||s.type==='roller_r')?by+bh+46:
               (s.type==='spring'||s.type==='vspring')?by+bh+50:
               (s.type==='rspring'||s.type==='ronly'||s.type==='pin_r')?by+bh+22:
