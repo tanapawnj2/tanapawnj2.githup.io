@@ -14,6 +14,13 @@
   var SEL = '.rp-bd,.rp-c2,.rep-grid';   // กล่องที่ใช้ column-count:2 ตอนพิมพ์
   var done = [];
 
+  // Safari ตัดบรรทัดสูตร (grid) ครึ่งบรรทัดตรงรอยต่อหน้า: ทำให้แต่ละสูตรเป็นกล่องแบบ inline
+  // ซึ่ง WebKit ไม่ตัดกลางกล่องเวลาขึ้นหน้าใหม่ (ไม่เปลี่ยนหน้าตาสูตร)
+  var st = document.createElement('style');
+  st.textContent = '@media print{.rp-eq{display:inline-grid!important;width:100%;vertical-align:top}' +
+                   '.rp-ck,.rp-nt,.rp-sub,.rp-fig,.rp-tb tr{break-inside:avoid;page-break-inside:avoid}}';
+  (document.head || document.documentElement).appendChild(st);
+
   // วัดความสูงของแต่ละบล็อกด้วยสไตล์ตอนพิมพ์ ใน iframe ที่กว้างเท่ากระดาษ
   function measure(tops) {
     var fr = document.createElement('iframe');
@@ -120,6 +127,19 @@
   var nativePrint = window.print;
   window.print = function () { try { apply(); } catch (e) {} return nativePrint.apply(window, arguments); };
   window.addEventListener('beforeprint', function () { try { apply(); } catch (e) {} });
-  window.addEventListener('afterprint', function () { setTimeout(restore, 500); });
+  // iPhone/iPad: afterprint มาทันทีที่หน้าต่างพิมพ์เปิด (ก่อน Safari สร้างตัวอย่างพิมพ์)
+  // ถ้าคืนค่าตอนนั้น งานพิมพ์จะกลับเป็นคอลัมน์เดียว จึงคืนค่าเมื่อผู้ใช้กลับมาแตะหน้าเว็บแทน
+  // (การกดพิมพ์ครั้งถัดไปจะจัดใหม่ทุกครั้งอยู่แล้ว)
+  window.addEventListener('afterprint', function () {
+    function back() {
+      document.removeEventListener('pointerdown', back, true);
+      document.removeEventListener('keydown', back, true);
+      restore();
+    }
+    setTimeout(function () {
+      document.addEventListener('pointerdown', back, true);
+      document.addEventListener('keydown', back, true);
+    }, 1000);
+  });
   window.__printColsApply = apply; window.__printColsRestore = restore;
 })();
