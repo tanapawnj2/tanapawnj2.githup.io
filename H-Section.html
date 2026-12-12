@@ -359,7 +359,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 
 <!-- FLEXURE STRONG F2 -->
 <div class="sec-block">
-  <div class="sec-hdr"><span class="sec-tag tag-orange">F2 Flex-X</span><span class="sec-title">Flexure Strong Axis (LTB)</span><span class="sec-ref">AISC 360-22 F2</span></div>
+  <div class="sec-hdr"><span class="sec-tag tag-orange">F2 Flex-X</span><span class="sec-title">Flexure Strong Axis (LTB)</span><span class="sec-ref">AISC 360-22 F2–F5</span></div>
   <div class="rep-grid">
     <div class="rep-col">
       <div class="sdiv" style="color:var(--cyan)">Moments &amp; LTB lengths</div>
@@ -382,6 +382,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
         <div class="calc-line1"><span class="cl-body">L<sub>r</sub> = 1.95·r<sub>ts</sub>·(E/0.7F<sub>y</sub>)·√(J/S<sub>x</sub>h<sub>o</sub>+√(...))</span></div>
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="fx_Lr">—</span><span class="calc-unit">m</span></div>
       </div>
+      <div id="fx_w4" style="display:none"></div>
     </div>
     <div class="rep-col">
       <div class="sdiv" style="color:var(--cyan)">LTB Check: L<sub>b</sub> = <span id="fx_Lb_show" style="color:var(--yellow)">—</span> m</div>
@@ -557,7 +558,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
       <thead><tr><td>Check</td><td>Axis</td><td>Ref.</td><td>Nominal R<sub>n</sub></td><td>φ</td><td>φR<sub>n</sub> (LRFD)</td><td>Ω</td><td>R<sub>n</sub>/Ω (ASD)</td></tr></thead>
       <tbody>
       <tr>
-        <td>Flexure M<sub>n</sub></td><td><span class="ax ax-x">Strong X</span></td><td style="color:rgba(255,255,255,.5)">F2</td>
+        <td>Flexure M<sub>n</sub></td><td><span class="ax ax-x">Strong X</span></td><td style="color:rgba(255,255,255,.5)" id="sum_ref_fx">F2</td>
         <td class="val"><span id="sum_Mnx">—</span> kg·m</td><td>0.90</td>
         <td class="val"><span id="sum_phiMnx">—</span> kg·m</td><td>1.67</td>
         <td class="val"><span id="sum_ASDMnx">—</span> kg·m</td>
@@ -595,7 +596,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
       </tbody>
     </table>
     <div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
-      <div class="gov"><div class="gov-lbl">Flexure: Strong axis (F2)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_fx">—</span><span id="fm_fx">—</span></div></div>
+      <div class="gov"><div class="gov-lbl">Flexure: Strong axis (F2–F5)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_fx">—</span><span id="fm_fx">—</span></div></div>
       <div class="gov"><div class="gov-lbl">Flexure: Weak axis (F6)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_fy">—</span><span id="fm_fy">—</span></div></div>
       <div class="gov"><div class="gov-lbl">Flexure: Governing</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_fg">—</span><span id="fm_fg">—</span></div></div>
       <div class="gov"><div class="gov-lbl">Shear: Strong axis (G2)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_vx">—</span><span id="fm_vx">—</span></div></div>
@@ -701,6 +702,95 @@ function fksc(v,d=1){return f(v*ksc,d);}   // MPa → ksc
 function fkgf(v,d=0){return f(v*kgf,d);}   // kN → kg
 function fkgm(v,d=1){return f(v*kgf,d);}   // kN·m → kg·m
 
+// ═══ F4 / F5 — เอวไม่ Compact (rows ใช้ร่วมกันทั้งหน้าจอและ calc book) ═══
+function w4Rows(W){
+  const R=[],sb=x=>R.push({t:'sb',x}),nt=x=>R.push({t:'n',x}),eq=(v,fm,sub,val,u)=>R.push({t:'eq',v,fm,sub,val,u});
+  const Fk=f(W.Fy*ksc,1),Ek=f(W.E*ksc,0),m=x=>f(x/1000,3),kg=x=>f(x*kgf,0),Sk=f(W.Sx/1e3,1),Zk=f(W.Zx/1e3,1);
+  const sq='√('+Ek+'/'+Fk+')',F5=W.F5,sx=F5?'F5':'F4';
+  const hw='h<sub>c</sub>/t<sub>w</sub>';
+  const c1s=W.c1===undefined?'':(W.c1*1e4).toFixed(3)+'×10⁻⁴';
+  sb(sx+' — เอวเป็น '+(F5?'Slender':'Noncompact')+' ('+hw+' = '+f(W.lw,2)+(F5?' > λ<sub>rw</sub> = ':' > λ<sub>pw</sub> = ')+f(F5?W.lrw:W.lpw,2)+') ใช้ '+sx+' แทน F2');
+  nt('หน้าตัดสมมาตรสองแกน S<sub>xt</sub> = S<sub>xc</sub>, h<sub>c</sub> = h = '+f(W.hc,1)+' mm ปีกรับแรงอัดและแรงดึงเท่ากัน จึงไม่ต้องตรวจ Tension Flange Yielding ('+(F5?'F5.4(a)':'F4.4(a)')+')');
+  eq('a<sub>w</sub>','h<sub>c</sub>t<sub>w</sub>/(b<sub>fc</sub>t<sub>fc</sub>) (F4-12)',f(W.hc,1)+' × '+f(W.tw,2)+' / ('+f(W.bf,1)+' × '+f(W.tf,2)+')',f(W.aw,3),'');
+  eq('r<sub>t</sub>','b<sub>fc</sub>/√(12(1 + a<sub>w</sub>/6)) (F4-11)',f(W.bf,1)+' / √(12(1 + '+f(W.aw,3)+'/6))',f(W.rt,2),'mm');
+  eq('L<sub>p</sub>','1.1r<sub>t</sub>√(E/F<sub>y</sub>) (F4-7)','1.1 × '+f(W.rt,2)+' mm × '+sq,f(W.Lp/1000,3),'m');
+  if(!F5){
+    eq('I<sub>yc</sub>/I<sub>y</sub>','t<sub>fc</sub>b<sub>fc</sub>³/12 / I<sub>y</sub>',f(W.Iyc/1e6,3)+' / '+f(W.Iy/1e6,3)+' (×10⁶ mm⁴)',f(W.iyr,3),'');
+    nt(W.iyr>0.23?'I<sub>yc</sub>/I<sub>y</sub> > 0.23 ใช้ R<sub>pc</sub> ตาม F4-9 และคงค่า J ใน F4-5':'I<sub>yc</sub>/I<sub>y</sub> ≤ 0.23 ใช้ R<sub>pc</sub> = 1.0 (F4-10) และตั้ง J = 0 ใน F4-5');
+    eq('M<sub>p</sub>','min(F<sub>y</sub>Z<sub>x</sub>, 1.6F<sub>y</sub>S<sub>x</sub>)','min('+Fk+' × '+Zk+' / 100, 1.6 × '+Fk+' × '+Sk+' / 100)',kg(W.Mp),'kg·m');
+    eq('M<sub>yc</sub>','F<sub>y</sub>S<sub>xc</sub> (F4-4)',Fk+' ksc × '+Sk+' cm³ / 100',kg(W.Myc),'kg·m');
+    if(W.iyr>0.23)eq('R<sub>pc</sub>','M<sub>p</sub>/M<sub>yc</sub> − (M<sub>p</sub>/M<sub>yc</sub> − 1)(λ − λ<sub>pw</sub>)/(λ<sub>rw</sub> − λ<sub>pw</sub>) ≤ M<sub>p</sub>/M<sub>yc</sub> (F4-9b)',
+      f(W.mpm,4)+' − ('+f(W.mpm,4)+' − 1)('+f(W.lw,2)+' − '+f(W.lpw,2)+')/('+f(W.lrw,2)+' − '+f(W.lpw,2)+')',f(W.Rpc,4),'');
+    else eq('R<sub>pc</sub>','1.0 (F4-10)','',f(W.Rpc,4),'');
+    eq('F<sub>L</sub>','0.7F<sub>y</sub> เมื่อ S<sub>xt</sub>/S<sub>xc</sub> = 1.00 ≥ 0.7 (F4-6a)','0.7 × '+Fk,f(W.FL*ksc,1),'ksc');
+    eq('L<sub>r</sub>','1.95r<sub>t</sub>(E/F<sub>L</sub>)√(J/(S<sub>xc</sub>h<sub>o</sub>) + √((J/(S<sub>xc</sub>h<sub>o</sub>))² + 6.76(F<sub>L</sub>/E)²)) (F4-8)',
+      '1.95 × '+f(W.rt,2)+' × ('+Ek+'/'+f(W.FL*ksc,1)+') × √('+c1s+' + √('+c1s+'² + 6.76('+f(W.FL*ksc,1)+'/'+Ek+')²)), J/(S<sub>xc</sub>h<sub>o</sub>) = '+f(W.J/1e3,1)+'×10³/('+f(W.Sx/1e3,1)+'×10³ × '+f(W.ho,1)+')',f(W.Lr/1000,3),'m');
+    sb('1) Compression Flange Yielding (F4.1)');
+    eq('M<sub>n,CFY</sub>','R<sub>pc</sub>M<sub>yc</sub> (F4-1)',f(W.Rpc,4)+' × '+kg(W.Myc),kg(W.CFY),'kg·m');
+    sb('2) Lateral-Torsional Buckling (F4.2), L<sub>b</sub> = '+m(W.Lb)+' m');
+    if(W.LTB===null)nt('L<sub>b</sub> ≤ L<sub>p</sub> ไม่เกิด LTB (F4.2(a))');
+    else if(W.Lb<=W.Lr){
+      nt('L<sub>p</sub> < L<sub>b</sub> ≤ L<sub>r</sub> โก่งเดาะด้านข้างแบบไม่ยืดหยุ่น (F4-2)');
+      eq('M<sub>n,LTB</sub>','C<sub>b</sub>[R<sub>pc</sub>M<sub>yc</sub> − (R<sub>pc</sub>M<sub>yc</sub> − F<sub>L</sub>S<sub>xc</sub>)(L<sub>b</sub> − L<sub>p</sub>)/(L<sub>r</sub> − L<sub>p</sub>)] ≤ R<sub>pc</sub>M<sub>yc</sub> (F4-2)',
+        f(W.Cb,2)+'['+kg(W.CFY)+' − ('+kg(W.CFY-W.FL*W.Sx/1e6)+')('+m(W.Lb)+' − '+m(W.Lp)+')/('+m(W.Lr)+' − '+m(W.Lp)+')]',kg(W.LTB),'kg·m');
+    }else{
+      nt('L<sub>b</sub> > L<sub>r</sub> โก่งเดาะด้านข้างแบบยืดหยุ่น (F4-3, F4-5)');
+      eq('F<sub>cr</sub>','C<sub>b</sub>π²E/(L<sub>b</sub>/r<sub>t</sub>)² √(1 + 0.078 J/(S<sub>xc</sub>h<sub>o</sub>)(L<sub>b</sub>/r<sub>t</sub>)²) (F4-5)',f(W.Cb,2)+' × π² × '+Ek+' / ('+f(W.Lb,0)+'/'+f(W.rt,2)+')² × √(1 + 0.078 × '+c1s+' × ('+f(W.Lb,0)+'/'+f(W.rt,2)+')²)',f(W.Fcr*ksc,1),'ksc');
+      eq('M<sub>n,LTB</sub>','F<sub>cr</sub>S<sub>xc</sub> ≤ R<sub>pc</sub>M<sub>yc</sub> (F4-3)',f(W.Fcr*ksc,1)+' ksc × '+Sk+' cm³ / 100',kg(W.LTB),'kg·m');
+    }
+    sb('3) Compression Flange Local Buckling (F4.3)');
+    if(W.FLB===null)nt('ปีก Compact ไม่ต้องตรวจ FLB (F4.3(a))');
+    else if(W.fcls==='Noncompact')eq('M<sub>n,FLB</sub>','R<sub>pc</sub>M<sub>yc</sub> − (R<sub>pc</sub>M<sub>yc</sub> − F<sub>L</sub>S<sub>xc</sub>)(λ − λ<sub>pf</sub>)/(λ<sub>rf</sub> − λ<sub>pf</sub>) (F4-13)',
+      kg(W.CFY)+' − ('+kg(W.CFY-W.FL*W.Sx/1e6)+')('+f(W.lf,2)+' − '+f(W.lpf,2)+')/('+f(W.lrf,2)+' − '+f(W.lpf,2)+')',kg(W.FLB),'kg·m');
+    else{nt('ปีก Slender, k<sub>c</sub> = 4/√(h/t<sub>w</sub>) = '+f(W.kc,3)+' (0.35 ≤ k<sub>c</sub> ≤ 0.76)');
+      eq('M<sub>n,FLB</sub>','0.9Ek<sub>c</sub>S<sub>xc</sub>/λ² (F4-14)','0.9 × '+Ek+' × '+f(W.kc,3)+' × '+Sk+' / '+f(W.lf,2)+'² / 100',kg(W.FLB),'kg·m');}
+    sb('4) Tension Flange Yielding (F4.4)');
+    nt('S<sub>xt</sub> ≥ S<sub>xc</sub> จึงไม่ต้องตรวจ (F4.4(a))');
+    eq('M<sub>n,x</sub>','min(M<sub>n,CFY</sub>, M<sub>n,LTB</sub>, M<sub>n,FLB</sub>)','min('+kg(W.CFY)+', '+(W.LTB===null?'—':kg(W.LTB))+', '+(W.FLB===null?'—':kg(W.FLB))+')',kg(W.Mn),'kg·m');
+  }else{
+    eq('R<sub>pg</sub>','1 − a<sub>w</sub>/(1200 + 300a<sub>w</sub>) (h<sub>c</sub>/t<sub>w</sub> − 5.7√(E/F<sub>y</sub>)) ≤ 1.0 (F5-6)',
+      '1 − '+f(W.aw5,3)+'/(1200 + 300 × '+f(W.aw5,3)+') ('+f(W.lw,2)+' − 5.7 × '+sq+')',f(W.Rpg,4),'');
+    if(W.aw>10)nt('a<sub>w</sub> > 10 จึงใช้ a<sub>w</sub> = 10 ใน F5-6');
+    eq('L<sub>r</sub>','πr<sub>t</sub>√(E/0.7F<sub>y</sub>) (F5-5)','π × '+f(W.rt,2)+' × √('+Ek+'/(0.7 × '+Fk+'))',f(W.Lr/1000,3),'m');
+    sb('1) Compression Flange Yielding (F5.1)');
+    eq('M<sub>n,CFY</sub>','R<sub>pg</sub>F<sub>y</sub>S<sub>xc</sub> (F5-1)',f(W.Rpg,4)+' × '+Fk+' × '+Sk+' / 100',kg(W.CFY),'kg·m');
+    sb('2) Lateral-Torsional Buckling (F5.2), L<sub>b</sub> = '+m(W.Lb)+' m');
+    if(W.LTB===null)nt('L<sub>b</sub> ≤ L<sub>p</sub> ไม่เกิด LTB (F5.2(a))');
+    else{
+      if(W.Lb<=W.Lr){nt('L<sub>p</sub> < L<sub>b</sub> ≤ L<sub>r</sub> (F5-3)');
+        eq('F<sub>cr</sub>','C<sub>b</sub>[F<sub>y</sub> − 0.3F<sub>y</sub>(L<sub>b</sub> − L<sub>p</sub>)/(L<sub>r</sub> − L<sub>p</sub>)] ≤ F<sub>y</sub> (F5-3)',f(W.Cb,2)+'['+Fk+' − 0.3 × '+Fk+' × ('+m(W.Lb)+' − '+m(W.Lp)+')/('+m(W.Lr)+' − '+m(W.Lp)+')]',f(W.Fcr*ksc,1),'ksc');}
+      else{nt('L<sub>b</sub> > L<sub>r</sub> (F5-4)');
+        eq('F<sub>cr</sub>','C<sub>b</sub>π²E/(L<sub>b</sub>/r<sub>t</sub>)² ≤ F<sub>y</sub> (F5-4)',f(W.Cb,2)+' × π² × '+Ek+' / ('+f(W.Lb,0)+'/'+f(W.rt,2)+')²',f(W.Fcr*ksc,1),'ksc');}
+      eq('M<sub>n,LTB</sub>','R<sub>pg</sub>F<sub>cr</sub>S<sub>xc</sub> (F5-2)',f(W.Rpg,4)+' × '+f(W.Fcr*ksc,1)+' ksc × '+Sk+' cm³ / 100',kg(W.LTB),'kg·m');
+    }
+    sb('3) Compression Flange Local Buckling (F5.3)');
+    if(W.FLB===null)nt('ปีก Compact ไม่ต้องตรวจ FLB (F5.3(a))');
+    else{
+      if(W.fcls==='Noncompact')eq('F<sub>cr</sub>','F<sub>y</sub> − 0.3F<sub>y</sub>(λ − λ<sub>pf</sub>)/(λ<sub>rf</sub> − λ<sub>pf</sub>) (F5-8)',Fk+' − 0.3 × '+Fk+' × ('+f(W.lf,2)+' − '+f(W.lpf,2)+')/('+f(W.lrf,2)+' − '+f(W.lpf,2)+')',f(W.FcrF*ksc,1),'ksc');
+      else{nt('ปีก Slender, k<sub>c</sub> = 4/√(h/t<sub>w</sub>) = '+f(W.kc,3)+' (0.35 ≤ k<sub>c</sub> ≤ 0.76)');
+        eq('F<sub>cr</sub>','0.9Ek<sub>c</sub>/(b<sub>f</sub>/2t<sub>f</sub>)² (F5-9)','0.9 × '+Ek+' × '+f(W.kc,3)+' / '+f(W.lf,2)+'²',f(W.FcrF*ksc,1),'ksc');}
+      eq('M<sub>n,FLB</sub>','R<sub>pg</sub>F<sub>cr</sub>S<sub>xc</sub> (F5-7)',f(W.Rpg,4)+' × '+f(W.FcrF*ksc,1)+' ksc × '+Sk+' cm³ / 100',kg(W.FLB),'kg·m');
+    }
+    sb('4) Tension Flange Yielding (F5.4)');
+    nt('S<sub>xt</sub> ≥ S<sub>xc</sub> จึงไม่ต้องตรวจ (F5.4(a))');
+    eq('M<sub>n,x</sub>','min(M<sub>n,CFY</sub>, M<sub>n,LTB</sub>, M<sub>n,FLB</sub>)','min('+kg(W.CFY)+', '+(W.LTB===null?'—':kg(W.LTB))+', '+(W.FLB===null?'—':kg(W.FLB))+')',kg(W.Mn),'kg·m');
+  }
+  return R;
+}
+function w4Screen(W){
+  const e=document.getElementById('fx_w4');if(!e)return;
+  if(!W){e.style.display='none';e.innerHTML='';return;}
+  let h='<div class="sdiv" style="color:var(--orange);text-transform:none">'+(W.F5?'F5':'F4')+' — เอวไม่ Compact (ใช้แทนค่า F2 ด้านบน)</div>';
+  w4Rows(W).forEach(r=>{
+    if(r.t==='sb')h+='<div class="sdiv" style="color:var(--cyan);text-transform:none">'+r.x+'</div>';
+    else if(r.t==='n')h+='<div class="calc-block"><div class="calc-line1"><span class="cl-body">'+r.x+'</span></div></div>';
+    else h+='<div class="calc-block"><div class="calc-line1"><span class="cl-body">'+r.v+' = '+r.fm+'</span></div>'
+      +(r.sub?'<div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body">'+r.sub+'</span></div>':'')
+      +'<div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val">'+r.val+'</span>'+(r.u?'<span class="calc-unit">'+r.u+'</span>':'')+'</span></div></div>';
+  });
+  e.innerHTML=h;e.style.display='';
+}
+
 function fcrCalc(KLr,E,Q,Fy){
   const lim=4.71*Math.sqrt(E/(Q*Fy)),Fe=PI*PI*E/KLr/KLr;
   return{Fe,lim,Fcr:KLr<=lim?Q*Math.pow(0.658,Q*Fy/Fe)*Fy:0.877*Fe,reg:KLr<=lim?'Inelastic':'Elastic'};
@@ -781,7 +871,57 @@ function calculate(){
       tx('fx_Mn_sub','= '+f(Mnx*kgf,0)+' kg·m');
     }
   }
-  if(wcls!=='Compact') tx('fx_regime', (document.getElementById('fx_regime')||{}).textContent+' เอวเป็น '+wcls+' ต้องตรวจ F4/F5 เพิ่ม (ยังไม่ได้คำนวณ)');
+  // F4 / F5 — เอวไม่ Compact: Mn จาก F4 (Noncompact) หรือ F5 (Slender) แทนผล F2/F3
+  let W=null;
+  if(wcls!=='Compact'){
+    const F5=wcls==='Slender',Sxc=Sx,sq=Math.sqrt(E/Fy);
+    const aw=hc*tw/(bf*tf),Iyc=tf*bf**3/12,iyr=Iyc/Iy,rt=bf/Math.sqrt(12*(1+aw/6));   // F4-12, F4-11
+    const Lp4=1.1*rt*sq;                                                              // F4-7
+    const kc=Math.min(0.76,Math.max(0.35,4/Math.sqrt(lw)));
+    W={F5,aw,Iyc,Iy,iyr,rt,Lp:Lp4,kc,Lb,Cb,Fy,E,Sx,Zx,J,ho,hc,tw,bf,tf,lw,lpw,lrw,lf,lpf,lrf,fcls,LTB:null,FLB:null};
+    let CFY,regLTB='';
+    if(!F5){
+      const Mp4=Math.min(Fy*Zx,1.6*Fy*Sx)/1e6,Myc=Fy*Sxc/1e6,mpm=Mp4/Myc,FL=0.7*Fy;       // Sxt/Sxc=1 → F4-6a
+      const Rpc=iyr>0.23?Math.min(mpm,mpm-(mpm-1)*(lw-lpw)/(lrw-lpw)):1.0;               // F4-9b / F4-10
+      const Jf=iyr>0.23?J:0,c1=J/(Sxc*ho),cJ=Jf/(Sxc*ho);
+      const Lr4=1.95*rt*(E/FL)*Math.sqrt(c1+Math.sqrt(c1**2+6.76*(FL/E)**2));             // F4-8
+      CFY=Rpc*Myc;                                                                      // F4-1
+      Object.assign(W,{Mp:Mp4,Myc,mpm,Rpc,FL,c1,Lr:Lr4});
+      if(Lb>Lp4){
+        if(Lb<=Lr4){W.LTB=Math.min(CFY,Cb*(CFY-(CFY-FL*Sxc/1e6)*(Lb-Lp4)/(Lr4-Lp4)));regLTB='I';}   // F4-2
+        else{const Fcr=Cb*PI**2*E/(Lb/rt)**2*Math.sqrt(1+0.078*cJ*(Lb/rt)**2);                 // F4-5
+          W.Fcr=Fcr;W.LTB=Math.min(Fcr*Sxc/1e6,CFY);regLTB='E';}                                // F4-3
+      }
+      if(fcls==='Noncompact')W.FLB=CFY-(CFY-FL*Sxc/1e6)*(lf-lpf)/(lrf-lpf);                     // F4-13
+      else if(fcls==='Slender')W.FLB=0.9*E*kc*Sxc/lf**2/1e6;                                   // F4-14
+    }else{
+      const aw5=Math.min(aw,10),Rpg=Math.min(1,1-aw5/(1200+300*aw5)*(lw-5.7*sq));           // F5-6
+      const Lr5=PI*rt*Math.sqrt(E/(0.7*Fy));                                                // F5-5
+      CFY=Rpg*Fy*Sxc/1e6;                                                                   // F5-1
+      Object.assign(W,{aw5,Rpg,Lr:Lr5});
+      if(Lb>Lp4){
+        let Fcr;
+        if(Lb<=Lr5){Fcr=Math.min(Fy,Cb*(Fy-0.3*Fy*(Lb-Lp4)/(Lr5-Lp4)));regLTB='I';}         // F5-3
+        else{Fcr=Math.min(Fy,Cb*PI**2*E/(Lb/rt)**2);regLTB='E';}                            // F5-4
+        W.Fcr=Fcr;W.LTB=Rpg*Fcr*Sxc/1e6;                                                    // F5-2
+      }
+      if(fcls==='Noncompact'){W.FcrF=Fy-0.3*Fy*(lf-lpf)/(lrf-lpf);W.FLB=Rpg*W.FcrF*Sxc/1e6;}   // F5-8, F5-7
+      else if(fcls==='Slender'){W.FcrF=0.9*E*kc/lf**2;W.FLB=Rpg*W.FcrF*Sxc/1e6;}              // F5-9, F5-7
+    }
+    W.CFY=CFY;
+    const cand=[[CFY,'CFY'],[W.LTB===null?Infinity:W.LTB,'LTB'],[W.FLB===null?Infinity:W.FLB,'FLB']];
+    let g=cand[0];cand.forEach(c=>{if(c[0]<g[0])g=c;});
+    Mnx=g[0];W.Mn=Mnx;
+    const sx=F5?'F5':'F4';
+    if(g[1]==='CFY'){W.tag='YIELD';W.lbl='Compression flange yielding ('+sx+(F5?', Rpg·Fy·Sxc)':', Rpc·Myc)');}
+    else if(g[1]==='LTB'){W.tag=regLTB==='I'?'ILTB':'ELTB';W.lbl=(regLTB==='I'?'Inelastic':'Elastic')+' LTB ('+sx+', web '+wcls+')';}
+    else{W.tag=fcls==='Slender'?'FLB-S':'FLB';W.lbl='Flange local buckling ('+sx+', flange '+fcls+')';}
+    ltb=sx+' web '+wcls+': '+W.lbl;
+    tx('fx_regime','เอวเป็น '+wcls+' (λw='+f(lw,2)+(F5?' > λrw=':' > λpw=')+f(F5?lrw:lpw,2)+') ใช้ '+sx+' แทน F2: Lb='+f(Lb/1000,3)+' m, Lp='+f(Lp4/1000,3)+' m, Lr='+f(W.Lr/1000,3)+' m ('+sx+'-LTB)');
+    tx('fx_Mn_formula','Mn = min(CFY '+(F5?'F5-1':'F4-1')+', LTB '+(F5?'F5-2':'F4-2/3')+', FLB '+(F5?'F5-7':'F4-13/14')+') ['+g[1]+' ควบคุม]');
+    tx('fx_Mn_sub','min('+f(CFY*kgf,0)+', '+(W.LTB===null?'—':f(W.LTB*kgf,0))+', '+(W.FLB===null?'—':f(W.FLB*kgf,0))+') kg·m');
+  }
+  w4Screen(W);
   sv('fx_Mn',Mnx*kgf,0);sv('fx_phiMn',0.9*Mnx*kgf,0);sv('fx_ASDMn',Mnx/1.67*kgf,0);
 
   // ── Flexure Y — F6 (display in kg·m) ─────────────────────────
@@ -878,7 +1018,7 @@ function calculate(){
   sv('co_phiPn_gov',0.9*Pn_gov*kgf,0);sv('co_ASDPn_gov',Pn_gov/1.67*kgf,0);tx('co_gov_axis',col);
 
   // ── Summary ──────────────────────────────────────────────────
-  sv('sum_Mnx',Mnx*kgf,0);sv('sum_phiMnx',0.9*Mnx*kgf,0);sv('sum_ASDMnx',Mnx/1.67*kgf,0);
+  tx('sum_ref_fx',W?(W.F5?'F5':'F4'):'F2');sv('sum_Mnx',Mnx*kgf,0);sv('sum_phiMnx',0.9*Mnx*kgf,0);sv('sum_ASDMnx',Mnx/1.67*kgf,0);
   sv('sum_Mny',Mny*kgf,0);sv('sum_phiMny',0.9*Mny*kgf,0);sv('sum_ASDMny',Mny/1.67*kgf,0);
   sv('sum_Vnx',Vnx*kgf,0);  // φ·Vnx and Vnx/Ω already set in Shear X block above
   sv('sum_Vny',Vny*kgf,0);sv('sum_phiVny',0.9*Vny*kgf,0);sv('sum_ASDVny',Vny/1.67*kgf,0);
@@ -922,7 +1062,8 @@ function calculate(){
   }
 
   // Flexure X
-  if(Lb<=Lp_)          setFM('fm_tag_fx','fm_fx','PLASTIC',  'Plastic moment (Mp)');
+  if(W)                setFM('fm_tag_fx','fm_fx',W.tag,W.lbl);
+  else if(Lb<=Lp_)     setFM('fm_tag_fx','fm_fx','PLASTIC',  'Plastic moment (Mp)');
   else if(Lb<=Lr_)     setFM('fm_tag_fx','fm_fx','ILTB',     'Inelastic LTB');
   else                 setFM('fm_tag_fx','fm_fx','ELTB',     'Elastic LTB');
 
@@ -934,8 +1075,8 @@ function calculate(){
   // Flexure governing (lower of x, y — for reference)
   const Mn_gov = Math.min(Mnx, Mny);
   if(Mn_gov===Mnx){
-    const fxTag = Lb<=Lp_ ? 'PLASTIC' : Lb<=Lr_ ? 'ILTB' : 'ELTB';
-    const fxLbl = Lb<=Lp_ ? 'Plastic moment (Mp)' : Lb<=Lr_ ? 'Inelastic LTB' : 'Elastic LTB';
+    const fxTag = W ? W.tag : Lb<=Lp_ ? 'PLASTIC' : Lb<=Lr_ ? 'ILTB' : 'ELTB';
+    const fxLbl = W ? W.lbl : Lb<=Lp_ ? 'Plastic moment (Mp)' : Lb<=Lr_ ? 'Inelastic LTB' : 'Elastic LTB';
     setFM('fm_tag_fg','fm_fg', fxTag+' (X)', fxLbl);
   } else {
     const fyTag = fcls==='Compact' ? 'PLASTIC' : fcls==='Noncompact' ? 'FLB' : 'FLB-S';
@@ -962,7 +1103,7 @@ function calculate(){
   else                                      { pgTag='ELAS+LOCAL'; pgLbl='Elastic + Local buckling '+govAx; }
   setFM('fm_tag_pg','fm_pg', pgTag, pgLbl);
 
-  window.BK={Lb,Lp_,Lr_,fcls,wcls,fcls_c,wcls_c,ltb,shx_case1,Cv1,Cv2,regx:rx_.reg,regy:ry_.reg,prr,isASD,Pc,Mcx,Mcy,Vcx,Vcy,Pap,Mxap,Myap,Vxap,Vyap,nSec,Kx,Ky,Cb,gov:Pny<=Pnx?'y':'x'};   // for the printed calc book
+  window.BK={w4:W,Lb,Lp_,Lr_,fcls,wcls,fcls_c,wcls_c,ltb,shx_case1,Cv1,Cv2,regx:rx_.reg,regy:ry_.reg,prr,isASD,Pc,Mcx,Mcy,Vcx,Vcy,Pap,Mxap,Myap,Vxap,Vyap,nSec,Kx,Ky,Cb,gov:Pny<=Pnx?'y':'x'};   // for the printed calc book
   drawSection(d,bf,tf,tw);
   buildBook(c=>drawSectionForPrint(d,bf,tf,tw,c));
 }
@@ -1075,10 +1216,15 @@ function buildBook(drawLight){
     fx+=N(`ปีกเป็น ${B.fcls} จึงตรวจการโก่งเดาะเฉพาะที่ของปีก (FLB) ตาม F3 ได้ค่าน้อยกว่า จึงใช้ค่านี้ (Eq. ${nc?'F3-1':'F3-2'})`)
       +S('M<sub>n,x</sub>',nc?'M<sub>p</sub> − (M<sub>p</sub> − 0.7F<sub>y</sub>S<sub>x</sub>)(λ − λ<sub>pf</sub>)/(λ<sub>rf</sub> − λ<sub>pf</sub>)':'0.9Ek<sub>c</sub>S<sub>x</sub>/λ²',Rb(V('fx_Mn'),'kg·m'));
   }
-  if(B.wcls!=='Compact')fx+=N(`เอวเป็น ${B.wcls} ต้องตรวจตาม F4/F5 เพิ่ม โปรแกรมนี้ยังไม่ได้คำนวณส่วนนี้`);
+  if(B.w4){
+    fx=S('M<sub>p,x</sub>','F<sub>y</sub>Z<sub>x</sub>',V('fx_Mp_sub'),Rb(V('fx_Mp'),'kg·m'))
+      +S('M<sub>y,x</sub>','F<sub>y</sub>S<sub>x</sub>',V('fx_My_sub'),Rb(V('fx_My'),'kg·m'));
+    w4Rows(B.w4).forEach(r=>{fx+=r.t==='sb'?SB(r.x):r.t==='n'?N(r.x):S(r.v,r.fm,r.sub,Rb(r.val,r.u));});
+    fx+=N('ใช้ M<sub>n,x</sub> จาก '+(B.w4.F5?'F5':'F4')+' แทนผล F2 เพราะเอวไม่ Compact');
+  }
   fx+=S('φ<sub>b</sub>M<sub>n,x</sub>','0.90M<sub>n,x</sub>',`0.90 × ${V('fx_Mn')}`,Rb(V('fx_phiMn'),'kg·m'))
     +S('M<sub>n,x</sub>/Ω<sub>b</sub>','M<sub>n,x</sub>/1.67',`${V('fx_Mn')} / 1.67`,Rb(V('fx_ASDMn'),'kg·m'));
-  h+=Hd(++n,'กำลังรับโมเมนต์ดัดรอบแกน x',flb?'AISC 360-22 F2, F3':'AISC 360-22 F2')+`<div class="rp-bd">${fx}</div>`;
+  h+=Hd(++n,'กำลังรับโมเมนต์ดัดรอบแกน x',B.w4?(B.w4.F5?'AISC 360-22 F5':'AISC 360-22 F4'):flb?'AISC 360-22 F2, F3':'AISC 360-22 F2')+`<div class="rp-bd">${fx}</div>`;
 
   // 5 ดัดรอบแกน y
   let fy=S('M<sub>p,y</sub>','min(F<sub>y</sub>Z<sub>y</sub>, 1.6F<sub>y</sub>S<sub>y</sub>)',V('fy_Mp_sub'),Rb(V('fy_Mp'),'kg·m'))
@@ -1177,7 +1323,7 @@ function buildBook(drawLight){
   // 9 สรุปผล
   const row=(t,r,a,b,c,u)=>`<tr><td class="l">${t}</td><td>${r}</td><td class="r">${V(a)} ${u}</td><td class="r">${V(b)} ${u}</td><td class="r">${V(c)} ${u}</td></tr>`;
   h+=Hd(++n,'สรุปผล')+'<table class="rp-tb rp-prop"><tr><th>รายการ</th><th>ข้อ</th><th>กำลังระบุ R<sub>n</sub></th><th>φR<sub>n</sub> (LRFD)</th><th>R<sub>n</sub>/Ω (ASD)</th></tr>'
-    +row('โมเมนต์ดัด แกน x','F2','sum_Mnx','sum_phiMnx','sum_ASDMnx','kg·m')
+    +row('โมเมนต์ดัด แกน x',B.w4?(B.w4.F5?'F5':'F4'):'F2','sum_Mnx','sum_phiMnx','sum_ASDMnx','kg·m')
     +row('โมเมนต์ดัด แกน y','F6','sum_Mny','sum_phiMny','sum_ASDMny','kg·m')
     +row('แรงเฉือน แกน x','G2','sum_Vnx','sum_phiVnx','sum_ASDVnx','kg')
     +row('แรงเฉือน แกน y','G6','sum_Vny','sum_phiVny','sum_ASDVny','kg')

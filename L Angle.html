@@ -277,8 +277,9 @@ canvas{display:block;border-radius:4px;background:#0f1117}
   <div class="sg">
     <div class="sg-title">Combined Check: AISC 360-22</div>
     <div class="inp-row" style="justify-content:space-between"><span class="lbl" style="width:auto">Design code</span><span id="ck_code" style="font-weight:700;color:var(--blue)">LRFD</span></div>
-    <div class="inp-row" style="justify-content:space-between;gap:8px"><span class="lbl" style="width:auto;flex:1">H1.1 &nbsp;P + M<sub>x</sub> + M<sub>y</sub></span><span style="font-weight:700" id="ck_pm">0.000</span><span id="ck_pm_st" class="sec-tag tag-green">OK</span></div>
+    <div class="inp-row" style="justify-content:space-between;gap:8px"><span class="lbl" style="width:auto;flex:1">H2 &nbsp;P + M<sub>w</sub> + M<sub>z</sub></span><span style="font-weight:700" id="ck_pm">0.000</span><span id="ck_pm_st" class="sec-tag tag-green">OK</span></div>
     <div style="font-size:10px;color:rgba(255,255,255,0.5);margin:0 0 8px;word-break:break-all" id="ck_pm_sub">—</div>
+    <div style="font-size:10px;color:rgba(255,255,255,0.5);margin:0 0 8px;word-break:break-all" id="ck_mwz">—</div>
     <div class="inp-row" style="justify-content:space-between;gap:8px"><span class="lbl" style="width:auto;flex:1">Shear &nbsp;V<sub>x</sub> / φV<sub>nx</sub></span><span style="font-weight:700" id="ck_vx">0.000</span><span id="ck_vx_st" class="sec-tag tag-green">OK</span></div>
     <div style="font-size:10px;color:rgba(255,255,255,0.5);margin:0 0 8px;word-break:break-all" id="ck_vx_sub">—</div>
     <div class="inp-row" style="justify-content:space-between;gap:8px"><span class="lbl" style="width:auto;flex:1">Shear &nbsp;V<sub>y</sub> / φV<sub>ny</sub></span><span style="font-weight:700" id="ck_vy">0.000</span><span id="ck_vy_st" class="sec-tag tag-green">OK</span></div>
@@ -286,7 +287,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
   </div>
   <div class="sg">
     <div class="sg-title">หมายเหตุ</div>
-    <div style="font-size:11px;color:rgba(255,255,255,0.6);line-height:1.7">ตรวจแรงอัดร่วมกับโมเมนต์ตาม H1.1 แรงเฉือนตรวจแยกแต่ละแนวตาม G3 กำลังดัดคิดตาม F10 ที่แกนหลัก ถ้าจะตรวจละเอียดให้ใช้ H2<br>M<sub>x</sub>, M<sub>y</sub> หน่วย kg·m, P คือแรงอัด (kg), V<sub>x</sub>, V<sub>y</sub> คือแรงเฉือน (kg), n คือจำนวนหน้าตัดที่ใช้ร่วมกัน</div>
+    <div style="font-size:11px;color:rgba(255,255,255,0.6);line-height:1.7">ตรวจแรงอัดร่วมกับโมเมนต์ตาม H2-1 (F10 กำหนดให้ใช้ H2 เมื่อมีโมเมนต์รอบแกนหลักทั้งสองแกน หรือมีแรงตามแกนร่วมกับโมเมนต์) แรงเฉือนตรวจแยกแต่ละแนวตาม G3 กำลังดัดคิดตาม F10 ที่แกนหลัก<br>IR = P<sub>r</sub>/P<sub>c</sub> + M<sub>w</sub>/M<sub>cw</sub> + M<sub>z</sub>/M<sub>cz</sub> (รูปอัตราส่วนแรง/โมเมนต์ ใช้ได้เมื่อใช้โมดูลัสหน้าตัดเดียวกัน)<br>M<sub>x</sub>, M<sub>y</sub> เป็นโมเมนต์รอบแกนเรขาคณิต x, y (ค่าสัมบูรณ์) โปรแกรมแตกเป็น M<sub>w</sub>, M<sub>z</sub> รอบแกนหลักด้วยมุม α ค่าที่กรอกไม่มีเครื่องหมาย จึงลองทั้งสองคู่เครื่องหมาย (M<sub>x</sub>, +M<sub>y</sub>) และ (M<sub>x</sub>, −M<sub>y</sub>) แล้วใช้คู่ที่ให้ M<sub>w</sub>/M<sub>cw</sub> + M<sub>z</sub>/M<sub>cz</sub> มากกว่า<br>M<sub>x</sub>, M<sub>y</sub> หน่วย kg·m, P คือแรงอัด (kg), V<sub>x</sub>, V<sub>y</sub> คือแรงเฉือน (kg), n คือจำนวนหน้าตัดที่ใช้ร่วมกัน</div>
   </div>
   </div>
 </div>
@@ -393,7 +394,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 
 <!-- FLEXURE STRONG F10-X -->
 <div class="sec-block">
-  <div class="sec-hdr"><span class="sec-tag tag-orange">F10 Flex-X</span><span class="sec-title">Flexure about x-axis: คิดที่แกนหลักใหญ่ w</span><span class="sec-ref">AISC 360-22 F10</span></div>
+  <div class="sec-hdr"><span class="sec-tag tag-orange">F10 Flex-W</span><span class="sec-title">Flexure about major principal axis w</span><span class="sec-ref">AISC 360-22 F10</span></div>
   <div class="rep-grid">
     <div class="rep-col">
       <div class="sdiv" style="color:var(--cyan)">โมเมนต์คราก และ M<sub>e</sub></div>
@@ -425,9 +426,9 @@ canvas{display:block;border-radius:4px;background:#0f1117}
         <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="fx_Mn_sub">—</span></div>
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="fx_Mn">—</span><span class="calc-unit">kg·m</span></span></div>
       </div>
-      <div class="gov"><div class="gov-lbl">φ<sub>b</sub>M<sub>n-x</sub> (LRFD, φ<sub>b</sub>=0.90) [kg·m]</div>
+      <div class="gov"><div class="gov-lbl">φ<sub>b</sub>M<sub>n-w</sub> (LRFD, φ<sub>b</sub>=0.90) [kg·m]</div>
         <div class="gov-val"><span class="gov-tag">so</span><span id="fx_phiMn">—</span><span class="gov-unit">kg·m</span></div></div>
-      <div class="gov" style="margin-top:6px"><div class="gov-lbl">M<sub>n-x</sub>/Ω<sub>b</sub> (ASD, Ω<sub>b</sub>=1.67)</div>
+      <div class="gov" style="margin-top:6px"><div class="gov-lbl">M<sub>n-w</sub>/Ω<sub>b</sub> (ASD, Ω<sub>b</sub>=1.67)</div>
         <div class="gov-val"><span class="gov-tag">so</span><span id="fx_ASDMn">—</span><span class="gov-unit">kg·m</span></div></div>
     </div>
   </div>
@@ -435,7 +436,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 
 <!-- FLEXURE F10-Y -->
 <div class="sec-block">
-  <div class="sec-hdr"><span class="sec-tag tag-pink">F10 Flex-Y</span><span class="sec-title">Flexure about y-axis: คิดที่แกนหลักรอง z</span><span class="sec-ref">AISC 360-22 F10</span></div>
+  <div class="sec-hdr"><span class="sec-tag tag-pink">F10 Flex-Z</span><span class="sec-title">Flexure about minor principal axis z</span><span class="sec-ref">AISC 360-22 F10</span></div>
   <div class="rep-grid">
     <div class="rep-col">
       <div class="sdiv" style="color:var(--purple)">โมเมนต์คราก แกนหลักรอง</div>
@@ -455,16 +456,16 @@ canvas{display:block;border-radius:4px;background:#0f1117}
       </div>
     </div>
     <div class="rep-col">
-      <div class="sdiv" style="color:var(--purple)">M<sub>n-y</sub> ตามประเภทหน้าตัดของขายาว (ปลายขาใดก็อาจรับแรงอัด)</div>
+      <div class="sdiv" style="color:var(--purple)">M<sub>n-z</sub> ตามประเภทหน้าตัดของขายาว (ปลายขาใดก็อาจรับแรงอัด)</div>
       <div class="calc-block">
         <div class="calc-line1"><span class="cl-body" id="fy_regime">—</span></div>
         <div class="calc-line1"><span class="cl-body" id="fy_Mn_formula">—</span></div>
         <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="fy_Mn_sub">—</span></div>
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="fy_Mn">—</span><span class="calc-unit">kg·m</span></span></div>
       </div>
-      <div class="gov"><div class="gov-lbl">φ<sub>b</sub>M<sub>n-y</sub> (LRFD, φ<sub>b</sub>=0.90)</div>
+      <div class="gov"><div class="gov-lbl">φ<sub>b</sub>M<sub>n-z</sub> (LRFD, φ<sub>b</sub>=0.90)</div>
         <div class="gov-val"><span class="gov-tag">so</span><span id="fy_phiMn">—</span><span class="gov-unit">kg·m</span></div></div>
-      <div class="gov" style="margin-top:6px"><div class="gov-lbl">M<sub>n-y</sub>/Ω<sub>b</sub> (ASD, Ω<sub>b</sub>=1.67)</div>
+      <div class="gov" style="margin-top:6px"><div class="gov-lbl">M<sub>n-z</sub>/Ω<sub>b</sub> (ASD, Ω<sub>b</sub>=1.67)</div>
         <div class="gov-val"><span class="gov-tag">so</span><span id="fy_ASDMn">—</span><span class="gov-unit">kg·m</span></div></div>
     </div>
   </div>
@@ -598,13 +599,13 @@ canvas{display:block;border-radius:4px;background:#0f1117}
       <thead><tr><td>Check</td><td>Axis</td><td>Ref.</td><td>Nominal R<sub>n</sub></td><td>φ</td><td>φR<sub>n</sub> (LRFD)</td><td>Ω</td><td>R<sub>n</sub>/Ω (ASD)</td></tr></thead>
       <tbody>
       <tr>
-        <td>Flexure M<sub>n</sub></td><td><span class="ax ax-x">Strong X</span></td><td style="color:rgba(255,255,255,.5)">F10</td>
+        <td>Flexure M<sub>n</sub></td><td><span class="ax ax-x">Major W</span></td><td style="color:rgba(255,255,255,.5)">F10</td>
         <td class="val"><span id="sum_Mnx">—</span> kg·m</td><td>0.90</td>
         <td class="val"><span id="sum_phiMnx">—</span> kg·m</td><td>1.67</td>
         <td class="val"><span id="sum_ASDMnx">—</span> kg·m</td>
       </tr>
       <tr>
-        <td>Flexure M<sub>n</sub></td><td><span class="ax ax-y">Weak Y</span></td><td style="color:rgba(255,255,255,.5)">F10</td>
+        <td>Flexure M<sub>n</sub></td><td><span class="ax ax-y">Minor Z</span></td><td style="color:rgba(255,255,255,.5)">F10</td>
         <td class="val"><span id="sum_Mny">—</span> kg·m</td><td>0.90</td>
         <td class="val"><span id="sum_phiMny">—</span> kg·m</td><td>1.67</td>
         <td class="val"><span id="sum_ASDMny">—</span> kg·m</td>
@@ -622,13 +623,13 @@ canvas{display:block;border-radius:4px;background:#0f1117}
         <td class="val"><span id="sum_ASDVny">—</span> kg</td>
       </tr>
       <tr>
-        <td>Compression P<sub>n</sub></td><td><span class="ax ax-x">Strong X</span></td><td style="color:rgba(255,255,255,.5)">E3</td>
+        <td>Compression P<sub>n</sub></td><td><span class="ax ax-x">Major W</span></td><td style="color:rgba(255,255,255,.5)">E3</td>
         <td class="val"><span id="sum_Pnx">—</span> kg</td><td>0.90</td>
         <td class="val"><span id="sum_phiPnx">—</span> kg</td><td>1.67</td>
         <td class="val"><span id="sum_ASDPnx">—</span> kg</td>
       </tr>
       <tr>
-        <td>Compression P<sub>n</sub></td><td><span class="ax ax-y">Weak Y</span></td><td style="color:rgba(255,255,255,.5)">E3</td>
+        <td>Compression P<sub>n</sub></td><td><span class="ax ax-y">Minor Z</span></td><td style="color:rgba(255,255,255,.5)">E3</td>
         <td class="val"><span id="sum_Pny">—</span> kg</td><td>0.90</td>
         <td class="val"><span id="sum_phiPny">—</span> kg</td><td>1.67</td>
         <td class="val"><span id="sum_ASDPny">—</span> kg</td>
@@ -1128,7 +1129,7 @@ function calculate(){
   sv('sum_Pny',Pny*kgf,0);sv('sum_phiPny',0.9*Pny*kgf,0);sv('sum_ASDPny',Pny/1.67*kgf,0);
   tx('sum_ltb',ltb);tx('sum_wy',wy);tx('sum_col',col);
 
-  // ── Combined Check — AISC 360-22 H1.1 (axial + biaxial flexure) + G shear ──
+  // ── Combined Check — AISC 360-22 H2 (axial + biaxial principal-axis flexure, F10) + G shear ──
   const PV=id=>{const x=Math.abs(pi(id));return isFinite(x)?x:0;};
   const Pap=PV('inp_P'),Mxap=PV('inp_Mx'),Myap=PV('inp_My'),Vxap=PV('inp_Vx'),Vyap=PV('inp_Vy');
   let nSec=pi('inp_n'); if(!(nSec>0))nSec=1;
@@ -1144,19 +1145,25 @@ function calculate(){
   const prr=Pap>0?((Pc>0&&isFinite(Pc))?Pap/Pc:Infinity):0;   // zero capacity with demand = FAIL
   // zero / non-finite capacity with non-zero demand = FAIL (never skip the term)
   const mt=(Ma,Mc)=>Ma>0?((Mc>0&&isFinite(Mc))?Ma/Mc:Infinity):0;
-  const mterm=mt(Mxap,Mcx)+mt(Myap,Mcy);
-  // Eq. H1-1a (Pr/Pc ≥ 0.2) / H1-1b (Pr/Pc < 0.2)
-  const IR=prr>=0.2?prr+(8/9)*mterm:prr/2+mterm;
+  // resolve geometric-axis moments onto principal axes: Mw = Mx·cosα + My·sinα, Mz = −Mx·sinα + My·cosα
+  // inputs are unsigned, so try both sign pairs (+Mx,+My) and (+Mx,−My) and keep the larger interaction sum
+  const MwA=Math.abs(Mxap*ca+Myap*sa), MzA=Math.abs(-Mxap*sa+Myap*ca);
+  const MwB=Math.abs(Mxap*ca-Myap*sa), MzB=Math.abs(Mxap*sa+Myap*ca);
+  const rA=mt(MwA,Mcx)+mt(MzA,Mcy), rB=mt(MwB,Mcx)+mt(MzB,Mcy);
+  const pairB=rB>rA;
+  const Mwap=pairB?MwB:MwA, Mzap=pairB?MzB:MzA;
+  const mterm=pairB?rB:rA;
+  // Eq. H2-1 in force/moment-ratio form (same section moduli): Pr/Pc + Mrw/Mcw + Mrz/Mcz
+  const IR=prr+mterm;
   const Vrx=Vxap>0?((Vcx>0&&isFinite(Vcx))?Vxap/Vcx:Infinity):0, Vry=Vyap>0?((Vcy>0&&isFinite(Vcy))?Vyap/Vcy:Infinity):0;
   const ckB=(id,rv)=>{const e=document.getElementById(id);if(!e)return;const ok=rv<=1;e.textContent=ok?'OK':'Not OK';e.className='sec-tag '+(ok?'tag-green':'tag-red');};
   tx('ck_code',isASD?'ASD':'LRFD');
   sv('ck_pm',IR,3);  ckB('ck_pm_st',IR);
   sv('ck_vx',Vrx,3); ckB('ck_vx_st',Vrx);
   sv('ck_vy',Vry,3); ckB('ck_vy_st',Vry);
-  tx('ck_pm_sub',(prr>=0.2
-      ? f(Pap,0)+'/'+f(Pc,0)+' + (8/9)('+f(Mxap,1)+'/'+f(Mcx,1)+' + '+f(Myap,1)+'/'+f(Mcy,1)+')'
-      : f(Pap,0)+'/(2·'+f(Pc,0)+') + ('+f(Mxap,1)+'/'+f(Mcx,1)+' + '+f(Myap,1)+'/'+f(Mcy,1)+')')
-    +'  [H1-1'+(prr>=0.2?'a':'b')+', '+(isASD?'ASD Ω=1.67':'LRFD φ=0.90')+']');
+  tx('ck_pm_sub',f(Pap,0)+'/'+f(Pc,0)+' + '+f(Mwap,1)+'/'+f(Mcx,1)+' + '+f(Mzap,1)+'/'+f(Mcy,1)
+    +'  [H2-1, '+(isASD?'ASD Ω=1.67':'LRFD φ=0.90')+']');
+  tx('ck_mwz','α = '+f(alpha_deg,2)+'°  ·  คู่เครื่องหมายที่ควบคุม (Mx, '+(pairB?'−':'+')+'My)  ·  Mw = |Mx cosα '+(pairB?'−':'+')+' My sinα| = '+f(Mwap,1)+' kg·m  ·  Mz = |Mx sinα '+(pairB?'+':'−')+' My cosα| = '+f(Mzap,1)+' kg·m  (เทียบกับ Mn,w, Mn,z)');
   tx('ck_vx_sub',f(Vxap,0)+' / '+f(Vcx,0)+'  [G, '+(isASD?'Vnx/1.67':'0.9·Vnx')+' ×n='+f(nSec,0)+']');
   tx('ck_vy_sub',f(Vyap,0)+' / '+f(Vcy,0)+'  [G, '+(isASD?'Vny/1.67':'0.9·Vny')+' ×n='+f(nSec,0)+']');
 
@@ -1173,8 +1180,8 @@ function calculate(){
 
   const Mn_gov = Math.min(Mnx, Mny);
   setFM('fm_tag_fg','fm_fg',
-    (Mn_gov===Mnx?'X':'Y'),
-    (Mn_gov===Mnx?'ดัดรอบแกน x ควบคุม':'ดัดรอบแกน y ควบคุม'));
+    (Mn_gov===Mnx?'W':'Z'),
+    (Mn_gov===Mnx?'ดัดรอบแกนหลักใหญ่ w ควบคุม':'ดัดรอบแกนหลักรอง z ควบคุม'));
 
   setFM('fm_tag_vx','fm_vx', Cv1>=1.0?'YIELD':'SHEAR-BUCK',
     Cv1>=1.0?'Long-leg shear yielding':'Long-leg shear buckling');
@@ -1193,7 +1200,7 @@ function calculate(){
   setFM('fm_tag_pg','fm_pg', pgTag, pgLbl);
 
   // values for the printed calc book (display only)
-  window.CB={d,bf,t,A,xbar,ybar,Iz,rz,rw,Sw,Sz,betaW,Lb,Cb,Lt_rz,Me,Myw,Myz,Mnw_LLB,Mnw_LTB,Mnx,Mnz_LLB,Mny,fcls,wcls,zcls,lf,lw,lz,lpf,lrf,lrf_c,Aw,Afy,htw,bftf,lsh,lsh2,KLrw,KLrz,rw_,rz_,Aew,Aez,btMax,ftReq,FeFT,FcrFT,PnFT,Pn_gov,gov_mode,Pap,Mxap,Myap,Vxap,Vyap,nSec,isASD,Pc,Mcx,Mcy,Vcx,Vcy,prr,IR,Vrx,Vry,Vnx,Vny,E,Fy};
+  window.CB={d,bf,t,A,xbar,ybar,Iz,rz,rw,Sw,Sz,betaW,Lb,Cb,Lt_rz,Me,Myw,Myz,Mnw_LLB,Mnw_LTB,Mnx,Mnz_LLB,Mny,fcls,wcls,zcls,lf,lw,lz,lpf,lrf,lrf_c,Aw,Afy,htw,bftf,lsh,lsh2,KLrw,KLrz,rw_,rz_,Aew,Aez,btMax,ftReq,FeFT,FcrFT,PnFT,Pn_gov,gov_mode,Pap,Mxap,Myap,Mwap,Mzap,pairB,rA,rB,MwA,MzA,MwB,MzB,alpha_deg,Vxap,Vyap,nSec,isASD,Pc,Mcx,Mcy,Vcx,Vcy,prr,IR,Vrx,Vry,Vnx,Vny,E,Fy};
   try{buildCalcBook();}catch(e){console.error(e);}
   drawSection(d,bf,t,xbar,ybar);
 }
@@ -1383,11 +1390,11 @@ function buildCalcBook(){
     b+=S('M<sub>n3</sub>','(1.92 − 1.17√(M<sub>y</sub>/M<sub>e</sub>))M<sub>y</sub>',`(1.92 − 1.17 × √(${T('fx_My')} / ${f(c.Me*k,1)})) × ${T('fx_My')}`,f(c.Mnw_LTB*k,1),'kg·m');
   }
   b+=sub('กำลังดัดที่ใช้');
-  b+=S('M<sub>n,x</sub>',`min(M<sub>n1</sub>${lx.v!==null?', M<sub>n2</sub>':''}, M<sub>n3</sub>)`,`min(${T('fx_Mp')}${lx.v!==null?', '+f(lx.v*k,1):''}, ${f(c.Mnw_LTB*k,1)})`,T('fx_Mn'),'kg·m');
+  b+=S('M<sub>n,w</sub>',`min(M<sub>n1</sub>${lx.v!==null?', M<sub>n2</sub>':''}, M<sub>n3</sub>)`,`min(${T('fx_Mp')}${lx.v!==null?', '+f(lx.v*k,1):''}, ${f(c.Mnw_LTB*k,1)})`,T('fx_Mn'),'kg·m');
   b+=N('ควบคุมโดย '+T('fx_regime'));
-  b+=S('φ<sub>b</sub>M<sub>n,x</sub>','0.90M<sub>n,x</sub>',`0.90 × ${T('fx_Mn')}`,T('fx_phiMn'),'kg·m');
-  b+=S('M<sub>n,x</sub>/Ω<sub>b</sub>','M<sub>n,x</sub> / 1.67',`${T('fx_Mn')} / 1.67`,T('fx_ASDMn'),'kg·m');
-  h+=H(4,'กำลังรับโมเมนต์ดัดรอบแกน x (คิดที่แกนหลักใหญ่ w)','AISC 360-22 F10')+`<div class="rp-bd">${b}</div>`;
+  b+=S('φ<sub>b</sub>M<sub>n,w</sub>','0.90M<sub>n,w</sub>',`0.90 × ${T('fx_Mn')}`,T('fx_phiMn'),'kg·m');
+  b+=S('M<sub>n,w</sub>/Ω<sub>b</sub>','M<sub>n,w</sub> / 1.67',`${T('fx_Mn')} / 1.67`,T('fx_ASDMn'),'kg·m');
+  h+=H(4,'กำลังรับโมเมนต์ดัดรอบแกนหลักใหญ่ w','AISC 360-22 F10')+`<div class="rp-bd">${b}</div>`;
 
   // 5 ─ flexure about the minor principal axis (fy_* slots)
   b='';
@@ -1399,10 +1406,10 @@ function buildCalcBook(){
   const ly=llb(c.zcls,c.lz,'λ<sub>z</sub>',c.Myz,T('fy_My'),c.Mnz_LLB,c.Sz,'S<sub>z</sub>','M<sub>n2</sub>');b+=ly.h;
   b+=N('ดัดรอบแกนหลักรอง z ไม่เกิดการโก่งเดาะทางข้าง');
   b+=sub('กำลังดัดที่ใช้');
-  b+=S('M<sub>n,y</sub>',`min(M<sub>n1</sub>${ly.v!==null?', M<sub>n2</sub>':''})`,ly.v!==null?`min(${T('fy_Mp')}, ${f(ly.v*k,1)})`:'',T('fy_Mn'),'kg·m');
-  b+=S('φ<sub>b</sub>M<sub>n,y</sub>','0.90M<sub>n,y</sub>',`0.90 × ${T('fy_Mn')}`,T('fy_phiMn'),'kg·m');
-  b+=S('M<sub>n,y</sub>/Ω<sub>b</sub>','M<sub>n,y</sub> / 1.67',`${T('fy_Mn')} / 1.67`,T('fy_ASDMn'),'kg·m');
-  h+=H(5,'กำลังรับโมเมนต์ดัดรอบแกน y (คิดที่แกนหลักรอง z)','AISC 360-22 F10')+`<div class="rp-bd">${b}</div>`;
+  b+=S('M<sub>n,z</sub>',`min(M<sub>n1</sub>${ly.v!==null?', M<sub>n2</sub>':''})`,ly.v!==null?`min(${T('fy_Mp')}, ${f(ly.v*k,1)})`:'',T('fy_Mn'),'kg·m');
+  b+=S('φ<sub>b</sub>M<sub>n,z</sub>','0.90M<sub>n,z</sub>',`0.90 × ${T('fy_Mn')}`,T('fy_phiMn'),'kg·m');
+  b+=S('M<sub>n,z</sub>/Ω<sub>b</sub>','M<sub>n,z</sub> / 1.67',`${T('fy_Mn')} / 1.67`,T('fy_ASDMn'),'kg·m');
+  h+=H(5,'กำลังรับโมเมนต์ดัดรอบแกนหลักรอง z','AISC 360-22 F10')+`<div class="rp-bd">${b}</div>`;
 
   // 6 ─ shear (single angle, kv = 1.2)
   const cv=(r,rS,limS,res)=>r<=c.lsh?S('C<sub>v2</sub>',`<b>${res}</b>`)+N(`b/t = ${rS} ≤ ${limS} จึงไม่เกิดการโก่งเดาะจากแรงเฉือน`)
@@ -1462,33 +1469,42 @@ function buildCalcBook(){
   b+=S('P<sub>n</sub>/Ω<sub>c</sub>','P<sub>n</sub> / 1.67',`${f(c.Pn_gov*k,0)} / 1.67`,T('co_ASDPn_gov'),'kg');
   h+=H(7,'กำลังรับแรงอัด','AISC 360-22 E3 / E4 / E7')+`<div class="rp-bd">${b}</div>`;
 
-  // 8 ─ applied forces (H1.1 + shear)
+  // 8 ─ applied forces (H2 + shear)
   const hasLoad=(c.Pap+c.Mxap+c.Myap+c.Vxap+c.Vyap)>0, asd=c.isASD, n=f(c.nSec,0);
   const cap=(nm,fm,Rn,R)=>S(nm,asd?`n·${fm}/Ω`:`n·φ${fm}`,asd?`${n} × ${f(Rn*k,0)} / 1.67`:`${n} × 0.90 × ${f(Rn*k,0)}`,f(R,0),nm.includes('M')?'kg·m':'kg');
   b='';
   b+=sub(`${asd?'ASD':'LRFD'} · ใช้ ${n} หน้าตัด`);
   if(!hasLoad)b+=N('ยังไม่ได้กรอกแรงกระทำ จึงยังไม่มีผลการตรวจ');
-  b+=cap('P<sub>c</sub>','P<sub>n</sub>',c.Pn_gov,c.Pc)+cap('M<sub>cx</sub>','M<sub>n,x</sub>',c.Mnx,c.Mcx)+cap('M<sub>cy</sub>','M<sub>n,y</sub>',c.Mny,c.Mcy);
+  b+=cap('P<sub>c</sub>','P<sub>n</sub>',c.Pn_gov,c.Pc)+cap('M<sub>cw</sub>','M<sub>n,w</sub>',c.Mnx,c.Mcx)+cap('M<sub>cz</sub>','M<sub>n,z</sub>',c.Mny,c.Mcy);
+  b+=N('M<sub>n,w</sub>, M<sub>n,z</sub> คือกำลังรับโมเมนต์รอบแกนหลักใหญ่ w และแกนหลักรอง z (หัวข้อ 4, 5 และ 9)');
+  b+=sub('แตกโมเมนต์รอบแกน x, y ไปเป็นแกนหลัก w, z (F10, H2)');
+  const al=f(c.alpha_deg,2), cs=`cos(${al}°)`, sn=`sin(${al}°)`, mx=f(c.Mxap,1), my=f(c.Myap,1);
+  b+=N('M<sub>w</sub> = M<sub>x</sub>cosα + M<sub>y</sub>sinα, M<sub>z</sub> = −M<sub>x</sub>sinα + M<sub>y</sub>cosα ค่า M<sub>x</sub>, M<sub>y</sub> ที่กรอกไม่มีเครื่องหมาย จึงลองทั้งคู่ (M<sub>x</sub>, +M<sub>y</sub>) และ (M<sub>x</sub>, −M<sub>y</sub>) แล้วใช้คู่ที่ให้ M<sub>w</sub>/M<sub>cw</sub> + M<sub>z</sub>/M<sub>cz</sub> มากกว่า');
+  b+=S('คู่ (M<sub>x</sub>, +M<sub>y</sub>)','|M<sub>x</sub>cosα + M<sub>y</sub>sinα|, |M<sub>x</sub>sinα − M<sub>y</sub>cosα|',`${f(c.MwA,1)}/${f(c.Mcx,1)} + ${f(c.MzA,1)}/${f(c.Mcy,1)}`,f(c.rA,3));
+  b+=S('คู่ (M<sub>x</sub>, −M<sub>y</sub>)','|M<sub>x</sub>cosα − M<sub>y</sub>sinα|, |M<sub>x</sub>sinα + M<sub>y</sub>cosα|',`${f(c.MwB,1)}/${f(c.Mcx,1)} + ${f(c.MzB,1)}/${f(c.Mcy,1)}`,f(c.rB,3));
+  b+=N(`คู่ที่ควบคุม: (M<sub>x</sub>, ${c.pairB?'−':'+'}M<sub>y</sub>)`);
+  b+=S('M<sub>w</sub>',`|M<sub>x</sub>cosα ${c.pairB?'−':'+'} M<sub>y</sub>sinα|`,`|${mx} × ${cs} ${c.pairB?'−':'+'} ${my} × ${sn}|`,f(c.Mwap,1),'kg·m');
+  b+=S('M<sub>z</sub>',`|M<sub>x</sub>sinα ${c.pairB?'+':'−'} M<sub>y</sub>cosα|`,`|${mx} × ${sn} ${c.pairB?'+':'−'} ${my} × ${cs}|`,f(c.Mzap,1),'kg·m');
   b+=S('P<sub>r</sub>/P<sub>c</sub>','',`${f(c.Pap,0)} / ${f(c.Pc,0)}`,f(c.prr,3));
-  b+=S('IR',c.prr>=0.2?'P<sub>r</sub>/P<sub>c</sub> + (8/9)(M<sub>rx</sub>/M<sub>cx</sub> + M<sub>ry</sub>/M<sub>cy</sub>)':'P<sub>r</sub>/(2P<sub>c</sub>) + (M<sub>rx</sub>/M<sub>cx</sub> + M<sub>ry</sub>/M<sub>cy</sub>)',T('ck_pm_sub').replace(/\s*\[.*\]\s*$/,''),T('ck_pm'));
-  b+=N(c.prr>=0.2?'P<sub>r</sub>/P<sub>c</sub> ≥ 0.2 จึงใช้สมการ H1-1a':'P<sub>r</sub>/P<sub>c</sub> < 0.2 จึงใช้สมการ H1-1b');
+  b+=S('IR','P<sub>r</sub>/P<sub>c</sub> + M<sub>w</sub>/M<sub>cw</sub> + M<sub>z</sub>/M<sub>cz</sub>',T('ck_pm_sub').replace(/\s*\[.*\]\s*$/,''),T('ck_pm'));
+  b+=N('F10 กำหนดให้ใช้ H2 เมื่อมีโมเมนต์รอบแกนหลักทั้งสองแกน หรือมีแรงตามแกนร่วมกับโมเมนต์ จึงใช้สมการ H2-1 ในรูปอัตราส่วนแรง/โมเมนต์ (ใช้โมดูลัสหน้าตัดเดียวกัน อัตราส่วนหน่วยแรงจึงเท่ากับอัตราส่วนแรง/โมเมนต์)');
   b+=CK('IR',`= ${T('ck_pm')} ≤`,'1.00','',hasLoad?c.IR<=1:null);
   b+=cap('V<sub>cx</sub>','V<sub>n,x</sub>',c.Vnx,c.Vcx)+cap('V<sub>cy</sub>','V<sub>n,y</sub>',c.Vny,c.Vcy);
   b+=CK(`V<sub>rx</sub>/V<sub>cx</sub> = ${f(c.Vxap,0)} / ${f(c.Vcx,0)}`,`= ${T('ck_vx')} ≤`,'1.00','',hasLoad?c.Vrx<=1:null);
   b+=CK(`V<sub>ry</sub>/V<sub>cy</sub> = ${f(c.Vyap,0)} / ${f(c.Vcy,0)}`,`= ${T('ck_vy')} ≤`,'1.00','',hasLoad?c.Vry<=1:null);
-  h+=H(8,'ตรวจสอบแรงกระทำ','AISC 360-22 H1.1 / G3')+`<div class="rp-bd">${b}</div>`;
+  h+=H(8,'ตรวจสอบแรงกระทำ','AISC 360-22 H2 / G3')+`<div class="rp-bd">${b}</div>`;
 
   // 9 ─ summary
   const R=(nm,sy,ref,Rn,ph,phR,om,omR,u)=>`<tr><td class="l">${nm}</td><td>${sy}</td><td>${ref}</td><td class="r">${Rn}</td><td class="r">${phR}</td><td class="r">${omR}</td><td>${u}</td></tr>`;
   let sm='<tr><th>รายการ</th><th>สัญลักษณ์</th><th>อ้างอิง</th><th>R<sub>n</sub></th><th>φR<sub>n</sub> (LRFD)</th><th>R<sub>n</sub>/Ω (ASD)</th><th>หน่วย</th></tr>';
-  sm+=R('โมเมนต์ดัดรอบแกน x','M<sub>n,x</sub>','F10',T('sum_Mnx'),0,T('sum_phiMnx'),0,T('sum_ASDMnx'),'kg·m');
-  sm+=R('โมเมนต์ดัดรอบแกน y','M<sub>n,y</sub>','F10',T('sum_Mny'),0,T('sum_phiMny'),0,T('sum_ASDMny'),'kg·m');
+  sm+=R('โมเมนต์ดัดรอบแกนหลักใหญ่ w','M<sub>n,w</sub>','F10',T('sum_Mnx'),0,T('sum_phiMnx'),0,T('sum_ASDMnx'),'kg·m');
+  sm+=R('โมเมนต์ดัดรอบแกนหลักรอง z','M<sub>n,z</sub>','F10',T('sum_Mny'),0,T('sum_phiMny'),0,T('sum_ASDMny'),'kg·m');
   sm+=R('แรงเฉือนแนว x','V<sub>n,x</sub>','G3',T('sum_Vnx'),0,T('sum_phiVnx'),0,T('sum_ASDVnx'),'kg');
   sm+=R('แรงเฉือนแนว y','V<sub>n,y</sub>','G3',T('sum_Vny'),0,T('sum_phiVny'),0,T('sum_ASDVny'),'kg');
   sm+=R('แรงอัด แกนหลักใหญ่ w','P<sub>n,w</sub>','E3',T('sum_Pnx'),0,T('sum_phiPnx'),0,T('sum_ASDPnx'),'kg');
   sm+=R('แรงอัด แกนหลักรอง z','P<sub>n,z</sub>','E3',T('sum_Pny'),0,T('sum_phiPny'),0,T('sum_ASDPny'),'kg');
   sm+=R('แรงอัดที่ใช้ออกแบบ','P<sub>n</sub>','E3 / E4',f(c.Pn_gov*k,0),0,T('co_phiPn_gov'),0,T('co_ASDPn_gov'),'kg');
-  const rr=(nm,sy,v,ok)=>`<tr><td class="l">${nm}</td><td>${sy}</td><td>${sy==='IR'?(c.prr>=0.2?'H1-1a':'H1-1b'):'G3'}</td><td class="r" colspan="3">${v} ${hasLoad&&!ok?'>':'≤'} 1.00</td><td>${CBK.PF(hasLoad?ok:null)}</td></tr>`;
+  const rr=(nm,sy,v,ok)=>`<tr><td class="l">${nm}</td><td>${sy}</td><td>${sy==='IR'?'H2-1':'G3'}</td><td class="r" colspan="3">${v} ${hasLoad&&!ok?'>':'≤'} 1.00</td><td>${CBK.PF(hasLoad?ok:null)}</td></tr>`;
   sm+=rr('แรงอัดร่วมกับโมเมนต์','IR',T('ck_pm'),c.IR<=1)+rr('แรงเฉือนแนว x','V<sub>rx</sub>/V<sub>cx</sub>',T('ck_vx'),c.Vrx<=1)+rr('แรงเฉือนแนว y','V<sub>ry</sub>/V<sub>cy</sub>',T('ck_vy'),c.Vry<=1);
   const fails=[c.IR,c.Vrx,c.Vry].filter(x=>x>1).length;
   h+=`<div style="break-inside:avoid">`+H(9,'สรุปผล','')+`<table class="rp-tb rp-prop">${sm}</table>`;
@@ -1501,7 +1517,7 @@ function buildCalcBook(){
 <script src="mobile-tabs.js"></script>
 <script>
 initMobileTabs({after:'.hdr', top:52, tabs:[{label:'ข้อมูล', el:'.sidebar'}].concat(
-  ['รูปหน้าตัด','Properties','Classify','F10 Flex-X','F10 Flex-Y','Shear','E3 Compr','สรุป']
+  ['รูปหน้าตัด','Properties','Classify','F10 Flex-W','F10 Flex-Z','Shear','E3 Compr','สรุป']
     .map((label,i)=>({label, el:document.querySelectorAll('.main > .sec-block')[i]})))});
 </script>
 <!-- ตัวเลือกขนาดหน้าตัดจากตารางมาตรฐาน -->

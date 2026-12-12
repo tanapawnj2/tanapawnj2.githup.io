@@ -935,7 +935,22 @@ canvas{display:block;border-radius:4px;background:#0f1117}
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="ltb_Lp">—</span><span class="calc-unit">m</span></span></div>
       </div>
       <div class="calc-block">
-        <div class="calc-line1"><span class="cl-ind">L<sub>r</sub></span><span class="cl-eq">=</span><span class="cl-body">π·r<sub>ts</sub>·√(E/(0.7F<sub>y</sub>)) <span style="color:rgba(255,255,255,.5);font-size:10px">(สูตรย่อ)</span></span></div>
+        <div class="calc-line1"><span class="cl-ind">J</span><span class="cl-eq">=</span><span class="cl-body">Σ b·t³/3 <span style="color:rgba(255,255,255,.5);font-size:10px">(ปีก 2 + เอวสุทธิที่รู)</span></span></div>
+        <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="ltb_J_sub">—</span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="ltb_J">—</span><span class="calc-unit">cm⁴</span></span></div>
+      </div>
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">h<sub>o</sub></span><span class="cl-eq">=</span><span class="cl-body">H<sub>cb</sub> − t<sub>f</sub> <span style="color:rgba(255,255,255,.5);font-size:10px">(C<sub>w</sub> = I<sub>y</sub>·h<sub>o</sub>²/4)</span></span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="ltb_ho">—</span><span class="calc-unit">mm</span></span></div>
+      </div>
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">r<sub>ts</sub></span><span class="cl-eq">=</span><span class="cl-body">√( √(I<sub>y</sub>C<sub>w</sub>) / S<sub>x</sub> ) = √( I<sub>y</sub>h<sub>o</sub> / (2S<sub>x</sub>) ) <span style="color:rgba(255,255,255,.5);font-size:10px">(Eq. F2-7)</span></span></div>
+        <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="ltb_rts_sub">—</span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="ltb_rts">—</span><span class="calc-unit">cm</span></span></div>
+      </div>
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">L<sub>r</sub></span><span class="cl-eq">=</span><span class="cl-body">1.95·r<sub>ts</sub>·E/(0.7F<sub>y</sub>)·√( Jc/(S<sub>x</sub>h<sub>o</sub>) + √( (Jc/(S<sub>x</sub>h<sub>o</sub>))² + 6.76(0.7F<sub>y</sub>/E)² ) ) <span style="color:rgba(255,255,255,.5);font-size:10px">(Eq. F2-6, c = 1)</span></span></div>
+        <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="ltb_Lr_sub">—</span></div>
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="ltb_Lr">—</span><span class="calc-unit">m</span></span></div>
       </div>
       <div style="margin-top:6px;padding:7px 10px;background:rgba(34,211,238,.08);border-radius:4px;font-size:11px">
@@ -1208,6 +1223,45 @@ canvas{display:block;border-radius:4px;background:#0f1117}
   </div>
 </div>
 
+<div class="sec-block" style="page-break-inside:avoid;break-inside:avoid">
+  <div class="sec-hdr"><span class="sec-tag tag-cyan">ตัวที</span><span class="sec-title">คุณสมบัติตัวทีที่หน้าตัดวิกฤต (0.225·D<sub>o</sub> จากกึ่งกลางรู)</span><span class="sec-ref">AISC DG 31 Example 4.2 หน้า 40-41</span></div>
+  <div class="rep-grid">
+    <div class="rep-col">
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">d<sub>t,crit</sub></span><span class="cl-eq">=</span><span class="cl-body">h<sub>s</sub> + D<sub>o</sub>/2 − y, y = √[(0.5D<sub>o</sub>)² − (0.225D<sub>o</sub>)²]</span></div>
+        <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="tv_hs_sub">—</span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="tv_hs">—</span><span class="calc-unit">mm</span></span></div>
+      </div>
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">A<sub>tee,crit</sub></span><span class="cl-eq">=</span><span class="cl-body">B·t<sub>f</sub> + t<sub>w</sub>(d<sub>t,crit</sub> − t<sub>f</sub>)</span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="tv_A">—</span><span class="calc-unit">cm²</span></span></div>
+      </div>
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">ȳ<sub>crit</sub></span><span class="cl-eq">=</span><span class="cl-body">ระยะจากผิวนอกปีกถึงจุดศูนย์ถ่วง</span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="tv_yb">—</span><span class="calc-unit">mm</span></span></div>
+      </div>
+    </div>
+    <div class="rep-col">
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">d<sub>eff,crit</sub></span><span class="cl-eq">=</span><span class="cl-body">H<sub>cb</sub> − 2·ȳ<sub>crit</sub></span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="tv_deff">—</span><span class="calc-unit">mm</span></span></div>
+      </div>
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">I<sub>tee,crit</sub></span><span class="cl-eq">=</span><span class="cl-body">ทฤษฎีแกนขนาน รอบจุดศูนย์ถ่วงตัวที</span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="tv_I">—</span><span class="calc-unit">cm⁴</span></span></div>
+      </div>
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">S<sub>x,stem</sub></span><span class="cl-eq">=</span><span class="cl-body">I<sub>tee,crit</sub> / (d<sub>t,crit</sub> − ȳ<sub>crit</sub>) <span style="color:rgba(255,255,255,.5);font-size:10px">(ที่ปลายก้าน)</span></span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="tv_S">—</span><span class="calc-unit">cm³</span></span></div>
+      </div>
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">r<sub>tee,crit</sub></span><span class="cl-eq">=</span><span class="cl-body">√(I<sub>tee,crit</sub>/A<sub>tee,crit</sub>)</span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="tv_r">—</span><span class="calc-unit">cm</span></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ═══════════════════════════════════════════════════════════ -->
 <!-- VIERENDEEL 3-STEP PROCESS (DG31 Section 3.3 + AISC H1.1)    -->
 <!-- Horizontal Shear moved to AFTER Step 3 Interaction          -->
@@ -1215,7 +1269,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 
 <div class="cb-band" style="margin:24px 0 14px;padding:12px 16px;background:linear-gradient(90deg,rgba(167,139,250,.15),transparent);border-left:4px solid #a78bfa;border-radius:0 6px 6px 0">
   <div style="font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#a78bfa">การดัดแบบ Vierendeel ตรวจ 3 ขั้น</div>
-  <div style="font-size:11px;color:rgba(255,255,255,.7);margin-top:3px">AISC DG 31 หมวด 3.3 และ AISC 360-22 สมการ H1-1 (แรงตามแกนร่วมกับแรงดัด)</div>
+  <div style="font-size:11px;color:rgba(255,255,255,.7);margin-top:3px">AISC DG 31 หมวด 3.2 (หน้า 11-16) และ Example 4.2 (หน้า 40-51) ตรวจที่หน้าตัดวิกฤต 0.225·D<sub>o</sub> จากกึ่งกลางรู · AISC 360-22 สมการ H1-1 (แรงตามแกนร่วมกับแรงดัด)</div>
 </div>
 
 <!-- VIERENDEEL STEP 1: DEMAND -->
@@ -1225,7 +1279,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
     <div class="rep-col">
       <div class="sdiv">แรงตามแกนในตัวที จากโมเมนต์ของคาน</div>
       <div class="calc-block">
-        <div class="calc-line1"><span class="cl-ind">P<sub>r</sub></span><span class="cl-eq">=</span><span class="cl-body">M<sub>r</sub> / d<sub>eff</sub></span></div>
+        <div class="calc-line1"><span class="cl-ind">P<sub>r</sub></span><span class="cl-eq">=</span><span class="cl-body">M<sub>r</sub> / d<sub>eff,crit</sub> <span style="color:rgba(255,255,255,.5);font-size:10px">(d<sub>eff</sub> ที่หน้าตัดวิกฤต 0.225·D<sub>o</sub>)</span></span></div>
         <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="vd_Pr_sub">—</span></div>
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_Pr">—</span><span class="calc-unit">kg</span></span></div>
       </div>
@@ -1236,7 +1290,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
     <div class="rep-col">
       <div class="sdiv">โมเมนต์ Vierendeel ในตัวที จากแรงเฉือนของคาน</div>
       <div class="calc-block">
-        <div class="calc-line1"><span class="cl-ind">M<sub>vr</sub></span><span class="cl-eq">=</span><span class="cl-body">V<sub>r</sub> · (A<sub>tee</sub>/A<sub>net</sub>) · (D<sub>o</sub>/4)</span></div>
+        <div class="calc-line1"><span class="cl-ind">M<sub>vr</sub></span><span class="cl-eq">=</span><span class="cl-body">V<sub>r</sub> · (A<sub>tee</sub>/A<sub>net</sub>) · (D<sub>o</sub>/4) <span style="color:rgba(255,255,255,.5);font-size:10px">(Eq. 3-3)</span></span></div>
         <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="vd_Mvr_sub">—</span></div>
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_Mvr">—</span><span class="calc-unit">kg·m</span></span></div>
       </div>
@@ -1253,17 +1307,59 @@ canvas{display:block;border-radius:4px;background:#0f1117}
   <div class="sec-hdr"><span class="sec-tag tag-pink">ขั้นที่ 2</span><span class="sec-title">Vierendeel ขั้นที่ 2 กำลังของตัวที</span><span class="sec-ref">AISC 360-22 E3, F9</span></div>
   <div class="rep-grid">
     <div class="rep-col">
-      <div class="sdiv">กำลังรับแรงอัด P<sub>n</sub></div>
+      <div class="sdiv">กำลังรับแรงอัด P<sub>n</sub> (E3, E4, E7 ที่หน้าตัดวิกฤต)</div>
+      <div style="font-size:10px;color:rgba(255,255,255,.5);margin:0 0 6px;line-height:1.6">K<sub>x</sub> = 0.65, K<sub>y</sub> = 1.0, K<sub>z</sub> = 1.0, L = D<sub>o</sub>/2 (DG 31 หน้า 13 และ Example 4.2 หน้า 46-48)</div>
       <div class="calc-block">
-        <div class="calc-line1"><span class="cl-ind">F<sub>e</sub></span><span class="cl-eq">=</span><span class="cl-body">π²·E / (KL/r<sub>tee</sub>)² <span style="color:rgba(255,255,255,.5);font-size:10px">(KL = a<sub>0</sub>/2)</span></span></div>
-        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_Fe">—</span><span class="calc-unit">ksc</span></span></div>
+        <div class="calc-line1"><span class="cl-ind">L<sub>cx</sub>/r<sub>x</sub></span><span class="cl-eq">=</span><span class="cl-body">0.65·(D<sub>o</sub>/2) / r<sub>x</sub></span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_lcx">—</span><span class="calc-unit"></span></span></div>
       </div>
       <div class="calc-block">
-        <div class="calc-line1"><span class="cl-ind">F<sub>cr</sub></span><span class="cl-eq">=</span><span class="cl-body">สมการ E3-2 หรือ E3-3 ตามความชะลูด</span></div>
+        <div class="calc-line1"><span class="cl-ind">L<sub>cy</sub>/r<sub>y</sub></span><span class="cl-eq">=</span><span class="cl-body">1.0·(D<sub>o</sub>/2) / r<sub>y</sub></span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_lcy">—</span><span class="calc-unit"></span></span></div>
+      </div>
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">F<sub>n,x</sub></span><span class="cl-eq">=</span><span class="cl-body">E3-2 / E3-3 ด้วย F<sub>e</sub> = π²E/(L<sub>cx</sub>/r<sub>x</sub>)²</span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_Fnx">—</span><span class="calc-unit">ksc</span></span></div>
+      </div>
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">F<sub>n,y</sub></span><span class="cl-eq">=</span><span class="cl-body">E3-2 / E3-3 ด้วย F<sub>e</sub> = π²E/(L<sub>cy</sub>/r<sub>y</sub>)² (E4-6)</span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_Fny">—</span><span class="calc-unit">ksc</span></span></div>
+      </div>
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">y<sub>o</sub></span><span class="cl-eq">=</span><span class="cl-body">ȳ − t<sub>f</sub>/2 (ศูนย์กลางเฉือนที่จุดตัดปีกกับก้าน, x<sub>o</sub> = 0)</span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_yo">—</span><span class="calc-unit">mm</span></span></div>
+      </div>
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">r<sub>o</sub>²</span><span class="cl-eq">=</span><span class="cl-body">y<sub>o</sub>² + (I<sub>x</sub>+I<sub>y</sub>)/A<sub>g</sub> (E4-9)</span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_ro2">—</span><span class="calc-unit">cm²</span></span></div>
+      </div>
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">H</span><span class="cl-eq">=</span><span class="cl-body">1 − y<sub>o</sub>²/r<sub>o</sub>² (E4-8)</span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_H">—</span><span class="calc-unit"></span></span></div>
+      </div>
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">F<sub>ez</sub></span><span class="cl-eq">=</span><span class="cl-body">G·J / (A<sub>g</sub>·r<sub>o</sub>²) (E4-7, ไม่คิด C<sub>w</sub> สำหรับตัวที ตาม User Note)</span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_Fez">—</span><span class="calc-unit">ksc</span></span></div>
+      </div>
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">F<sub>e,FT</sub></span><span class="cl-eq">=</span><span class="cl-body">(F<sub>ey</sub>+F<sub>ez</sub>)/(2H)·[1 − √(1 − 4F<sub>ey</sub>F<sub>ez</sub>H/(F<sub>ey</sub>+F<sub>ez</sub>)²)] (E4-3)</span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_Feft">—</span><span class="calc-unit">ksc</span></span></div>
+      </div>
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">F<sub>n,FT</sub></span><span class="cl-eq">=</span><span class="cl-body">E3-2 / E3-3 ด้วย F<sub>e,FT</sub></span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_Fnft">—</span><span class="calc-unit">ksc</span></span></div>
+      </div>
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">F<sub>n</sub></span><span class="cl-eq">=</span><span class="cl-body">ค่าต่ำสุดของ F<sub>n,x</sub>, F<sub>n,y</sub>, F<sub>n,FT</sub> <span id="vd_govP" style="color:rgba(255,255,255,.5);font-size:10px"></span></span></div>
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_Fcr">—</span><span class="calc-unit">ksc</span></span></div>
       </div>
+      <div style="font-size:10px;color:rgba(255,255,255,.5);margin:0 0 6px;line-height:1.6">F<sub>e</sub> ที่ควบคุม = <span id="vd_Fe">—</span> ksc · ความชะลูด (Table B4.1a กรณี 1 และ 4, λ / λ<sub>r</sub>): <span id="vd_lam_txt">—</span></div>
       <div class="calc-block">
-        <div class="calc-line1"><span class="cl-ind">P<sub>n</sub></span><span class="cl-eq">=</span><span class="cl-body">F<sub>cr</sub> · A<sub>tee</sub></span></div>
+        <div class="calc-line1"><span class="cl-ind">A<sub>e</sub></span><span class="cl-eq">=</span><span class="cl-body">A<sub>g</sub> − Σ(b − b<sub>e</sub>)t (E7, ถ้าไม่ชะลูด = A<sub>g</sub>)</span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_Ae">—</span><span class="calc-unit">cm²</span></span></div>
+      </div>
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">P<sub>n</sub></span><span class="cl-eq">=</span><span class="cl-body">F<sub>n</sub> · A<sub>e</sub></span></div>
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_Pn">—</span><span class="calc-unit">kg</span></span></div>
       </div>
       <div class="gov">
@@ -1272,18 +1368,27 @@ canvas{display:block;border-radius:4px;background:#0f1117}
       </div>
     </div>
     <div class="rep-col">
-      <div class="sdiv">กำลังรับแรงดัด M<sub>n,tee</sub> (การคราก)</div>
+      <div class="sdiv">กำลังรับแรงดัด M<sub>n,tee</sub> (ก้านรับแรงอัด)</div>
       <div class="calc-block">
-        <div class="calc-line1"><span class="cl-ind">M<sub>p,tee</sub></span><span class="cl-eq">=</span><span class="cl-body">F<sub>y</sub> · Z<sub>tee</sub></span></div>
-        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_Mptee2">—</span><span class="calc-unit">kg·m</span></span></div>
-      </div>
-      <div class="calc-block">
-        <div class="calc-line1"><span class="cl-ind">M<sub>y,tee</sub></span><span class="cl-eq">=</span><span class="cl-body">F<sub>y</sub> · S<sub>tee</sub></span></div>
+        <div class="calc-line1"><span class="cl-ind">M<sub>y,tee</sub></span><span class="cl-eq">=</span><span class="cl-body">F<sub>y</sub> · S<sub>x,stem</sub> <span style="color:rgba(255,255,255,.5);font-size:10px">(F9.1: ก้านรับแรงอัด M<sub>p</sub> ≤ M<sub>y</sub>, Eq. F9-4)</span></span></div>
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_Mytee">—</span><span class="calc-unit">kg·m</span></span></div>
       </div>
       <div class="calc-block">
-        <div class="calc-line1"><span class="cl-ind">M<sub>n,tee</sub></span><span class="cl-eq">=</span><span class="cl-body">min(M<sub>p,tee</sub>, 1.6·M<sub>y,tee</sub>) <span style="color:rgba(255,255,255,.5);font-size:10px">(เอวรับแรงดึง)</span></span></div>
+        <div class="calc-line1"><span class="cl-ind">M<sub>n,flb</sub></span><span class="cl-eq">=</span><span class="cl-body">F9.3 การโก่งเฉพาะที่ของปีก <span style="color:rgba(255,255,255,.5);font-size:10px">(<span id="vd_Mflb_txt">—</span>)</span></span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_Mflb">—</span><span class="calc-unit">kg·m</span></span></div>
+      </div>
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">M<sub>n,stem</sub></span><span class="cl-eq">=</span><span class="cl-body">F<sub>cr</sub>·S<sub>x,stem</sub> ≤ M<sub>y</sub> <span style="color:rgba(255,255,255,.5);font-size:10px">(F9.4, Eq. F9-16 ถึง F9-19, d = d<sub>t,crit</sub>)</span></span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_Mstem">—</span><span class="calc-unit">kg·m</span></span></div>
+      </div>
+      <div class="calc-block">
+        <div class="calc-line1"><span class="cl-ind">M<sub>n,tee</sub></span><span class="cl-eq">=</span><span class="cl-body">min(M<sub>y,tee</sub>, M<sub>n,flb</sub>, M<sub>n,stem</sub>) </span></div>
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_Mntee">—</span><span class="calc-unit">kg·m</span></span></div>
+      </div>
+      <div style="font-size:10px;color:rgba(255,255,255,.55);margin:2px 0 6px;line-height:1.6;padding:5px 8px;background:rgba(167,139,250,.08);border-radius:4px">
+        <b>LTB ของตัวที (F9.2):</b> หน้านี้ใช้ L<sub>b</sub> = 0 จึงไม่คิด LTB ตามตัวอย่างคำนวณ DG 31 Example 4.2 หน้า 49 (&ldquo;Because L<sub>b</sub> = 0, the limit state of lateral-torsional buckling does not apply&rdquo;)
+        ส่วน DG 31 หน้า 14 (3.2.2.2) ระบุ L<sub>b</sub> = D<sub>o</sub>/2 เป็นข้อสมมติทั่วไป ซึ่งตัวอย่างของ DG 31 เองไม่ได้นำมาใช้
+        เหตุผลที่เลือก: ยึดวิธีที่ตัวอย่างของ DG 31 ใช้จริงกับคานเซลลูลาร์ (DG 31 ไม่ได้อธิบายเหตุผลของ L<sub>b</sub> = 0 ไว้) ถ้าต้องการตรวจแบบเข้มกว่าให้คำนวณ F9.2 ด้วย L<sub>b</sub> = D<sub>o</sub>/2 เพิ่มเอง หน้านี้ยังไม่คำนวณ
       </div>
       <div class="gov">
         <div class="gov-lbl" id="vd_Mc_lbl"><span class="gov-tag">LRFD</span>φM<sub>n,tee</sub> (φ=0.90)</div>
@@ -1498,7 +1603,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 <!-- WEB POST BUCKLING — DETAILED CHECK (DG 31 Section 3.5.2)    -->
 <!-- ═══════════════════════════════════════════════════════════ -->
 <div class="sec-block" style="page-break-inside:avoid;break-inside:avoid">
-  <div class="sec-hdr"><span class="sec-tag tag-red">DG 31 3.5</span><span class="sec-title">การโก่งเดาะของ web post</span><span class="sec-ref">AISC Design Guide 31 Eq. 3-19 ถึง 3-21</span></div>
+  <div class="sec-hdr"><span class="sec-tag tag-red">DG 31 3.5</span><span class="sec-title">การโก่งเดาะของ web post</span><span class="sec-ref">AISC Design Guide 31 Sec. 3.4.2 Eq. 3-30 ถึง 3-37</span></div>
   <div class="rep-grid">
     <div class="rep-col">
       <div class="sdiv">อัตราส่วนรูปทรง</div>
@@ -1510,30 +1615,33 @@ canvas{display:block;border-radius:4px;background:#0f1117}
         <div class="calc-line1"><span class="cl-ind">D<sub>o</sub>/t<sub>w</sub></span><span class="cl-eq">=</span><span class="cl-body">a<sub>0</sub> / t<sub>w</sub></span></div>
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="wp_Dt">—</span></span></div>
       </div>
-      <div class="sdiv" style="margin-top:12px">อัตราส่วนการโก่งเดาะแบบยืดหยุ่น</div>
+      <div class="sdiv" style="margin-top:12px">อัตราส่วน M<sub>allow</sub>/M<sub>e</sub> (Eq. 3-36)</div>
       <div style="font-size:11px;line-height:1.7;padding:6px 10px;background:rgba(239,68,68,.06);border-radius:4px;font-family:var(--mono);color:rgba(255,255,255,.6)">
-        <div>M<sub>e</sub>/M<sub>p</sub> = C<sub>1</sub>(S/D<sub>o</sub>) − C<sub>2</sub>(S/D<sub>o</sub>)² − C<sub>3</sub></div>
-        <div style="margin-top:4px;font-size:10px">C<sub>1</sub>,C<sub>2</sub>,C<sub>3</sub> = พหุนามของ D<sub>o</sub>/t<sub>w</sub></div>
+        <div>M<sub>allow</sub>/M<sub>e</sub> = C<sub>1</sub>(S/D<sub>o</sub>) − C<sub>2</sub>(S/D<sub>o</sub>)² − C<sub>3</sub></div>
+        <div style="margin-top:4px;font-size:10px">C<sub>1</sub> = 5.097 + 0.1464(D<sub>o</sub>/t<sub>w</sub>) − 0.00174(D<sub>o</sub>/t<sub>w</sub>)² (3-33)</div>
+        <div style="font-size:10px">C<sub>2</sub> = 1.441 + 0.0625(D<sub>o</sub>/t<sub>w</sub>) − 0.000683(D<sub>o</sub>/t<sub>w</sub>)² (3-34)</div>
+        <div style="font-size:10px">C<sub>3</sub> = 3.645 + 0.0853(D<sub>o</sub>/t<sub>w</sub>) − 0.00108(D<sub>o</sub>/t<sub>w</sub>)² (3-35)</div>
       </div>
       <div class="calc-block">
         <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="wp_ratio_sub">—</span></div>
-        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="wp_ratio">—</span> <span style="color:rgba(255,255,255,.5);font-size:10px">(ไม่เกิน 1.0)</span></span></div>
+        <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="wp_ratio">—</span></span></div>
       </div>
+      <div id="wp_valid" style="margin-top:6px;font-size:10.5px;line-height:1.6"></div>
     </div>
     <div class="rep-col">
-      <div class="sdiv">โมเมนต์พลาสติกของ web post</div>
+      <div class="sdiv">โมเมนต์ยืดหยุ่นของ web post ที่หน้าตัดวิกฤต 0.9R (Eq. 3-32)</div>
       <div class="calc-block">
-        <div class="calc-line1"><span class="cl-ind">s<sub>o</sub></span><span class="cl-eq">=</span><span class="cl-body">e = S − D<sub>o</sub> (ความกว้างที่แคบที่สุดของ web post)</span></div>
+        <div class="calc-line1"><span class="cl-ind">s<sub>c</sub></span><span class="cl-eq">=</span><span class="cl-body">S − D<sub>o</sub> + 0.564·D<sub>o</sub> = S − 0.436·D<sub>o</sub> (ความกว้างของ web post ที่ 0.9R จากกึ่งกลางรู)</span></div>
         <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="wp_so_sub">—</span></div>
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="wp_so">—</span><span class="calc-unit">mm</span></span></div>
       </div>
       <div class="calc-block">
-        <div class="calc-line1"><span class="cl-ind">M<sub>p,wp</sub></span><span class="cl-eq">=</span><span class="cl-body">F<sub>y</sub>·t<sub>w</sub>·s<sub>o</sub>²/4</span></div>
+        <div class="calc-line1"><span class="cl-ind">M<sub>e</sub></span><span class="cl-eq">=</span><span class="cl-body">F<sub>y</sub>·t<sub>w</sub>·s<sub>c</sub>²/6</span></div>
         <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="wp_Mpwp_sub">—</span></div>
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="wp_Mpwp">—</span><span class="calc-unit">kg·m</span></span></div>
       </div>
       <div class="calc-block">
-        <div class="calc-line1"><span class="cl-ind">M<sub>allow</sub></span><span class="cl-eq">=</span><span class="cl-body">(M<sub>e</sub>/M<sub>p</sub>)·M<sub>p,wp</sub></span></div>
+        <div class="calc-line1"><span class="cl-ind">M<sub>allow</sub></span><span class="cl-eq">=</span><span class="cl-body">(M<sub>allow</sub>/M<sub>e</sub>)·M<sub>e</sub></span></div>
         <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="wp_Mallow_sub">—</span></div>
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="wp_Mallow">—</span><span class="calc-unit">kg·m</span></span></div>
       </div>
@@ -1547,7 +1655,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
     <div class="rep-col">
       <div class="sdiv">โมเมนต์ที่เกิด จากแรงเฉือนแนวราบ</div>
       <div class="calc-block">
-        <div class="calc-line1"><span class="cl-ind">M<sub>r,wp</sub></span><span class="cl-eq">=</span><span class="cl-body">V<sub>rh</sub>·h<sub>w</sub></span></div>
+        <div class="calc-line1"><span class="cl-ind">M<sub>rh</sub></span><span class="cl-eq">=</span><span class="cl-body">0.90·V<sub>rh</sub>·(D<sub>o</sub>/2) <span style="color:rgba(255,255,255,.5);font-size:10px">(Eq. 3-31)</span></span></div>
         <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="wp_Mr_sub">—</span></div>
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="wp_Mr">—</span><span class="calc-unit">kg·m</span></span></div>
       </div>
@@ -1555,7 +1663,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
     <div class="rep-col">
       <div class="sdiv">อัตราส่วนแรงต่อกำลัง</div>
       <div class="calc-block">
-        <div class="calc-line1"><span class="cl-ind">D/C</span><span class="cl-eq">=</span><span class="cl-body">M<sub>r,wp</sub> / φM<sub>allow</sub></span></div>
+        <div class="calc-line1"><span class="cl-ind">D/C</span><span class="cl-eq">=</span><span class="cl-body">M<sub>rh</sub> / φM<sub>allow</sub></span></div>
         <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="wp_dc_sub">—</span></div>
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="wp_dc">—</span></span></div>
       </div>
@@ -1617,7 +1725,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
         <td>
           <div style="font-weight:600;color:#fff">แรงเฉือนแนวราบ (web post)</div>
           <div style="font-size:10px;color:rgba(255,255,255,.55);margin-top:3px;font-family:var(--mono);line-height:1.6">
-            <div>สูตร: D/C = V<sub>rh</sub> / φV<sub>n,h</sub>;  V<sub>rh</sub> = V<sub>r,y</sub>·S/d<sub>eff</sub></div>
+            <div>สูตร: D/C = V<sub>rh</sub> / φV<sub>n,h</sub>;  V<sub>rh</sub> = V<sub>r,y</sub>·S/d<sub>eff,crit</sub> (DG31 Eq.3-30)</div>
             <div>แทนค่า: <span id="sub_h" style="color:var(--yellow)">—</span></div>
           </div>
         </td>
@@ -1653,7 +1761,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
         <td>
           <div style="font-weight:600;color:#fff">การโก่งเดาะของ web post</div>
           <div style="font-size:10px;color:rgba(255,255,255,.55);margin-top:3px;font-family:var(--mono);line-height:1.6">
-            <div>สูตร: D/C = M<sub>r,wp</sub> / φM<sub>allow</sub>;  M<sub>r,wp</sub> = V<sub>rh</sub>·h<sub>w</sub></div>
+            <div>สูตร: D/C = M<sub>rh</sub> / φM<sub>allow</sub>;  M<sub>rh</sub> = 0.90·V<sub>rh</sub>·D<sub>o</sub>/2</div>
             <div>แทนค่า: <span id="sub_wp" style="color:var(--yellow)">—</span></div>
           </div>
         </td>
@@ -2545,6 +2653,11 @@ function calculate(){
   if(e < 0.10*a0) warns.push(`e = ${e} mm &lt; 0.10·a<sub>0</sub> = ${fmtNum(0.10*a0,0)} mm web post แคบเกินไป เสี่ยงวิบัติแบบ Vierendeel ควรเพิ่มระยะ S`);
   if(hw <= 0) warns.push(`h<sub>w</sub> ≤ 0 รูปทรงใช้ไม่ได้ h<sub>s</sub> ต้องมากกว่า t<sub>f</sub>`);
   if(Hcb < a0) warns.push(`H<sub>cb</sub> &lt; a<sub>0</sub> ความลึกคานต้องมากกว่าขนาดรู`);
+  if(!solidMode && a0 > 0){
+    const _sdo = S/a0, _dgdo = Hcb/a0;
+    if(_sdo < 1.08 || _sdo > 1.50) warns.push(`S/D<sub>o</sub> = ${_sdo.toFixed(3)} อยู่นอกช่วง 1.08 ถึง 1.50 สมการ web post buckling (DG 31 Eq. 3-36) ใช้ไม่ได้`);
+    if(_dgdo < 1.25 || _dgdo > 1.75) warns.push(`d<sub>g</sub>/D<sub>o</sub> = ${_dgdo.toFixed(3)} อยู่นอกช่วง 1.25 ถึง 1.75 สมการ web post buckling (DG 31 Eq. 3-36) ใช้ไม่ได้`);
+  }
 
   // ── ตรวจความเป็นไปได้ของการตัดแบบ minimal-scrap (รอยตัด 2 เส้นสัมผัสกันพอดี) ──
   //   g = √[(S/2)(a0−S/2)] (จาก calculate ด้านบน) ; ρ = (a0−g)/2 = ยอดส่วนโค้งวัดจากกึ่งกลางเอว
@@ -2583,6 +2696,16 @@ function calculate(){
   const Fy = pi('inp_Fy');               // ksc (kgf/cm²)
   const E  = pi('inp_E');                 // ksc
   const Lb_mm = pi('inp_Lb');             // mm
+  // ── LTB constants (AISC 360-22 F2, หน้าตัดสุทธิที่รูตามที่ใช้ในหน้านี้) ──
+  //   J = Σ b·t³/3 (ปีก 2 + เอวสุทธิ 2 ช่วง) · h_o = d − t_f · C_w = I_y·h_o²/4
+  //   r_ts² = √(I_y·C_w)/S_x = I_y·h_o/(2·S_x) · c = 1 (doubly symmetric)
+  const J_mm4  = 2*B*Math.pow(tf,3)/3 + 2*hw*Math.pow(tw,3)/3;
+  const J_cm4  = J_mm4 / 1e4;
+  const ho_cm  = (Hcb - tf) / 10;
+  const rts_cm = (Sx_cm3 > 0) ? Math.sqrt(Iy_cm4 * ho_cm / (2*Sx_cm3)) : ry;
+  const Jc_Sxho = (Sx_cm3*ho_cm > 0) ? J_cm4 / (Sx_cm3*ho_cm) : 0;          // J·c/(Sx·ho), c = 1
+  const Lr_F2_cm = 1.95 * rts_cm * E/(0.7*Fy) * Math.sqrt(Jc_Sxho + Math.sqrt(Jc_Sxho*Jc_Sxho + 6.76*Math.pow(0.7*Fy/E,2)));   // Eq. F2-6
+  const fcrF24 = (cbS, LbCm) => { const r = LbCm/rts_cm; return cbS*Math.PI*Math.PI*E/(r*r) * Math.sqrt(1 + 0.078*Jc_Sxho*r*r); };   // Eq. F2-4
   let Cb = pi('inp_Cb') || 1.0;
   let _CbAuto = null, _LbAuto = null;     // คำนวณจาก lateral bracing (โหมดตำแหน่ง)
 
@@ -2617,10 +2740,10 @@ function calculate(){
         const braceSet = new Set([0, Lspan]);
         supC.forEach(s=>{ if(['pin','roller','fixed','lateral'].includes(s.type)) braceSet.add(+cl(s.x).toFixed(5)); });
         const bp = [...braceSet].sort((p,q)=>p-q);
-        const _sqEFy = Math.sqrt(E/Fy), _Lp = 1.76*ry*_sqEFy, _Lr = Math.PI*ry*Math.sqrt(E/(0.7*Fy)), _Mp = Fy*Zx_cm3/100;
+        const _sqEFy = Math.sqrt(E/Fy), _Lp = 1.76*ry*_sqEFy, _Lr = Lr_F2_cm, _Mp = Fy*Zx_cm3/100;
         const mnLTB = (LbCm,cbS)=>{ if(LbCm<=_Lp) return _Mp;
           if(LbCm<=_Lr){ const red=(_Mp-0.7*Fy*Sx_cm3/100)*(LbCm-_Lp)/((_Lr-_Lp)||1); return Math.min(cbS*(_Mp-red),_Mp); }
-          const Fcr=cbS*Math.PI*Math.PI*E/Math.pow(LbCm/ry,2); return Math.min(Fcr*Sx_cm3/100,_Mp); };
+          const Fcr=fcrF24(cbS,LbCm); return Math.min(Fcr*Sx_cm3/100,_Mp); };
         let bestMn=Infinity, segs=[];
         for(let s=0;s<bp.length-1;s++){
           const x1=bp[s], x2=bp[s+1]; if(x2-x1<1e-6) continue;
@@ -2753,9 +2876,8 @@ function calculate(){
   const Lp_cm = 1.76 * ry * sqEFy;
   const Lp_m = Lp_cm / 100;
 
-  // For CB, use simplified rts ≈ ry (conservative)
-  // Lr ≈ π·rts·√(E/(0.7·Fy))   simplified
-  const Lr_cm = Math.PI * ry * Math.sqrt(E / (0.7 * Fy));
+  // Lr ตาม AISC 360-22 Eq. F2-6 (r_ts, J, h_o คำนวณไว้ด้านบน)
+  const Lr_cm = Lr_F2_cm;
   const Lr_m = Lr_cm / 100;
 
   let Mn_LTB_kgm, ltbEqHTML, region;
@@ -2771,18 +2893,22 @@ function calculate(){
     region = '<span style="color:var(--yellow);font-weight:700">L<sub>p</sub> &lt; L<sub>b</sub> ≤ L<sub>r</sub> เกิด LTB แบบไม่ยืดหยุ่น</span>';
     ltbEqHTML = `M<sub>n</sub> = C<sub>b</sub>·[M<sub>p</sub> − (M<sub>p</sub> − 0.7F<sub>y</sub>S<sub>x</sub>)·(L<sub>b</sub>−L<sub>p</sub>)/(L<sub>r</sub>−L<sub>p</sub>)] ≤ M<sub>p</sub>`;
   } else {
-    // Elastic LTB (simplified)
-    // Mn = Fcr·Sx where Fcr ≈ Cb·π²·E/(Lb/rts)² — simplified
-    const slender = Lb_cm / ry;
-    const Fcr = Cb * Math.PI * Math.PI * E / (slender * slender);
+    // Elastic LTB — Eq. F2-3 / F2-4 : Mn = Fcr·Sx ≤ Mp
+    const Fcr = fcrF24(Cb, Lb_cm);
     Mn_LTB_kgm = Math.min(Fcr * Sx_cm3 / KGFCM_PER_KGM, Mp_kgm);
     region = '<span style="color:var(--red);font-weight:700">L<sub>b</sub> &gt; L<sub>r</sub> เกิด LTB แบบยืดหยุ่น</span>';
-    ltbEqHTML = `M<sub>n</sub> = F<sub>cr</sub>·S<sub>x</sub>, F<sub>cr</sub> = C<sub>b</sub>·π²·E/(L<sub>b</sub>/r<sub>ts</sub>)² ≈ ${fmtNum(Fcr,0)} ksc`;
+    ltbEqHTML = `M<sub>n</sub> = F<sub>cr</sub>·S<sub>x</sub>, F<sub>cr</sub> = C<sub>b</sub>π²E/(L<sub>b</sub>/r<sub>ts</sub>)²·√(1 + 0.078·J·c/(S<sub>x</sub>h<sub>o</sub>)·(L<sub>b</sub>/r<sub>ts</sub>)²) = ${fmtNum(Fcr,0)} ksc ≤ M<sub>p</sub>/S<sub>x</sub>`;
   }
 
   sh('ltb_Lp_sub', `1.76 × ${fmtNum(ry,2)} × √(${E}/${Fy})`);
   sv('ltb_Lp', Lp_m, 3);
   sv('ltb_Lr', Lr_m, 3);
+  sv('ltb_J', J_cm4, 2);
+  sv('ltb_ho', ho_cm*10, 1);
+  sv('ltb_rts', rts_cm, 3);
+  sh('ltb_rts_sub', `√(${fmtNum(Iy_cm4,1)} × ${fmtNum(ho_cm,2)} / (2 × ${fmtNum(Sx_cm3,1)}))`);
+  sh('ltb_J_sub', `2·${B}·${tf}³/3 + 2·${fmtNum(hw,1)}·${tw}³/3 = ${fmtNum(J_mm4,0)} mm⁴`);
+  sh('ltb_Lr_sub', `1.95 × ${fmtNum(rts_cm,2)} × ${E}/(0.7×${Fy}) × √(${fmtNum(Jc_Sxho,5)} + √(${fmtNum(Jc_Sxho,5)}² + 6.76·(0.7×${Fy}/${E})²))`);
   sv('ltb_Lb', Lb_cm/100, 3);   // ใช้ Lb ที่ใช้จริง (auto จาก bracing เมื่อโหมดตำแหน่ง)
   sh('ltb_region', region);
   sh('ltb_eq', ltbEqHTML);
@@ -3080,43 +3206,123 @@ function calculate(){
   // VIERENDEEL — 3-STEP PROCESS (DG 31 Sec 3.3 + AISC H1-1)
   // ═══════════════════════════════════════════════════════════
   // ── Step 1: DEMAND ──
-  const deff_m = deff_mm / 1000;
-  let Pr_kg  = Mr / deff_m;                     // P_r = M_r / d_eff [kg]
-  const Anet_cm2 = 2 * Atee_cm2;                // 2 Tees
-  let Mvr_kgm  = Vr * (Atee_cm2 / Anet_cm2) * (a0/1000) / 4;  // = Vr·(1/2)·(a0/4) for symmetric
+  // หน้าตัดวิกฤต (DG 31 Example 4.2 หน้า 40-41): ห่างจากกึ่งกลางรู 0.225·Do
+  //   y = √[(0.5Do)² − (0.225Do)²] · d_t,crit = Do/2 − y + d_t,net  (ก้านลึกขึ้นเล็กน้อยเทียบกับที่กึ่งกลางรู)
+  const y_crit  = Math.sqrt(Math.pow(0.5*a0,2) - Math.pow(0.225*a0,2));   // mm
+  const hs_v    = solidMode ? hs : hs + (0.5*a0 - y_crit);                // d_t,crit (mm)
+  const hw_v    = Math.max(0, hs_v - tf);
+  const Aw_v    = tw * hw_v;
+  const Atee_v  = Af + Aw_v;                                              // mm²
+  const yb_v    = Atee_v > 0 ? (Af*(tf/2) + Aw_v*(tf + hw_v/2)) / Atee_v : 0;
+  const Itee_v  = B*Math.pow(tf,3)/12 + Af*Math.pow(yb_v - tf/2, 2) + tw*Math.pow(hw_v,3)/12 + Aw_v*Math.pow(yb_v - tf - hw_v/2, 2);   // mm⁴
+  const Sstem_v_mm3 = Itee_v / Math.max(hs_v - yb_v, 1e-9);               // S ที่ปลายก้าน (ก้านรับแรงอัด)
+  const Sflg_v_mm3  = Itee_v / Math.max(yb_v, 1e-9);                      // S ที่ปีก (S_xc)
+  const Atee_v_cm2  = Atee_v / 100;
+  const Sstem_v_cm3 = Sstem_v_mm3 / 1e3;
+  const Sflg_v_cm3  = Sflg_v_mm3 / 1e3;
+  const rtee_v_cm   = Atee_v > 0 ? Math.sqrt(Itee_v / Atee_v) / 10 : 0;
+  const deff_v_mm   = Hcb - 2 * yb_v;                                     // d_effec,crit
+  sv('tv_hs', hs_v, 1);
+  sv('tv_A', Atee_v_cm2, 2);
+  sv('tv_yb', yb_v, 2);
+  sv('tv_deff', deff_v_mm, 2);
+  sv('tv_I', Itee_v / 1e4, 2);
+  sv('tv_S', Sstem_v_cm3, 2);
+  sv('tv_r', rtee_v_cm, 3);
+  sh('tv_hs_sub', `${fmtNum(hs,1)} + (0.5×${a0} − ${fmtNum(y_crit,1)})`);
+
+  const deff_m = deff_v_mm / 1000;
+  let Pr_kg  = Mr / deff_m;                     // P_r = M_r / d_eff,crit [kg]
+  const Anet_cm2 = 2 * Atee_v_cm2;              // 2 Tees
+  let Mvr_kgm  = Vr * (Atee_v_cm2 / Anet_cm2) * (a0/1000) / 4;  // = Vr·(1/2)·(Do/4) for symmetric
 
   sh('vd_Pr_sub', `${fmtNum(Mr,0)} / ${fmtNum(deff_m,3)}`);
   sv('vd_Pr', Pr_kg, 0);
-  sh('vd_Mvr_sub', `${fmtNum(Vr,0)} × (${fmtNum(Atee_cm2,2)}/${fmtNum(Anet_cm2,2)}) × ${fmtNum(a0/1000,3)}/4`);
+  sh('vd_Mvr_sub', `${fmtNum(Vr,0)} × (${fmtNum(Atee_v_cm2,2)}/${fmtNum(Anet_cm2,2)}) × ${fmtNum(a0/1000,3)}/4`);
   sv('vd_Mvr', Mvr_kgm, 2);
 
   // ── Step 2: TEE CAPACITY ──
-  // Axial Compression (Chapter E3) — KL = a0/2 (half opening as effective length)
-  const KL_cm = (a0/2) / 10;                    // cm
-  const slender = KL_cm / rtee_cm;
-  const Fe = Math.PI*Math.PI*E / (slender*slender);  // ksc
-  // E3-2 vs E3-3
-  let Fcr_E3;
-  if (Fy/Fe <= 2.25) {
-    Fcr_E3 = Math.pow(0.658, Fy/Fe) * Fy;       // E3-2
-  } else {
-    Fcr_E3 = 0.877 * Fe;                         // E3-3
-  }
-  const Pn_kg = Fcr_E3 * Atee_cm2;              // ksc × cm² = kg
+  // Axial compression of the tee at the critical section — AISC 360-22 E3, E4, E7 · DG 31 หน้า 13-14 และ Example 4.2 หน้า 46-48
+  //   ข้อสมมติ DG 31 3.2.2.1: Kx = 0.65, Ky = 1.0, L = Do/2 (หน้า 13) · Kz = 1.0, Lcz = Do/2 (Example 4.2)
+  const tL_cm  = (a0/2) / 10;                                   // L = Do/2 [cm]
+  const t_Ag   = Atee_v_cm2;                                    // cm²
+  const t_Ix   = Itee_v / 1e4;                                  // cm⁴ (แกนนอน)
+  const t_Iy   = (B*B*B*tf/12 + hw_v*tw*tw*tw/12) / 1e4;        // cm⁴ (แกนสมมาตร)
+  const t_J    = (B*tf*tf*tf/3 + hw_v*tw*tw*tw/3) / 1e4;        // cm⁴  J = Σ b·t³/3
+  const t_rx   = Math.sqrt(t_Ix / t_Ag), t_ry = Math.sqrt(t_Iy / t_Ag);
+  const t_G    = E * 11200 / 29000;                              // G ในหน่วยเดียวกับ E (G/E = 11,200/29,000)
+  const t_yo   = (yb_v - tf/2) / 10;                             // cm : ศูนย์กลางเฉือนอยู่ที่จุดตัดเส้นกลางปีกกับก้าน, xo = 0
+  const lcx_r  = 0.65 * tL_cm / t_rx;                            // Lcx/rx
+  const lcy_r  = 1.0  * tL_cm / t_ry;                            // Lcy/ry
+  const FnE3 = (Fe_) => (Fy/Fe_ <= 2.25) ? Math.pow(0.658, Fy/Fe_) * Fy : 0.877 * Fe_;   // E3-2 / E3-3
+  const Fe_x = Math.PI*Math.PI*E / (lcx_r*lcx_r);               // E3-4 รอบแกน x
+  const Fe_y = Math.PI*Math.PI*E / (lcy_r*lcy_r);               // E3-4 / E4-6 รอบแกน y (แกนสมมาตร)
+  const Fn_x = FnE3(Fe_x), Fn_y = FnE3(Fe_y);
+  // E4 : singly symmetric, Cw omitted for tees (User Note), Kz = 1.0
+  const t_ro2  = t_yo*t_yo + (t_Ix + t_Iy) / t_Ag;               // E4-9 (xo = 0)
+  const t_H    = 1 - t_yo*t_yo / t_ro2;                          // E4-8
+  const Fe_z   = t_G * t_J / (t_Ag * t_ro2);                     // E4-7 (ไม่คิด Cw)
+  const Fe_ft  = (Fe_y + Fe_z) / (2*t_H) * (1 - Math.sqrt(Math.max(0, 1 - 4*Fe_y*Fe_z*t_H / Math.pow(Fe_y + Fe_z, 2))));   // E4-3
+  const Fn_ft  = FnE3(Fe_ft);
+  // governing Fn (ค่าต่ำสุดของ flexural x, flexural y, flexural-torsional)
+  const Fn_list = [['FB-x (E3)', Fn_x, Fe_x], ['FB-y (E3)', Fn_y, Fe_y], ['FTB (E4)', Fn_ft, Fe_ft]];
+  Fn_list.sort((p,q) => p[1] - q[1]);
+  const Fcr_E3 = Fn_list[0][1], Fe = Fn_list[0][2], vd_govP = Fn_list[0][0];
+  // E7 slender elements (Table B4.1a case 1 flange of tee, case 4 stem of tee); c1 = 0.22, c2 = 1.49
+  const effW = (b_, t_, lam, lamR) => {
+    if (lam <= lamR * Math.sqrt(Fy/Fcr_E3)) return b_;
+    const Fel = Math.pow(1.49*lamR/lam, 2) * Fy, q = Math.sqrt(Fel/Fcr_E3);
+    return b_ * (1 - 0.22*q) * q;
+  };
+  const lamPF = (B/2)/tf, lamRF = 0.56*sqEFy, lamPS = hs_v/tw, lamRS = 0.75*sqEFy;
+  const be_f = effW(B/2, tf, lamPF, lamRF), de_s = effW(hs_v, tw, lamPS, lamRS);
+  const Ae_mm2 = Atee_v - 2*(B/2 - be_f)*tf - (hs_v - de_s)*tw;
+  const Ae_cm2 = Ae_mm2 / 100;
+  const vd_slend = (lamPF > lamRF || lamPS > lamRS) ? 'มี element ชะลูด ใช้ E7 (ลดพื้นที่)' : 'ไม่มี element ชะลูด A<sub>e</sub> = A<sub>g</sub>';
+  const Pn_kg = Fcr_E3 * Ae_cm2;                  // ksc × cm² = kg
   // capacity ตามวิธีออกแบบ: LRFD → φPn (φ=0.90) · ASD → Pn/Ω (Ω=1.67)
   const Pc_tee = cap(Pn_kg, 0.90, 1.67);
+  sv('vd_lcx', lcx_r, 2); sv('vd_lcy', lcy_r, 2);
+  sv('vd_Fnx', Fn_x, 0);  sv('vd_Fny', Fn_y, 0);
+  sv('vd_ro2', t_ro2, 3); sv('vd_H', t_H, 3); sv('vd_yo', t_yo*10, 1);
+  sv('vd_Fez', Fe_z, 0);  sv('vd_Feft', Fe_ft, 0); sv('vd_Fnft', Fn_ft, 0);
+  sh('vd_lam_txt', `flange ${fmtNum(lamPF,2)} / ${fmtNum(lamRF,2)} · stem ${fmtNum(lamPS,2)} / ${fmtNum(lamRS,2)} : ${vd_slend}`);
+  sv('vd_Ae', Ae_cm2, 2);
+  sh('vd_govP', 'ควบคุมโดย ' + vd_govP);
   sv('vd_Fe', Fe, 0);
   sv('vd_Fcr', Fcr_E3, 0);
   sv('vd_Pn', Pn_kg, 0);
   sv('vd_phiPn', Pc_tee, 0);
 
-  // Flexural Tee Capacity (F9.1, stem in tension is critical)
-  const Mptee_kgm = Fy * Ztee_cm3 / KGFCM_PER_KGM;
-  const Mytee_kgm = Fy * Stee_cm3 / KGFCM_PER_KGM;
-  const Mntee_kgm = Math.min(Mptee_kgm, 1.6 * Mytee_kgm);
+  // Flexural Tee Capacity — ก้านรับแรงอัด (AISC 360-22 F9 · DG 31 หน้า 14 และ Example 4.2 หน้า 49)
+  //   ที่ปลายหนึ่งของรูทีอยู่ในโค้งกลับ ก้านรับแรงอัดจึงต้องตรวจ: F9.1 Mp ≤ My (F9-4), F9.3 ปีก, F9.4 ก้าน (F9-16 ถึง F9-19)
+  //   LTB (F9.2): DG 31 Example 4.2 ใช้ Lb = 0 จึงไม่ควบคุม
+  const Mytee_kgm = Fy * Sstem_v_cm3 / KGFCM_PER_KGM;      // F9.1 : Mn = Mp = My = Fy·Sx,stem
+  // F9.3 flange local buckling (λ = bf/2tf, Table B4.1b case 10)
+  const vd_lamF = (B/2) / tf;
+  let Mn_flb_kgm = Mytee_kgm, vd_flb_txt;
+  if (vd_lamF <= lpf) { vd_flb_txt = 'ปีกกะทัดรัด ไม่ต้องตรวจ'; }
+  else if (vd_lamF <= lrf) {
+    Mn_flb_kgm = Math.min(Mytee_kgm - (Mytee_kgm - 0.7*Fy*Sflg_v_cm3/KGFCM_PER_KGM) * (vd_lamF - lpf)/(lrf - lpf), 1.6*Mytee_kgm);
+    vd_flb_txt = 'F9-14';
+  } else {
+    Mn_flb_kgm = 0.7 * E * Sflg_v_cm3 / (vd_lamF*vd_lamF) / KGFCM_PER_KGM;
+    vd_flb_txt = 'F9-15';
+  }
+  Mn_flb_kgm = Math.min(Mn_flb_kgm, Mytee_kgm);
+  // F9.4 tee stem local buckling (d/tw ด้วย d = d_t,crit)
+  const vd_lamS = hs_v / tw;
+  let vd_FcrS;
+  if (vd_lamS <= 0.84*sqEFy)      vd_FcrS = Fy;                                        // F9-17
+  else if (vd_lamS <= 1.52*sqEFy) vd_FcrS = (1.43 - 0.515*vd_lamS*Math.sqrt(Fy/E)) * Fy; // F9-18
+  else                            vd_FcrS = 1.52*E / (vd_lamS*vd_lamS);                 // F9-19
+  const Mn_stem_v_kgm = Math.min(vd_FcrS * Sstem_v_cm3 / KGFCM_PER_KGM, Mytee_kgm);     // F9-16
+  const Mntee_kgm = Math.min(Mytee_kgm, Mn_flb_kgm, Mn_stem_v_kgm);
   const Mc_tee = cap(Mntee_kgm, 0.90, 1.67);   // LRFD → φMn · ASD → Mn/Ω
-  sv('vd_Mptee2', Mptee_kgm, 3);
   sv('vd_Mytee', Mytee_kgm, 3);
+  sh('vd_Mflb_txt', vd_flb_txt);
+  sv('vd_Mflb', Mn_flb_kgm, 3);
+  sv('vd_Mstem', Mn_stem_v_kgm, 3);
   sv('vd_Mntee', Mntee_kgm, 3);
   sv('vd_phiMntee', Mc_tee, 3);
 
@@ -3131,7 +3337,7 @@ function calculate(){
     let best=-1, bI=-1, bPr=0, bMvr=0, bX=0;
     window._beamMarks.holes.forEach(h=>{
       const Pr_i = Math.abs(h.M)/deff_m;
-      const Mvr_i = Math.abs(h.V) * (Atee_cm2/Anet_cm2) * (a0/1000)/4;
+      const Mvr_i = Math.abs(h.V) * (Atee_v_cm2/Anet_cm2) * (a0/1000)/4;
       const pp = Pc_tee>0? Pr_i/Pc_tee:0, mm = Mc_tee>0? Mvr_i/Mc_tee:0;
       const h1i = (pp>=0.2)? pp+(8/9)*mm : pp/2+mm;
       if(h1i>best){ best=h1i; bI=h.i; bPr=Pr_i; bMvr=Mvr_i; bX=h.x; }
@@ -3140,7 +3346,7 @@ function calculate(){
       Pr_kg = bPr; Mvr_kgm = bMvr; window._vdCritI = bI; window._vdCritX = bX;
       sh('vd_Pr_sub', `M(รูที่ ${bI+1}) / d<sub>eff</sub> = ${fmtNum(bPr*deff_m,0)} / ${fmtNum(deff_m,3)}`);
       sv('vd_Pr', Pr_kg, 0);
-      sh('vd_Mvr_sub', `V(รูที่ ${bI+1}) × (${fmtNum(Atee_cm2,2)}/${fmtNum(Anet_cm2,2)}) × ${fmtNum(a0/1000,3)}/4`);
+      sh('vd_Mvr_sub', `V(รูที่ ${bI+1}) × (${fmtNum(Atee_v_cm2,2)}/${fmtNum(Anet_cm2,2)}) × ${fmtNum(a0/1000,3)}/4`);
       sv('vd_Mvr', Mvr_kgm, 2);
     }
   }
@@ -3181,8 +3387,8 @@ function calculate(){
   const S_mm  = S;
   // โหมดตำแหน่ง: ใช้ V ที่ "ตำแหน่ง web post จริง" (Vr_wp) · ปกติใช้ Vr
   const V_for_wp = (Vr_wp != null) ? Vr_wp : Vr;
-  const Vrh_kg = V_for_wp * (S_mm / deff_mm);    // Horizontal shear at web post = V_wp·S/d_eff
-  sh('hs_Vrh_sub', `${fmtNum(V_for_wp,0)} × (${+S.toFixed(1)}/${fmtNum(deff_mm,1)})` + (Vr_wp!=null?` <span style="color:rgba(255,255,255,.5);font-size:10px">(V ที่ web post)</span>`:''));
+  const Vrh_kg = V_for_wp * (S_mm / deff_v_mm);  // DG31 Eq.3-30: Vrh = Tr(i)-Tr(i+1), Tr = Mr/d_eff,crit -> V_wp·S/d_eff,crit
+  sh('hs_Vrh_sub', `${fmtNum(V_for_wp,0)} × (${+S.toFixed(1)}/${fmtNum(deff_v_mm,1)})` + (Vr_wp!=null?` <span style="color:rgba(255,255,255,.5);font-size:10px">(V ที่ web post)</span>`:''));
   sv('hs_Vrh', Vrh_kg, 0);
 
   // Capacity: Vn,h = 0.6·Fy·e·tw  (e = web post width = S - a0)
@@ -3375,50 +3581,54 @@ function calculate(){
   }
 
   // ═══════════════════════════════════════════════════════════
-  // WEB POST BUCKLING (DG 31 Section 3.5.2)
+  // WEB POST BUCKLING — cellular beam (AISC DG 31 Sec. 3.4.2, Eq. 3-30 ถึง 3-37, หน้า 19-22)
   // ═══════════════════════════════════════════════════════════
-  // For Cellular Beams, DG 31 Eq. 3-21:
-  //   Me/Mp = C1·(S/Do) − C2·(S/Do)² − C3
-  // Constants C1, C2, C3 are functions of Do/tw (interpolated from tables)
-  // Simplified approximate constants:
+  //   M_rh      = 0.90·V_rh·(D_o/2)                              (3-31)
+  //   M_e       = (t_w/6)·(S − D_o + 0.564·D_o)²·F_y             (3-32)  = t_w(S − 0.436·D_o)²F_y/6
+  //   C1 = 5.097 + 0.1464(D_o/t_w) − 0.00174(D_o/t_w)²           (3-33)
+  //   C2 = 1.441 + 0.0625(D_o/t_w) − 0.000683(D_o/t_w)²          (3-34)
+  //   C3 = 3.645 + 0.0853(D_o/t_w) − 0.00108(D_o/t_w)²           (3-35)
+  //   M_allow/M_e = C1(S/D_o) − C2(S/D_o)² − C3                  (3-36)
+  //   φM_n = φ·(M_allow/M_e)·M_e, φ=0.90 · M_n/Ω, Ω=1.67         (3-37a/b)
+  //   ใช้ได้เมื่อ 1.08 ≤ S/D_o ≤ 1.50 และ 1.25 ≤ d_g/D_o ≤ 1.75 (หน้า 19)
   const SD = S / a0;
   const Dt = a0 / tw;
   sv('wp_SD', SD, 3);
   sv('wp_Dt', Dt, 1);
 
-  // Constants for Cellular web-post buckling (DG 31 Eq. 3-19/3-20/3-21)
-  // C1, C2, C3 are polynomials in (Do/tw) — valid Do/tw ≈ 10–50:
-  //   C1 = 5.097 + 0.1464·(Do/tw) − 0.00174·(Do/tw)²
-  //   C2 = 1.441 + 0.0625·(Do/tw) − 0.000683·(Do/tw)²
-  //   C3 = 3.645 + 0.0853·(Do/tw) − 0.00108·(Do/tw)²
   const C1 = 5.097 + 0.1464*Dt - 0.00174*Dt*Dt;
   const C2 = 1.441 + 0.0625*Dt - 0.000683*Dt*Dt;
   const C3 = 3.645 + 0.0853*Dt - 0.00108*Dt*Dt;
 
-  // Note: Eq. 3-21 uses (S/Do) ratio; valid range typically 1.08 ≤ S/Do ≤ 1.5
-  let MeMp = C1*SD - C2*SD*SD - C3;
-  if (MeMp < 0) MeMp = 0;       // safety
-  if (MeMp > 1) MeMp = 1;        // cap at 1.0
+  let MalMe = C1*SD - C2*SD*SD - C3;     // M_allow / M_e
+  if (MalMe < 0) MalMe = 0;               // กันค่าติดลบ (นอกช่วงใช้ได้)
 
   sh('wp_ratio_sub', `${fmtNum(C1,3)}·${fmtNum(SD,3)} − ${fmtNum(C2,4)}·${fmtNum(SD,3)}² − ${fmtNum(C3,5)}`);
-  sv('wp_ratio', MeMp, 3);
+  sv('wp_ratio', MalMe, 3);
 
-  // Plastic web post moment at the narrowest web-post section (width e = S − Do):
-  //   Mp,wp = Fy·tw·e²/4
-  // The Mallow/Mp curve (C1, C2, C3 — Ward / DG 31) is calibrated to the web-post
-  // capacity at its minimum width, so no widening of the section is applied.
-  const so_mm = e;
+  // ตรวจช่วงที่สูตรใช้ได้ (DG 31 หน้า 19)
+  const dgDo = Hcb / a0;
+  const wpWarn = [];
+  if (SD < 1.08 || SD > 1.50) wpWarn.push(`S/D<sub>o</sub> = ${fmtNum(SD,3)} อยู่นอกช่วง 1.08 ถึง 1.50`);
+  if (dgDo < 1.25 || dgDo > 1.75) wpWarn.push(`d<sub>g</sub>/D<sub>o</sub> = ${fmtNum(dgDo,3)} อยู่นอกช่วง 1.25 ถึง 1.75`);
+  sh('wp_valid', wpWarn.length
+    ? `<span style="color:var(--red);font-weight:700">คำเตือน: ${wpWarn.join(' และ ')} สมการ 3-36 ของ DG 31 ใช้ได้เฉพาะ 1.08 ≤ S/D<sub>o</sub> ≤ 1.50 และ 1.25 ≤ d<sub>g</sub>/D<sub>o</sub> ≤ 1.75 ผลนี้ใช้ไม่ได้</span>`
+    : `<span style="color:var(--green)">S/D<sub>o</sub> = ${fmtNum(SD,3)} (1.08 ถึง 1.50) และ d<sub>g</sub>/D<sub>o</sub> = ${fmtNum(dgDo,3)} (1.25 ถึง 1.75) อยู่ในช่วงที่สูตรใช้ได้</span>`);
+
+  // Elastic web-post moment at the critical section 0.9R from the opening centre:
+  //   M_e = F_y·t_w·(S − D_o + 0.564·D_o)²/6 , ความกว้างวิกฤต s_c = S − 0.436·D_o
+  const so_mm = S - 0.436*a0;
   const so_cm = so_mm / 10;
 
-  // Convert to kg·m: Fy [ksc] × tw [cm] × so² [cm²] / 4 = kgf·cm / 4 → /100 to get kg·m
-  const Mpwp_kgm = (Fy * tw_cm * so_cm * so_cm / 4) / 100;
-  const Mallow_kgm = MeMp * Mpwp_kgm;
+  // Fy [ksc] × tw [cm] × s_c² [cm²] / 6 = kgf·cm → /100 = kg·m
+  const Me_kgm = (Fy * tw_cm * so_cm * so_cm / 6) / 100;
+  const Mallow_kgm = MalMe * Me_kgm;
 
   sv('wp_so', so_mm, 1);
-  sh('wp_so_sub', `${fmtNum(S,0)} − ${a0}`);
-  sh('wp_Mpwp_sub', `${Fy} × ${fmtNum(tw_cm,2)} × ${fmtNum(so_cm,2)}²/4 / 100`);
-  sv('wp_Mpwp', Mpwp_kgm, 3);
-  sh('wp_Mallow_sub', `${fmtNum(MeMp,3)} × ${fmtNum(Mpwp_kgm,2)}`);
+  sh('wp_so_sub', `${fmtNum(S,0)} − ${a0} + 0.564 × ${a0}`);
+  sh('wp_Mpwp_sub', `${Fy} × ${fmtNum(tw_cm,2)} × ${fmtNum(so_cm,2)}²/6 / 100`);
+  sv('wp_Mpwp', Me_kgm, 3);
+  sh('wp_Mallow_sub', `${fmtNum(MalMe,3)} × ${fmtNum(Me_kgm,2)}`);
   sv('wp_Mallow', Mallow_kgm, 3);
 
   const designCap_wp = cap(Mallow_kgm, 0.90, 1.67);
@@ -3426,9 +3636,9 @@ function calculate(){
   const _asdWp = (window.designMethod === 'ASD');
   sh('wp_Mc_lbl', _asdWp ? '<span class="gov-tag">ASD</span>M<sub>allow</sub>/Ω (Ω=1.67)' : '<span class="gov-tag">LRFD</span>φM<sub>allow</sub> (φ=0.90)');
 
-  // Demand: M_r,wp = Vrh × hw  (web post moment from horizontal shear)
-  const Mrwp_kgm = Vrh_kg * (hw / 1000);  // hw in m
-  sh('wp_Mr_sub', `${fmtNum(Vrh_kg,0)} × ${fmtNum(hw/1000,3)}`);
+  // Demand (DG 31 Eq. 3-31): M_rh = 0.90·V_rh·(D_o/2)
+  const Mrwp_kgm = 0.90 * Vrh_kg * (a0 / 2000);  // a0 mm → D_o/2 in m
+  sh('wp_Mr_sub', `0.90 × ${fmtNum(Vrh_kg,0)} × ${fmtNum(a0/2000,3)}`);
   sv('wp_Mr', Mrwp_kgm, 3);
 
   const wp_dc = designCap_wp > 0 ? Mrwp_kgm / designCap_wp : 999;
@@ -3447,7 +3657,7 @@ function calculate(){
   // For stem in compression — relevant at Tee under negative moment
   // ═══════════════════════════════════════════════════════════
   // Slenderness: d/tw, where d = stem depth ≈ hs (for our Tee stub)
-  const ts_lambda  = hs / tw;
+  const ts_lambda  = hs_v / tw;
   const ts_lp      = 0.84 * sqEFy;
   const ts_lr      = 1.52 * sqEFy;
 
@@ -3457,29 +3667,29 @@ function calculate(){
     ts_class = 'COMPACT'; ts_class_color = 'var(--green)';
     ts_Fcr_eq_html = `F<sub>cr</sub> = F<sub>y</sub> = ${Fy} ksc`;
   } else if (ts_lambda <= ts_lr) {
-    // F9-17: Fcr = [1.43 - 0.515·(d/tw)·√(Fy/E)]·Fy
+    // F9-18: Fcr = [1.43 - 0.515·(d/tw)·√(Fy/E)]·Fy
     const factor = 1.43 - 0.515 * ts_lambda * Math.sqrt(Fy/E);
     Fcr_stem = factor * Fy;
     ts_class = 'NONCOMPACT'; ts_class_color = 'var(--yellow)';
     ts_Fcr_eq_html = `F<sub>cr</sub> = [1.43 − 0.515·(${fmtNum(ts_lambda,2)})·√(${Fy}/${E})] · ${Fy}`;
   } else {
-    // F9-18: Fcr = 1.52·E / (d/tw)²
+    // F9-19: Fcr = 1.52·E / (d/tw)²
     Fcr_stem = 1.52 * E / (ts_lambda * ts_lambda);
     ts_class = 'SLENDER'; ts_class_color = 'var(--red)';
     ts_Fcr_eq_html = `F<sub>cr</sub> = 1.52·E / (${fmtNum(ts_lambda,2)})² = ${fmtNum(Fcr_stem,0)} ksc`;
   }
   // F9.4: Mn,stem cannot exceed My
-  const Mn_stem_kgm = Math.min(Fcr_stem * Stee_cm3 / KGFCM_PER_KGM, Fy * Stee_cm3 / KGFCM_PER_KGM);
+  const Mn_stem_kgm = Math.min(Fcr_stem * Sstem_v_cm3 / KGFCM_PER_KGM, Fy * Sstem_v_cm3 / KGFCM_PER_KGM);
   const phi_Mn_stem = 0.90 * Mn_stem_kgm;
 
-  sh('ts_lambda_sub', `${fmtNum(hs,1)} / ${tw}`);
+  sh('ts_lambda_sub', `${fmtNum(hs_v,1)} / ${tw}`);
   sv('ts_lambda', ts_lambda, 2);
   sv('ts_lp', ts_lp, 2);
   sv('ts_lr', ts_lr, 2);
   sh('ts_class', `<span style="font-weight:700;color:${ts_class_color}">${ts_class}</span>`);
   sh('ts_Fcr_eq', ts_Fcr_eq_html);
   sv('ts_Fcr', Fcr_stem, 0);
-  sh('ts_Mn_sub', `${fmtNum(Fcr_stem,0)} × ${fmtNum(Stee_cm3,2)} / 100`);
+  sh('ts_Mn_sub', `${fmtNum(Fcr_stem,0)} × ${fmtNum(Sstem_v_cm3,2)} / 100`);
   sv('ts_Mn', Mn_stem_kgm, 2);
   sv('ts_phiMn', phi_Mn_stem, 2);
 
@@ -3799,7 +4009,7 @@ function calculate(){
   // Weak Axis Shear (G7)
   sh('sub_vsy', `${fmtNum(Vrx,0)} / ${fmtNum(designCap_Vx,0)} = ${fmtNum(vsy_dc,3)}`);
   // Web Post Buckling
-  sh('sub_wp', `M<sub>r,wp</sub> = ${fmtNum(Mrwp_kgm,2)}; ${fmtNum(Mrwp_kgm,2)} / ${fmtNum(designCap_wp,2)} = ${fmtNum(wp_dc,3)}`);
+  sh('sub_wp', `M<sub>rh</sub> = ${fmtNum(Mrwp_kgm,2)}; ${fmtNum(Mrwp_kgm,2)} / ${fmtNum(designCap_wp,2)} = ${fmtNum(wp_dc,3)}`);
   // Tee Stem Buckling
   sh('sub_ts', `${fmtNum(Mvr_kgm,2)} / ${fmtNum(designCap_ts,2)} = ${fmtNum(ts_dc,3)}`);
   // Web Local Yielding

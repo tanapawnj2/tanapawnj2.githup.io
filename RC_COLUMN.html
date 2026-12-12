@@ -53,6 +53,8 @@ sub{bottom:-0.3em}sup{top:-0.4em}
 .fld{display:flex;flex-direction:column;gap:4px;margin-bottom:7px}
 label{font-family:var(--mono);font-size:11px;font-weight:500;color:rgba(255,255,255,0.6);letter-spacing:.04em}
 label em{color:var(--blue);font-style:normal}
+.fnote{font-family:var(--sans);font-size:10.5px;line-height:1.55;color:rgba(255,255,255,.55);margin:-2px 0 9px;padding:5px 7px;border-left:2px solid var(--border2)}
+.fnote b{color:rgba(255,255,255,.8);font-weight:600}
 .iw{position:relative;display:flex;align-items:center;gap:6px}
 input[type=number],select{
   flex:1;background:var(--bg3);border:1px solid var(--border);color:#fff;
@@ -293,11 +295,13 @@ tr:hover td{background:rgba(74,144,217,.04)}
   <div class="sg">
     <div class="sg-title">Applied Forces</div>
     <div class="fld"><label>P <em>(axial)</em></label><div class="iw"><input oninput="calculate()" type="number" id="P" value="20000" step="100"><span class="unit">kg</span></div></div>
-    <div class="fld"><label>Mx <em>(moment-x)</em></label><div class="iw"><input oninput="calculate()" type="number" id="Mx" value="2000" step="100"><span class="unit">kg-m</span></div></div>
-    <div class="fld"><label>My <em>(moment-y)</em></label><div class="iw"><input oninput="calculate()" type="number" id="My" value="2000" step="100"><span class="unit">kg-m</span></div></div>
-    <div class="fld"><label>Vx <em>(shear-x)</em></label><div class="iw"><input oninput="calculate()" type="number" id="Vx" value="0" step="100"><span class="unit">kg</span></div></div>
-    <div class="fld"><label>Vy <em>(shear-y)</em></label><div class="iw"><input oninput="calculate()" type="number" id="Vy" value="0" step="100"><span class="unit">kg</span></div></div>
-    <div class="fld"><label>n <em>(biaxial exp.)</em></label><div class="iw"><input oninput="calculate()" onchange="calculate()" type="number" id="biaxN" value="1.5" step="0.1" min="1" max="2"></div></div>
+    <div class="fld"><label title="Mx ดัดตามด้าน H (แกนสะเทินขนานด้าน W)">Mx <em>(ดัดตามด้าน H)</em></label><div class="iw"><input oninput="calculate()" type="number" id="Mx" value="2000" step="100"><span class="unit">kg-m</span></div></div>
+    <div class="fld"><label title="My ดัดตามด้าน W (แกนสะเทินขนานด้าน H)">My <em>(ดัดตามด้าน W)</em></label><div class="iw"><input oninput="calculate()" type="number" id="My" value="2000" step="100"><span class="unit">kg-m</span></div></div>
+    <div class="fld"><label>Vx <em>(เฉือนขนานด้าน H)</em></label><div class="iw"><input oninput="calculate()" type="number" id="Vx" value="0" step="100"><span class="unit">kg</span></div></div>
+    <div class="fld"><label>Vy <em>(เฉือนขนานด้าน W)</em></label><div class="iw"><input oninput="calculate()" type="number" id="Vy" value="0" step="100"><span class="unit">kg</span></div></div>
+    <div class="fnote"><b>Mx</b> ดัดตามด้าน H (แกนสะเทินขนานด้าน W)<br><b>My</b> ดัดตามด้าน W (แกนสะเทินขนานด้าน H)<br>Vx, Vy เฉือนขนานด้าน H, W ตามลำดับ</div>
+    <div class="fld"><label title="เลขชี้กำลัง α ของ PCA load contour">α <em>(เลขชี้กำลัง biaxial)</em></label><div class="iw"><input oninput="calculate()" onchange="calculate()" type="number" id="biaxN" value="1.15" step="0.05" min="1" max="2"></div></div>
+    <div class="fnote">PCA load contour: (Mux/ϕMnx)<sup>α</sup> + (Muy/ϕMny)<sup>α</sup> ≤ 1<br>α = log 0.5 / log β, β = 0.55–0.70 (PCA Notes on ACI 318); Bresler α = 1.15–1.55<br><b>α ต่ำ = ปลอดภัยกว่า</b> (α = 1 เส้นตรง ปลอดภัยสุด) · ค่าตั้งต้น 1.15 (β ≈ 0.55) · ไม่ใช้ Bresler reciprocal (1/Pn)</div>
   </div>
 
   <!-- Concrete + Column -->
@@ -305,8 +309,8 @@ tr:hover td{background:rgba(74,144,217,.04)}
     <div class="sg-title">Concrete + Column</div>
     <div class="fld"><label>f'c</label><div class="iw"><input oninput="calculate()" type="number" id="fc" value="240" step="10"><span class="unit">ksc</span></div></div>
     <div class="fld"><label>Es</label><div class="iw"><input oninput="calculate()" type="number" id="Es" value="2000000" step="100000"><span class="unit">ksc</span></div></div>
-    <div class="fld"><label>H <em>(x)</em></label><div class="iw"><input oninput="calculate()" type="number" id="H" value="50" step="5"><span class="unit">cm</span></div></div>
-    <div class="fld"><label>W <em>(y)</em></label><div class="iw"><input oninput="calculate()" type="number" id="W" value="50" step="5"><span class="unit">cm</span></div></div>
+    <div class="fld"><label>H <em>(ทิศ x · แนวนอนในรูป)</em></label><div class="iw"><input oninput="calculate()" type="number" id="H" value="50" step="5"><span class="unit">cm</span></div></div>
+    <div class="fld"><label>W <em>(ทิศ y · แนวตั้งในรูป)</em></label><div class="iw"><input oninput="calculate()" type="number" id="W" value="50" step="5"><span class="unit">cm</span></div></div>
     <div class="fld"><label>L <em>(length)</em></label><div class="iw"><input oninput="calculate()" type="number" id="L" value="350" step="10"><span class="unit">cm</span></div></div>
     <div class="fld"><label>Covering</label><div class="iw"><input oninput="calculate()" type="number" id="cover" value="2.5" step="0.5"><span class="unit">cm</span></div></div>
     <div class="fld"><label>k</label><div class="iw"><input oninput="calculate()" type="number" id="k" value="1" step="0.05" min="0.5" max="2"></div></div>
@@ -404,7 +408,7 @@ tr:hover td{background:rgba(74,144,217,.04)}
       <div class="result-row"><span class="result-label">Mux/ϕMn-x</span><span class="result-value" id="res-ratioX">—</span></div>
       <div class="result-row"><span class="result-label" id="lbl-MnyP">Mn-y <em>(at P)</em></span><span class="result-value orange" id="res-MnyP">—</span></div>
       <div class="result-row"><span class="result-label">Muy/ϕMn-y</span><span class="result-value" id="res-ratioY">—</span></div>
-      <div class="result-row"><span class="result-label" id="lbl-biaxFormula">(Mx/Mn-x)ⁿ + (My/Mn-y)ⁿ</span><span class="result-value" id="res-biaxVal">—</span></div>
+      <div class="result-row"><span class="result-label" id="lbl-biaxFormula">(Mux/ϕMn-x)^α + (Muy/ϕMn-y)^α</span><span class="result-value" id="res-biaxVal">—</span></div>
       <div class="result-row" style="justify-content:flex-end"><span id="res-biaxCheck">—</span></div>
       <div class="sdiv"><span>Shear Capacity</span></div>
       <div class="result-row"><span class="result-label">Av <em>(2-leg)</em></span><span class="result-value" id="res-Av">—</span></div>
@@ -427,18 +431,18 @@ tr:hover td{background:rgba(74,144,217,.04)}
 <div class="sec-block">
   <div class="sec-hdr">
     <span class="sec-tag tag-cyan">Diagrams</span>
-    <span class="sec-title">Interaction Diagrams X &amp; Y Axis</span>
+    <span class="sec-title">Interaction Diagrams Mx &amp; My</span>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border)">
     <div style="border-right:1px solid var(--border)">
       <div class="chart-area" style="min-height:320px">
-        <div class="chart-axis-label" style="color:var(--cyan)"><div class="bar" style="background:var(--cyan)"></div>X Axis</div>
+        <div class="chart-axis-label" style="color:var(--cyan);text-transform:none"><div class="bar" style="background:var(--cyan)"></div>Mx · ดัดตามด้าน H (แกนสะเทินขนานด้าน W)</div>
         <div class="chart-canvas-wrap"><canvas id="chartX" style="width:100%;height:300px;display:block;"></canvas></div>
       </div>
     </div>
     <div>
       <div class="chart-area" style="min-height:320px">
-        <div class="chart-axis-label" style="color:var(--orange)"><div class="bar" style="background:var(--orange)"></div>Y Axis</div>
+        <div class="chart-axis-label" style="color:var(--orange);text-transform:none"><div class="bar" style="background:var(--orange)"></div>My · ดัดตามด้าน W (แกนสะเทินขนานด้าน H)</div>
         <div class="chart-canvas-wrap"><canvas id="chartY" style="width:100%;height:300px;display:block;"></canvas></div>
       </div>
     </div>
@@ -453,7 +457,7 @@ tr:hover td{background:rgba(74,144,217,.04)}
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border)">
     <div style="border-right:1px solid var(--border)">
-      <div style="padding:6px 12px;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase">X Axis</div>
+      <div style="padding:6px 12px;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.14em;color:var(--cyan);text-transform:none">Mx · ดัดตามด้าน H (แกนสะเทินขนานด้าน W)</div>
       <div class="table-area">
         <table>
           <thead><tr><th>Point</th><th class="td-x">ϕMn-x (t-m)</th><th class="td-x">ϕPn-x (t)</th></tr></thead>
@@ -462,7 +466,7 @@ tr:hover td{background:rgba(74,144,217,.04)}
       </div>
     </div>
     <div>
-      <div style="padding:6px 12px;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.14em;color:var(--orange);text-transform:uppercase">Y Axis</div>
+      <div style="padding:6px 12px;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.14em;color:var(--orange);text-transform:none">My · ดัดตามด้าน W (แกนสะเทินขนานด้าน H)</div>
       <div class="table-area">
         <table>
           <thead><tr><th>Point</th><th class="td-y">ϕMn-y (t-m)</th><th class="td-y">ϕPn-y (t)</th></tr></thead>
@@ -481,11 +485,11 @@ tr:hover td{background:rgba(74,144,217,.04)}
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border)">
     <div style="border-right:1px solid var(--border)">
-      <div style="padding:6px 12px;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase">X Axis</div>
+      <div style="padding:6px 12px;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.14em;color:var(--cyan);text-transform:none">Mx · ดัดตามด้าน H (แกนสะเทินขนานด้าน W)</div>
       <div id="stepsX" style="font-size:12px">—</div>
     </div>
     <div>
-      <div style="padding:6px 12px;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.14em;color:var(--orange);text-transform:uppercase">Y Axis</div>
+      <div style="padding:6px 12px;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.14em;color:var(--orange);text-transform:none">My · ดัดตามด้าน W (แกนสะเทินขนานด้าน H)</div>
       <div id="stepsY" style="font-size:12px">—</div>
     </div>
   </div>
@@ -631,11 +635,18 @@ function drawSectionCanvas(i, bars) {
   ctx.restore();
 
   // Axis labels
-  ctx.font = 'bold 20px IBM Plex Mono, monospace';
+  // Mx ดัดตามด้าน H → แกนสะเทินขนานด้าน W (เส้นประตั้ง) ; My ดัดตามด้าน W → แกนสะเทินขนานด้าน H (เส้นประนอน)
+  ctx.save(); ctx.lineWidth = 1.6; ctx.setLineDash([10, 6]);
+  ctx.strokeStyle = '#1a5fa8'; ctx.beginPath(); ctx.moveTo(ox+cw/2, oy-6); ctx.lineTo(ox+cw/2, oy+ch+6); ctx.stroke();
+  ctx.strokeStyle = '#b84000'; ctx.beginPath(); ctx.moveTo(ox-6, oy+ch/2); ctx.lineTo(ox+cw+6, oy+ch/2); ctx.stroke();
+  ctx.restore();
+  ctx.font = 'bold 24px "TH Sarabun New", Tahoma, sans-serif';
   ctx.fillStyle = '#1a5fa8'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-  ctx.fillText('X', ox+cw/2, oy-6);
-  ctx.fillStyle = '#b84000'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-  ctx.fillText('Y', ox+cw+6, oy+ch/2);
+  ctx.fillText('Mx ดัดตามด้าน H', ox+cw/2, oy-10);
+  ctx.save(); ctx.translate(ox+cw+26, oy+ch/2); ctx.rotate(Math.PI/2);
+  ctx.fillStyle = '#b84000'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('My ดัดตามด้าน W', 0, 0);
+  ctx.restore();
 }
 
 function drawSection(i, d_x, dp_x, d_y, dp_y, Ast, Ast_x, Ast_y) {
@@ -851,13 +862,15 @@ function drawSection(i, d_x, dp_x, d_y, dp_y, Ast, Ast_x, Ast_y) {
       transform="rotate(-90,${dimLeft-3},${oy+ch/2})">W = ${i.W} cm</text>`;
 
   // ── Axis labels ──
+  // Mx ดัดตามด้าน H → แกนสะเทินขนานด้าน W (เส้นประตั้ง) ; My ดัดตามด้าน W → แกนสะเทินขนานด้าน H (เส้นประนอน)
   s += `
-    <text x="${ox+cw/2}" y="${oy-6}" text-anchor="middle"
-      fill="rgba(0,229,255,0.7)" font-family="DM Mono,monospace" font-size="10" font-weight="700"
-      letter-spacing="1">X</text>
-    <text x="${ox+cw+5}" y="${oy+ch/2+4}" text-anchor="start"
-      fill="rgba(255,107,53,0.8)" font-family="DM Mono,monospace" font-size="10" font-weight="700"
-      letter-spacing="1">Y</text>`;
+    <line x1="${ox+cw/2}" y1="${oy-3}" x2="${ox+cw/2}" y2="${oy+ch+3}" stroke="rgba(0,229,255,0.6)" stroke-width="1" stroke-dasharray="5 3"/>
+    <line x1="${ox-3}" y1="${oy+ch/2}" x2="${ox+cw+3}" y2="${oy+ch/2}" stroke="rgba(255,107,53,0.7)" stroke-width="1" stroke-dasharray="5 3"/>
+    <text x="${ox+cw/2}" y="${oy-7}" text-anchor="middle"
+      fill="rgba(0,229,255,0.85)" font-family="DM Mono,TH Sarabun New,sans-serif" font-size="11" font-weight="700">Mx ดัดตามด้าน H</text>
+    <text x="${ox+cw+12}" y="${oy+ch/2}" text-anchor="middle"
+      fill="rgba(255,107,53,0.9)" font-family="DM Mono,TH Sarabun New,sans-serif" font-size="11" font-weight="700"
+      transform="rotate(90,${ox+cw+12},${oy+ch/2})">My ดัดตามด้าน W</text>`;
 
 
 
@@ -918,7 +931,7 @@ function getInputs() {
     stirrupGrade: document.getElementById('stirrupGrade').value,
     Vx: parseFloat(document.getElementById('Vx').value) || 0,
     Vy: parseFloat(document.getElementById('Vy').value) || 0,
-    biaxN: parseFloat(document.getElementById('biaxN').value) || 1.5,
+    biaxN: parseFloat(document.getElementById('biaxN').value) || 1.15,
     tieType: document.getElementById('tieType').value,
     cX: parseFloat(document.getElementById('tieCX').value) || 0,
     cY: parseFloat(document.getElementById('tieCY').value) || 0,
@@ -1174,14 +1187,14 @@ function calculate() {
       MnX_display = MnY_display = phiPnt;
     }
   } else {
-    // Bresler load contour: (Mux/ϕMnx)ⁿ + (Muy/ϕMny)ⁿ ≤ 1
+    // PCA load contour (Bresler): (Mux/ϕMnx)^α + (Muy/ϕMny)^α ≤ 1 ; α = log0.5/log β, β 0.55–0.70 ; α ต่ำ = ปลอดภัยกว่า ; ไม่ใช้ reciprocal 1/Pn
     const outOfRange = demandP > phiPnmax || demandP < phiPnt;
     ratioX = MnX_atP > 0 ? demandMx / MnX_atP : (demandMx > 0 ? 999 : 0);
     ratioY = MnY_atP > 0 ? demandMy / MnY_atP : (demandMy > 0 ? 999 : 0);
-    const n = parseFloat(i.biaxN) || 1.5;
+    const n = parseFloat(i.biaxN) || 1.15;   // α (ค่าตั้งต้น 1.15 ↔ β ≈ 0.55 ปลอดภัยกว่า 1.5)
     biaxVal = outOfRange ? 999 : Math.pow(ratioX, n) + Math.pow(ratioY, n);
     biaxOK  = biaxVal <= 1.0;
-    biaxLabel = `(Mux/ϕMn-x)ⁿ + (Muy/ϕMn-y)ⁿ`;
+    biaxLabel = `(Mux/ϕMn-x)^α + (Muy/ϕMn-y)^α`;
   }
   const isOK = biaxOK;
 
@@ -1225,7 +1238,7 @@ function calculate() {
   [['X', SX, AX.d, Math.abs(i.Vx) / 1000], ['Y', SY, AY.d, Math.abs(i.Vy) / 1000]].forEach(([ax, Sh, dd, Vu_ax]) => {
     const needTies = Vu_ax > 0.5 * PHI_V * Sh.Vc;
     Sh.sChk = Sh.sVsOK ? true : (needTies ? false : 'warn');
-    addC(`@ ≤ ${Sh.tier4 ? 'd/4' : 'd/2'} จึงคิด Vs ได้ (แกน ${ax})`, Sh.sVsOK ? `${cmT(s_cm)} ≤ ${cmT(Sh.sMaxV)}` : `${cmT(s_cm)} > ${cmT(Sh.sMaxV)} ${needTies ? 'ต้องมีเหล็กปลอกรับแรงเฉือน' : 'ไม่นับ Vs (Vs = 0)'}`, Sh.sChk);
+    addC(`@ ≤ ${Sh.tier4 ? 'd/4' : 'd/2'} จึงคิด Vs ได้ (V${ax.toLowerCase()})`, Sh.sVsOK ? `${cmT(s_cm)} ≤ ${cmT(Sh.sMaxV)}` : `${cmT(s_cm)} > ${cmT(Sh.sMaxV)} ${needTies ? 'ต้องมีเหล็กปลอกรับแรงเฉือน' : 'ไม่นับ Vs (Vs = 0)'}`, Sh.sChk);
   });
 
   // Lateral support of face bars (25.7.2.3): every corner + alternate bar supported,
@@ -1303,7 +1316,7 @@ function calculate() {
     if (!M.slender || Pu_t <= 0 || M.delta === Infinity) return;
     const m2 = Math.max(M0, M.Mmin), okM = M.delta * m2 <= 1.4 * m2 + 1e-9;
     deltaChk.push({ ax, delta: M.delta, mag: M.delta * m2, lim: 1.4 * m2, ok: okM });
-    chkRows.push({ label: `δns·M2 ≤ 1.4·M2 (แกน ${ax}) (6.2.5.3)`, value: `${(M.delta * m2).toFixed(3)} ${okM ? '≤' : '>'} ${(1.4 * m2).toFixed(3)} t-m`, ok: okM });
+    chkRows.push({ label: `δns·M2 ≤ 1.4·M2 (M${ax.toLowerCase()}) (6.2.5.3)`, value: `${(M.delta * m2).toFixed(3)} ${okM ? '≤' : '>'} ${(1.4 * m2).toFixed(3)} t-m`, ok: okM });
   });
   const confOK = confRows.every(r => r.ok !== false);
   const confTitle = { tied: 'ปลอกเดี่ยว (ACI 25.7.2)', cross: 'ปลอก + เหล็กยึดรั้ง (ACI 25.7.2)',
@@ -1352,10 +1365,10 @@ function calculate() {
   document.getElementById('res-ratioY').textContent  = ratioY.toFixed(4);
   document.getElementById('res-biaxVal').textContent = unstable ? biaxLabel : noMoment
     ? biaxVal.toFixed(4)
-    : biaxVal.toFixed(4) + ' (n=' + (parseFloat(i.biaxN)||1.5) + ')';
+    : biaxVal.toFixed(4) + ' (α=' + (parseFloat(i.biaxN)||1.15) + ')';
   document.getElementById('lbl-biaxFormula').textContent = noMoment
     ? (demandP >= 0 ? 'Pu / ϕPn,max' : 'Pu / ϕPnt')
-    : '(Mux/ϕMn-x)ⁿ + (Muy/ϕMn-y)ⁿ';
+    : '(Mux/ϕMn-x)^α + (Muy/ϕMn-y)^α';
   document.getElementById('res-biaxCheck').innerHTML = `<span class="status-pill ${biaxOK ? 'status-ok' : 'status-fail'}">${biaxOK ? 'ผ่าน' : 'ไม่ผ่าน'}</span>`;
 
   // res-status removed from UI
@@ -1511,7 +1524,7 @@ function calculate() {
         stepRow('สถานะ', klr <= limit ? 'kl/r ≤ ค่าจำกัด จึงเป็นเสาสั้น ไม่ต้องขยายโมเมนต์' : 'ไม่มีแรงอัด จึงไม่ต้องขยายโมเมนต์', '', '', ''),
       ]),
 
-      stepHeader(`9. Shear Capacity แกน ${ax} (ACI 22.5)`),
+      stepHeader(`9. Shear Capacity V${ax.toLowerCase()} (ACI 22.5)`),
       stepRow('Av', `${X ? legsX : legsY} ขา × (π/4) × (RB/10)²`, `${X ? legsX : legsY} × (π/4) × ${(i.RB/10).toFixed(1)}²`, f3(S.Av), 'cm²'),
       stepRow('Av,min', "max(0.2√f'c, 3.5)·b·s / fyt", `max(${(0.2*sqfc).toFixed(2)}, 3.5)×${b}×${s_cm}/${i.fys}`, f3(S.Avmin), 'cm²'),
       stepRow('Nu/6Ag', "≤ 0.05f'c (แรงอัดเป็นบวก)", `${i.P}/(6×${Ag})`, f3(S.axial), 'ksc'),
@@ -1533,7 +1546,7 @@ function calculate() {
     isSpiral, tieType, PHI_C, PN_MAX_F, nBars, Dch, rBar, Po, Pnmax, phiPnmax, Pnt, phiPnt, AX, AY, curveX, curveY,
     limit, Pu_t, magX, magY, Mx_t, My_t, demandMx, demandMy, demandP, s_cm, legsX, legsY, sqfc, SX, SY,
     Vx_tons, Vy_tons, shearOK_x, shearOK_y, MnX_atP, MnY_atP, noMoment, unstable, biaxVal, biaxOK, ratioX, ratioY,
-    biaxN: parseFloat(i.biaxN) || 1.5, confRows, confOK, confTitle, chkRows, rhoG, rhoGOK, deltaChk, curveXc, curveYc,
+    biaxN: parseFloat(i.biaxN) || 1.15, confRows, confOK, confTitle, chkRows, rhoG, rhoGOK, deltaChk, curveXc, curveYc,
     pointLabels: ['Pure Compression','Moment Zero Tension','Balance Failure','Tension Controlled Limit','Pure Bending','Pure Tension'] };
   scheduleBook();
 
@@ -1874,11 +1887,11 @@ function buildCalcBook() {
   // 1 ─ แรงกระทำ
   H('แรงกระทำ', 'น้ำหนักประลัย');
   h += L('P<sub>u</sub>', 'แรงอัดตามแนวแกน', '', f0(i.P), 'kg');
-  h += L('M<sub>ux</sub>', 'โมเมนต์รอบแกน X', '', f0(i.Mx), 'kg·m');
-  h += L('M<sub>uy</sub>', 'โมเมนต์รอบแกน Y', '', f0(i.My), 'kg·m');
-  h += L('V<sub>ux</sub>', 'แรงเฉือนแนว X', '', f0(i.Vx), 'kg');
-  h += L('V<sub>uy</sub>', 'แรงเฉือนแนว Y', '', f0(i.Vy), 'kg');
-  h += L('n', 'เลขชี้กำลัง Bresler', '', f2(R.biaxN), '');
+  h += L('M<sub>ux</sub>', 'ดัดตามด้าน H (แกนสะเทินขนานด้าน W)', '', f0(i.Mx), 'kg·m');
+  h += L('M<sub>uy</sub>', 'ดัดตามด้าน W (แกนสะเทินขนานด้าน H)', '', f0(i.My), 'kg·m');
+  h += L('V<sub>ux</sub>', 'แรงเฉือนขนานด้าน H', '', f0(i.Vx), 'kg');
+  h += L('V<sub>uy</sub>', 'แรงเฉือนขนานด้าน W', '', f0(i.Vy), 'kg');
+  h += L('α', 'เลขชี้กำลัง PCA load contour (α ต่ำ = ปลอดภัยกว่า)', '', f2(R.biaxN), '');
   h += L('k', 'ตัวคูณความยาวประสิทธิผล', '', f2(i.k), '');
   h += L('L', 'ความยาวเสา', '', f0(i.L), 'cm');
 
@@ -1923,7 +1936,7 @@ function buildCalcBook() {
   ['X', 'Y'].forEach(ax => {
     const X = ax === 'X', P = X ? R.AX : R.AY, hh = X ? i.H : i.W, b = X ? i.W : i.H, hN = X ? 'H' : 'W', bN = X ? 'W' : 'H';
     const d = P.d, dp = P.dp, As1 = X ? R.Ast_y : R.Ast_x, nF = X ? i.nY : i.nX;
-    H(`แผนภาพปฏิสัมพันธ์ ดัดรอบแกน ${ax}`, 'ACI 318-19 ข้อ 22.2, 21.2.2', true);
+    H(`แผนภาพปฏิสัมพันธ์ M${ax.toLowerCase()} ดัดตามด้าน ${hN} (แกนสะเทินขนานด้าน ${bN})`, 'ACI 318-19 ข้อ 22.2, 21.2.2', true);
     h += '<div class="rp-bd">';
     h += N(`ความลึกหน้าตัด h = ${hN} = ${f0(hh)} cm ด้านรับแรงอัดกว้าง b = ${bN} = ${f0(b)} cm`);
     if (R.isSpiral) {
@@ -1968,7 +1981,7 @@ function buildCalcBook() {
           `<td class="r">${f2(cv[k].y)}</td><td class="r">${f3(cv[k].x)}</td></tr>`; }).join('') +
       `<tr><td class="l"><b>แรงกระทำ (P<sub>u</sub>, M<sub>u${ax.toLowerCase()}</sub>)</b></td><td colspan="5"></td><td class="r"><b>${f2(R.demandP)}</b></td><td class="r"><b>${f3(X ? R.demandMx : R.demandMy)}</b></td></tr></table>`;
     const svg = cbChartSVG(ax, X ? '#1a6aaa' : '#b84400', X ? 'rgba(26,106,170,0.06)' : 'rgba(184,68,0,0.06)', X ? '#1a6aaa' : '#b84400');
-    if (svg) h += fig(`<div style="width:125mm;margin:0 auto">${svg}</div>`, `แผนภาพปฏิสัมพันธ์ φP<sub>n</sub>–φM<sub>n</sub> ดัดรอบแกน ${ax} จุดสีดำคือแรงกระทำ (M<sub>u${ax.toLowerCase()}</sub>, P<sub>u</sub>)`);
+    if (svg) h += fig(`<div style="width:125mm;margin:0 auto">${svg}</div>`, `แผนภาพปฏิสัมพันธ์ φP<sub>n</sub>–φM<sub>n</sub> M${ax.toLowerCase()} ดัดตามด้าน ${hN} (แกนสะเทินขนานด้าน ${bN}) จุดสีดำคือแรงกระทำ (M<sub>u${ax.toLowerCase()}</sub>, P<sub>u</sub>)`);
   });
 
   // 7 ─ ความชะลูด
@@ -1976,7 +1989,7 @@ function buildCalcBook() {
   h += S('ค่าจำกัด', '34 + 12(M<sub>1</sub>/M<sub>2</sub>), M<sub>1</sub>/M<sub>2</sub> = −1 (สมมติไว้ด้านปลอดภัย)', '34 − 12', f0(R.limit));
   ['X', 'Y'].forEach(ax => {
     const X = ax === 'X', M = X ? R.magX : R.magY, klr = X ? R.klrx : R.klry, hh = X ? i.H : i.W, Ig = X ? R.Ix : R.Iy, Mu0 = X ? R.Mx_t : R.My_t, MuD = X ? R.demandMx : R.demandMy;
-    h += sub(`แกน ${ax}`);
+    h += sub(`M${ax.toLowerCase()} ดัดตามด้าน ${ax === 'X' ? 'H' : 'W'}`);
     h += S('kl/r', 'k L / r', `${f2(i.k)} × ${f0(i.L)} / ${f2(X ? R.rx : R.ry)}`, f2(klr));
     if (M.slender && R.Pu_t > 0) {
       h += S('EI', '0.4 E<sub>c</sub>I<sub>g</sub> / (1 + β<sub>dns</sub>), β<sub>dns</sub> = 0.6', `0.4 × ${f0(R.Ec)} × ${f0(Ig)} / 1.6`, M.EI.toExponential(3), 'kg·cm²');
@@ -1994,7 +2007,7 @@ function buildCalcBook() {
   if (R.deltaChk.length) summary.push(['การขยายโมเมนต์ δ<sub>ns</sub>M<sub>2</sub> ≤ 1.4M<sub>2</sub>', f3(Math.max(...R.deltaChk.map(q => q.delta))) + ' (δ<sub>ns</sub> สูงสุด)', R.deltaChk.every(q => q.ok)]);
 
   // 8 ─ แรงอัดร่วมกับโมเมนต์สองแกน
-  H('กำลังรับแรงอัดร่วมกับโมเมนต์ดัดสองแกน', 'Bresler load contour');
+  H('กำลังรับแรงอัดร่วมกับโมเมนต์ดัดสองแกน', 'PCA load contour (Bresler)');
   if (R.unstable) {
     h += CK('P<sub>u</sub> ≥ 0.75P<sub>c</sub> เสาชะลูดไม่เสถียร ต้องเพิ่มขนาดหน้าตัดหรือลดความยาว', false);
     summary.push(['แรงอัดร่วมกับโมเมนต์', 'ไม่เสถียร', false]);
@@ -2004,21 +2017,22 @@ function buildCalcBook() {
     summary.push(['แรงตามแนวแกน', f3(R.biaxVal), R.biaxOK]);
   } else {
     const out = R.demandP > R.phiPnmax || R.demandP < R.phiPnt;
+    h += N(`วิธี PCA load contour (Bresler): (M<sub>ux</sub>/φM<sub>nx</sub>)<sup>α</sup> + (M<sub>uy</sub>/φM<sub>ny</sub>)<sup>α</sup> ≤ 1.0 โดย α = log 0.5 / log β และ β = 0.55–0.70 (PCA Notes on ACI 318) ส่วน Bresler (1960) ให้ α = 1.15–1.55 · α ต่ำให้ผลปลอดภัยกว่า (α = 1.0 เป็นเส้นตรง ปลอดภัยที่สุด) · ค่าตั้งต้นใช้ α = 1.15 (β ≈ 0.55) ค่าที่ใช้ครั้งนี้ α = ${f2(R.biaxN)} (β = 0.5<sup>1/α</sup> = ${f2(Math.pow(0.5, 1 / R.biaxN))}) · ไม่ได้ใช้สมการ Bresler reciprocal (1/P<sub>n</sub>) ซึ่งใช้ได้เฉพาะ P<sub>n</sub> ≥ 0.1f′<sub>c</sub>A<sub>g</sub>`);
     h += N('φM<sub>n</sub> ที่ระดับ P<sub>u</sub> อ่านจากแผนภาพปฏิสัมพันธ์ โดยเทียบเส้นตรงระหว่างจุดหลักและจุดแทรก 4 จุดระหว่าง balanced กับ tension-controlled');
     h += S('φM<sub>nx</sub>', `ที่ P<sub>u</sub> = ${f2(R.demandP)} t`, '', f3(R.MnX_atP), 't·m');
     h += S('φM<sub>ny</sub>', `ที่ P<sub>u</sub> = ${f2(R.demandP)} t`, '', f3(R.MnY_atP), 't·m');
     h += S('M<sub>ux</sub>/φM<sub>nx</sub>', '', `${f3(R.demandMx)} / ${f3(R.MnX_atP)}`, f4(R.ratioX));
     h += S('M<sub>uy</sub>/φM<sub>ny</sub>', '', `${f3(R.demandMy)} / ${f3(R.MnY_atP)}`, f4(R.ratioY));
     if (out) h += CK(`P<sub>u</sub> = ${f2(R.demandP)} t อยู่นอกช่วง φP<sub>nt</sub> ถึง φP<sub>n,max</sub>`, false);
-    else h += S('ผลรวม', '(M<sub>ux</sub>/φM<sub>nx</sub>)<sup>n</sup> + (M<sub>uy</sub>/φM<sub>ny</sub>)<sup>n</sup>', `${f4(R.ratioX)}<sup>${R.biaxN}</sup> + ${f4(R.ratioY)}<sup>${R.biaxN}</sup>`, f4(R.biaxVal));
-    if (!out) h += CK(`(M<sub>ux</sub>/φM<sub>nx</sub>)<sup>n</sup> + (M<sub>uy</sub>/φM<sub>ny</sub>)<sup>n</sup> = ${f4(R.biaxVal)} ${R.biaxOK ? '≤' : '>'} 1.0`, R.biaxOK);
+    else h += S('ผลรวม', '(M<sub>ux</sub>/φM<sub>nx</sub>)<sup>α</sup> + (M<sub>uy</sub>/φM<sub>ny</sub>)<sup>α</sup>', `${f4(R.ratioX)}<sup>${R.biaxN}</sup> + ${f4(R.ratioY)}<sup>${R.biaxN}</sup>`, f4(R.biaxVal));
+    if (!out) h += CK(`(M<sub>ux</sub>/φM<sub>nx</sub>)<sup>α</sup> + (M<sub>uy</sub>/φM<sub>ny</sub>)<sup>α</sup> = ${f4(R.biaxVal)} ${R.biaxOK ? '≤' : '>'} 1.0`, R.biaxOK);
     summary.push(['แรงอัดร่วมกับโมเมนต์สองแกน (Bresler)', out ? 'นอกช่วง' : f3(R.biaxVal), R.biaxOK]);
   }
 
   // 9 ─ แรงเฉือน
   H('กำลังรับแรงเฉือน', 'ACI 318-19 ข้อ 22.5');
   [['X', R.SX, i.W, R.AX.d, R.legsX, R.Vx_tons, R.shearOK_x], ['Y', R.SY, i.H, R.AY.d, R.legsY, R.Vy_tons, R.shearOK_y]].forEach(([ax, Sx, b, d, legs, Vu, ok]) => {
-    h += sub(`แรงเฉือนแนว ${ax} (b = ${f0(b)} cm, d = ${f2(d)} cm)`);
+    h += sub(`แรงเฉือน V${ax.toLowerCase()} ขนานด้าน ${ax === 'X' ? 'H' : 'W'} (b = ${f0(b)} cm, d = ${f2(d)} cm)`);
     h += S('A<sub>v</sub>', `${legs} ขา × π d<sub>s</sub>² / 4`, `${legs} × π × ${f1(i.RB / 10)}² / 4`, f3(Sx.Av), 'cm²');
     h += S('A<sub>v,min</sub>', 'max(0.2√f′<sub>c</sub>, 3.5) b s / f<sub>yt</sub>', `max(${f2(0.2 * R.sqfc)}, 3.5) × ${f0(b)} × ${f1(R.s_cm)} / ${f0(i.fys)}`, f3(Sx.Avmin), 'cm²');
     h += S('N<sub>u</sub>/6A<sub>g</sub>', '≤ 0.05f′<sub>c</sub> (แรงอัดเป็นบวก)', `${f0(i.P)} / (6 × ${f1(R.Ag)})`, f3(Sx.axial), 'ksc');
@@ -2033,7 +2047,7 @@ function buildCalcBook() {
     h += S('φV<sub>n</sub>', '0.75(V<sub>c</sub> + V<sub>s</sub>)', `0.75 × (${f3(Sx.Vc)} + ${f3(Sx.Vs)})`, f3(Sx.phiVn), 't');
     if (!Sx.sectionOK) h += CK(`V<sub>s</sub> = ${f3(Sx.Vs)} > V<sub>s,max</sub> = ${f3(Sx.VsMax)} t ต้องขยายหน้าตัด`, false);
     h += CK(`V<sub>u${ax.toLowerCase()}</sub> = ${f3(Vu)} ${Vu <= Sx.phiVn ? '≤' : '>'} φV<sub>n</sub> = ${f3(Sx.phiVn)} t`, Vu <= Sx.phiVn);
-    summary.push([`แรงเฉือนแนว ${ax} V<sub>u</sub>/φV<sub>n</sub>`, f3(Sx.phiVn > 0 ? Vu / Sx.phiVn : 0), ok]);
+    summary.push([`แรงเฉือน V${ax.toLowerCase()} ขนานด้าน ${ax === 'X' ? 'H' : 'W'} V<sub>u</sub>/φV<sub>n</sub>`, f3(Sx.phiVn > 0 ? Vu / Sx.phiVn : 0), ok]);
   });
 
   // 10 ─ เหล็กปลอก

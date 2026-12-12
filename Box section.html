@@ -346,6 +346,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
       </div>
       <div style="padding:14px">
         <div class="sdiv">Torsion &amp; Flat Widths</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.5);padding:0 0 4px 0">มุมโค้ง r<sub>o</sub> = 2t, r<sub>i</sub> = t (ตาม AISC)</div>
         <div style="font-family:var(--mono);font-size:12px;padding:3px 0;color:#f0883e">J = <span id="m_J" style="color:var(--yellow);font-weight:700">—</span> <span style="color:rgba(255,255,255,.5);font-size:10px">×10³ mm⁴</span></div>
         <div style="font-family:var(--mono);font-size:12px;padding:3px 0;color:#f0883e">C = <span id="m_C" style="color:var(--yellow);font-weight:700">—</span> <span style="color:rgba(255,255,255,.5);font-size:10px">×10³ mm³ (tors.)</span></div>
         <div style="font-family:var(--mono);font-size:12px;padding:3px 0;color:#ccc">b<sub>flat</sub> = <span id="m_bflat" style="color:var(--blue);font-weight:700">—</span> <span style="color:rgba(255,255,255,.5);font-size:10px">mm (B−3t)</span></div>
@@ -856,25 +857,58 @@ function calc(){
   // ═════════════════════════════════════════════════════════════════════
   // SECTION PROPERTIES
   // ═════════════════════════════════════════════════════════════════════
-  const A = B*H - (B-2*t)*(H-2*t);
-  const Ix = (B*Math.pow(H,3) - (B-2*t)*Math.pow(H-2*t,3))/12;
-  const Iy = (H*Math.pow(B,3) - (H-2*t)*Math.pow(B-2*t,3))/12;
+  // Rounded-corner HSS (as in AISC/industry tables): outside radius ro = 2t, inside radius ri = t.
+  // Section = outer rounded rectangle - inner rounded rectangle (closed form, quarter-disc corners).
+  const ro = 2*t, ri = t;
+  function rrect(Bw,Hw,r){
+    const qd = PI*r*r/4, off = 4*r/(3*PI);
+    const q0 = PI*Math.pow(r,4)/16 - qd*off*off;      // quarter disc about its own centroid axis
+    const yc = Hw/2 - r + off, xc = Bw/2 - r + off;   // quarter-disc centroid from centre
+    return {
+      A : Bw*Hw - (4-PI)*r*r,
+      Ix: (Bw-2*r)*Math.pow(Hw,3)/12 + 2*r*Math.pow(Hw-2*r,3)/12 + 4*(q0 + qd*yc*yc),
+      Iy: (Hw-2*r)*Math.pow(Bw,3)/12 + 2*r*Math.pow(Bw-2*r,3)/12 + 4*(q0 + qd*xc*xc),
+      Qx: (Bw-2*r)*Hw*Hw/8 + r*Math.pow(Hw/2-r,2) + 2*qd*yc,   // first moment of half area about x-axis
+      Qy: (Hw-2*r)*Bw*Bw/8 + r*Math.pow(Bw/2-r,2) + 2*qd*xc
+    };
+  }
+  const R_o = rrect(B,H,ro), R_i = rrect(B-2*t,H-2*t,ri);
+  const A = R_o.A - R_i.A;
+  const Ix = R_o.Ix - R_i.Ix;
+  const Iy = R_o.Iy - R_i.Iy;
   const Sx = Ix/(H/2);
   const Sy = Iy/(B/2);
-  const Zx = (B*H*H - (B-2*t)*Math.pow(H-2*t,2))/4;
-  const Zy = (H*B*B - (H-2*t)*Math.pow(B-2*t,2))/4;
+  const Zx = 2*(R_o.Qx - R_i.Qx);
+  const Zy = 2*(R_o.Qy - R_i.Qy);
   const rx = Math.sqrt(Ix/A);
   const ry = Math.sqrt(Iy/A);
 
-  // Torsion: J (thin-walled closed tube)
-  const Am = (B-t)*(H-t);
-  const perim = 2*((B-t)+(H-t));
-  const J = 4*Am*Am*t/perim;
+  // Torsion: J = 4Am²t/p + p t³/3 on the mid-wall line (corner mid-radius rm = 1.5t)
+  const rm = ro - t/2;
+  const Am = (B-t)*(H-t) - (4-PI)*rm*rm;
+  const perim = 2*((B-t)+(H-t)) - (8-2*PI)*rm;
+  const J = 4*Am*Am*t/perim + perim*Math.pow(t,3)/3;
+
+  // F7.2(c)/F7.3(c) helpers
+  // Effective section: effective width removed from the COMPRESSION flange only -> neutral axis shifts toward tension flange
+  function effSe(Ag,Ig,D,wRem){
+    const dA = wRem*t, yc = D/2 - t/2;
+    const A2 = Ag - dA, yb = dA*yc/A2;
+    const I2 = Ig - dA*yc*yc - wRem*Math.pow(t,3)/12 - A2*yb*yb;
+    const cc = D/2 + yb, ct = D/2 - yb;
+    return {Se: I2/Math.max(cc,ct), Ie:I2, yb:yb, c:Math.max(cc,ct)};
+  }
+  // F7-7: Rpg from F5-6 with aw = 2h·t/(b·t) <= 10 (h = web depth, b = flange width)
+  function rpgSlender(lamW,lamF,lamRw){
+    const aw = Math.min(10, 2*lamW/lamF);
+    return {aw:aw, Rpg: Math.min(1, 1 - aw/(1200+300*aw)*(lamW - lamRw))};
+  }
+  let effX=null, effY=null, rpgX=null, rpgY=null;
 
   // HSS torsion constant C (H3-1 nomenclature)
   const C_tors = 2*(B-t)*(H-t)*t - 4.5*(4-PI)*Math.pow(t,3);
 
-  // Flat widths (AISC uses B-3t and H-3t assuming r_corner = 1.5t)
+  // Flat widths b = B-3t, h = H-3t (AISC B4.1(d) when the corner radius is not known; the properties above use ro = 2t, ri = t)
   const bflat = B - 3*t;
   const hflat = H - 3*t;
 
@@ -954,11 +988,10 @@ function calc(){
     // F7-3: effective section modulus
     const be = 1.92*t*Math.sqrt(E/Fy)*(1 - (0.38/lam_f)*Math.sqrt(E/Fy));
     const be_eff = Math.min(be, bflat);
-    const B_eff = B - (bflat - be_eff);
-    const Ix_eff = (B_eff*Math.pow(H,3) - (B_eff-2*t)*Math.pow(H-2*t,3))/12;
-    const Se = Ix_eff/(H/2);
-    MnX_FLB = Fy*Se;
-    flb_info = '<span class="slender">Slender</span>, b<sub>e</sub> = '+f(be_eff,1)+' mm (F7-3)';
+    const ef = effSe(A, Ix, H, bflat - be_eff);
+    effX = {be:be_eff, Se:ef.Se, Ie:ef.Ie, yb:ef.yb, c:ef.c};
+    MnX_FLB = Fy*ef.Se;
+    flb_info = '<span class="slender">Slender</span>, b<sub>e</sub> = '+f(be_eff,1)+' mm, S<sub>e</sub> = '+f(ef.Se/1e3,2)+' ×10³ mm³ (NA เลื่อน '+f(ef.yb,2)+' mm) (F7-3)';
   }
   sv('fx_MnFLB', MnX_FLB/1e6*kgf, 1);
   tx('fx_flb_info', flb_info);
@@ -967,12 +1000,21 @@ function calc(){
   let MnX_WLB = Mpx_Nmm;
   let wlb_info = '<span class="compact">Compact</span> จึงใช้ M<sub>n,WLB</sub> = M<sub>p</sub>';
   if (cls_w.cls === 'Noncompact'){
-    // F7-5: Mn = Mp - (Mp - Fy·S)·(0.305·(h/t)·√(Fy/E) - 0.738)
+    // F7-6: Mn = Mp - (Mp - Fy·S)·(0.305·(h/t)·√(Fy/E) - 0.738)
     MnX_WLB = Mpx_Nmm - (Mpx_Nmm - Fy*Sx)*(0.305*lam_w*Math.sqrt(Fy/E) - 0.738);
     MnX_WLB = Math.min(MnX_WLB, Mpx_Nmm);
-    wlb_info = '<span class="noncompact">Noncompact</span> (F7-5)';
+    wlb_info = '<span class="noncompact">Noncompact</span> (F7-6)';
   } else if (cls_w.cls === 'Slender'){
-    wlb_info = '<span class="slender">Slender</span> (พบน้อยมากใน HSS)';
+    // F7-7: Mn = Rpg·Fy·S (slender web, compact/noncompact flange)
+    rpgX = rpgSlender(lam_w, lam_f, lam_r_w);
+    rpgX.hw = hflat; rpgX.bf = bflat;
+    MnX_WLB = rpgX.Rpg*Fy*Sx;
+    wlb_info = '<span class="slender">Slender</span>, a<sub>w</sub> = '+f(rpgX.aw,3)+', R<sub>pg</sub> = '+f(rpgX.Rpg,3)+' (F7-7)';
+    if (cls_f.cls === 'Slender' && effX){
+      // web and flange both slender: not covered by F7 -> F5-7 analogue, Mn = Rpg·Fy·Se
+      MnX_WLB = rpgX.Rpg*Fy*effX.Se;
+      wlb_info = '<span class="slender">Slender</span>, a<sub>w</sub> = '+f(rpgX.aw,3)+', R<sub>pg</sub> = '+f(rpgX.Rpg,3)+' · ปีกก็ Slender (F7 ไม่ครอบคลุม) ใช้ R<sub>pg</sub>F<sub>y</sub>S<sub>e</sub> (แนว F5-7)';
+    }
   }
   sv('fx_MnWLB', MnX_WLB/1e6*kgf, 1);
   tx('fx_wlb_info', wlb_info);
@@ -1015,11 +1057,10 @@ function calc(){
   } else if (cls_fy.cls === 'Slender'){
     const be = 1.92*t*Math.sqrt(E/Fy)*(1 - (0.38/lam_w)*Math.sqrt(E/Fy));
     const be_eff = Math.min(be, hflat);
-    const H_eff = H - (hflat - be_eff);
-    const Iy_eff = (H_eff*Math.pow(B,3) - (H_eff-2*t)*Math.pow(B-2*t,3))/12;
-    const Se = Iy_eff/(B/2);
-    MnY_FLB = Fy*Se;
-    flby_info = '<span class="slender">Slender</span>, b<sub>e</sub> = '+f(be_eff,1)+' mm (F7-3)';
+    const ef = effSe(A, Iy, B, hflat - be_eff);
+    effY = {be:be_eff, Se:ef.Se, Ie:ef.Ie, yb:ef.yb, c:ef.c};
+    MnY_FLB = Fy*ef.Se;
+    flby_info = '<span class="slender">Slender</span>, b<sub>e</sub> = '+f(be_eff,1)+' mm, S<sub>e</sub> = '+f(ef.Se/1e3,2)+' ×10³ mm³ (NA เลื่อน '+f(ef.yb,2)+' mm) (F7-3)';
   }
   sv('fy_MnFLB', MnY_FLB/1e6*kgf, 1);
   tx('fy_flb_info', flby_info);
@@ -1029,7 +1070,17 @@ function calc(){
   if (cls_wy.cls === 'Noncompact'){
     MnY_WLB = Mpy_Nmm - (Mpy_Nmm - Fy*Sy)*(0.305*lam_f*Math.sqrt(Fy/E) - 0.738);
     MnY_WLB = Math.min(MnY_WLB, Mpy_Nmm);
-    wlby_info = '<span class="noncompact">Noncompact</span> (F7-5)';
+    wlby_info = '<span class="noncompact">Noncompact</span> (F7-6)';
+  } else if (cls_wy.cls === 'Slender'){
+    // F7-7: web = B-wall, flange = H-wall
+    rpgY = rpgSlender(lam_f, lam_w, lam_r_w);
+    rpgY.hw = bflat; rpgY.bf = hflat;
+    MnY_WLB = rpgY.Rpg*Fy*Sy;
+    wlby_info = '<span class="slender">Slender</span>, a<sub>w</sub> = '+f(rpgY.aw,3)+', R<sub>pg</sub> = '+f(rpgY.Rpg,3)+' (F7-7)';
+    if (cls_fy.cls === 'Slender' && effY){
+      MnY_WLB = rpgY.Rpg*Fy*effY.Se;
+      wlby_info = '<span class="slender">Slender</span>, a<sub>w</sub> = '+f(rpgY.aw,3)+', R<sub>pg</sub> = '+f(rpgY.Rpg,3)+' · ปีกก็ Slender (F7 ไม่ครอบคลุม) ใช้ R<sub>pg</sub>F<sub>y</sub>S<sub>e</sub> (แนว F5-7)';
+    }
   }
   sv('fy_MnWLB', MnY_WLB/1e6*kgf, 1);
   tx('fy_wlb_info', wlby_info);
@@ -1365,13 +1416,23 @@ function calc(){
   setFM('fm_tag_pg','fm_pg', pgTag, pgLbl);
 
   // values for the printed calc book (display only)
-  window.CB={H,B,t,A,Zx,Zy,Sx,Sy,C_tors,lam_f,lam_w,lam_p_f,lam_r_f,lam_p_w,lam_r_w,lam_r_c,cls_f,cls_w,cls_fc,cls_wc,cls_fy,cls_wy,lim_vy1,lim_vy2,Aw_y,Aw_x,lam_t_max,lim_t1,lim_t2,KLrx,KLry,lim_c,rx_res,ry_res,Ae,Aex,Aey,Pnx_kgf,Pny_kgf,Pn_gov_kgf,Pap,Mxap,Myap,Vxap,Vyap,nSec,isASD,Pc,Mcx,Mcy,Vcx,Vcy,prr,IR,Vrx,Vry,Tap,Tc,Trat,pr32,IR32,Mnx_kgm,Mny_kgm,Vnx_kgf,Vny_kgf,Tn_kgm,ksc,kgf};
+  window.CB={H,B,t,A,Zx,Zy,Sx,Sy,C_tors,lam_f,lam_w,lam_p_f,lam_r_f,lam_p_w,lam_r_w,lam_r_c,cls_f,cls_w,cls_fc,cls_wc,cls_fy,cls_wy,lim_vy1,lim_vy2,Aw_y,Aw_x,lam_t_max,lim_t1,lim_t2,KLrx,KLry,lim_c,rx_res,ry_res,Ae,Aex,Aey,Pnx_kgf,Pny_kgf,Pn_gov_kgf,Pap,Mxap,Myap,Vxap,Vyap,nSec,isASD,Pc,Mcx,Mcy,Vcx,Vcy,prr,IR,Vrx,Vry,Tap,Tc,Trat,pr32,IR32,Mnx_kgm,Mny_kgm,Vnx_kgf,Vny_kgf,Tn_kgm,ksc,kgf,effX,effY,rpgX,rpgY};
   try{buildCalcBook();}catch(e){console.error(e);}
 }
 
 // ═════════════════════════════════════════════════════════════════════
 // CANVAS
 // ═════════════════════════════════════════════════════════════════════
+// rounded-rectangle path (outside radius 2t, inside radius t, same as the section properties)
+function rrPath(ctx,x,y,w,h,r){
+  r = Math.max(0, Math.min(r, w/2, h/2));
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.arcTo(x+w,y,x+w,y+r,r);
+  ctx.lineTo(x+w,y+h-r); ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
+  ctx.lineTo(x+r,y+h); ctx.arcTo(x,y+h,x,y+h-r,r);
+  ctx.lineTo(x,y+r); ctx.arcTo(x,y,x+r,y,r);
+  ctx.closePath();
+}
 function drawSection(H, B, t){
   const c = document.getElementById('sectionCanvas');
   const ctx = c.getContext('2d');
@@ -1394,18 +1455,18 @@ function drawSection(H, B, t){
   // Outer rect
   ctx.fillStyle = '#2563a8';
   ctx.globalAlpha = 0.3;
-  ctx.fillRect(x0, y0, Bs, Hs);
+  rrPath(ctx, x0, y0, Bs, Hs, 2*ts); ctx.fill();
   ctx.globalAlpha = 1;
 
   // Inner hole
   ctx.fillStyle = '#0f1117';
-  ctx.fillRect(x0+ts, y0+ts, Bs-2*ts, Hs-2*ts);
+  rrPath(ctx, x0+ts, y0+ts, Bs-2*ts, Hs-2*ts, ts); ctx.fill();
 
   // Outlines
   ctx.strokeStyle = '#4a90d9';
   ctx.lineWidth = 1.5;
-  ctx.strokeRect(x0, y0, Bs, Hs);
-  ctx.strokeRect(x0+ts, y0+ts, Bs-2*ts, Hs-2*ts);
+  rrPath(ctx, x0, y0, Bs, Hs, 2*ts); ctx.stroke();
+  rrPath(ctx, x0+ts, y0+ts, Bs-2*ts, Hs-2*ts, ts); ctx.stroke();
 
   // Centroid & axes
   ctx.strokeStyle = '#f5c842';
@@ -1490,18 +1551,18 @@ function drawSectionForPrint(H, B, t, book){
   // Outer rect fill (light blue)
   ctx.fillStyle = '#2563a8';
   ctx.globalAlpha = 0.2;
-  ctx.fillRect(x0, y0, Bs, Hs);
+  rrPath(ctx, x0, y0, Bs, Hs, 2*ts); ctx.fill();
   ctx.globalAlpha = 1;
 
   // Inner hole (white)
   ctx.fillStyle = '#ffffff';
-  ctx.fillRect(x0+ts, y0+ts, Bs-2*ts, Hs-2*ts);
+  rrPath(ctx, x0+ts, y0+ts, Bs-2*ts, Hs-2*ts, ts); ctx.fill();
 
   // Outlines (dark blue)
   ctx.strokeStyle = '#1a365d';
   ctx.lineWidth = 1.5;
-  ctx.strokeRect(x0, y0, Bs, Hs);
-  ctx.strokeRect(x0+ts, y0+ts, Bs-2*ts, Hs-2*ts);
+  rrPath(ctx, x0, y0, Bs, Hs, 2*ts); ctx.stroke();
+  rrPath(ctx, x0+ts, y0+ts, Bs-2*ts, Hs-2*ts, ts); ctx.stroke();
 
   // Centroid & axes (dark gold)
   ctx.strokeStyle = '#8b6914';
@@ -1600,7 +1661,7 @@ function buildCalcBook(){
   const nm=sq?`ท่อเหลี่ยมจัตุรัส ${V('inp_H')} × ${V('inp_H')} × ${V('inp_t')} มม.`:`ท่อเหลี่ยมผืนผ้า ${V('inp_H')} × ${Bv} × ${V('inp_t')} มม.`;
   const fig=img?`<div class="rp-fig"><img class="rp-sec" alt="" src="${img}"><div class="rp-cap">หน้าตัด${nm}</div></div>`:'';
   h+=`<div class="rp-c2t"><div>${H(1,'ข้อมูลออกแบบ','')}<table class="rp-tb rp-prop">${head}${t1}</table></div>`+
-     `<div>${H(2,'คุณสมบัติหน้าตัด','')}<table class="rp-tb rp-prop">${head}${t2}</table>${fig}</div></div>`;
+     `<div>${H(2,'คุณสมบัติหน้าตัด','')}<table class="rp-tb rp-prop">${head}${t2}</table>${N('คำนวณหน้าตัดแบบมีมุมโค้ง รัศมีนอก r<sub>o</sub> = 2t และรัศมีใน r<sub>i</sub> = t (ตามตารางมาตรฐาน AISC) ใช้ความหนา t ตามที่ป้อน J = 4A<sub>m</sub>²t/p + pt³/3 และ C = 2(B−t)(H−t)t − 4.5(4−π)t³')}${fig}</div></div>`;
 
   // 3 ─ classification
   const cls=(lam,lp,lr,n,ls,ps,rs)=>lam<=lp?`${n} = ${ls} ≤ λ<sub>p</sub> = ${ps} จึงเป็น <b>Compact</b>`:lam<=lr?`λ<sub>p</sub> < ${n} = ${ls} ≤ λ<sub>r</sub> = ${rs} จึงเป็น <b>Noncompact</b>`:`${n} = ${ls} > λ<sub>r</sub> = ${rs} จึงเป็น <b>Slender</b>`;
@@ -1627,15 +1688,25 @@ function buildCalcBook(){
     if(clsF==='Compact')s+=N('ปีกเป็น Compact จึงไม่เกิด FLB');
     else if(clsF==='Noncompact')s+=S('M<sub>n,FLB</sub>',`M<sub>p</sub> − (M<sub>p</sub> − F<sub>y</sub>S<sub>${ax}</sub>)(3.57${lamFn}√(F<sub>y</sub>/E) − 4.0)`,
       `${T(p+'_Mp')} − (${T(p+'_Mp')} − ${T(p+'_My')}) × (3.57 × ${f(lamF,2)} × √(${Fy} / ${E}) − 4.0)`,T(p+'_MnFLB'),'kg·m');
-    else s+=S('M<sub>n,FLB</sub>','F<sub>y</sub>S<sub>e</sub> (F7-3)','',T(p+'_MnFLB'),'kg·m')+N('ปีก Slender '+flbI.replace(/^.*?Slender<\/span>,?\s*/,''));
+    else{const ef=ax==='x'?c.effX:c.effY,bw=ax==='x'?T('m_bflat'):T('m_hflat'),lf=ax==='x'?c.lam_f:c.lam_w;
+      s+=S('b<sub>e</sub>','1.92t√(E/F<sub>y</sub>)[1 − (0.38/(b/t))√(E/F<sub>y</sub>)] ≤ b<sub>flat</sub> (F7-4)',`1.92 × ${V('inp_t')} × √(${E} / ${Fy}) × [1 − (0.38 / ${f(lf,2)}) × √(${E} / ${Fy})]`,f(ef.be,2),'mm');
+      s+=N(`ตัดความกว้างประสิทธิผลที่ปีกรับแรงอัดเพียงด้านเดียว (b<sub>flat</sub> − b<sub>e</sub> = ${f(bw-ef.be,2)} mm) แกนสะเทินเลื่อนเข้าหาปีกรับแรงดึง ${f(ef.yb,2)} mm ได้ I<sub>e</sub> = ${f(ef.Ie/1e6,3)} ×10⁶ mm⁴ และระยะถึงเส้นใยรับแรงอัด c = ${f(ef.c,2)} mm`);
+      s+=S('S<sub>e</sub>','I<sub>e</sub> / c',`${f(ef.Ie/1e6,3)} ×10⁶ / ${f(ef.c,2)}`,f(ef.Se/1e3,2),'×10³ mm³');
+      s+=S('M<sub>n,FLB</sub>','F<sub>y</sub>S<sub>e</sub> (F7-3)',`${Fy} × ${f(ef.Se/1e3,2)} / 100`,T(p+'_MnFLB'),'kg·m');}
     s+=sub(`การโก่งเดาะเฉพาะที่ของเอว WLB (F7.3) เอวคือผนังด้าน ${ax==='x'?'H':'B'}`);
     if(clsW==='Compact')s+=N('เอวเป็น Compact จึงไม่เกิด WLB');
     else if(clsW==='Noncompact')s+=S('M<sub>n,WLB</sub>',`M<sub>p</sub> − (M<sub>p</sub> − F<sub>y</sub>S<sub>${ax}</sub>)(0.305${lamWn}√(F<sub>y</sub>/E) − 0.738)`,
       `${T(p+'_Mp')} − (${T(p+'_Mp')} − ${T(p+'_My')}) × (0.305 × ${f(lamW,2)} × √(${Fy} / ${E}) − 0.738)`,T(p+'_MnWLB'),'kg·m');
-    else s+=N('เอวเป็น Slender (พบน้อยมากใน HSS) ใช้ M<sub>n,WLB</sub> = M<sub>p</sub>');
+    else{const rp=ax==='x'?c.rpgX:c.rpgY;
+      s+=S('a<sub>w</sub>','2h·t / (b·t) ≤ 10',`2 × ${f(rp.hw,1)} / ${f(rp.bf,1)}`,f(rp.aw,3));
+      s+=S('R<sub>pg</sub>','1 − a<sub>w</sub>/(1200 + 300a<sub>w</sub>) × (h/t − 5.70√(E/F<sub>y</sub>)) ≤ 1.0 (F5-6)',`1 − ${f(rp.aw,3)} / (1200 + 300 × ${f(rp.aw,3)}) × (${f(lamW,2)} − ${T('cl_lrw')})`,f(rp.Rpg,3));
+      if(clsF==='Slender'){const ef=ax==='x'?c.effX:c.effY;
+        s+=S('M<sub>n,WLB</sub>',`R<sub>pg</sub>F<sub>y</sub>S<sub>e</sub> (แนว F5-7)`,`${f(rp.Rpg,3)} × ${Fy} × ${f(ef.Se/1e3,2)} / 100`,T(p+'_MnWLB'),'kg·m');
+        s+=N('ปีกและเอวเป็น Slender พร้อมกัน: Spec F7 ไม่ครอบคลุมกรณีนี้ ใช้ M<sub>n</sub> = R<sub>pg</sub>F<sub>y</sub>S<sub>e</sub> ตามแนว F5-7 (S<sub>e</sub> คือโมดูลัสประสิทธิผลที่ลดความกว้างปีกรับแรงอัดแล้ว) ควรใช้ด้วยความระมัดระวัง');}
+      else s+=S('M<sub>n,WLB</sub>',`R<sub>pg</sub>F<sub>y</sub>S<sub>${ax}</sub> (F7-7)`,`${f(rp.Rpg,3)} × ${Fy} × ${Ss} / 100`,T(p+'_MnWLB'),'kg·m');}
     s+=N('ไม่พิจารณา LTB เพราะเป็นหน้าตัดปิด');
     s+=sub('กำลังดัดที่ใช้');
-    const lst=[['M<sub>p</sub>',T(p+'_Mp')]];if(clsF!=='Compact')lst.push(['M<sub>n,FLB</sub>',T(p+'_MnFLB')]);if(clsW==='Noncompact')lst.push(['M<sub>n,WLB</sub>',T(p+'_MnWLB')]);
+    const lst=[['M<sub>p</sub>',T(p+'_Mp')]];if(clsF!=='Compact')lst.push(['M<sub>n,FLB</sub>',T(p+'_MnFLB')]);if(clsW!=='Compact')lst.push(['M<sub>n,WLB</sub>',T(p+'_MnWLB')]);
     s+=S(`M<sub>n,${ax}</sub>`,lst.length>1?`min(${lst.map(q=>q[0]).join(', ')})`:'M<sub>p</sub>',lst.length>1?`min(${lst.map(q=>q[1]).join(', ')})`:'',T(p+'_Mn'),'kg·m');
     s+=S(`φ<sub>b</sub>M<sub>n,${ax}</sub>`,`0.90M<sub>n,${ax}</sub>`,`0.90 × ${T(p+'_Mn')}`,T(p+'_phiMn'),'kg·m');
     s+=S(`M<sub>n,${ax}</sub>/Ω<sub>b</sub>`,`M<sub>n,${ax}</sub> / 1.67`,`${T(p+'_Mn')} / 1.67`,T(p+'_ASDMn'),'kg·m');
