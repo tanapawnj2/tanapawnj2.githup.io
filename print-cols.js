@@ -13,6 +13,7 @@
   var COL_MAX = 228 * MM;         // ความสูงคอลัมน์สูงสุดต่อช่วง (A4 สูง 297 มม. เผื่อขอบและหัวกระดาษ)
   var SEL = '.rp-bd,.rp-c2,.rep-grid';   // กล่องที่ใช้ column-count:2 ตอนพิมพ์
   var done = [];
+  var watch = null;               // เฝ้าดูว่าแอพสร้างรายการคำนวณใหม่ทับระหว่างรอพิมพ์หรือไม่
 
   // Safari ตัดบรรทัดสูตร (grid) ครึ่งบรรทัดตรงรอยต่อหน้า: ทำให้แต่ละสูตรเป็นกล่องแบบ inline
   // ซึ่ง WebKit ไม่ตัดกลางกล่องเวลาขึ้นหน้าใหม่ (ไม่เปลี่ยนหน้าตาสูตร)
@@ -24,7 +25,8 @@
   // วัดความสูงของแต่ละบล็อกด้วยสไตล์ตอนพิมพ์ ใน iframe ที่กว้างเท่ากระดาษ
   function measure(tops) {
     var fr = document.createElement('iframe');
-    fr.style.cssText = 'position:absolute;left:-10000px;top:0;width:' + Math.round(PAGE_W) + 'px;height:1000px;border:0;visibility:hidden';
+    // display:block!important กันกฎตอนพิมพ์ของหน้า (เช่น body>*:not(#calcBook){display:none!important}) ซ่อน iframe จนวัดไม่ได้
+    fr.style.cssText = 'display:block!important;position:absolute;left:-10000px;top:0;width:' + Math.round(PAGE_W) + 'px;height:1000px;border:0;visibility:hidden';
     document.body.appendChild(fr);
     var d = fr.contentDocument, css = '';
     // ใช้กฎตอนพิมพ์ และปิดกฎที่ใช้เฉพาะหน้าจอ (เช่น แท็บมือถือ)
@@ -109,9 +111,20 @@
       });
       done.push([bd, kids]);
     });
+    // ตอน Safari เปลี่ยนเป็นโหมดพิมพ์ หลายหน้าได้ event resize แล้วคำนวณ + สร้างรายการคำนวณใหม่ (innerHTML)
+    // ทำให้แถว 2 คอลัมน์ที่จัดไว้หายไป: ถ้ากล่องที่จัดไว้หลุดจากหน้าเว็บ ให้จัดใหม่ทันที
+    if (done.length && window.MutationObserver) {
+      watch = new MutationObserver(function () {
+        if (done.some(function (x) { return !document.documentElement.contains(x[0]); })) {
+          try { apply(); } catch (e) {}
+        }
+      });
+      watch.observe(document.body, { childList: true, subtree: true });
+    }
   }
 
   function restore() {
+    if (watch) { watch.disconnect(); watch = null; }
     done.forEach(function (x) {
       var bd = x[0];
       x[1].forEach(function (k) { bd.appendChild(k); });
