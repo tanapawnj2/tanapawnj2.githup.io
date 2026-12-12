@@ -7,29 +7,34 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#07090f;--surf:#0e1118;--surf2:#141820;--surf3:#1a1f2b;
-  --border:#1e2636;--border2:#252f42;
-  --cyan:#00e5ff;--green:#a8ff78;--orange:#ff6b35;--yellow:#ffd60a;
-  --red:#ff4d6d;--blue:#38bdf8;--purple:#c084fc;--pink:#f9a8d4;
-  --text:#e8ecf4;--muted:#6b7a99;--dim:#2a3348;
+  --bg:#121212;--surf:#1b1b1d;--surf2:#242427;--surf3:#2c2c30;
+  --border:#3a3a40;--border2:#4a4a52;
+  --cyan:#f5a524;--green:#8ad99a;--orange:#ff7a6b;--yellow:#ffd166;
+  --red:#ff7070;--blue:#9ec1ff;--purple:#d0a8ff;--pink:#f7a8c8;
+  --text:#ececec;--muted:#a8a8b0;--dim:#3a3a40;--sub:#d0d0d6;--btn-txt:#1a1205;--hdr:rgba(18,18,18,.95);
 }
-/* ── Light Theme (warm stone) ── */
+/* ── Light Theme (warm paper, same as Beam Analyzer) ── */
 [data-theme="light"]{
-  --bg:#e8e4de;--surf:#d6d1c9;--surf2:#ccc7be;--surf3:#c4bfb6;
-  --border:#b5afa6;--border2:#a8a29a;
-  --cyan:#2d6a8a;--green:#2d5a1e;--orange:#8b3a1e;--yellow:#6b4a1a;
-  --red:#8b1a2a;--blue:#1a4a6b;--purple:#5a2d7a;--pink:#7a2d4a;
-  --text:#1e1c19;--muted:#5c574f;--dim:#c4bfb6;
+  --bg:#faf7f2;--surf:#fffdf9;--surf2:#f2ede4;--surf3:#e9e2d6;
+  --border:#d9cfbf;--border2:#c4b8a4;
+  --cyan:#0f6b63;--green:#46710e;--orange:#b4400c;--yellow:#8f4a00;
+  --red:#c22121;--blue:#6d32d9;--purple:#8a2a9e;--pink:#a8195a;
+  --text:#2b2620;--muted:#6b6152;--dim:#e9e2d6;--sub:#3d362c;--btn-txt:#ffffff;--hdr:#fffdf9;
 }
+html{--mt-bg:var(--surf);--mt-txt:var(--text);--mt-bdr:var(--border);--mt-on:var(--cyan);--mt-on-txt:var(--btn-txt)}
+#btn-theme{background:var(--surf2)!important;border:1px solid var(--border)!important;color:var(--text)!important}
+#btn-print{background:color-mix(in srgb,var(--cyan) 10%,transparent)!important;border:1px solid color-mix(in srgb,var(--cyan) 40%,transparent)!important;color:var(--cyan)!important}
+#user-name{color:var(--sub)!important}
+#btn-logout{border-color:var(--border)!important;color:var(--muted)!important}
 [data-theme="light"] html,[data-theme="light"] body{background:var(--bg);}
 [data-theme="light"] body::before{background-image:linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px);}
-[data-theme="light"] header{background:rgba(214,209,201,.97);border-bottom-color:var(--border);}
+[data-theme="light"] header{background:var(--hdr);border-bottom-color:var(--border);}
 [data-theme="light"] header h1{color:var(--cyan);}
-[data-theme="light"] #hdr-type{color:#3d3830;}
-[data-theme="light"] .hbadge.m{background:rgba(90,45,122,.13);color:var(--purple);border-color:rgba(90,45,122,.3);}
-[data-theme="light"] .hbadge.g{background:rgba(45,90,30,.12);color:var(--green);border-color:rgba(45,90,30,.28);}
-[data-theme="light"] #solve-btn{background:var(--cyan);color:#f0ede8;}
-[data-theme="light"] #solve-btn:hover{background:#235474;box-shadow:0 0 12px rgba(45,106,138,.35);}
+[data-theme="light"] #hdr-type{color:var(--sub);}
+[data-theme="light"] .hbadge.m{background:color-mix(in srgb,var(--purple) 13%,transparent);color:var(--purple);border-color:color-mix(in srgb,var(--purple) 30%,transparent);}
+[data-theme="light"] .hbadge.g{background:color-mix(in srgb,var(--green) 12%,transparent);color:var(--green);border-color:color-mix(in srgb,var(--green) 28%,transparent);}
+[data-theme="light"] #solve-btn{background:var(--cyan);color:var(--btn-txt);}
+[data-theme="light"] #solve-btn:hover{background:color-mix(in srgb,var(--cyan) 85%,#000);box-shadow:0 0 12px color-mix(in srgb,var(--cyan) 35%,transparent);}
 [data-theme="light"] .sidebar{border-right-color:var(--border);}
 [data-theme="light"] .side-tabs{border-bottom-color:var(--border);background:var(--surf);}
 [data-theme="light"] .stab{color:var(--muted);}
@@ -37,39 +42,39 @@
 [data-theme="light"] .stab.on{color:var(--cyan);border-bottom-color:var(--cyan);}
 [data-theme="light"] .side-panel{background:var(--surf);}
 [data-theme="light"] .sec{color:var(--muted);border-bottom-color:var(--border);}
-[data-theme="light"] label{color:#3d3830;}
+[data-theme="light"] label{color:var(--sub);}
 [data-theme="light"] input[type=number],[data-theme="light"] select{background:var(--surf2);border-color:var(--border);color:var(--text);}
 [data-theme="light"] input[type=number]:focus,[data-theme="light"] select:focus{border-color:var(--cyan);}
 [data-theme="light"] select option{background:var(--surf2);}
 [data-theme="light"] .card{background:var(--surf2);border-color:var(--border);}
 [data-theme="light"] .clbl{color:var(--muted);}
-[data-theme="light"] .cnum.n{background:rgba(45,106,138,.15);color:var(--cyan);border-color:rgba(45,106,138,.3);}
-[data-theme="light"] .cnum.m{background:rgba(45,90,30,.13);color:var(--green);border-color:rgba(45,90,30,.28);}
-[data-theme="light"] .cnum.s{background:rgba(107,74,26,.14);color:var(--yellow);border-color:rgba(107,74,26,.3);}
-[data-theme="light"] .cnum.l{background:rgba(139,58,30,.12);color:var(--orange);border-color:rgba(139,58,30,.28);}
-[data-theme="light"] .addbtn.n{background:rgba(45,106,138,.07);border-color:rgba(45,106,138,.28);color:var(--cyan);}
-[data-theme="light"] .addbtn.n:hover{background:rgba(45,106,138,.15);}
-[data-theme="light"] .addbtn.m{background:rgba(45,90,30,.07);border-color:rgba(45,90,30,.25);color:var(--green);}
-[data-theme="light"] .addbtn.m:hover{background:rgba(45,90,30,.15);}
-[data-theme="light"] .addbtn.s{background:rgba(107,74,26,.07);border-color:rgba(107,74,26,.25);color:var(--yellow);}
-[data-theme="light"] .addbtn.s:hover{background:rgba(107,74,26,.15);}
-[data-theme="light"] .addbtn.l{background:rgba(139,58,30,.07);border-color:rgba(139,58,30,.25);color:var(--orange);}
-[data-theme="light"] .addbtn.l:hover{background:rgba(139,58,30,.15);}
-[data-theme="light"] .addbtn.p{background:rgba(90,45,122,.07);border-color:rgba(90,45,122,.22);color:var(--purple);}
-[data-theme="light"] .addbtn.p:hover{background:rgba(90,45,122,.15);}
-[data-theme="light"] .errbox{background:rgba(139,26,42,.09);border-color:rgba(139,26,42,.25);color:var(--red);}
-[data-theme="light"] .toolbar{background:rgba(214,209,201,.85);border-bottom-color:var(--border);}
+[data-theme="light"] .cnum.n{background:color-mix(in srgb,var(--cyan) 15%,transparent);color:var(--cyan);border-color:color-mix(in srgb,var(--cyan) 30%,transparent);}
+[data-theme="light"] .cnum.m{background:color-mix(in srgb,var(--green) 13%,transparent);color:var(--green);border-color:color-mix(in srgb,var(--green) 28%,transparent);}
+[data-theme="light"] .cnum.s{background:color-mix(in srgb,var(--yellow) 14%,transparent);color:var(--yellow);border-color:color-mix(in srgb,var(--yellow) 30%,transparent);}
+[data-theme="light"] .cnum.l{background:color-mix(in srgb,var(--orange) 12%,transparent);color:var(--orange);border-color:color-mix(in srgb,var(--orange) 28%,transparent);}
+[data-theme="light"] .addbtn.n{background:color-mix(in srgb,var(--cyan) 7%,transparent);border-color:color-mix(in srgb,var(--cyan) 28%,transparent);color:var(--cyan);}
+[data-theme="light"] .addbtn.n:hover{background:color-mix(in srgb,var(--cyan) 15%,transparent);}
+[data-theme="light"] .addbtn.m{background:color-mix(in srgb,var(--green) 7%,transparent);border-color:color-mix(in srgb,var(--green) 25%,transparent);color:var(--green);}
+[data-theme="light"] .addbtn.m:hover{background:color-mix(in srgb,var(--green) 15%,transparent);}
+[data-theme="light"] .addbtn.s{background:color-mix(in srgb,var(--yellow) 7%,transparent);border-color:color-mix(in srgb,var(--yellow) 25%,transparent);color:var(--yellow);}
+[data-theme="light"] .addbtn.s:hover{background:color-mix(in srgb,var(--yellow) 15%,transparent);}
+[data-theme="light"] .addbtn.l{background:color-mix(in srgb,var(--orange) 7%,transparent);border-color:color-mix(in srgb,var(--orange) 25%,transparent);color:var(--orange);}
+[data-theme="light"] .addbtn.l:hover{background:color-mix(in srgb,var(--orange) 15%,transparent);}
+[data-theme="light"] .addbtn.p{background:color-mix(in srgb,var(--purple) 7%,transparent);border-color:color-mix(in srgb,var(--purple) 22%,transparent);color:var(--purple);}
+[data-theme="light"] .addbtn.p:hover{background:color-mix(in srgb,var(--purple) 15%,transparent);}
+[data-theme="light"] .errbox{background:color-mix(in srgb,var(--red) 9%,transparent);border-color:color-mix(in srgb,var(--red) 25%,transparent);color:var(--red);}
+[data-theme="light"] .toolbar{background:color-mix(in srgb,var(--surf) 85%,transparent);border-bottom-color:var(--border);}
 [data-theme="light"] .tbtn{background:var(--surf2);border-color:var(--border);color:var(--muted);}
 [data-theme="light"] .tbtn:hover{border-color:var(--cyan);color:var(--text);}
-[data-theme="light"] .tbtn.on{background:rgba(45,106,138,.10);border-color:var(--cyan);color:var(--cyan);}
-[data-theme="light"] .tbtn.afd.on{background:rgba(45,90,30,.09);border-color:var(--green);color:var(--green);}
-[data-theme="light"] .tbtn.sfd.on{background:rgba(139,26,42,.08);border-color:var(--red);color:var(--red);}
-[data-theme="light"] .tbtn.bmd.on{background:rgba(139,58,30,.09);border-color:var(--orange);color:var(--orange);}
-[data-theme="light"] .tbtn.def.on{background:rgba(26,74,107,.09);border-color:var(--blue);color:var(--blue);}
+[data-theme="light"] .tbtn.on{background:color-mix(in srgb,var(--cyan) 10%,transparent);border-color:var(--cyan);color:var(--cyan);}
+[data-theme="light"] .tbtn.afd.on{background:color-mix(in srgb,var(--green) 9%,transparent);border-color:var(--green);color:var(--green);}
+[data-theme="light"] .tbtn.sfd.on{background:color-mix(in srgb,var(--red) 8%,transparent);border-color:var(--red);color:var(--red);}
+[data-theme="light"] .tbtn.bmd.on{background:color-mix(in srgb,var(--orange) 9%,transparent);border-color:var(--orange);color:var(--orange);}
+[data-theme="light"] .tbtn.def.on{background:color-mix(in srgb,var(--blue) 9%,transparent);border-color:var(--blue);color:var(--blue);}
 [data-theme="light"] .tsep{background:var(--border);}
 [data-theme="light"] .tstat{color:var(--muted);}
-[data-theme="light"] #animBtn{background:rgba(26,74,107,.10);border-color:var(--blue);color:var(--blue);}
-[data-theme="light"] #animBtn:hover{background:rgba(26,74,107,.20);}
+[data-theme="light"] #animBtn{background:color-mix(in srgb,var(--blue) 10%,transparent);border-color:var(--blue);color:var(--blue);}
+[data-theme="light"] #animBtn:hover{background:color-mix(in srgb,var(--blue) 20%,transparent);}
 [data-theme="light"] .results{background:var(--surf);border-top-color:var(--border);}
 [data-theme="light"] .rtabs{border-bottom-color:var(--border);}
 [data-theme="light"] .rtab{color:var(--muted);}
@@ -92,22 +97,22 @@
 *{margin:0;padding:0;box-sizing:border-box;}
 html,body{background:var(--bg);color:var(--text);font-family:'Noto Sans Thai',sans-serif;height:100vh;overflow:hidden;}
 body::before{content:'';position:fixed;inset:0;
-  background-image:linear-gradient(rgba(0,229,255,.015) 1px,transparent 1px),
-                   linear-gradient(90deg,rgba(0,229,255,.015) 1px,transparent 1px);
+  background-image:linear-gradient(color-mix(in srgb,var(--cyan) 1.5%,transparent) 1px,transparent 1px),
+                   linear-gradient(90deg,color-mix(in srgb,var(--cyan) 1.5%,transparent) 1px,transparent 1px);
   background-size:44px 44px;pointer-events:none;z-index:0;}
 
 /* ── Header ── */
 header{position:relative;z-index:10;height:46px;padding:0 20px;
   display:flex;align-items:center;gap:12px;
-  background:rgba(7,9,15,.95);border-bottom:1px solid var(--border);backdrop-filter:blur(12px);}
+  background:var(--hdr);border-bottom:1px solid var(--border);backdrop-filter:blur(12px);}
 header h1{font-family:'Space Mono',monospace;font-size:17px;color:var(--cyan);letter-spacing:1px;white-space:nowrap;}
-#hdr-type{font-size:13px;color:#9aa5c4;}
+#hdr-type{font-size:13px;color:var(--sub);}
 .hbadge{font-family:'Space Mono',monospace;font-size:11px;padding:2px 8px;border-radius:8px;}
-.hbadge.m{background:rgba(192,132,252,.12);color:var(--purple);border:1px solid rgba(192,132,252,.3);}
-.hbadge.g{background:rgba(168,255,120,.1);color:var(--green);border:1px solid rgba(168,255,120,.3);display:none;}
-#solve-btn{margin-left:auto;padding:6px 18px;background:var(--cyan);color:#000;border:none;border-radius:5px;
+.hbadge.m{background:color-mix(in srgb,var(--purple) 12%,transparent);color:var(--purple);border:1px solid color-mix(in srgb,var(--purple) 30%,transparent);}
+.hbadge.g{background:color-mix(in srgb,var(--green) 10%,transparent);color:var(--green);border:1px solid color-mix(in srgb,var(--green) 30%,transparent);display:none;}
+#solve-btn{margin-left:auto;padding:6px 18px;background:var(--cyan);color:var(--btn-txt);border:none;border-radius:5px;
   font-family:'Space Mono',monospace;font-size:13px;font-weight:700;cursor:pointer;transition:all .18s;white-space:nowrap;}
-#solve-btn:hover{background:#2ef0ff;box-shadow:0 0 12px rgba(0,229,255,.35);}
+#solve-btn:hover{background:color-mix(in srgb,var(--cyan) 85%,#fff);box-shadow:0 0 12px color-mix(in srgb,var(--cyan) 35%,transparent);}
 
 /* ── Layout ── */
 .app{position:relative;z-index:1;display:grid;grid-template-columns:280px 1fr;height:calc(100vh - 46px);}
@@ -126,7 +131,7 @@ header h1{font-family:'Space Mono',monospace;font-size:17px;color:var(--cyan);le
 .sec{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--muted);
   text-transform:uppercase;margin:14px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border);}
 .sec:first-child{margin-top:0;}
-label{display:block;font-size:11px;color:#8896b8;margin-bottom:3px;font-family:'Space Mono',monospace;}
+label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px;font-family:'Space Mono',monospace;}
 input[type=number],select{width:100%;background:var(--surf2);border:1px solid var(--border);
   color:var(--text);padding:5px 7px;border-radius:4px;font-family:'Space Mono',monospace;
   font-size:12px;outline:none;transition:border-color .18s;}
@@ -140,10 +145,10 @@ select option{background:var(--surf2);}
 .card-hd{display:flex;align-items:center;gap:6px;margin-bottom:7px;}
 .cnum{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;
   width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.cnum.n{background:rgba(0,229,255,.15);color:var(--cyan);border:1px solid rgba(0,229,255,.3);}
-.cnum.m{background:rgba(168,255,120,.12);color:var(--green);border:1px solid rgba(168,255,120,.28);}
-.cnum.s{background:rgba(255,214,10,.14);color:var(--yellow);border:1px solid rgba(255,214,10,.3);}
-.cnum.l{background:rgba(255,107,53,.12);color:var(--orange);border:1px solid rgba(255,107,53,.28);}
+.cnum.n{background:color-mix(in srgb,var(--cyan) 15%,transparent);color:var(--cyan);border:1px solid color-mix(in srgb,var(--cyan) 30%,transparent);}
+.cnum.m{background:color-mix(in srgb,var(--green) 12%,transparent);color:var(--green);border:1px solid color-mix(in srgb,var(--green) 28%,transparent);}
+.cnum.s{background:color-mix(in srgb,var(--yellow) 14%,transparent);color:var(--yellow);border:1px solid color-mix(in srgb,var(--yellow) 30%,transparent);}
+.cnum.l{background:color-mix(in srgb,var(--orange) 12%,transparent);color:var(--orange);border:1px solid color-mix(in srgb,var(--orange) 28%,transparent);}
 .clbl{font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);flex:1;}
 .crem{position:absolute;top:6px;right:7px;background:none;border:none;color:var(--muted);
   cursor:pointer;font-size:14px;padding:1px 3px;border-radius:3px;line-height:1;transition:color .15s;}
@@ -151,32 +156,32 @@ select option{background:var(--surf2);}
 
 .addbtn{width:100%;padding:6px;border-radius:4px;cursor:pointer;
   font-family:'Space Mono',monospace;font-size:12px;transition:all .18s;margin-bottom:5px;}
-.addbtn.n{background:rgba(0,229,255,.05);border:1px dashed rgba(0,229,255,.25);color:var(--cyan);}
-.addbtn.n:hover{background:rgba(0,229,255,.12);}
-.addbtn.m{background:rgba(168,255,120,.05);border:1px dashed rgba(168,255,120,.22);color:var(--green);}
-.addbtn.m:hover{background:rgba(168,255,120,.12);}
-.addbtn.s{background:rgba(255,214,10,.05);border:1px dashed rgba(255,214,10,.22);color:var(--yellow);}
-.addbtn.s:hover{background:rgba(255,214,10,.12);}
-.addbtn.l{background:rgba(255,107,53,.05);border:1px dashed rgba(255,107,53,.22);color:var(--orange);}
-.addbtn.l:hover{background:rgba(255,107,53,.12);}
-.addbtn.p{background:rgba(192,132,252,.05);border:1px dashed rgba(192,132,252,.22);color:var(--purple);}
-.addbtn.p:hover{background:rgba(192,132,252,.12);}
+.addbtn.n{background:color-mix(in srgb,var(--cyan) 5%,transparent);border:1px dashed color-mix(in srgb,var(--cyan) 25%,transparent);color:var(--cyan);}
+.addbtn.n:hover{background:color-mix(in srgb,var(--cyan) 12%,transparent);}
+.addbtn.m{background:color-mix(in srgb,var(--green) 5%,transparent);border:1px dashed color-mix(in srgb,var(--green) 22%,transparent);color:var(--green);}
+.addbtn.m:hover{background:color-mix(in srgb,var(--green) 12%,transparent);}
+.addbtn.s{background:color-mix(in srgb,var(--yellow) 5%,transparent);border:1px dashed color-mix(in srgb,var(--yellow) 22%,transparent);color:var(--yellow);}
+.addbtn.s:hover{background:color-mix(in srgb,var(--yellow) 12%,transparent);}
+.addbtn.l{background:color-mix(in srgb,var(--orange) 5%,transparent);border:1px dashed color-mix(in srgb,var(--orange) 22%,transparent);color:var(--orange);}
+.addbtn.l:hover{background:color-mix(in srgb,var(--orange) 12%,transparent);}
+.addbtn.p{background:color-mix(in srgb,var(--purple) 5%,transparent);border:1px dashed color-mix(in srgb,var(--purple) 22%,transparent);color:var(--purple);}
+.addbtn.p:hover{background:color-mix(in srgb,var(--purple) 12%,transparent);}
 
-.errbox{background:rgba(255,77,109,.08);border:1px solid rgba(255,77,109,.25);color:var(--red);
+.errbox{background:color-mix(in srgb,var(--red) 8%,transparent);border:1px solid color-mix(in srgb,var(--red) 25%,transparent);color:var(--red);
   padding:7px 9px;border-radius:5px;font-size:12px;font-family:'Space Mono',monospace;margin-top:8px;display:none;}
 
 /* ── Canvas area ── */
 .canvas-wrap{display:flex;flex-direction:column;overflow:hidden;}
 .toolbar{height:38px;padding:0 12px;display:flex;align-items:center;gap:6px;
-  border-bottom:1px solid var(--border);background:rgba(7,9,15,.8);flex-shrink:0;}
+  border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--surf) 85%,transparent);flex-shrink:0;}
 .tbtn{font-family:'Space Mono',monospace;font-size:10px;padding:3px 9px;border-radius:4px;
   cursor:pointer;transition:all .14s;background:var(--surf2);border:1px solid var(--border);color:var(--muted);white-space:nowrap;}
 .tbtn:hover{border-color:var(--cyan);color:var(--text);}
-.tbtn.on{background:rgba(0,229,255,.08);border-color:var(--cyan);color:var(--cyan);}
-.tbtn.afd.on{background:rgba(168,255,120,.07);border-color:var(--green);color:var(--green);}
-.tbtn.sfd.on{background:rgba(255,77,109,.07);border-color:var(--red);color:var(--red);}
-.tbtn.bmd.on{background:rgba(255,107,53,.07);border-color:var(--orange);color:var(--orange);}
-.tbtn.def.on{background:rgba(56,189,248,.07);border-color:var(--blue);color:var(--blue);}
+.tbtn.on{background:color-mix(in srgb,var(--cyan) 8%,transparent);border-color:var(--cyan);color:var(--cyan);}
+.tbtn.afd.on{background:color-mix(in srgb,var(--green) 7%,transparent);border-color:var(--green);color:var(--green);}
+.tbtn.sfd.on{background:color-mix(in srgb,var(--red) 7%,transparent);border-color:var(--red);color:var(--red);}
+.tbtn.bmd.on{background:color-mix(in srgb,var(--orange) 7%,transparent);border-color:var(--orange);color:var(--orange);}
+.tbtn.def.on{background:color-mix(in srgb,var(--blue) 7%,transparent);border-color:var(--blue);color:var(--blue);}
 .tsep{width:1px;height:16px;background:var(--border);margin:0 2px;flex-shrink:0;}
 .tstat{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);margin-left:auto;}
 
@@ -188,8 +193,8 @@ select option{background:var(--surf2);}
 /* animation controls */
 #animWrap{display:none;align-items:center;gap:5px;margin-left:4px;}
 #animBtn{font-family:'Space Mono',monospace;font-size:10px;padding:3px 9px;border-radius:4px;
-  cursor:pointer;background:rgba(56,189,248,.1);border:1px solid var(--blue);color:var(--blue);}
-#animBtn:hover{background:rgba(56,189,248,.2);}
+  cursor:pointer;background:color-mix(in srgb,var(--blue) 10%,transparent);border:1px solid var(--blue);color:var(--blue);}
+#animBtn:hover{background:color-mix(in srgb,var(--blue) 20%,transparent);}
 #animSpeed{width:55px;height:3px;accent-color:var(--blue);}
 
 .cv-outer{flex:1;position:relative;overflow:hidden;}
@@ -211,7 +216,7 @@ select option{background:var(--surf2);}
 .rtbl{width:100%;border-collapse:collapse;font-family:'Space Mono',monospace;font-size:11px;}
 .rtbl th{text-align:left;padding:3px 7px;border-bottom:1px solid var(--border);
   color:var(--muted);font-size:10px;letter-spacing:.8px;text-transform:uppercase;}
-.rtbl td{padding:4px 7px;border-bottom:1px solid rgba(255,255,255,.02);}
+.rtbl td{padding:4px 7px;border-bottom:1px solid color-mix(in srgb,var(--border) 50%,transparent);}
 .rtbl td.pos{color:var(--cyan);text-align:right;}
 .rtbl td.neg{color:var(--orange);text-align:right;}
 .rtbl td.z{color:var(--muted);text-align:right;}
@@ -466,13 +471,25 @@ var STYPES={
   pin:     {ux:1,uy:1,rz:0, lbl:'△ Pin (u=0,v=0)'},
   roller_v:{ux:0,uy:1,rz:0, lbl:'○ Roller-V (v=0)'},
   roller_h:{ux:1,uy:0,rz:0, lbl:'○ Roller-H (u=0)'},
-  free:    {ux:0,uy:0,rz:0, lbl:'✕ Free'}
+  free:    {ux:0,uy:0,rz:0, lbl:'✕ Free'},
+  // springs (same symbols as Beam Analyzer): k is added to the diagonal of [K] at that DOF, the DOF stays free
+  spring_v:{ux:0,uy:0,rz:0, ky:1, lbl:'↕ V.Spring (ky)'},
+  spring_h:{ux:0,uy:0,rz:0, kx:1, lbl:'↔ H.Spring (kx)'},
+  spring_r:{ux:0,uy:0,rz:0, kr:1, lbl:'↻ R.Spring (kθ)'},
+  pin_r:   {ux:1,uy:1,rz:0, kr:1, lbl:'△+↻ Pin + R.Spring (u=0,v=0,kθ)'},
+  roller_r:{ux:0,uy:1,rz:0, kr:1, lbl:'○+↻ Roller-V + R.Spring (v=0,kθ)'}
 };
+// spring stiffness actually used by a support: {x,y,r}, 0 where that spring is not part of its type
+function supK(sp){ var t=STYPES[sp.tk]||{}; return {x:t.kx?(+sp.kx||0):0, y:t.ky?(+sp.ky||0):0, r:t.kr?(+sp.kr||0):0}; }
+function showSpringFields(id){
+  var t=STYPES[supports[id].tk]||{};
+  [['x',t.kx],['y',t.ky],['r',t.kr]].forEach(function(p){ var e=document.getElementById('skw'+p[0]+'-'+id); if(e) e.style.display=p[1]?'block':'none'; });
+}
 function addSupport(nodeId,tk){
   var id=nextSupportId();
   nodeId=nodeId||1; tk=tk||'fixed';
   var t=STYPES[tk];
-  supports[id]={node:nodeId,ux:t.ux,uy:t.uy,rz:t.rz,tk:tk};
+  supports[id]={node:nodeId,ux:t.ux,uy:t.uy,rz:t.rz,tk:tk,kx:10000,ky:10000,kr:1000};
   var opts=Object.keys(STYPES).map(function(k){return '<option value="'+k+'"'+(k===tk?' selected':'')+'>'+STYPES[k].lbl+'</option>';}).join('');
   var d=document.createElement('div'); d.className='card'; d.id='sp-'+id;
   d.innerHTML='<button class="crem" onclick="removeSupport('+id+')">✕</button>'+
@@ -480,12 +497,16 @@ function addSupport(nodeId,tk){
     '<div class="g2">'+
     '<div class="field" style="margin:0"><label>Node</label><input type="number" id="snid-'+id+'" value="'+nodeId+'" step="1" min="1" oninput="supports['+id+'].node=+this.value;redraw()"></div>'+
     '<div class="field" style="margin:0"><label>Type</label><select id="stk-'+id+'" onchange="setSuppType('+id+',this.value)">'+opts+'</select></div>'+
-    '</div>';
+    '</div>'+
+    '<div class="field" id="skwx-'+id+'" style="margin:6px 0 0;display:none"><label>kx (kg/m)</label><input type="number" id="skx-'+id+'" value="10000" step="1000" oninput="supports['+id+'].kx=+this.value"></div>'+
+    '<div class="field" id="skwy-'+id+'" style="margin:6px 0 0;display:none"><label>ky (kg/m)</label><input type="number" id="sky-'+id+'" value="10000" step="1000" oninput="supports['+id+'].ky=+this.value"></div>'+
+    '<div class="field" id="skwr-'+id+'" style="margin:6px 0 0;display:none"><label>kθ (kg·m/rad)</label><input type="number" id="skr-'+id+'" value="1000" step="100" oninput="supports['+id+'].kr=+this.value"></div>';
   document.getElementById('support-list').appendChild(d);
+  showSpringFields(id);
   redraw(); updateHdr();
 }
 function removeSupport(id){ delete supports[id]; var e=document.getElementById('sp-'+id); if(e)e.remove(); redraw(); updateHdr(); }
-function setSuppType(id,tk){ var t=STYPES[tk]; supports[id].ux=t.ux; supports[id].uy=t.uy; supports[id].rz=t.rz; supports[id].tk=tk; redraw(); updateHdr(); }
+function setSuppType(id,tk){ var t=STYPES[tk]; supports[id].ux=t.ux; supports[id].uy=t.uy; supports[id].rz=t.rz; supports[id].tk=tk; showSpringFields(id); redraw(); updateHdr(); }
 
 // ══════════════════════════════════════════════════════════════════════════
 //  LOADS
@@ -709,6 +730,7 @@ function solve(){
 
   // ── Apply boundary conditions ──
   var fixed=new Set();
+  var kSpr={};          // DOF index → spring stiffness
   var nodesSeen=new Set();
   for(var i=0;i<sIds.length;i++){
     var sup=supports[sIds[i]], ni3=nIdx[sup.node];
@@ -718,16 +740,26 @@ function solve(){
     if(sup.ux) fixed.add(ni3*3);
     if(sup.uy) fixed.add(ni3*3+1);
     if(sup.rz) fixed.add(ni3*3+2);
+    // spring supports: stiffness k on the diagonal of [K] at a free DOF
+    var tS=STYPES[sup.tk]||{}, kS=supK(sup);
+    var sprDefs=[['kx','x',0],['ky','y',1],['kr','r',2]];
+    for(var q=0;q<3;q++){
+      if(!tS[sprDefs[q][0]]) continue;
+      var kv=kS[sprDefs[q][1]];
+      if(!(kv>0)) return{err:'Support #'+sIds[i]+': ค่า '+(q===2?'kθ':sprDefs[q][0])+' ต้องมากกว่า 0'};
+      kSpr[ni3*3+sprDefs[q][2]]=kv;
+    }
   }
-  if(fixed.size===0) return{err:'ยังไม่ได้กำหนดจุดรองรับ'};
-  if(fixed.size<3)   return{err:'จุดรองรับไม่พอ ต้องยึดรวมอย่างน้อย 3 DOF'};
+  var nSpr=Object.keys(kSpr).length;
+  if(fixed.size+nSpr===0) return{err:'ยังไม่ได้กำหนดจุดรองรับ'};
+  if(fixed.size+nSpr<3)   return{err:'จุดรองรับไม่พอ ต้องยึดรวมอย่างน้อย 3 DOF'};
 
   // ── Partition and solve: Kff·df = Ff ──
   var free=[];
   for(var i=0;i<nDOF;i++) if(!fixed.has(i)) free.push(i);
   var D=new Array(nDOF).fill(0);
   if(free.length>0){
-    var Kff=free.map(function(fi){return free.map(function(fj){return Kg[fi][fj];});});
+    var Kff=free.map(function(fi){return free.map(function(fj){return Kg[fi][fj]+(fi===fj&&kSpr[fi]?kSpr[fi]:0);});});
     var Ff=free.map(function(fi){return F[fi];});
     var df; try{df=gaussSolve(Kff,Ff);}catch(e){return{err:e.message};}
     free.forEach(function(fi,k){D[fi]=df[k];});
@@ -741,6 +773,8 @@ function solve(){
     var s=0; for(var j=0;j<nDOF;j++) s+=Kg[ci][j]*D[j];
     R[ci]=s-F[ci];
   });
+  // spring reactions: the spring pushes back R = −k·d
+  Object.keys(kSpr).forEach(function(k){ R[+k]=-kSpr[k]*D[+k]; });
 
   // ── Member end-forces (Kassimali 5.4) ──
   // Q_l = kl·(T·d_g) + FEF_l   ← force element exerts on each node (local)
@@ -785,15 +819,16 @@ function solve(){
   var rxns=sIds.map(function(sid){
     var sup=supports[sid], ni4=nIdx[sup.node];
     return{sid:sid, node:sup.node, tk:sup.tk,
-      Fx: sup.ux ? R[ni4*3]   : 0,
-      Fy: sup.uy ? R[ni4*3+1] : 0,
-      Mz: sup.rz ? R[ni4*3+2] : 0};
+      Fx: (sup.ux||kSpr[ni4*3])   ? R[ni4*3]   : 0,
+      Fy: (sup.uy||kSpr[ni4*3+1]) ? R[ni4*3+1] : 0,
+      Mz: (sup.rz||kSpr[ni4*3+2]) ? R[ni4*3+2] : 0};
   });
 
-  var deg=3*mIds.length+fixed.size-3*nIds.length;
+  // springs are reaction components too (they count in the degree of indeterminacy)
+  var deg=3*mIds.length+fixed.size+nSpr-3*nIds.length;
   return{ok:true, D:D, R:R, rxns:rxns, mForces:mForces, mGeo:mGeo,
-         nIdx:nIdx, nIds:nIds, mIds:mIds, fixed:fixed,
-         nDOF:nDOF, nC:fixed.size, nF:free.length, deg:deg};
+         nIdx:nIdx, nIds:nIds, mIds:mIds, fixed:fixed, kSpr:kSpr,
+         nDOF:nDOF, nC:fixed.size, nS:nSpr, nF:free.length, deg:deg};
 }
 
 // ══════════════════════════════════════════════════════════════════════════
@@ -887,8 +922,8 @@ function resizeCV(){
   ctx2d.scale(dpr,dpr);
   redraw();
 }
-function W(){return cv.width/(window.devicePixelRatio||1);}
-function H(){return cv.height/(window.devicePixelRatio||1);}
+function W(){return cv.width/(window._capScale||window.devicePixelRatio||1);}
+function H(){return cv.height/(window._capScale||window.devicePixelRatio||1);}
 function wx(x){return vTx+x*vSc;}
 function wy(y){return vTy-y*vSc;}
 
@@ -911,7 +946,7 @@ function redraw(){
   var _W=W(), _H=H();
   ctx2d.clearRect(0,0,_W,_H);
   // Fill canvas background to match theme
-  ctx2d.fillStyle = isLight() ? '#ccc7be' : '#07090f';
+  ctx2d.fillStyle = cvCol().bg;
   ctx2d.fillRect(0,0,_W,_H);
   drawGrid(_W,_H);
   if(currentView==='frame'||!solveRes||!solveRes.ok){
@@ -943,35 +978,52 @@ function redrawForCapture(){
 
 // ── Canvas color palette (switches with theme) ──
 function isLight(){ if(forceLightCapture) return true; return document.documentElement.getAttribute('data-theme')==='light'; }
+var CV_PAL={
+  // same colour roles as Beam Analyzer (dark = Graphite + Amber, light = Warm Paper)
+  d:{bg:'#121212',grid:'rgba(255,255,255,.07)',gridZero:'rgba(255,255,255,.16)',axis:'rgba(255,255,255,.45)',text:'#d0d0d6',label:'#ececec',muted:'#a8a8b0',
+     acc:'#f5a524',acc2:'#ff7a6b',acc3:'#8ad99a',acc4:'#9ec1ff',yel:'#ffd166',pink:'#f7a8c8',err:'#ff7070',curve:'#ff6b6b'},
+  l:{bg:'#faf7f2',grid:'rgba(0,0,0,.09)',gridZero:'rgba(0,0,0,.20)',axis:'rgba(0,0,0,.45)',text:'#3d362c',label:'#2b2620',muted:'#6b6152',
+     acc:'#0f6b63',acc2:'#b4400c',acc3:'#46710e',acc4:'#6d32d9',yel:'#8f4a00',pink:'#a8195a',err:'#c22121',curve:'#c92a2a'}
+};
+function cvRGB(h){ return 'rgba('+parseInt(h.slice(1,3),16)+','+parseInt(h.slice(3,5),16)+','+parseInt(h.slice(5,7),16)+','; }
+function cvA(h,a){ return cvRGB(h)+a+')'; }
 function cvCol(){
-  var lt=isLight();
+  var P=isLight()?CV_PAL.l:CV_PAL.d;
   return {
-    grid:       lt?'rgba(80,60,40,.25)' :'rgba(20,32,52,.9)',
-    gridZero:   lt?'rgba(60,40,20,.20)' :'rgba(0,80,160,.12)',
-    axis:       lt?'rgba(60,80,120,.70)':'rgba(0,120,220,.5)',
-    axisFill:   lt?'rgba(60,80,120,.80)':'rgba(0,120,220,.6)',
-    member:     lt?'rgba(30,80,20,'     :'rgba(100,220,80,',   // append alpha
-    memberLbl:  lt?'rgba(30,80,20,'     :'rgba(100,220,80,',
-    node:       lt?'rgba(20,60,140,'    :'rgba(0,180,255,',
-    nodeBg:     lt?'rgba(180,160,120,'  :'rgba(0,20,50,',
-    nodeStroke: lt?'rgba(20,60,140,'    :'rgba(0,200,255,',
-    nodeLabel:  lt?'#1a3a6a'            :'#7dd3fc',
-    support:    lt?'#7a5a10'            :'#ffd60a',
-    supportFill:lt?'rgba(120,90,16,.20)':'rgba(255,214,10,.15)',
-    supportLine:lt?'rgba(120,90,16,.40)':'rgba(255,214,10,.35)',
-    udlArrow:   lt?'#3a5a20'            :'#7dd3fc',
-    udlArrowNeg:lt?'#8a3010'            :'#ff6b35',
-    udlLabel:   lt?'#1a3a6a'            :'#7dd3fc',
-    afd:        lt?'#1a5a10'            :'#a8ff78',
-    afdFill:    lt?'rgba(20,80,10,.30)' :'rgba(30,80,30,.35)',
-    sfd:        lt?'#8a0820'            :'#ff4d6d',
-    sfdFill:    lt?'rgba(120,8,30,.25)' :'rgba(120,0,40,.30)',
-    bmd:        lt?'#7a2808'            :'#ff6b35',
-    bmdFill:    lt?'rgba(110,38,8,.25)' :'rgba(100,40,0,.30)',
-    def:        lt?'#0a3a7a'            :'#38bdf8',
-    defLabel:   lt?'#0a3a7a'            :'#38bdf8',
-    defFill:    lt?'rgba(10,58,122,.80)':'rgba(56,189,248,.85)',
-    defMax:     lt?'rgba(10,58,122,.90)':'rgba(56,189,248,.95)',
+    bg:P.bg,
+    grid:       forceLightCapture?'rgba(0,0,0,.06)':P.grid,
+    gridZero:   P.gridZero,
+    axis:       P.axis,
+    axisFill:   P.axis,
+    member:     cvRGB(P.acc3),   // append alpha
+    memberLbl:  cvRGB(P.acc3),
+    node:       cvRGB(P.acc4),
+    nodeBg:     cvRGB(P.bg),
+    nodeStroke: cvRGB(P.acc4),
+    nodeLabel:  P.label,
+    muted:      P.muted,
+    // supports: one colour per type, as in Beam Analyzer
+    sup:{fixed:P.acc3,pin:P.yel,roller_v:P.acc4,roller_h:P.acc4,free:P.err,
+         spring_v:P.acc,spring_h:P.acc,spring_r:P.acc2,pin_r:P.yel,roller_r:P.acc4},
+    support:    P.yel,
+    supportFill:cvA(P.yel,.18),
+    supportLine:cvA(P.yel,.55),
+    udlArrow:   P.acc,
+    udlArrowNeg:P.acc,
+    udlArrowX:  P.acc,
+    udlLabel:   P.text,
+    ptLoad:     P.err,
+    moment:     P.acc4,
+    afd:        P.acc3,
+    afdFill:    cvA(P.acc3,.22),
+    sfd:        P.curve,
+    sfdFill:    cvA(P.curve,.20),
+    bmd:        P.acc2,
+    bmdFill:    cvA(P.acc2,.22),
+    def:        P.acc4,
+    defLabel:   P.acc4,
+    defFill:    cvA(P.acc4,.85),
+    defMax:     cvA(P.acc4,.95),
   };
 }
 
@@ -1032,7 +1084,9 @@ function drawFrameView(_W,_H,alpha,phase){
   // Supports
   for(var i=0;i<sIds.length;i++){
     var sup=supports[sIds[i]], nd=nodes[sup.node]; if(!nd) continue;
-    drawSupport(wx(nd.x),wy(nd.y),sup.tk);
+    // horizontal spring goes on the side of the node that has no member
+    var hasRight=Object.keys(members).some(function(k){var mm=members[k],o=mm.ni===sup.node?nodes[mm.nj]:mm.nj===sup.node?nodes[mm.ni]:null;return o&&o.x>nd.x+1e-9;});
+    drawSupport(wx(nd.x),wy(nd.y),sup.tk,hasRight?-1:1);
   }
 
   // Loads
@@ -1041,9 +1095,9 @@ function drawFrameView(_W,_H,alpha,phase){
     readLoad(lid); ld=loads[lid];
     if(ld.type==='nodal'){
       var nd=nodes[ld.node]; if(!nd) continue;
-      if(Math.abs(ld.Fx||0)>1e-9) drawArrow(wx(nd.x),wy(nd.y),ld.Fx>0?'right':'left','#cc3300',Math.abs(ld.Fx)+'kg');
-      if(Math.abs(ld.Fy||0)>1e-9) drawArrow(wx(nd.x),wy(nd.y),ld.Fy>0?'up':'down','#cc3300',Math.abs(ld.Fy)+'kg');
-      if(Math.abs(ld.Mz||0)>1e-9) drawMomentArc(wx(nd.x),wy(nd.y),ld.Mz>0,'#7b2fbe',Math.abs(ld.Mz)+'kg·m');
+      if(Math.abs(ld.Fx||0)>1e-9) drawArrow(wx(nd.x),wy(nd.y),ld.Fx>0?'right':'left',cvCol().ptLoad,Math.abs(ld.Fx)+'kg');
+      if(Math.abs(ld.Fy||0)>1e-9) drawArrow(wx(nd.x),wy(nd.y),ld.Fy>0?'up':'down',cvCol().ptLoad,Math.abs(ld.Fy)+'kg');
+      if(Math.abs(ld.Mz||0)>1e-9) drawMomentArc(wx(nd.x),wy(nd.y),ld.Mz>0,cvCol().moment,Math.abs(ld.Mz)+'kg·m');
     } else if(ld.type==='udl'){
       var m=members[ld.mem]; if(!m) continue;
       var ni=nodes[m.ni],nj=nodes[m.nj]; if(!ni||!nj) continue;
@@ -1053,8 +1107,8 @@ function drawFrameView(_W,_H,alpha,phase){
       var ni=nodes[m.ni],nj=nodes[m.nj]; if(!ni||!nj) continue;
       var dx=nj.x-ni.x, dy=nj.y-ni.y, L=Math.sqrt(dx*dx+dy*dy);
       var t=(ld.a||0)/L, lx=ni.x+dx*t, ly=ni.y+dy*t;
-      if(Math.abs(ld.Px||0)>1e-9) drawArrow(wx(lx),wy(ly),(ld.Px||0)>0?'right':'left','#cc0022',Math.abs(ld.Px)+'kg');
-      if(Math.abs(ld.Py||0)>1e-9) drawArrow(wx(lx),wy(ly),(ld.Py||0)>0?'up':'down','#cc0022',Math.abs(ld.Py)+'kg');
+      if(Math.abs(ld.Px||0)>1e-9) drawArrow(wx(lx),wy(ly),(ld.Px||0)>0?'right':'left',cvCol().ptLoad,Math.abs(ld.Px)+'kg');
+      if(Math.abs(ld.Py||0)>1e-9) drawArrow(wx(lx),wy(ly),(ld.Py||0)>0?'up':'down',cvCol().ptLoad,Math.abs(ld.Py)+'kg');
     }
   }
 
@@ -1071,9 +1125,11 @@ function drawFrameView(_W,_H,alpha,phase){
   }
 }
 
-function drawSupport(cx,cy,tk){
+function drawSupport(cx,cy,tk,side){
   ctx2d.save();
-  var CS=cvCol(); ctx2d.strokeStyle=CS.support; ctx2d.fillStyle=CS.supportFill; ctx2d.lineWidth=1.5;
+  var CS=cvCol(), sc=CS.sup[tk]||CS.support; ctx2d.strokeStyle=sc; ctx2d.fillStyle=cvA(sc,.18); ctx2d.lineWidth=1.5;
+  CS.supportLine=cvA(sc,.55);
+  if(STYPES[tk]&&(STYPES[tk].kx||STYPES[tk].ky||STYPES[tk].kr)){ drawFrameSpring(cx,cy,tk,sc,CS.sup.roller_v,side||-1); ctx2d.restore(); return; }
   var sz=13;
   if(tk==='fixed'){
     ctx2d.fillRect(cx-sz*1.2,cy-sz/2,sz*2.4,sz);
@@ -1097,6 +1153,56 @@ function drawSupport(cx,cy,tk){
     for(var k=-2;k<=2;k++){ctx2d.beginPath();ctx2d.moveTo(cx-sz*1.6,cy-sz+k*7);ctx2d.lineTo(cx-sz*1.6-6,cy-sz+k*7+4);ctx2d.stroke();}
   }
   ctx2d.restore();
+}
+
+// ── spring symbols (same as Beam Analyzer: coil for translation, spiral for rotation) ──
+function _frGround(x,y,half,col){
+  var c=ctx2d; c.strokeStyle=col; c.lineWidth=1.5;
+  c.beginPath(); c.moveTo(x-half,y); c.lineTo(x+half,y); c.stroke();
+  c.lineWidth=1; c.strokeStyle=cvA(col,.55);
+  for(var k=0;k<=Math.floor(half*2/5);k++){ var hx=x-half+2+k*5; c.beginPath(); c.moveTo(hx,y); c.lineTo(hx-4,y+5); c.stroke(); }
+}
+function _frGroundV(x,y,half,col,side){ // wall at the far end of the horizontal spring
+  var c=ctx2d; c.strokeStyle=col; c.lineWidth=1.5;
+  c.beginPath(); c.moveTo(x,y-half); c.lineTo(x,y+half); c.stroke();
+  c.lineWidth=1; c.strokeStyle=cvA(col,.55);
+  for(var k=0;k<=Math.floor(half*2/5);k++){ var hy=y-half+2+k*5; c.beginPath(); c.moveTo(x,hy); c.lineTo(x+(side||-1)*5,hy+4); c.stroke(); }
+}
+function _frCoil(x0,y0,x1,y1,w,n,col,lw){
+  // helical coil from (x0,y0) to (x1,y1), short straight leads at both ends
+  var c=ctx2d, dx=x1-x0, dy=y1-y0, Ltot=Math.sqrt(dx*dx+dy*dy), ux=dx/Ltot, uy=dy/Ltot, nx=-uy, ny=ux;
+  var lead=4, L=Ltot-2*lead, b=3.2, N=n*28;
+  c.strokeStyle=col; c.lineWidth=lw; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x0+ux*lead,y0+uy*lead);
+  for(var i=0;i<=N;i++){ var t=i/N, th=2*Math.PI*n*t, a=lead+(L-2*b)*t+b*(1-Math.cos(th)), o=w*Math.sin(th);
+    c.lineTo(x0+ux*a+nx*o, y0+uy*a+ny*o); }
+  c.lineTo(x1-ux*lead,y1-uy*lead); c.lineTo(x1,y1); c.stroke();
+}
+function _frSpiral(cx,cy,r0,r1,turns,a0,col,lw){
+  var c=ctx2d; c.strokeStyle=col; c.lineWidth=lw; c.beginPath(); var N=80, px, py;
+  for(var i=0;i<=N;i++){ var t=i/N, r=r0+(r1-r0)*t, a=a0+2*Math.PI*turns*t; px=cx+r*Math.cos(a); py=cy+r*Math.sin(a); if(i===0) c.moveTo(px,py); else c.lineTo(px,py); }
+  c.stroke(); return [px,py];
+}
+function drawFrameSpring(cx,cy,tk,col,rcol,side){
+  var c=ctx2d; c.save();
+  if(tk==='spring_v'){ _frCoil(cx,cy,cx,cy+34,6,4,col,1.6); _frGround(cx,cy+34,11,col); c.restore(); return; }
+  if(tk==='spring_h'){ _frCoil(cx,cy,cx+side*34,cy,6,4,col,1.6); _frGroundV(cx+side*34,cy,11,col,side); c.restore(); return; }
+  var gy=null, y0=cy+4;
+  if(tk==='pin_r'){
+    c.strokeStyle=col; c.fillStyle=cvA(col,.2); c.lineWidth=1.5;
+    c.beginPath(); c.moveTo(cx,y0); c.lineTo(cx-9,y0+15); c.lineTo(cx+9,y0+15); c.closePath(); c.fill(); c.stroke();
+    _frGround(cx,y0+15,12,col); gy=y0+15;
+  } else if(tk==='roller_r'){
+    c.strokeStyle=rcol; c.fillStyle=cvA(rcol,.14); c.lineWidth=1.5;
+    c.beginPath(); c.arc(cx,y0+7,7,0,2*Math.PI); c.fill(); c.stroke();
+    c.fillStyle=rcol; c.beginPath(); c.arc(cx,y0+7,2,0,2*Math.PI); c.fill();
+    _frGround(cx,y0+15,12,rcol); gy=y0+15;
+  }
+  // spiral wound around the node, its tail drops straight to the ground
+  var e=_frSpiral(cx,cy,2.5,13,1.75,-2*Math.PI*1.75,col,1.7);
+  var gy2=gy===null?cy+26:gy;
+  c.beginPath(); c.moveTo(e[0],e[1]); c.lineTo(e[0],gy2); c.stroke();
+  if(gy===null) _frGround(e[0],gy2,8,col); else { c.lineWidth=1.5; c.beginPath(); c.moveTo(cx+10,gy2); c.lineTo(e[0]+4,gy2); c.stroke(); }
+  c.restore();
 }
 
 function drawArrow(cx,cy,dir,col,lbl){
@@ -1161,7 +1267,7 @@ function drawUDLonMember(ni,nj,wx_g,wy_g){
       ctx2d.beginPath();ctx2d.moveTo(cxp,cyp);ctx2d.lineTo(cxp-3,cyp+sgn*8);ctx2d.lineTo(cxp+3,cyp+sgn*8);ctx2d.closePath();ctx2d.fill();
     }
     if(Math.abs(wx_g)>1e-9){
-      var CU=cvCol(); var col2=isLight()?(wx_g>0?CU.def:CU.udlArrowNeg):(wx_g>0?'#38bdf8':'#ff6b35'), sgn2=wx_g>0?-1:1;
+      var CU=cvCol(); var col2=CU.udlArrowX, sgn2=wx_g>0?-1:1;
       ctx2d.strokeStyle=col2; ctx2d.fillStyle=col2; ctx2d.lineWidth=1.2;
       ctx2d.beginPath();ctx2d.moveTo(cxp,cyp);ctx2d.lineTo(cxp+sgn2*L,cyp);ctx2d.stroke();
       ctx2d.beginPath();ctx2d.moveTo(cxp,cyp);ctx2d.lineTo(cxp+sgn2*8,cyp-3);ctx2d.lineTo(cxp+sgn2*8,cyp+3);ctx2d.closePath();ctx2d.fill();
@@ -1436,7 +1542,7 @@ function drawDefView(_W,_H,phase){
       if(Math.abs(vmax)>1e-14){
         var gxm=ni2.x+c2*xm + (-vmax*s2)*dsc;
         var gym=ni2.y+s2*xm + ( vmax*c2)*dsc;
-        ctx2d.fillStyle=isLight()?CDef.defLabel:'rgba(56,189,248,.75)';
+        ctx2d.fillStyle=CDef.defLabel;
         ctx2d.font='9px Space Mono,monospace'; ctx2d.textAlign='left';
         ctx2d.fillText('δmax='+vmax.toExponential(2)+'m',wx(gxm)+6,wy(gym));
       }
@@ -1507,7 +1613,7 @@ function frameEquilibrium(res){
   res.rxns.forEach(function(r){
     sumFx+=r.Fx; sumFy+=r.Fy;
     var nd=nodes[r.node];
-    sumMz+=r.Mz + r.Fx*(nd?nd.y:0) - r.Fy*(nd?nd.x:0);
+    sumMz+=r.Mz - r.Fx*(nd?nd.y:0) + r.Fy*(nd?nd.x:0);   // M = Mz + x·Fy − y·Fx (CCW +)
   });
   // Sum applied loads
   var lIds2=Object.keys(loads).map(Number);
@@ -1516,7 +1622,7 @@ function frameEquilibrium(res){
     if(ld.type==='nodal'){
       sumFx+=(ld.Fx||0); sumFy+=(ld.Fy||0);
       var nd=nodes[ld.node];
-      if(nd) sumMz+=(ld.Mz||0)+(ld.Fx||0)*nd.y-(ld.Fy||0)*nd.x;
+      if(nd) sumMz+=(ld.Mz||0)-(ld.Fx||0)*nd.y+(ld.Fy||0)*nd.x;
     } else {
       var mb=members[ld.mem]; if(!mb) return;
       var ni=nodes[mb.ni], nj=nodes[mb.nj]; if(!ni||!nj) return;
@@ -1524,12 +1630,12 @@ function frameEquilibrium(res){
       if(ld.type==='udl'){
         var Fx=(ld.wx||0)*g.L, Fy=(ld.wy||0)*g.L;
         var cx=(ni.x+nj.x)/2, cy=(ni.y+nj.y)/2;
-        sumFx+=Fx; sumFy+=Fy; sumMz+=Fx*cy-Fy*cx;
+        sumFx+=Fx; sumFy+=Fy; sumMz+=Fy*cx-Fx*cy;
       } else {
         var t=(+(ld.a)||0)/g.L;
         var lx=ni.x+(nj.x-ni.x)*t, ly=ni.y+(nj.y-ni.y)*t;
         sumFx+=(ld.Px||0); sumFy+=(ld.Py||0);
-        sumMz+=(ld.Px||0)*ly-(ld.Py||0)*lx;
+        sumMz+=(ld.Py||0)*lx-(ld.Px||0)*ly;
       }
     }
   });
@@ -1576,8 +1682,9 @@ function renderResults(res){
   sh+='<tr><td>Nodes (n)</td><td class="pos">'+nIds.length+'</td></tr>';
   sh+='<tr><td>Members (m)</td><td class="pos">'+mIds.length+'</td></tr>';
   sh+='<tr><td>Constrained DOF (r)</td><td class="pos">'+res.nC+'</td></tr>';
+  if(res.nS) sh+='<tr><td>Spring supports (s)</td><td class="pos">'+res.nS+'</td></tr>';
   sh+='<tr><td>Free DOF</td><td class="pos">'+res.nF+'</td></tr>';
-  sh+='<tr><td>Degree of indeterminacy (3m+r−3n)</td><td class="'+(deg>0?'neg':deg===0?'pos':'z')+'">'+deg+'</td></tr>';
+  sh+='<tr><td>Degree of indeterminacy (3m+r'+(res.nS?'+s':'')+'−3n)</td><td class="'+(deg>0?'neg':deg===0?'pos':'z')+'">'+deg+'</td></tr>';
   sh+='<tr><td>โครงสร้าง</td><td style="color:var(--muted);text-align:right;font-size:10px">'+(deg>0?'Indeterminate ('+deg+'°)':deg===0?'Determinate':'Mechanism')+'</td></tr>';
   sh+='<tr style="border-top:1px solid var(--border2)"><td>ΣFx (check)</td><td class="'+(Math.abs(sumFx)<0.1?'pos':'neg')+'">'+sumFx.toFixed(3)+' kgf</td></tr>';
   sh+='<tr><td>ΣFy (check)</td><td class="'+(Math.abs(sumFy)<0.1?'pos':'neg')+'">'+sumFy.toFixed(3)+' kgf</td></tr>';
@@ -1617,7 +1724,7 @@ function updateHdr(){
   var mIds=Object.keys(members).map(Number);
   var sIds=Object.keys(supports).map(Number);
   var nC=0;
-  sIds.forEach(function(id){var s=supports[id];nC+=(s.ux?1:0)+(s.uy?1:0)+(s.rz?1:0);});
+  sIds.forEach(function(id){var s=supports[id],t=STYPES[s.tk]||{};nC+=(s.ux?1:0)+(s.uy?1:0)+(s.rz?1:0)+(t.kx?1:0)+(t.ky?1:0)+(t.kr?1:0);});
   var deg=3*mIds.length+nC-3*nIds.length;
   var lbl=deg>0?'Indeterminate Frame ('+deg+'°)':deg===0?'Statically Determinate Frame':nIds.length>0?'Mechanism: add more supports':'2D Plane Frame';
   document.getElementById('hdr-type').textContent=lbl;
@@ -1646,7 +1753,7 @@ window.addEventListener('DOMContentLoaded',function(){
   if(localStorage.getItem('theme')==='light'){
     document.documentElement.setAttribute('data-theme','light');
     var b=document.getElementById('btn-theme');
-    if(b){b.textContent='🌙 DARK';b.style.color='#2d6a8a';b.style.background='rgba(45,106,138,.10)';b.style.borderColor='rgba(45,106,138,.35)';}
+    if(b){b.textContent='🌙 DARK';}
   }
   fitView();
   updateHdr();
@@ -1658,50 +1765,53 @@ function toggleTheme(){
   if(html.getAttribute('data-theme')==='light'){
     html.removeAttribute('data-theme');
     btn.textContent='☀ LIGHT';
-    btn.style.color='#c8d0e8';
-    btn.style.background='rgba(255,255,255,0.06)';
-    btn.style.borderColor='rgba(255,255,255,0.15)';
     localStorage.setItem('theme','dark');
   } else {
     html.setAttribute('data-theme','light');
     btn.textContent='🌙 DARK';
-    btn.style.color='#2d6a8a';
-    btn.style.background='rgba(45,106,138,.10)';
-    btn.style.borderColor='rgba(45,106,138,.35)';
     localStorage.setItem('theme','light');
   }
   requestAnimationFrame(redraw);
 }
 
-function captureView(viewName) {
+function captureView(viewName, capW, capH) {
+  // Print figure: fixed size, zoomed to fit the frame (not the on-screen pan/zoom),
+  // so the structure fills the picture on every device.
   var cv = document.getElementById('mc');
   if(!cv) return null;
-
-  // Save current canvas size
   var origW = cv.width, origH = cv.height;
   var origStyleW = cv.style.width, origStyleH = cv.style.height;
-
-  // Scale up 3x for high-res capture
+  var sTx = vTx, sTy = vTy, sSc = vSc;
   var SCALE = 3;
-  var dispW = W(), dispH = H();
-  cv.width  = dispW * SCALE;
-  cv.height = dispH * SCALE;
-  cv.style.width  = dispW + 'px';
-  cv.style.height = dispH + 'px';
+  var dispW = capW || W(), dispH = capH || H();
+  window._capScale = SCALE;
+  cv.width  = dispW * SCALE;  cv.height = dispH * SCALE;
+  cv.style.width  = dispW + 'px';  cv.style.height = dispH + 'px';
   ctx2d.setTransform(SCALE, 0, 0, SCALE, 0, 0);
 
-  // Draw at high-res with light palette
   var prev = currentView;
   setView(viewName);
+  // world margin = how far diagrams stick out from the members; pixel margin = labels
+  var sl = +(document.getElementById('diagScaleRange').value) / 60;
+  var wm = viewName === 'frame' ? 0 : viewName === 'def' ? 0.8 * sl : 1.2 * sl;
+  var nIds = Object.keys(nodes).map(Number);
+  if (nIds.length) {
+    var xs = nIds.map(function(id){ return nodes[id].x; }), ys = nIds.map(function(id){ return nodes[id].y; });
+    var x0 = Math.min.apply(null, xs) - wm, x1 = Math.max.apply(null, xs) + wm;
+    var y0 = Math.min.apply(null, ys) - wm, y1 = Math.max.apply(null, ys) + wm;
+    var px = 70, pyT = 46, pyB = 40;
+    vSc = Math.min((dispW - 2*px) / Math.max(x1 - x0, 0.01), (dispH - pyT - pyB) / Math.max(y1 - y0, 0.01));
+    vSc = Math.max(5, Math.min(400, vSc));
+    vTx = dispW/2 - (x0 + x1)/2 * vSc;
+    vTy = pyT + (dispH - pyT - pyB)/2 + (y0 + y1)/2 * vSc;
+  }
   redrawForCapture();
   var img = cv.toDataURL('image/png');
+  window._capScale = 0;
+  vTx = sTx; vTy = sTy; vSc = sSc;
   setView(prev);
-
-  // Restore original canvas size
-  cv.width  = origW;
-  cv.height = origH;
-  cv.style.width  = origStyleW;
-  cv.style.height = origStyleH;
+  cv.width = origW; cv.height = origH;
+  cv.style.width = origStyleW; cv.style.height = origStyleH;
   var dpr = window.devicePixelRatio || 1;
   ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
   redraw();
@@ -1753,11 +1863,11 @@ function printReport(){
   if(!cv){alert('ไม่พบพื้นที่วาดรูป');return;}
 
   // light copies of the five views for white paper
-  var imgFrame = captureView('frame');
-  var imgAFD   = captureView('afd');
-  var imgSFD   = captureView('sfd');
-  var imgBMD   = captureView('bmd');
-  var imgDef   = captureView('def');
+  var imgFrame = captureView('frame', 900, 420);
+  var imgAFD   = captureView('afd', 900, 420);
+  var imgSFD   = captureView('sfd', 900, 420);
+  var imgBMD   = captureView('bmd', 900, 420);
+  var imgDef   = captureView('def', 900, 420);
 
   var res=solveRes;
   var nIds=Object.keys(nodes).map(Number), mIds=Object.keys(members).map(Number);
@@ -1782,13 +1892,13 @@ function printReport(){
   function TR(cells){return '<tr>'+cells.map(function(c){return typeof c==='string'&&c.charAt(0)==='<'?c:'<td class="r">'+c+'</td>';}).join('')+'</tr>';}
   function TDc(t){return '<td>'+t+'</td>';}
   function TDl(t){return '<td class="l">'+t+'</td>';}
-  var SUPN={fixed:'ยึดแน่น',pin:'หมุด',roller_v:'ล้อเลื่อน รับแรงแนวดิ่ง',roller_h:'ล้อเลื่อน รับแรงแนวราบ',free:'อิสระ'};
+  var SUPN={fixed:'ยึดแน่น',pin:'หมุด',roller_v:'ล้อเลื่อน รับแรงแนวดิ่ง',roller_h:'ล้อเลื่อน รับแรงแนวราบ',free:'อิสระ',spring_v:'สปริงแนวดิ่ง',spring_h:'สปริงแนวราบ',spring_r:'สปริงหมุน',pin_r:'หมุด + สปริงหมุน',roller_r:'ล้อเลื่อน + สปริงหมุน'};
   var b='';
 
   // 1 ─ input data
   b+=HD('ข้อมูลโครงสร้าง','2D Plane Frame · 3 DOF/node');
   var tNodes=TB(['จุดต่อ','x (m)','y (m)'],nIds.map(function(id){return TR([TDc('n'+id),fN(nodes[id].x,2),fN(nodes[id].y,2)]);}));
-  var tSup=TB(['จุดต่อ','ชนิด','DOF ที่ยึด'],sIds.map(function(id){var s=supports[id];var f=[s.ux?'u':'',s.uy?'v':'',s.rz?'θ':''].filter(Boolean).join(', ');return TR([TDc('n'+s.node),TDl(SUPN[s.tk]||s.tk),TDc(f||'—')]);}));
+  var tSup=TB(['จุดต่อ','ชนิด','DOF ที่ยึด','สปริง'],sIds.map(function(id){var s=supports[id];var f=[s.ux?'u':'',s.uy?'v':'',s.rz?'θ':''].filter(Boolean).join(', ');var k=supK(s),ks=[k.x?'k<sub>x</sub> = '+fN(k.x,0)+' kg/m':'',k.y?'k<sub>y</sub> = '+fN(k.y,0)+' kg/m':'',k.r?'k<sub>θ</sub> = '+fN(k.r,0)+' kg·m/rad':''].filter(Boolean).join(', ');return TR([TDc('n'+s.node),TDl(SUPN[s.tk]||s.tk),TDc(f||'—'),TDl(ks||'—')]);}));
   var tMem=TB(['ชิ้นส่วน','i → j','E (kg/cm²)','A (cm²)','I (cm⁴)'],mIds.map(function(id){var m=members[id];return TR([TDc('m'+id),TDc('n'+m.ni+' → n'+m.nj),fN(m.E,0),fN(m.A,2),fN(m.I,0)]);}));
   var tLd=TB(['#','ชนิด','ตำแหน่ง','ค่า'],lIds.map(function(id){
     var l=loads[id], v=[];
@@ -1863,8 +1973,11 @@ function printReport(){
   bd+=S('n, m','จำนวนจุดต่อ, จำนวนชิ้นส่วน','',nIds.length+', '+mIds.length);
   bd+=S('DOF รวม','3n','3 × '+nIds.length,res.nDOF);
   bd+=S('r','DOF ที่ยึดโดยจุดรองรับ','',res.nC);
+  if(res.nS) bd+=S('s','จำนวนสปริงที่จุดรองรับ','',res.nS);
   bd+=S('DOF อิสระ','3n − r','3 × '+nIds.length+' − '+res.nC,res.nF);
-  bd+=S('i','3m + r − 3n','3 × '+mIds.length+' + '+res.nC+' − 3 × '+nIds.length,res.deg);
+  if(res.nS) bd+=S('i','3m + r + s − 3n','3 × '+mIds.length+' + '+res.nC+' + '+res.nS+' − 3 × '+nIds.length,res.deg);
+  else bd+=S('i','3m + r − 3n','3 × '+mIds.length+' + '+res.nC+' − 3 × '+nIds.length,res.deg);
+  if(res.nS) bd+=N('จุดรองรับสปริง: บวกค่า k เข้าแนวทแยงของ [K<sub>ff</sub>] ที่ DOF นั้น (DOF ยังเป็นอิสระ) และแรงปฏิกิริยาของสปริง R = −k·d');
   bd+=N(res.deg>0?'i > 0 เป็นโครงสร้างอินดีเทอร์มิเนท '+res.deg+' ระดับ':res.deg===0?'i = 0 เป็นโครงสร้างดีเทอร์มิเนท':'i < 0 โครงสร้างไม่มีเสถียรภาพ');
   bd+=S('{d<sub>f</sub>}','[K<sub>ff</sub>]<sup>−1</sup>{F<sub>f</sub>}','แก้ด้วย Gauss elimination','');
   bd+=S('{R}','[K]{d} − {F}','ที่ DOF ที่ถูกยึด','');
@@ -1873,8 +1986,8 @@ function printReport(){
 
   // 5 ─ joint displacements
   b+=HD('การเคลื่อนตัวที่จุดต่อ','');
-  b+='<div class="rp-c2t"><div>'+TB(['จุดต่อ','u (m)','v (m)','θ (rad)'],nIds.map(function(id){var k=res.nIdx[id];return TR([TDc('n'+id),fN(res.D[k*3],5),fN(res.D[k*3+1],5),fN(res.D[k*3+2],5)]);}))+'</div>'
-    +'<div>'+FIG(imgDef,'รูปการโก่งตัว (ขยายสเกลเพื่อให้เห็นรูปร่าง)')+'</div></div>';
+  b+=TB(['จุดต่อ','u (m)','v (m)','θ (rad)'],nIds.map(function(id){var k=res.nIdx[id];return TR([TDc('n'+id),fN(res.D[k*3],5),fN(res.D[k*3+1],5),fN(res.D[k*3+2],5)]);}))
+    +FIG(imgDef,'รูปการโก่งตัว (ขยายสเกลเพื่อให้เห็นรูปร่าง)',true);
 
   // 6 ─ reactions + equilibrium
   var eq=frameEquilibrium(res), okX=Math.abs(eq.Fx)<0.1, okY=Math.abs(eq.Fy)<0.1, okM=Math.abs(eq.Mz)<0.5, eqOk=okX&&okY&&okM;
@@ -1903,7 +2016,7 @@ function printReport(){
   });
   b+=SUB('ค่าสูงสุดตามความยาวชิ้นส่วน');
   b+=TB(['ชิ้นส่วน','N (kg)','x (m)','V (kg)','x (m)','M (kg·m)','x (m)'],dRows);
-  b+='<div class="rp-fg">'+FIG(imgAFD,'แผนภาพแรงตามแนวแกน (AFD) หน่วย kg')+FIG(imgSFD,'แผนภาพแรงเฉือน (SFD) หน่วย kg')+'</div>';
+  b+=FIG(imgAFD,'แผนภาพแรงตามแนวแกน (AFD) หน่วย kg',true)+FIG(imgSFD,'แผนภาพแรงเฉือน (SFD) หน่วย kg',true);
   b+=FIG(imgBMD,'แผนภาพโมเมนต์ดัด (BMD) หน่วย kg·m',true);
 
   // 8 ─ summary
