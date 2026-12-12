@@ -339,7 +339,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
   </div>
   <div class="sg">
     <div class="sg-title">หมายเหตุ</div>
-    <div style="font-size:11px;color:rgba(255,255,255,0.6);line-height:1.7">ตรวจแรงอัดร่วมกับโมเมนต์ตาม AISC 360-22 H1.1 และแรงเฉือนตาม G6<br>หน้าตัดกลมสมมาตรรอบแกน จึงใช้โมเมนต์และแรงเฉือนลัพธ์ M<sub>r</sub> = √(M<sub>x</sub>² + M<sub>y</sub>²), V<sub>r</sub> = √(V<sub>x</sub>² + V<sub>y</sub>²)<br>P คือแรงอัด (kg), n คือจำนวนหน้าตัด</div>
+    <div style="font-size:11px;color:rgba(255,255,255,0.6);line-height:1.7">ตรวจแรงอัดร่วมกับโมเมนต์ตาม AISC 360-22 H1.1 และแรงเฉือนตาม G5<br>หน้าตัดกลมสมมาตรรอบแกน จึงใช้โมเมนต์และแรงเฉือนลัพธ์ M<sub>r</sub> = √(M<sub>x</sub>² + M<sub>y</sub>²), V<sub>r</sub> = √(V<sub>x</sub>² + V<sub>y</sub>²)<br>P คือแรงอัด (kg), n คือจำนวนหน้าตัด</div>
   </div>
   </div>
 </div>
@@ -468,13 +468,13 @@ canvas{display:block;border-radius:4px;background:#0f1117}
         </div>
     </div>
 
-    <!-- ── SHEAR G6 ── -->
+    <!-- ── SHEAR G5 ── -->
     <div class="print-header-repeat print-break-before" aria-hidden="true">
         <div class="ph-left">Solid Round Bar — AISC 360-22<small>Shear , Torsion , Compression</small></div>
         <div class="ph-right"><span class="print-date-repeat"></span><br>CivilToolsKit — Automated Calculation</div>
     </div>
     <div class="sec-block">
-        <div class="sec-hdr"><span class="sec-tag tag-red">G6 Shear</span><span class="sec-title">Shear Strength</span><span class="sec-ref">AISC 360-22 G6</span></div>
+        <div class="sec-hdr"><span class="sec-tag tag-red">G5 Shear</span><span class="sec-title">Shear Strength</span><span class="sec-ref">AISC 360-22 G5 (by analogy, round HSS)</span></div>
         <div class="rep-grid">
             <div class="rep-col">
                 <div class="sdiv" style="color:var(--cyan)">Critical Shear Stress F<sub>cr</sub> &amp; Web Area</div>
@@ -490,7 +490,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
                 </div>
             </div>
             <div class="rep-col">
-                <div class="sdiv" style="color:var(--cyan)">V<sub>n</sub> = F<sub>cr</sub> · A<sub>g</sub>/2 &nbsp;(Eq. G6-1)</div>
+                <div class="sdiv" style="color:var(--cyan)">V<sub>n</sub> = F<sub>cr</sub> · A<sub>g</sub>/2 &nbsp;(Eq. G5-1)</div>
                 <div class="calc-block">
                     <div class="calc-line1"><span class="cl-body">V<sub>n</sub> = F<sub>cr</sub> · A<sub>g</sub> / 2</span></div>
                     <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="sh_Vn_sub">—</span></div>
@@ -508,9 +508,9 @@ canvas{display:block;border-radius:4px;background:#0f1117}
         </div>
     </div>
 
-    <!-- ── TORSION H3.2 ── -->
+    <!-- ── TORSION H3.3 ── -->
     <div class="sec-block">
-        <div class="sec-hdr"><span class="sec-tag tag-yellow">H3.2 Torsion</span><span class="sec-title">Torsional Strength</span><span class="sec-ref">AISC 360-22 H3.2</span></div>
+        <div class="sec-hdr"><span class="sec-tag tag-yellow">H3.3 Torsion</span><span class="sec-title">Torsional Strength</span><span class="sec-ref">AISC 360-22 H3.3</span></div>
         <div class="rep-grid">
             <div class="rep-col">
                 <div class="sdiv" style="color:var(--cyan)">Torsion Shear Stress F<sub>cr,T</sub></div>
@@ -526,7 +526,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
                 </div>
             </div>
             <div class="rep-col">
-                <div class="sdiv" style="color:var(--cyan)">T<sub>n</sub> = F<sub>cr</sub> · C &nbsp;(Eq. H3-1)</div>
+                <div class="sdiv" style="color:var(--cyan)">T<sub>n</sub> = F<sub>cr</sub> · C &nbsp;(H3.3)</div>
                 <div class="calc-block">
                     <div class="calc-line1"><span class="cl-body">T<sub>n</sub> = F<sub>cr</sub> · C</span></div>
                     <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="to_Tn_sub">—</span></div>
@@ -630,7 +630,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
                     </tr>
                     <tr>
                         <td>Shear V<sub>n</sub></td>
-                        <td style="color:rgba(255,255,255,.5)">G6</td>
+                        <td style="color:rgba(255,255,255,.5)">G5</td>
                         <td class="val"><span id="sum_Vn">—</span> kg</td>
                         <td>0.90</td>
                         <td class="val"><span id="sum_phiVn">—</span> kg</td>
@@ -639,7 +639,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
                     </tr>
                     <tr>
                         <td>Torsion T<sub>n</sub></td>
-                        <td style="color:rgba(255,255,255,.5)">H3.2</td>
+                        <td style="color:rgba(255,255,255,.5)">H3.3</td>
                         <td class="val"><span id="sum_Tn">—</span> kg·m</td>
                         <td>0.90</td>
                         <td class="val"><span id="sum_phiTn">—</span> kg·m</td>
@@ -660,8 +660,8 @@ canvas{display:block;border-radius:4px;background:#0f1117}
             <div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
                 <div class="gov"><div class="gov-lbl">Tension Governing</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_tn">YIELD</span><span id="fm_tn">ควบคุมโดยการคราก</span></div></div>
                 <div class="gov"><div class="gov-lbl">Flexure (F11)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_fl">PLASTIC</span><span id="fm_fl">โมเมนต์พลาสติก M<sub>p</sub></span></div></div>
-                <div class="gov"><div class="gov-lbl">Shear (G6)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag">YIELD</span>ครากจากแรงเฉือน (0.6F<sub>y</sub>)</div></div>
-                <div class="gov"><div class="gov-lbl">Torsion (H3.2)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag">YIELD</span>ครากจากแรงบิด (0.6F<sub>y</sub>)</div></div>
+                <div class="gov"><div class="gov-lbl">Shear (G5)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag">YIELD</span>ครากจากแรงเฉือน (0.6F<sub>y</sub>)</div></div>
+                <div class="gov"><div class="gov-lbl">Torsion (H3.3)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag">YIELD</span>ครากจากแรงบิด (0.6F<sub>y</sub>)</div></div>
                 <div class="gov"><div class="gov-lbl">Compression (E3)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_co">INELASTIC</span><span id="fm_co">โก่งเดาะช่วงอินอีลาสติก</span></div></div>
             </div>
         </div>
@@ -852,9 +852,9 @@ function calculate(){
   const Mn = Math.min(Mp, 1.6*My);   // F11-1: Mn = Mp ≤ 1.6My
 
   sv('fl_Mp', Mp*kgf, 1);
-  tx('fl_Mp_sub', f(Fy_ksc,1)+' ksc × '+f(Z/1e6,5)+' m³');
+  tx('fl_Mp_sub', f(Fy_ksc,1)+' ksc × '+f(Z/1e3,2)+' cm³ / 100');
   sv('fl_My', My*kgf, 1);
-  tx('fl_My_sub', f(Fy_ksc,1)+' ksc × '+f(S/1e6,5)+' m³');
+  tx('fl_My_sub', f(Fy_ksc,1)+' ksc × '+f(S/1e3,2)+' cm³ / 100');
 
   const ratio = Mp/My;   // = Z/S = (D³/6)/(πD³/32) = 32/(6π) ≈ 1.698
   if(Mp <= 1.6*My){
@@ -866,9 +866,9 @@ function calculate(){
   sv('fl_phiMn', 0.90*Mn*kgf, 1);
   sv('fl_ASDMn', Mn/1.67*kgf, 1);
 
-  // ── Shear G6 ──
+  // ── Shear G5 ──
   const Fcr_sh = 0.6*Fy;    // Solid bar: always shear yielding
-  const Vn = Fcr_sh*Ag/(2*1e3);   // kN  (G6-1: Vn = Fcr·Ag/2)
+  const Vn = Fcr_sh*Ag/(2*1e3);   // kN  (G5-1: Vn = Fcr·Ag/2)
 
   sv('sh_Fcr', Fcr_sh*ksc, 1);
   sv('sh_Aw', Ag, 0);
@@ -877,13 +877,13 @@ function calculate(){
   sv('sh_phiVn', 0.90*Vn*kgf, 0);
   sv('sh_ASDVn', Vn/1.67*kgf, 0);
 
-  // ── Torsion H3.2 ──
+  // ── Torsion H3.3 ──
   const Fcr_to = 0.6*Fy;    // Solid round: shear yielding (H3-3)
-  const Tn = Fcr_to*C/1e6;  // kN·m  (H3-1: Tn = Fcr·C)
+  const Tn = Fcr_to*C/1e6;  // kN·m  (H3.3: Tn = Fcr·C)
 
   sv('to_Fcr', Fcr_to*ksc, 1);
   sv('to_C', C/1e3, 2);
-  tx('to_Tn_sub', f(Fcr_to*ksc,1)+' ksc × '+f(C/1e3,2)+' ×10³ mm³');
+  tx('to_Tn_sub', f(Fcr_to*ksc,1)+' ksc × '+f(C/1e3,2)+' cm³ / 100');
   sv('to_Tn', Tn*kgf, 1);
   sv('to_phiTn', 0.90*Tn*kgf, 1);
   sv('to_ASDTn', Tn/1.67*kgf, 1);
@@ -921,7 +921,7 @@ function calculate(){
   sv('sum_Tn', Tn*kgf, 1); sv('sum_phiTn', 0.90*Tn*kgf, 1); sv('sum_ASDTn', Tn/1.67*kgf, 1);
   sv('sum_Pnc', Pn_co*kgf, 0); sv('sum_phiPnc', 0.90*Pn_co*kgf, 0); sv('sum_ASDPnc', Pn_co/1.67*kgf, 0);
 
-  // ── Combined Check — AISC 360-22 H1.1 (axial + flexure) + G6 shear ──
+  // ── Combined Check — AISC 360-22 H1.1 (axial + flexure) + G5 shear ──
   // Solid round is axisymmetric → use resultant moment / shear
   const PV=id=>{const x=Math.abs(pi(id));return isFinite(x)?x:0;};
   const Pap=PV('inp_P'),Mxap=PV('inp_Mx'),Myap=PV('inp_My'),Vxap=PV('inp_Vx'),Vyap=PV('inp_Vy');
@@ -944,7 +944,7 @@ function calculate(){
       ? f(Pap,0)+'/'+f(Pc,0)+' + (8/9)('+f(Mr,1)+'/'+f(Mc,1)+')'
       : f(Pap,0)+'/(2·'+f(Pc,0)+') + '+f(Mr,1)+'/'+f(Mc,1))
     +'  [H1-1'+(prr>=0.2?'a':'b')+', '+(isASD?'ASD Ω=1.67':'LRFD φ=0.90')+', Mr=√(Mx²+My²)]');
-  tx('ck_v_sub',f(Vres,0)+' / '+f(Vc,0)+'  [G6, '+(isASD?'Vn/1.67':'0.9·Vn')+' ×n='+f(nSec,0)+', Vr=√(Vx²+Vy²)]');
+  tx('ck_v_sub',f(Vres,0)+' / '+f(Vc,0)+'  [G5, '+(isASD?'Vn/1.67':'0.9·Vn')+' ×n='+f(nSec,0)+', Vr=√(Vx²+Vy²)]');
 
   // ── Torsion — AISC 360-22 H3.3 (non-HSS): τ = τV + τT ≤ 0.6Fy (φ = 0.90 / Ω = 1.67) ──
   const Tap=Math.abs(parseFloat(String((document.getElementById('inp_T')||{}).value||'0').replace(/,/g,'')))||0;
@@ -1029,13 +1029,13 @@ function buildBook(k){
   h += design('<sub>b</sub>M<sub>n</sub>', ['M<sub>n</sub>', k.Mn], '0.90', '1.67', km, 'kg·m');
 
   // 5 ─ shear
-  H('กำลังรับแรงเฉือน', 'AISC 360-22 G6');
+  H('กำลังรับแรงเฉือน', 'AISC 360-22 G5 (by analogy, round HSS)');
   h += S('F<sub>cr</sub>', '0.6F<sub>y</sub>', `0.6 × ${Fy}`, f(k.Fcr_sh*ksc,1), 'ksc');
   h += S('V<sub>n</sub>', 'F<sub>cr</sub>A<sub>g</sub>/2', `${f(k.Fcr_sh*ksc,1)} × ${Agc} / 2`, kg(k.Vn), 'kg');
   h += design('<sub>v</sub>V<sub>n</sub>', ['V<sub>n</sub>', k.Vn], '0.90', '1.67', kg, 'kg');
 
   // 6 ─ torsion
-  H('กำลังรับแรงบิด', 'AISC 360-22 H3.2');
+  H('กำลังรับแรงบิด', 'AISC 360-22 H3.3');
   h += S('C', 'πD³/16', `π × ${Dm}³ / 16`, f(k.C/1e3,2), '×10³ mm³');
   h += S('F<sub>cr</sub>', '0.6F<sub>y</sub>', `0.6 × ${Fy}`, f(k.Fcr_to*ksc,1), 'ksc');
   h += S('T<sub>n</sub>', 'F<sub>cr</sub>C', `${f(k.Fcr_to*ksc,1)} × ${f(k.C/1e3,2)} / 100`, km(k.Tn), 'kg·m');
@@ -1053,7 +1053,7 @@ function buildBook(k){
   h += design('<sub>c</sub>P<sub>n</sub>', ['P<sub>n</sub>', k.Pn_co], '0.90', '1.67', kg, 'kg');
 
   // 8 ─ applied forces
-  H('ตรวจสอบแรงที่กระทำ', 'AISC 360-22 H1.1, G6, H3');
+  H('ตรวจสอบแรงที่กระทำ', 'AISC 360-22 H1.1, G5, H3');
   const n = f(k.nSec,0), cap = (sym, Rn, fmt) => k.isASD ? [`${sym}/1.67 × n`, `${fmt(Rn)} / 1.67 × ${n}`] : [`0.90${sym} × n`, `0.90 × ${fmt(Rn)} × ${n}`];
   h += N(`วิธี ${k.isASD?'ASD (Ω = 1.67)':'LRFD (φ = 0.90)'} จำนวนหน้าตัด n = ${n}`);
   h += N('หน้าตัดกลมสมมาตรรอบแกน จึงใช้โมเมนต์และแรงเฉือนลัพธ์');
@@ -1075,7 +1075,7 @@ function buildBook(k){
   h += S('IR', a ? 'P<sub>r</sub>/P<sub>c</sub> + 8/9(M<sub>r</sub>/M<sub>c</sub>)' : 'P<sub>r</sub>/2P<sub>c</sub> + M<sub>r</sub>/M<sub>c</sub>',
          a ? `${f(k.Pap,0)}/${f(k.Pc,0)} + 8/9(${f(k.Mr,1)}/${f(k.Mc,1)})` : `${f(k.Pap,0)}/(2 × ${f(k.Pc,0)}) + ${f(k.Mr,1)}/${f(k.Mc,1)}`, f(k.IR,3));
   h += CK(`IR = ${f(k.IR,3)} ≤ 1.00`, k.IR<=1);
-  h += sub('แรงเฉือน (G6)');
+  h += sub('แรงเฉือน (G5)');
   h += CK(`V<sub>r</sub>/V<sub>c</sub> = ${f(k.Vres,0)} / ${f(k.Vc,0)} = ${f(k.Vrat,3)} ≤ 1.00`, k.Vrat<=1);
   h += sub('แรงบิด (H3)');
   h += CK(`T<sub>r</sub>/T<sub>c</sub> = ${f(k.Tap,1)} / ${f(k.Tc,1)} = ${f(k.Trat,3)} ≤ 1.00`, k.Trat<=1);
@@ -1092,10 +1092,10 @@ function buildBook(k){
   // summary
   const rows = [
     ['แรงดึง (คราก)', 'D2', k.Pn_y, 0.90, 1.67, kg, 'kg'], ['แรงดึง (แตกหัก)', 'D2', k.Pn_r, 0.75, 2.00, kg, 'kg'],
-    ['โมเมนต์ดัด', 'F11', k.Mn, 0.90, 1.67, km, 'kg·m'], ['แรงเฉือน', 'G6', k.Vn, 0.90, 1.67, kg, 'kg'],
-    ['แรงบิด', 'H3.2', k.Tn, 0.90, 1.67, km, 'kg·m'], ['แรงอัด', 'E3', k.Pn_co, 0.90, 1.67, kg, 'kg'],
+    ['โมเมนต์ดัด', 'F11', k.Mn, 0.90, 1.67, km, 'kg·m'], ['แรงเฉือน', 'G5', k.Vn, 0.90, 1.67, kg, 'kg'],
+    ['แรงบิด', 'H3.3', k.Tn, 0.90, 1.67, km, 'kg·m'], ['แรงอัด', 'E3', k.Pn_co, 0.90, 1.67, kg, 'kg'],
   ];
-  const cks = [['แรงอัดร่วมกับโมเมนต์ดัด', 'H1.1', k.IR], ['แรงเฉือน', 'G6', k.Vrat], ['แรงบิด', 'H3', k.Trat], ['แรงเฉือนร่วมกับแรงบิด', 'H3.3', k.IR33]];
+  const cks = [['แรงอัดร่วมกับโมเมนต์ดัด', 'H1.1', k.IR], ['แรงเฉือน', 'G5', k.Vrat], ['แรงบิด', 'H3', k.Trat], ['แรงเฉือนร่วมกับแรงบิด', 'H3.3', k.IR33]];
   const fails = cks.filter(r => !(r[2]<=1)).length;
   const head = '<tr><th>รายการ</th><th>สัญลักษณ์</th><th>ค่า</th><th>หน่วย</th></tr>';
   const hd = (q, i) => `<h2 class="rp-h">${i+1} — ${q.t}${q.ref?`<span class="rp-hr2">${q.ref}</span>`:''}</h2>`;
@@ -1174,7 +1174,7 @@ document.getElementById('btn-print').addEventListener('click', ()=>{
 <script src="mobile-tabs.js"></script>
 <script>
 initMobileTabs({after:'.hdr', top:52, tabs:[{label:'ข้อมูล', el:'.sidebar'}].concat(
-  ['รูปหน้าตัด','Properties','D2 Tension','F11 Flexure','G6 Shear','H3.2 Torsion','E3 Compr','สรุป']
+  ['รูปหน้าตัด','Properties','D2 Tension','F11 Flexure','G5 Shear','H3.3 Torsion','E3 Compr','สรุป']
     .map((label,i)=>({label, el:document.querySelectorAll('.main > .sec-block')[i]})))});
 </script>
 <script src="print-cols.js"></script><!-- iPhone/Safari: จัดรายการคำนวณ 2 คอลัมน์ตอนพิมพ์ -->

@@ -408,7 +408,7 @@ tr:hover td{background:rgba(74,144,217,.04)}
       <div class="result-row" style="justify-content:flex-end"><span id="res-biaxCheck">—</span></div>
       <div class="sdiv"><span>Shear Capacity</span></div>
       <div class="result-row"><span class="result-label">Av <em>(2-leg)</em></span><span class="result-value" id="res-Av">—</span></div>
-      <div class="result-row"><span class="result-label">Vs</span><span class="result-value green" id="res-Vs">—</span></div>
+      <div class="result-row"><span class="result-label">Vs <em>(x / y)</em></span><span class="result-value green" id="res-Vs">—</span></div>
       <div class="result-row"><span class="result-label">Vc-x</span><span class="result-value cyan" id="res-Vcx">—</span></div>
       <div class="result-row"><span class="result-label">ϕVn-x <em>(0.75)</em></span><span class="result-value cyan" id="res-Vnx">—</span></div>
       <div class="result-row"><span class="result-label">Vu-x (demand)</span><span class="result-value" id="res-Vx-demand">—</span></div>
@@ -1047,7 +1047,15 @@ function calculate() {
       { x: Math.max(0, pb.phiMn),   y: 0 },
       { x: 0,                       y: phiPnt },
     ];
-    return { mzt, bal, tcl, pb, curve, cB, cT, d, dp: Math.min(...layers.map(L => L.y)) };
+    // จุดแทรก 4 จุดระหว่าง balanced (cB) กับ tension-controlled (cT): คำนวณด้วย strain compatibility และ φ เดียวกัน
+    // ใช้ตรวจกำลังเท่านั้น (curve 6 จุดหลักยังใช้แสดงกราฟ/ตาราง) เพื่อลดความคลาดเคลื่อนจากการต่อเส้นตรง
+    const mid = [1, 2, 3, 4].map(k => sectionAt(cB + (cT - cB) * k / 5, b, h, layers));
+    const curveChk = [
+      curve[0], curve[1], curve[2],
+      ...mid.map(p => ({ x: Math.max(0, p.phiMn), y: capP(p.phiPn) })),
+      curve[3], curve[4], curve[5],
+    ];
+    return { mzt, bal, tcl, pb, curve, curveChk, cB, cT, d, dp: Math.min(...layers.map(L => L.y)) };
   }
   // X axis: depth H, compression face width W (face bars n(Y) → Ast_y)
   const AX = axisPoints(i.W, i.H, layersFor('X'));
@@ -1057,6 +1065,7 @@ function calculate() {
   const mzt_y = AY.mzt, bal_y = AY.bal, tcl_y = AY.tcl, pb_y = AY.pb;
   const Cb_x = AX.cB, Cb_y = AY.cB;
   const curveX = AX.curve, curveY = AY.curve;
+  const curveXc = AX.curveChk, curveYc = AY.curveChk;   // + จุดแทรกระหว่าง balanced–tension-controlled (ใช้ตรวจกำลัง)
 
   // ── Slenderness — ACI 6.2.5 / 6.6.4 (nonsway) ──
   // M1/M2 unknown → assume single curvature M1/M2 = −1 (conservative):
@@ -1108,9 +1117,12 @@ function calculate() {
     const Vc  = Math.min(Math.max(0, vc) * b * d / 1000, VcMax);       // tons
     const VsRaw = Av * i.fys * d / s_cm / 1000;                        // tons (22.5.8.5.3)
     const VsMax = 2.12 * sqfc * b * d / 1000;                          // 22.5.1.2
-    const Vs  = VsRaw;
+    const tier4 = VsRaw > 1.06 * sqfc * b * d / 1000;                  // Vs > 1.06√f'c·b·d → ใช้ d/4
+    const sMaxV = tier4 ? Math.min(d / 4, 30) : Math.min(d / 2, 60);   // Table 9.7.6.2.2 / 10.7.6.5.2
+    const sVsOK = s_cm <= sMaxV + 1e-9;                                // s ≤ s,max จึงคิด Vs ได้
+    const Vs  = sVsOK ? VsRaw : 0;                                     // s > s,max → ไม่นับ Vs
     const phiVn = PHI_V * (Vc + Vs);
-    return { NuAg, axial, Av, Avmin, method, lamS, rhow, Vc, VcMax, Vs, VsMax, sectionOK: VsRaw <= VsMax, phiVn };
+    return { NuAg, axial, Av, Avmin, method, lamS, rhow, Vc, VcMax, Vs, VsRaw, sVsOK, sMaxV, tier4, VsMax, sectionOK: !sVsOK || VsRaw <= VsMax, phiVn };
   }
   const SX = shearAxis(i.W, AX.d, isSpiral ? Ast / 2 : Ast_y, legsX * Ab);
   const SY = shearAxis(i.H, AY.d, isSpiral ? Ast / 2 : Ast_x, legsY * Ab);
@@ -1122,7 +1134,7 @@ function calculate() {
   const shearOK_x = Vx_tons <= Vn_x && SX.sectionOK;
   const shearOK_y = Vy_tons <= Vn_y && SY.sectionOK;
 
-  // Capacity φMn at demand P on the φ-curve (linear between key points — conservative)
+  // Capacity φMn at demand P on the φ-curve (linear between key points + 4 intermediate c between balanced and tension-controlled)
   function isInsideCurve(Mn, Pn, curve) {
     let maxMn = 0, found = false;
     for (let j = 0; j < curve.length - 1; j++) {
@@ -1136,8 +1148,8 @@ function calculate() {
     }
     return { inside: found && Mn <= maxMn, capacity: found ? maxMn : 0 };
   }
-  const chkX = isInsideCurve(demandMx, demandP, curveX);
-  const chkY = isInsideCurve(demandMy, demandP, curveY);
+  const chkX = isInsideCurve(demandMx, demandP, curveXc);
+  const chkY = isInsideCurve(demandMy, demandP, curveYc);
   const MnX_atP = chkX.capacity; // φMn-x at demand P, t-m
   const MnY_atP = chkY.capacity;
 
@@ -1208,6 +1220,14 @@ function calculate() {
   const dsMin = i.DB > 32 ? 12.7 : 9.5;                                // 25.7.2.2 / 25.7.3.2 (#3 / #4)
   addC(`∅${isSpiral ? 'เกลียว' : 'ปลอก'} ≥ ${dsMin} mm (${i.DB > 32 ? '#4' : '#3'})`, `${i.RB} mm`, i.RB >= dsMin);
 
+  // ระยะเรียงเหล็กปลอก s ≤ s,max (d/2 หรือ d/4) จึงคิด Vs ได้ (10.7.6.5.2 / 9.7.6.2.2) · ถ้าเกิน ไม่นับ Vs (Vs = 0)
+  // ถ้า Vu > 0.5φVc ต้องมีเหล็กปลอกรับแรงเฉือนแต่ระยะเรียงเกิน → FAIL · ถ้าไม่ต้อง → เตือน
+  [['X', SX, AX.d, Math.abs(i.Vx) / 1000], ['Y', SY, AY.d, Math.abs(i.Vy) / 1000]].forEach(([ax, Sh, dd, Vu_ax]) => {
+    const needTies = Vu_ax > 0.5 * PHI_V * Sh.Vc;
+    Sh.sChk = Sh.sVsOK ? true : (needTies ? false : 'warn');
+    addC(`@ ≤ ${Sh.tier4 ? 'd/4' : 'd/2'} จึงคิด Vs ได้ (แกน ${ax})`, Sh.sVsOK ? `${cmT(s_cm)} ≤ ${cmT(Sh.sMaxV)}` : `${cmT(s_cm)} > ${cmT(Sh.sMaxV)} ${needTies ? 'ต้องมีเหล็กปลอกรับแรงเฉือน' : 'ไม่นับ Vs (Vs = 0)'}`, Sh.sChk);
+  });
+
   // Lateral support of face bars (25.7.2.3): every corner + alternate bar supported,
   // no unsupported bar > 15 cm clear from a supported bar. Crossties placed evenly.
   function faceSupport(n, faceLen, nCross) {
@@ -1274,15 +1294,30 @@ function calculate() {
     });
   }
 
+  // ข้อกำหนดอื่น ๆ (แยกจากรายการเหล็กปลอก/การยึดรั้ง)
+  const chkRows = [];
+  const rhoG = Ast / A, rhoGOK = rhoG >= 0.01 - 1e-9 && rhoG <= 0.08 + 1e-9;        // 10.6.1.1
+  chkRows.push({ label: 'ρg อยู่ระหว่าง 1% ถึง 8% (10.6.1.1)', value: `${(rhoG * 100).toFixed(2)}%`, ok: rhoGOK });
+  const deltaChk = [];                                                              // 6.2.5.3: δns·M2 ≤ 1.4·M2 (บังคับ)
+  [['X', magX, Mx_t], ['Y', magY, My_t]].forEach(([ax, M, M0]) => {
+    if (!M.slender || Pu_t <= 0 || M.delta === Infinity) return;
+    const m2 = Math.max(M0, M.Mmin), okM = M.delta * m2 <= 1.4 * m2 + 1e-9;
+    deltaChk.push({ ax, delta: M.delta, mag: M.delta * m2, lim: 1.4 * m2, ok: okM });
+    chkRows.push({ label: `δns·M2 ≤ 1.4·M2 (แกน ${ax}) (6.2.5.3)`, value: `${(M.delta * m2).toFixed(3)} ${okM ? '≤' : '>'} ${(1.4 * m2).toFixed(3)} t-m`, ok: okM });
+  });
   const confOK = confRows.every(r => r.ok !== false);
   const confTitle = { tied: 'ปลอกเดี่ยว (ACI 25.7.2)', cross: 'ปลอก + เหล็กยึดรั้ง (ACI 25.7.2)',
                       spiral: 'ปลอกเกลียว (ACI 25.7.3)', seismic: 'ปลอกรัดแผ่นดินไหว (ACI 18.7.5)' }[tieType];
   document.getElementById('conf-title').textContent = confTitle;
   const pill = ok => ok === null ? '<span class="status-pill" style="opacity:.7">ตรวจในแบบ</span>'
+    : ok === 'warn' ? '<span class="status-pill status-warn">เตือน</span>'
     : `<span class="status-pill ${ok ? 'status-ok' : 'status-fail'}">${ok ? 'ผ่าน' : 'ไม่ผ่าน'}</span>`;
   document.getElementById('res-conf').innerHTML = confRows.map(r =>
     `<div class="result-row"><span class="result-label">${r.label}</span><span class="result-value" style="display:flex;gap:8px;align-items:center">${r.value} ${pill(r.ok)}</span></div>`
-  ).join('') + `<div class="result-row"><span class="result-label" style="font-weight:700;color:#fff">ผลตรวจสอบ</span><span id="res-stirrup-check">${pill(confOK)}</span></div>`;
+  ).join('') + `<div class="result-row"><span class="result-label" style="font-weight:700;color:#fff">ผลตรวจสอบ</span><span id="res-stirrup-check">${pill(confOK)}</span></div>`
+  + `<div class="sdiv"><span>ข้อกำหนดอื่น</span></div>` + chkRows.map(r =>
+    `<div class="result-row"><span class="result-label">${r.label}</span><span class="result-value" style="display:flex;gap:8px;align-items:center">${r.value} ${pill(r.ok)}</span></div>`
+  ).join('');
   document.getElementById('fld-cX').style.display = hasCross ? '' : 'none';
   document.getElementById('fld-cY').style.display = hasCross ? '' : 'none';
   document.getElementById('lbl-spacing').textContent = isSpiral ? '@ Pitch' : '@ Spacing';
@@ -1291,7 +1326,7 @@ function calculate() {
 
   // Shear results
   document.getElementById('res-Av').textContent  = Av.toFixed(3) + ' cm²';
-  document.getElementById('res-Vs').textContent  = Vs.toFixed(3) + ' t';
+  document.getElementById('res-Vs').textContent  = SX.Vs.toFixed(3) + ' / ' + SY.Vs.toFixed(3) + ' t';
   document.getElementById('res-Vcx').textContent = Vc_x.toFixed(3) + ' t';
   document.getElementById('res-Vcy').textContent = Vc_y.toFixed(3) + ' t';
   document.getElementById('res-Vnx').textContent = Vn_x.toFixed(3) + ' t';
@@ -1483,7 +1518,9 @@ function calculate() {
       S.method === 'a'
         ? stepRow('Vc', "(0.53√f'c + Nu/6Ag)·b·d ≤ 1.33√f'c·b·d", `(${(0.53*sqfc).toFixed(2)} + ${f3(S.axial)})×${b}×${f2(d)}/1000`, f3(S.Vc), 'tons')
         : stepRow('Vc', "(2.12λs(ρw)^⅓√f'c + Nu/6Ag)·b·d  [Av < Av,min]", `λs=${f3(S.lamS)}, ρw=${S.rhow.toFixed(4)}`, f3(S.Vc), 'tons'),
-      stepRow('Vs', 'Av × fyt × d / s', `${f3(S.Av)} × ${i.fys} × ${f2(d)} / ${s_cm}`, f3(S.Vs), 'tons'),
+      S.sVsOK
+        ? stepRow('Vs', 'Av × fyt × d / s', `${f3(S.Av)} × ${i.fys} × ${f2(d)} / ${s_cm}`, f3(S.Vs), 'tons')
+        : stepRow('Vs', `ไม่นับ Vs เมื่อ s > ${S.tier4 ? 'd/4' : 'd/2'} (ACI 9.7.6.2.2)`, `s = ${s_cm} > s,max = ${f2(S.sMaxV)}`, f3(0), 'tons'),
       stepRow('Vs,max', "2.12√f'c·b·d", `2.12×${sqfc.toFixed(2)}×${b}×${f2(d)}/1000`, f3(S.VsMax), 'tons'),
       stepRow('ϕVn', '0.75 × (Vc + Vs)', `0.75 × (${f3(S.Vc)} + ${f3(S.Vs)})`, f3(S.phiVn), 'tons', acc),
     ].join('');
@@ -1496,7 +1533,7 @@ function calculate() {
     isSpiral, tieType, PHI_C, PN_MAX_F, nBars, Dch, rBar, Po, Pnmax, phiPnmax, Pnt, phiPnt, AX, AY, curveX, curveY,
     limit, Pu_t, magX, magY, Mx_t, My_t, demandMx, demandMy, demandP, s_cm, legsX, legsY, sqfc, SX, SY,
     Vx_tons, Vy_tons, shearOK_x, shearOK_y, MnX_atP, MnY_atP, noMoment, unstable, biaxVal, biaxOK, ratioX, ratioY,
-    biaxN: parseFloat(i.biaxN) || 1.5, confRows, confOK, confTitle,
+    biaxN: parseFloat(i.biaxN) || 1.5, confRows, confOK, confTitle, chkRows, rhoG, rhoGOK, deltaChk, curveXc, curveYc,
     pointLabels: ['Pure Compression','Moment Zero Tension','Balance Failure','Tension Controlled Limit','Pure Bending','Pure Tension'] };
   scheduleBook();
 
@@ -1510,6 +1547,7 @@ function calculate() {
     'Pure Tension'
   ];
 
+  const keyOf = [0, 1, 2, null, null, null, null, 3, 4, 5];   // ดัชนีจุดบน curveChk → จุดหลัก 6 จุด
   const labelPlugin = {
     id: 'pointLabels',
     afterDatasetsDraw(chart) {
@@ -1521,17 +1559,18 @@ function calculate() {
       const chartW = chart.chartArea.right;
       const centerAbove = new Set([1, 3, 4]);
       ds.data.forEach((pt, idx) => {
-        if (idx >= pointLabels.length) return;
+        const kIdx = keyOf[idx];                    // จุดแทรกไม่มีป้ายชื่อ
+        if (kIdx == null) return;
         const meta = chart.getDatasetMeta(0);
         const el = meta.data[idx];
         if (!el) return;
         const x = el.x, y = el.y;
-        const label = pointLabels[idx];
+        const label = pointLabels[kIdx];
         ctx2.fillStyle = chart._printMode ? 'rgba(0,0,0,0.85)' : 'rgba(255,255,255,0.9)';
-        if (idx === 5) {
+        if (kIdx === 5) {
           ctx2.textAlign = 'left';
           ctx2.fillText(label, x + 10, y + 5);
-        } else if (centerAbove.has(idx)) {
+        } else if (centerAbove.has(kIdx)) {
           ctx2.textAlign = 'center';
           ctx2.fillText(label, x, y - 12);
         } else {
@@ -1568,7 +1607,7 @@ function calculate() {
           callbacks: {
             title: (items) => {
               const idx = items[0].dataIndex;
-              if (idx < pointLabels.length) return pointLabels[idx];
+              if (keyOf[idx] != null) return pointLabels[keyOf[idx]];
               return '';
             },
             label: (item) => `ϕMn = ${item.parsed.x.toFixed(3)} t-m   ϕPn = ${item.parsed.y.toFixed(2)} t`
@@ -1601,12 +1640,12 @@ function calculate() {
       datasets: [
         {
           label: 'X-axis Envelope',
-          data: curveX,
+          data: curveXc,
           showLine: true,
           borderColor: '#00e5ff',
           backgroundColor: 'rgba(0,229,255,0.08)',
           borderWidth: 2,
-          pointRadius: 5,
+          pointRadius: c => keyOf[c.dataIndex] != null ? 5 : 2,
           pointBackgroundColor: '#00e5ff',
           pointBorderColor: '#0d0f14',
           pointBorderWidth: 1,
@@ -1626,12 +1665,12 @@ function calculate() {
       datasets: [
         {
           label: 'Y-axis Envelope',
-          data: curveY,
+          data: curveYc,
           showLine: true,
           borderColor: '#ff6b35',
           backgroundColor: 'rgba(255,107,53,0.08)',
           borderWidth: 2,
-          pointRadius: 5,
+          pointRadius: c => keyOf[c.dataIndex] != null ? 5 : 2,
           pointBackgroundColor: '#ff6b35',
           pointBorderColor: '#0d0f14',
           pointBorderWidth: 1,
@@ -1646,7 +1685,7 @@ function calculate() {
 
   // Store data for SVG print generation
   window._printChartData = {
-    curveX, curveY,
+    curveX: curveXc, curveY: curveYc,
     demandMx, demandMy, demandP,
     pointLabels: ['Pure Compression','Moment Zero Tension','Balance Failure',
                   'Tension Controlled Limit','Pure Bending','Pure Tension']
@@ -1666,7 +1705,7 @@ const cbN = (v, dp = 0) => (v == null || !isFinite(v)) ? '—' : Number(v).toLoc
 function cbChartSVG(axis, lineColor, fillColor, pointColor) {
   const pd = window._RC;
   if (!pd) return null;
-  const curve   = axis === 'X' ? pd.curveX  : pd.curveY;
+  const curve   = axis === 'X' ? pd.curveXc : pd.curveYc;   // เส้นเดียวกับที่ใช้ตรวจกำลัง (10 จุด)
   const demandM = axis === 'X' ? pd.demandMx : pd.demandMy;
   const demandP = pd.demandP;
   const labels  = pd.pointLabels;
@@ -1762,7 +1801,8 @@ function cbChartSVG(axis, lineColor, fillColor, pointColor) {
   s += `<path d="${catmullRomPath(curve)}" fill="none" stroke="${lineColor}" stroke-width="1.8" stroke-linejoin="round"/>`;
 
   // Points + labels (first 6 = named points)
-  curve.slice(0, 6).forEach((p, idx) => {
+  [0, 1, 2, 7, 8, 9].forEach((ci, idx) => {   // จุดหลัก 6 จุดบนเส้น 10 จุด
+    const p = curve[ci];
     const x = sx(p.x), y = sy(p.y);
     s += `<circle cx="${x}" cy="${y}" r="4.5" fill="${pointColor}" stroke="#fff" stroke-width="1"/>`;
     const lbl = labels[idx] || '';
@@ -1824,7 +1864,7 @@ function buildCalcBook() {
   const S = (v, f, sub, res, unit = '') => { const ls = [f, sub, res !== undefined && res !== '' ? `<b>${res}${unit ? ' ' + unit : ''}</b>` : ''].filter(x => x);
     return `<div class="rp-eq">${ls.map((x, k) => `<div class="rp-l">${k === 0 ? v : ''}</div><div class="rp-e">=</div><div class="rp-x">${x}</div>`).join('')}</div>`; };
   const N = t => `<div class="rp-nt">${t}</div>`, sub = t => `<div class="rp-sub">${t}</div>`;
-  const PF = ok => ok === null ? '<span class="rp-na">ตรวจในแบบ</span>' : `<span class="${ok ? 'rp-ok' : 'rp-ng'}">${ok ? 'PASS' : 'FAIL'}</span>`;
+  const PF = ok => ok === null ? '<span class="rp-na">ตรวจในแบบ</span>' : ok === 'warn' ? '<span class="rp-na" style="color:#b7791f">เตือน</span>' : `<span class="${ok ? 'rp-ok' : 'rp-ng'}">${ok ? 'PASS' : 'FAIL'}</span>`;
   const CK = (txt, ok) => `<div class="rp-ck">${txt} &nbsp;${PF(ok)}</div>`;
   const fig = (inner, cap) => `<div class="rp-fig">${inner}<div class="rp-cap">${cap}</div></div>`;
   const tieTxt = (document.getElementById('tieType').selectedOptions[0] || {}).textContent || '';
@@ -1860,6 +1900,8 @@ function buildCalcBook() {
   h += S('A<sub>b</sub>', 'π d<sub>b</sub>² / 4', `π × ${f1(i.DB / 10)}² / 4`, f3(R.barArea), 'cm²');
   h += S('A<sub>st</sub>', 'จำนวนเหล็ก × A<sub>b</sub>', `${R.nBars} × ${f3(R.barArea)}`, f2(R.Ast), 'cm²');
   h += S('ρ<sub>g</sub>', 'A<sub>st</sub> / A<sub>g</sub>', `${f2(R.Ast)} / ${f1(R.A)}`, f2(R.Ast / R.A * 100), '%');
+  h += CK(`ρ<sub>g</sub> = ${f2(R.rhoG * 100)}% ${R.rhoGOK ? 'อยู่ในช่วง' : 'อยู่นอกช่วง'} 1% ถึง 8% (ACI 318-19 ข้อ 10.6.1.1)`, R.rhoGOK);
+  summary.push(['ปริมาณเหล็กยืน ρ<sub>g</sub> (1%–8%)', `${f2(R.rhoG * 100)}%`, R.rhoGOK]);
   h += S('I<sub>x</sub>', 'W H³ / 12', `${f0(i.W)} × ${f0(i.H)}³ / 12`, f0(R.Ix), 'cm⁴');
   h += S('I<sub>y</sub>', 'H W³ / 12', `${f0(i.H)} × ${f0(i.W)}³ / 12`, f0(R.Iy), 'cm⁴');
   h += S('r<sub>x</sub>', '√(I<sub>x</sub> / A<sub>g</sub>)', `√(${f0(R.Ix)} / ${f1(R.A)})`, f2(R.rx), 'cm');
@@ -1942,11 +1984,14 @@ function buildCalcBook() {
       h += S('δ<sub>ns</sub>', 'C<sub>m</sub> / (1 − P<sub>u</sub>/0.75P<sub>c</sub>) ≥ 1, C<sub>m</sub> = 1.0', `1 / (1 − ${f2(R.Pu_t)} / (0.75 × ${f2(M.Pc)}))`, M.delta === Infinity ? '∞' : f3(M.delta));
       h += S('M<sub>2,min</sub>', 'P<sub>u</sub>(1.5 + 0.03h)', `${f2(R.Pu_t)} × (1.5 + 0.03 × ${f0(hh)}) / 100`, f3(M.Mmin), 't·m');
       if (M.delta === Infinity) h += CK('P<sub>u</sub> ≥ 0.75P<sub>c</sub> เสาชะลูดไม่เสถียร', false);
-      else h += S('M<sub>c</sub>', 'δ<sub>ns</sub> × max(M<sub>2</sub>, M<sub>2,min</sub>)', `${f3(M.delta)} × ${f3(Math.max(Mu0, M.Mmin))}`, f3(MuD), 't·m');
+      else { const dk = R.deltaChk.find(q => q.ax === ax); if (dk) h += CK(`δ<sub>ns</sub>M<sub>2</sub> = ${f3(dk.mag)} ${dk.ok ? '≤' : '>'} 1.4M<sub>2</sub> = ${f3(dk.lim)} t·m (ACI 318-19 ข้อ 6.2.5.3)`, dk.ok); }
+      if (M.delta !== Infinity) h += S('M<sub>c</sub>', 'δ<sub>ns</sub> × max(M<sub>2</sub>, M<sub>2,min</sub>)', `${f3(M.delta)} × ${f3(Math.max(Mu0, M.Mmin))}`, f3(MuD), 't·m');
     } else {
       h += N(klr <= R.limit ? `kl/r = ${f2(klr)} ≤ ${f0(R.limit)} จึงเป็นเสาสั้น ไม่ต้องขยายโมเมนต์ M<sub>u${ax.toLowerCase()}</sub> = ${f3(MuD)} t·m` : 'ไม่มีแรงอัด จึงไม่ต้องขยายโมเมนต์');
     }
   });
+
+  if (R.deltaChk.length) summary.push(['การขยายโมเมนต์ δ<sub>ns</sub>M<sub>2</sub> ≤ 1.4M<sub>2</sub>', f3(Math.max(...R.deltaChk.map(q => q.delta))) + ' (δ<sub>ns</sub> สูงสุด)', R.deltaChk.every(q => q.ok)]);
 
   // 8 ─ แรงอัดร่วมกับโมเมนต์สองแกน
   H('กำลังรับแรงอัดร่วมกับโมเมนต์ดัดสองแกน', 'Bresler load contour');
@@ -1959,7 +2004,7 @@ function buildCalcBook() {
     summary.push(['แรงตามแนวแกน', f3(R.biaxVal), R.biaxOK]);
   } else {
     const out = R.demandP > R.phiPnmax || R.demandP < R.phiPnt;
-    h += N('φM<sub>n</sub> ที่ระดับ P<sub>u</sub> อ่านจากแผนภาพปฏิสัมพันธ์ โดยเทียบเส้นตรงระหว่างจุดหลัก');
+    h += N('φM<sub>n</sub> ที่ระดับ P<sub>u</sub> อ่านจากแผนภาพปฏิสัมพันธ์ โดยเทียบเส้นตรงระหว่างจุดหลักและจุดแทรก 4 จุดระหว่าง balanced กับ tension-controlled');
     h += S('φM<sub>nx</sub>', `ที่ P<sub>u</sub> = ${f2(R.demandP)} t`, '', f3(R.MnX_atP), 't·m');
     h += S('φM<sub>ny</sub>', `ที่ P<sub>u</sub> = ${f2(R.demandP)} t`, '', f3(R.MnY_atP), 't·m');
     h += S('M<sub>ux</sub>/φM<sub>nx</sub>', '', `${f3(R.demandMx)} / ${f3(R.MnX_atP)}`, f4(R.ratioX));
@@ -1980,7 +2025,10 @@ function buildCalcBook() {
     h += Sx.method === 'a'
       ? S('V<sub>c</sub>', '(0.53√f′<sub>c</sub> + N<sub>u</sub>/6A<sub>g</sub>) b d ≤ 1.33√f′<sub>c</sub> b d', `(${f2(0.53 * R.sqfc)} + ${f3(Sx.axial)}) × ${f0(b)} × ${f2(d)} / 1000`, f3(Sx.Vc), 't')
       : S('V<sub>c</sub>', '(2.12λ<sub>s</sub>(ρ<sub>w</sub>)<sup>1/3</sup>√f′<sub>c</sub> + N<sub>u</sub>/6A<sub>g</sub>) b d เมื่อ A<sub>v</sub> < A<sub>v,min</sub>', `λ<sub>s</sub> = ${f3(Sx.lamS)}, ρ<sub>w</sub> = ${f4(Sx.rhow)}`, f3(Sx.Vc), 't');
-    h += S('V<sub>s</sub>', 'A<sub>v</sub> f<sub>yt</sub> d / s', `${f3(Sx.Av)} × ${f0(i.fys)} × ${f2(d)} / ${f1(R.s_cm)} / 1000`, f3(Sx.Vs), 't');
+    h += Sx.sVsOK
+      ? S('V<sub>s</sub>', 'A<sub>v</sub> f<sub>yt</sub> d / s', `${f3(Sx.Av)} × ${f0(i.fys)} × ${f2(d)} / ${f1(R.s_cm)} / 1000`, f3(Sx.Vs), 't')
+      : S('V<sub>s</sub>', `ไม่นับ V<sub>s</sub> เมื่อ s > ${Sx.tier4 ? 'd/4' : 'd/2'}`, `s = ${f1(R.s_cm)} > s<sub>max</sub> = ${f2(Sx.sMaxV)} cm`, f3(0), 't');
+    if (!Sx.sVsOK) h += CK(`s = ${f1(R.s_cm)} > s<sub>max</sub> = ${f2(Sx.sMaxV)} cm จึงไม่นับ V<sub>s</sub>${Sx.sChk === false ? ' แต่ V<sub>u</sub> > 0.5φV<sub>c</sub> ต้องมีเหล็กปลอกรับแรงเฉือน' : ''} (ACI 318-19 ข้อ 10.7.6.5.2, 9.7.6.2.2)`, Sx.sChk);
     h += S('V<sub>s,max</sub>', '2.12√f′<sub>c</sub> b d', `2.12 × ${f2(R.sqfc)} × ${f0(b)} × ${f2(d)} / 1000`, f3(Sx.VsMax), 't');
     h += S('φV<sub>n</sub>', '0.75(V<sub>c</sub> + V<sub>s</sub>)', `0.75 × (${f3(Sx.Vc)} + ${f3(Sx.Vs)})`, f3(Sx.phiVn), 't');
     if (!Sx.sectionOK) h += CK(`V<sub>s</sub> = ${f3(Sx.Vs)} > V<sub>s,max</sub> = ${f3(Sx.VsMax)} t ต้องขยายหน้าตัด`, false);

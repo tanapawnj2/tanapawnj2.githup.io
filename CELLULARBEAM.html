@@ -966,7 +966,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
 
 <!-- LIMIT STATE 3: VIERENDEEL (AISC Design Guide 31 Section 3.3) -->
 <div class="sec-block" style="page-break-inside:avoid;break-inside:avoid">
-  <div class="sec-hdr"><span class="sec-tag tag-pink">DG 31 3.3</span><span class="sec-title">การดัดแบบ Vierendeel ที่รูเจาะ</span><span class="sec-ref">AISC Design Guide 31 หมวด 3.3 (Eq. 3-3)</span></div>
+  <div class="sec-hdr"><span class="sec-tag tag-pink">DG 31 3.3</span><span class="sec-title">การดัดแบบ Vierendeel ที่รูเจาะ</span><span class="sec-ref">AISC Design Guide 31 หมวด 3.3 · M<sub>n,V</sub> เป็นค่าประกอบ (ไม่ใช้ตรวจ)</span></div>
   <div class="rep-grid">
     <div class="rep-col">
       <div class="sdiv">ตัวทีที่ตำแหน่งรูเจาะ</div>
@@ -987,7 +987,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="vd_MnV_calc">—</span><span class="calc-unit">kg·m</span></span></div>
       </div>
       <div class="gov">
-        <div class="gov-lbl"><span class="gov-tag">DG 31</span>M<sub>n</sub> (Vierendeel)</div>
+        <div class="gov-lbl"><span class="gov-tag">ค่าประกอบ</span>M<sub>n,V</sub> (ไม่ใช้ตรวจ)</div>
         <div class="gov-val"><span id="vd_MnV">—</span><span class="gov-unit">kg·m</span></div>
       </div>
       <div style="font-size:10px;color:rgba(255,255,255,.5);margin-top:6px;line-height:1.6">
@@ -1005,7 +1005,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
       <tr><td style="width:50%">สภาวะขีดสุด</td><td style="width:25%">M<sub>n</sub> (kg·m)</td><td style="width:25%">ผล</td></tr>
       <tr><td>1. การคราก (F2.1) M<sub>p</sub></td><td class="val" id="gov_y">—</td><td id="gov_y_st">—</td></tr>
       <tr><td>2. การโก่งเดาะทางข้างเชิงบิด (F2.2)</td><td class="val" id="gov_l">—</td><td id="gov_l_st">—</td></tr>
-      <tr><td>3. Vierendeel ที่รูเจาะ (DG 31 3.3) <span style="font-size:10px;color:rgba(255,255,255,.5)">ตรวจแยกด้วยสมการ H1-1</span></td><td class="val" id="gov_v">—</td><td id="gov_v_st">—</td></tr>
+      <tr><td>3. Vierendeel ที่รูเจาะ <span style="font-size:10px;color:rgba(255,255,255,.5)">ค่าประกอบ (ไม่ใช้ตรวจ) · ตรวจแยกด้วยสมการ H1-1</span></td><td class="val" id="gov_v">—</td><td id="gov_v_st">—</td></tr>
     </table>
     <div class="gov" style="margin-top:14px">
       <div class="gov-lbl"><span class="gov-tag">ใช้</span>M<sub>n</sub> ที่ใช้</div>
@@ -1398,7 +1398,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
       <tr>
         <td>แรงเฉือน V<sub>n,y</sub></td>
         <td><span class="ax-tag ax-purple">แกนรอง Y (ปีก)</span></td>
-        <td>AISC G7</td>
+        <td>AISC G6</td>
         <td class="val"><span id="cap_Vny">—</span> kg</td>
         <td>0.90</td>
         <td class="val"><span id="cap_phiVny">—</span> kg</td>
@@ -1645,7 +1645,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
             <div>แทนค่า: <span id="sub_vsy" style="color:var(--yellow)">—</span></div>
           </div>
         </td>
-        <td>AISC G7</td>
+        <td>AISC G6</td>
         <td class="val" id="all_vsy_dc">—</td>
         <td id="all_vsy_st">—</td>
       </tr>
@@ -2589,11 +2589,12 @@ function calculate(){
   // ── M_r, V_r : โหมดตามตำแหน่ง (Matrix Stiffness) จากรูที่เปิด · ปกติอ่านจาก input ──
   //   Vr_wp = แรงเฉือนที่ "ตำแหน่ง web post จริง" (ระหว่างรู) สำหรับ horizontal shear + web post buckling
   let Mr, Vr, Vr_wp = null, _iWp = -1;
+  let _MrBeam = null, _RxnMax = null;   // โหมดตำแหน่ง: M สูงสุดของคาน (global flexure) / แรงปฏิกิริยาสูงสุด (J10)
   if (window.posMode && S>0 && nCells>0) {
     const Lspan = Lfin/1000;                           // m (= L_final)
     window.ensureBeamDefaults(Lspan);
     if(window.renderBeamEditor) window.renderBeamEditor();
-    const EI = (E>0 && Ix_cm4>0) ? E*Ix_cm4 : 1;       // E[ksc]·I[cm⁴] (ค่าคงที่ · ไม่กระทบ M/V)
+    const EI = (E>0 && Ix_cm4>0) ? E*Ix_cm4/1e4 : 1;   // E[ksc]·I[cm⁴]/1e4 = kg·m² (M ใน kg·m, x ใน m → δ ถูกหน่วย · ไม่กระทบ M/V)
     // clamp ตำแหน่ง support/load ให้อยู่ในช่วง [0, Lspan]
     const cl = v => Math.min(Math.max(v,0),Lspan);
     const supC  = window.beamSupports.map(s=>({x:cl(s.x), type:s.type}));
@@ -2606,8 +2607,11 @@ function calculate(){
       sh('pos_info', `<span style="color:var(--red)">${res.err}</span> จึงใช้ M<sub>r</sub>, V<sub>r</sub> ที่กรอกไว้แทน`);
       Mr = pi('inp_Mr'); Vr = pi('inp_Vr');
       if(_bd) _bd.style.display='none';
+      window._bdLast = null; window.beamLast = null;   // ไม่ให้รูปเก่าค้างไปหน้าพิมพ์
     } else {
       window.beamLast = {rxns:res.rxns, maxV:res.maxV, maxM:res.maxM, L:Lspan};
+      _MrBeam = res.maxM;
+      _RxnMax = Math.max(0, ...res.rxns.map(r=>Math.abs(r.Fy)));
       // ── Cb + Lb : จาก lateral bracing + จุดรองรับ (แบ่งช่วงไม่ค้ำยัน → เลือกช่วงที่ Mn,LTB ต่ำสุด) ──
       {
         const braceSet = new Set([0, Lspan]);
@@ -2686,8 +2690,8 @@ function calculate(){
     sh('pos_info', 'ปิดอยู่ ใช้ M<sub>r</sub>, V<sub>r</sub> ที่กรอกเอง');
     const _bd = document.getElementById('beam_diagrams'); if(_bd) _bd.style.display='none';
   }
-  const Mu = Mr;                          // strong axis (same as Mr at opening for combined check)
-  const Ma = Mr;                          // same applied force, factor handled by user
+  const Mu = (_MrBeam!=null) ? _MrBeam : Mr;   // strong axis global flexure (F2): โหมดตำแหน่ง = M สูงสุดของคาน · Vierendeel ใช้ Mr ที่รู
+  const Ma = Mu;                          // same applied force, factor handled by user
 
   if (!Fy || !E) return;
 
@@ -3496,7 +3500,8 @@ function calculate(){
   // WEB LOCAL YIELDING (AISC J10.2) & CRIPPLING (J10.3)
   // ═══════════════════════════════════════════════════════════
   // Demand ใช้ Vr (= support reaction = vertical shear ที่ปลายคาน)
-  const Prc = Vr;                             // kg — ใช้ Vr เป็น concentrated load demand
+  const _rxnMode = (window.posMode && _RxnMax!=null);
+  const Prc = _rxnMode ? _RxnMax : Vr;        // kg — โหมดตำแหน่ง: แรงปฏิกิริยาที่จุดรองรับสูงสุด · ปกติ Vr
   const lb_mm = pi('inp_lb');                 // mm
   const xLoad = pi('inp_xLoad');              // mm
   // k = tf + r1 (assume r1 = 0 for CB)
@@ -3509,12 +3514,16 @@ function calculate(){
   sv('wy_k', k_mm, 0);
 
   // Position check: load near end if x ≤ d
-  const isNearEnd = xLoad <= d_full;
+  const isNearEnd = xLoad <= d_full;          // J10.2: ใกล้ปลายเมื่อ x ≤ d
+  const isNearEndWC = xLoad < d_full/2;       // J10.3: ใกล้ปลายเมื่อ x < d/2
   const posTxt = isNearEnd
     ? '<span style="color:var(--yellow);font-weight:700">NEAR END (x ≤ d)</span>'
     : '<span style="color:var(--green);font-weight:700">FAR FROM END (x > d)</span>';
+  const posTxtWC = isNearEndWC
+    ? '<span style="color:var(--yellow);font-weight:700">NEAR END (x &lt; d/2)</span>'
+    : '<span style="color:var(--green);font-weight:700">FAR FROM END (x ≥ d/2)</span>';
   sh('wy_pos', posTxt);
-  sh('wc_pos', posTxt);
+  sh('wc_pos', posTxtWC);
 
   // ── J10.2 Web Local Yielding ──
   // Convert to cm for ksc·cm² = kgf
@@ -3557,7 +3566,7 @@ function calculate(){
   // tf_cm already declared earlier (in G7 section)
   let Rn_WC, wc_eq_html, wc_Rn_sub_html;
 
-  if (!isNearEnd) {
+  if (!isNearEndWC) {
     // J10-4: Rn = 0.80·tw²·[1 + 3·(lb/d)·(tw/tf)^1.5]·√(EFy·tf/tw)
     const term1 = 1 + 3 * lbd * Math.pow(tw_cm/tf_cm, 1.5);
     const sqrtTerm = Math.sqrt(E * Fy * tf_cm / tw_cm);
@@ -3774,7 +3783,7 @@ function calculate(){
   // INLINE SUBSTITUTIONS — Individual Limit States
   // ═══════════════════════════════════════════════════════════
   // Strong Axis Flexure
-  sh('sub_x', `${fmtNum(Mu,2)} / ${fmtNum(designCap_M,2)} = ${fmtNum(lrfd_dc,3)}`);
+  sh('sub_x', `${_MrBeam!=null?'M<sub>max,beam</sub> = ':''}${fmtNum(Mu,2)} / ${fmtNum(designCap_M,2)} = ${fmtNum(lrfd_dc,3)}`);
   // Weak Axis Flexure
   sh('sub_y', `${fmtNum(Muy,2)} / ${fmtNum(designCap_My,2)} = ${fmtNum(lrfdY_dc,3)}`);
   // Vierendeel
@@ -3794,9 +3803,9 @@ function calculate(){
   // Tee Stem Buckling
   sh('sub_ts', `${fmtNum(Mvr_kgm,2)} / ${fmtNum(designCap_ts,2)} = ${fmtNum(ts_dc,3)}`);
   // Web Local Yielding
-  sh('sub_wy', `${fmtNum(Prc,0)} / ${fmtNum(designCap_wy,0)} = ${fmtNum(wy_dc,3)} <span style="color:rgba(255,255,255,.4)">[${isNearEnd ? 'ใกล้ปลาย' : 'ห่างปลาย'}]</span>`);
+  sh('sub_wy', `${_rxnMode?'R<sub>max</sub> = ':''}${fmtNum(Prc,0)} / ${fmtNum(designCap_wy,0)} = ${fmtNum(wy_dc,3)} <span style="color:rgba(255,255,255,.4)">[${isNearEnd ? 'ใกล้ปลาย' : 'ห่างปลาย'}]</span>`);
   // Web Local Crippling
-  sh('sub_wc', `${fmtNum(Prc,0)} / ${fmtNum(designCap_wc,0)} = ${fmtNum(wc_dc,3)}`);
+  sh('sub_wc', `${_rxnMode?'R<sub>max</sub> = ':''}${fmtNum(Prc,0)} / ${fmtNum(designCap_wc,0)} = ${fmtNum(wc_dc,3)}`);
   // Axial
   sh('sub_ax', (Pr_axial === 0)
     ? 'P<sub>r</sub> = 0 ไม่ต้องตรวจ'

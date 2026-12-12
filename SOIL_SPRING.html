@@ -337,7 +337,7 @@ function calc() {
   // lateral springs at nodes z = 0, ΔL, 2ΔL … L
   const nodes = [];
   if (B > 0 && dL > 0 && L > 0) {
-    const n = Math.min(2000, Math.round(L / dL));
+    const n = Math.min(2000, Math.floor(L / dL + 1e-9));   // floor: never place a node below the tip
     const zs = [];
     for (let i = 0; i <= n; i++) zs.push(+(i * dL).toFixed(6));
     if (L - zs[zs.length - 1] > 1e-6) zs.push(L);               // L not a multiple of ΔL

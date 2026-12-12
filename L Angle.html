@@ -354,7 +354,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
     <div class="rep-col">
       <div class="sdiv">Long leg: d/t</div>
       <div class="calc-block">
-        <div class="calc-line1"><span class="cl-body">λ<sub>d</sub> = d/t = <span class="calc-val" id="cl_lf">—</span></span></div>
+        <div class="calc-line1"><span class="cl-body">λ<sub>d</sub> = max(d, b<sub>f</sub>)/t = <span class="calc-val" id="cl_lf">—</span></span></div>
       </div>
       <div style="font-size:11px;color:rgba(255,255,255,.6);margin:4px 0 2px">Flexure limits (B4.1b Case 12):</div>
       <div style="font-size:12px;padding:2px 0">λ<sub>p</sub> = 0.54√(E/F<sub>y</sub>) = <span style="color:var(--yellow);font-weight:600" id="cl_lpf">—</span></div>
@@ -369,7 +369,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
     <div class="rep-col">
       <div class="sdiv">Short leg: b<sub>f</sub>/t</div>
       <div class="calc-block">
-        <div class="calc-line1"><span class="cl-body">λ<sub>b</sub> = b<sub>f</sub>/t = <span class="calc-val" id="cl_lw">—</span></span></div>
+        <div class="calc-line1"><span class="cl-body">λ<sub>b</sub> = min(d, b<sub>f</sub>)/t = <span class="calc-val" id="cl_lw">—</span></span></div>
       </div>
       <div style="font-size:11px;color:rgba(255,255,255,.6);margin:4px 0 2px">ใช้ค่าพิกัดเดียวกับขายาว (ขาทั้งสองเป็นชิ้นยื่น):</div>
       <div style="font-size:12px;padding:2px 0">λ<sub>p</sub> = 0.54√(E/F<sub>y</sub>) = <span style="color:var(--yellow);font-weight:600" id="cl_lpw">—</span></div>
@@ -455,7 +455,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
       </div>
     </div>
     <div class="rep-col">
-      <div class="sdiv" style="color:var(--purple)">M<sub>n-y</sub> ตามประเภทหน้าตัดของขาสั้น</div>
+      <div class="sdiv" style="color:var(--purple)">M<sub>n-y</sub> ตามประเภทหน้าตัดของขายาว (ปลายขาใดก็อาจรับแรงอัด)</div>
       <div class="calc-block">
         <div class="calc-line1"><span class="cl-body" id="fy_regime">—</span></div>
         <div class="calc-line1"><span class="cl-body" id="fy_Mn_formula">—</span></div>
@@ -753,7 +753,7 @@ function calculate(){
   const t=tf;   // single thickness for L-angle
   const Fy=pi('inp_Fy')/ksc,E=pi('inp_E')/ksc;   // input ksc → internal MPa
   const Lb=pi('inp_Lb'),Lx=pi('inp_Lx'),Ly=pi('inp_Ly');
-  const Kx=pi('inp_Kx')||1,Ky=pi('inp_Ky')||1,Cb=pi('inp_Cb')||1;
+  const Kx=pi('inp_Kx')||1,Ky=pi('inp_Ky')||1,Cb=Math.min(pi('inp_Cb')||1,1.5);   // F10.2: Cb <= 1.5 for single angles
   if(!d||!bf||!t)return;
 
   // ── L-Angle Section Properties ────────────────────────────────
@@ -780,7 +780,7 @@ function calculate(){
   // Product of inertia Ixy
   const Ixy = A_v*(t/2 - xbar)*(d/2 - ybar) + A_h*((bf+t)/2 - xbar)*(t/2 - ybar);
   // Principal axes
-  const alpha_rad = 0.5*Math.atan2(2*Ixy, Ix-Iy);
+  const alpha_rad = 0.5*Math.atan2(-2*Ixy, Ix-Iy);   // (cos,sin) = MAJOR principal axis w
   const alpha_deg = alpha_rad*180/PI;
   const I_avg = (Ix+Iy)/2, I_diff = Math.sqrt(((Ix-Iy)/2)**2 + Ixy**2);
   const Iw = I_avg + I_diff;    // major
@@ -813,15 +813,9 @@ function calculate(){
     if(Math.abs(w)>wmax) wmax = Math.abs(w);
     if(Math.abs(z)>zmax) zmax = Math.abs(z);
   }
-  // Section modulus — Robot/AISC Manual convention:
-  // Uses straight-line distances from centroid (not perpendicular to principal axes)
-  // This matches Robot/AISC Design Manual Table 1-7 tabulated values.
-  //   Sw = Iw / (d - ybar)       distance to top of long leg (geometric y direction)
-  //   Sz = Iz / √(xbar² + ybar²) straight-line distance to heel corner
-  const c_w = d - ybar;                           // geometric distance to tip of long leg
-  const c_z = Math.sqrt(xbar*xbar + ybar*ybar);   // straight-line distance to heel
-  const Sw = Iw/c_w;   // elastic section modulus about major principal axis
-  const Sz = Iz/c_z;   // elastic section modulus about minor principal axis
+  // Sw = Iw/zmax, Sz = Iz/wmax : extreme-fibre distances measured perpendicular to each principal axis
+  const Sw = Iw/zmax;   // elastic section modulus about major principal axis (extreme distance from w-axis)
+  const Sz = Iz/wmax;   // elastic section modulus about minor principal axis (extreme distance from z-axis)
 
   // βw for F10-5: numerical integration ∫w·(w²+z²)dA over 2 rectangles
   function integrate_wr2(x0,y0,wx,hy,n){
@@ -834,7 +828,7 @@ function calculate(){
         const xr = xc-xbar, yr = yc-ybar;
         const w =  xr*ca + yr*sa;
         const z = -xr*sa + yr*ca;
-        sum += w*(w*w+z*z)*dx*dy;
+        sum += z*(w*w+z*z)*dx*dy;   // z = distance from the w-axis
       }
     }
     return sum;
@@ -843,8 +837,9 @@ function calculate(){
   const int_h_bw = integrate_wr2(t,0,bf-t,t,40);
   // Shear center at intersection of leg centerlines: (t/2, t/2) for thin-walled
   const x_sc = t/2, y_sc = t/2;
-  const w_sc = (x_sc-xbar)*ca + (y_sc-ybar)*sa;
-  const betaW = (int_v_bw + int_h_bw)/Iw - 2*w_sc;
+  const z_sc = -(x_sc-xbar)*sa + (y_sc-ybar)*ca;
+  // conservative: long-leg toe in compression -> betaW negative (F10.2)
+  const betaW = -Math.abs((int_v_bw + int_h_bw)/Iw - 2*z_sc);
 
   // Plastic modulus Zx (PNA horizontal line at y=y_p splitting A)
   // Vertical leg area below y_p: t*y_p (for y_p ≤ d)
@@ -905,8 +900,9 @@ function calculate(){
 
   // ── Classification — Leg (Case 12 flexure, Case 3 compression) ──
   // Longer leg (d/t) governs; also check shorter leg (bf/t)
-  const lf = d/t;          // long leg slenderness
-  const lw = bf/t;         // short leg slenderness
+  const lf = Math.max(d,bf)/t;          // long leg slenderness
+  const lw = Math.min(d,bf)/t;         // short leg slenderness
+  const lz = Math.max(d,bf)/t;         // minor-axis bending: either toe may be in compression -> longer leg governs
   const lpf = 0.54*Math.sqrt(E/Fy);
   const lrf = 0.91*Math.sqrt(E/Fy);
   const lrf_c = 0.45*Math.sqrt(E/Fy);
@@ -915,7 +911,7 @@ function calculate(){
   function cls3(r,lp,lr){return r<=lp?'Compact':r<=lr?'Noncompact':'Slender';}
   function cs(s){return s==='Compact'?'compact':s==='Noncompact'?'noncompact':'slender';}
   function cs2(s){return s==='Nonslender'?'nonslender':'slender';}
-  const fcls = cls3(lf,lpf,lrf), wcls = cls3(lw,lpw,lrw);
+  const fcls = cls3(lf,lpf,lrf), wcls = cls3(lw,lpw,lrw), zcls = cls3(lz,lpw,lrw);
   const fcls_c = lf<=lrf_c ? 'Nonslender' : 'Slender';
   const wcls_c = lw<=lrw_c ? 'Nonslender' : 'Slender';
   sv('cl_lf',lf,2);sv('cl_lpf',lpf,2);sv('cl_lrf',lrf,2);sv('cl_lpw',lpw,2);sv('cl_lrw',lrw,2);
@@ -957,9 +953,11 @@ function calculate(){
   const Lt_rz = Lb*t/rz;
   const Kltb = 4.9*E*Iz*Cb/Lb**2;       // N·mm coefficient
   const Me_Nmm = Kltb * (betaW + Math.sqrt(betaW*betaW + 0.052*Lt_rz*Lt_rz));
-  const Me = Me_Nmm/1e6;                // kN·m (elastic LTB moment)
+  const Me = Lb>0 ? Me_Nmm/1e6 : Infinity;   // kN·m (elastic LTB moment); Lb=0 -> no LTB
   let Mnw_LTB;
-  if(Me <= Myw){
+  if(!(Lb>0)){
+    Mnw_LTB = Mpw_cap;
+  } else if(Me <= Myw){
     // F10-2: inelastic region near/below yield
     Mnw_LTB = (0.92 - 0.17*Me/Myw)*Me;
   } else {
@@ -973,7 +971,8 @@ function calculate(){
   const Mnx = Math.min(Mpw_cap, Mnw_LLB, Mnw_LTB);
   // Identify controlling limit state for display
   let ltb;
-  if(Mnx === Mnw_LTB && Mnw_LTB < Mnw_LLB && Mnw_LTB < Mpw_cap){
+  const ltbGov = (Mnx === Mnw_LTB && Mnw_LTB < Mnw_LLB && Mnw_LTB < Mpw_cap);
+  if(ltbGov){
     ltb = 'การโก่งเดาะทางข้าง LTB (F10-2/F10-3) ที่ Me = '+f(Me*kgf,1)+' kg·m';
   } else if(Mnx === Mnw_LLB && Mnw_LLB < Mpw_cap){
     ltb = fcls==='Noncompact' ? 'การโก่งเดาะเฉพาะที่ของขา (Noncompact, F10-6)' : 'การโก่งเดาะเฉพาะที่ของขา (Slender, F10-7)';
@@ -983,7 +982,7 @@ function calculate(){
 
   sv('fx_Mp',Mpw*kgf,1);tx('fx_Mp_sub','1.5 × '+f(Fy*ksc,1)+' ksc × '+f(Sw/1e3,2)+' cm³ / 100');
   sv('fx_My',Myw*kgf,1);tx('fx_My_sub',f(Fy*ksc,1)+' ksc × '+f(Sw/1e3,2)+' cm³ / 100');
-  sv('fx_Lp',0,0);tx('fx_Lp_sub','Me = '+f(Me*kgf,1)+' kg·m (βw = '+f(betaW,2)+' mm)');
+  sv('fx_Lp',0,0);tx('fx_Lp_sub',(Lb>0?'Me = '+f(Me*kgf,1)+' kg·m':'Lb = 0: ไม่ตรวจ LTB')+' (βw = '+f(betaW,2)+' mm, ปลายขายาวรับแรงอัด: ค่าอนุรักษ์นิยม, Cb ≤ 1.5)');
   sv('fx_Lr',0,0);tx('fx_Lb_show',f(Lb/1000,3));
   tx('fx_regime',ltb);
   tx('fx_Mn_formula','Mn = min(1.5·My, LLB F10-6/7, LTB F10-2/3)');
@@ -996,18 +995,18 @@ function calculate(){
   const Myz = Fy*Sz/1e6;
   const Mpz_cap = 1.5*Myz;
   let Mnz_LLB;
-  if(wcls==='Compact'){
+  if(zcls==='Compact'){
     Mnz_LLB = Mpz_cap;
-  } else if(wcls==='Noncompact'){
-    Mnz_LLB = Fy*Sz/1e6 * (2.43 - 1.72*lw*Math.sqrt(Fy/E));
+  } else if(zcls==='Noncompact'){
+    Mnz_LLB = Fy*Sz/1e6 * (2.43 - 1.72*lz*Math.sqrt(Fy/E));
     Mnz_LLB = Math.min(Mnz_LLB, Mpz_cap);
   } else {
-    const Fcr_LLB_y = 0.71*E/lw**2;
+    const Fcr_LLB_y = 0.71*E/lz**2;
     Mnz_LLB = Fcr_LLB_y*Sz/1e6;
   }
   const Mpy = Mpz_cap;
   const Mny = Math.min(Mpz_cap, Mnz_LLB);
-  const wy = wcls==='Compact' ? 'การคราก (F10-1) Mn = 1.5My' : (wcls==='Noncompact' ? 'การโก่งเดาะเฉพาะที่ของขา (Noncompact, F10-6)' : 'การโก่งเดาะเฉพาะที่ของขา (Slender, F10-7)');
+  const wy = zcls==='Compact' ? 'การคราก (F10-1) Mn = 1.5My' : (zcls==='Noncompact' ? 'การโก่งเดาะเฉพาะที่ของขา (Noncompact, F10-6)' : 'การโก่งเดาะเฉพาะที่ของขา (Slender, F10-7)');
 
   sv('fy_Mp',Mpy*kgf,1);tx('fy_Mp_sub','1.5 × '+f(Fy*ksc,1)+' ksc × '+f(Sz/1e3,2)+' cm³ / 100');
   sv('fy_My',Myz*kgf,1);tx('fy_My_sub',f(Fy*ksc,1)+' ksc × '+f(Sz/1e3,2)+' cm³ / 100');
@@ -1142,11 +1141,13 @@ function calculate(){
   const Mcy=kfac*Mny*kgf*nSec;
   const Vcx=kfac*Vnx*kgf*nSec;
   const Vcy=kfac*Vny*kgf*nSec;
-  const prr=Pc>0?Pap/Pc:0;
-  const mterm=(Mcx>0?Mxap/Mcx:0)+(Mcy>0?Myap/Mcy:0);
+  const prr=Pap>0?((Pc>0&&isFinite(Pc))?Pap/Pc:Infinity):0;   // zero capacity with demand = FAIL
+  // zero / non-finite capacity with non-zero demand = FAIL (never skip the term)
+  const mt=(Ma,Mc)=>Ma>0?((Mc>0&&isFinite(Mc))?Ma/Mc:Infinity):0;
+  const mterm=mt(Mxap,Mcx)+mt(Myap,Mcy);
   // Eq. H1-1a (Pr/Pc ≥ 0.2) / H1-1b (Pr/Pc < 0.2)
   const IR=prr>=0.2?prr+(8/9)*mterm:prr/2+mterm;
-  const Vrx=Vcx>0?Vxap/Vcx:0, Vry=Vcy>0?Vyap/Vcy:0;
+  const Vrx=Vxap>0?((Vcx>0&&isFinite(Vcx))?Vxap/Vcx:Infinity):0, Vry=Vyap>0?((Vcy>0&&isFinite(Vcy))?Vyap/Vcy:Infinity):0;
   const ckB=(id,rv)=>{const e=document.getElementById(id);if(!e)return;const ok=rv<=1;e.textContent=ok?'OK':'Not OK';e.className='sec-tag '+(ok?'tag-green':'tag-red');};
   tx('ck_code',isASD?'ASD':'LRFD');
   sv('ck_pm',IR,3);  ckB('ck_pm_st',IR);
@@ -1163,12 +1164,12 @@ function calculate(){
   function setFM(tagId, lblId, tag, label){tx(tagId, tag); tx(lblId, label);}
 
   setFM('fm_tag_fx','fm_fx',
-    fcls==='Compact'?'YIELD':fcls==='Noncompact'?'LLB-NC':'LLB-S',
-    fcls==='Compact'?'Yielding 1.5My':fcls==='Noncompact'?'Leg Local Buck (NC)':'Leg Local Buck (Slender)');
+    ltbGov?'LTB':fcls==='Compact'?'YIELD':fcls==='Noncompact'?'LLB-NC':'LLB-S',
+    ltbGov?'Lateral-Torsional Buck (F10.2)':fcls==='Compact'?'Yielding 1.5My':fcls==='Noncompact'?'Leg Local Buck (NC)':'Leg Local Buck (Slender)');
 
   setFM('fm_tag_fy','fm_fy',
-    wcls==='Compact'?'YIELD':wcls==='Noncompact'?'LLB-NC':'LLB-S',
-    wcls==='Compact'?'Yielding 1.5My':wcls==='Noncompact'?'Leg Local Buck (NC)':'Leg Local Buck (Slender)');
+    zcls==='Compact'?'YIELD':zcls==='Noncompact'?'LLB-NC':'LLB-S',
+    zcls==='Compact'?'Yielding 1.5My':zcls==='Noncompact'?'Leg Local Buck (NC)':'Leg Local Buck (Slender)');
 
   const Mn_gov = Math.min(Mnx, Mny);
   setFM('fm_tag_fg','fm_fg',
@@ -1192,7 +1193,7 @@ function calculate(){
   setFM('fm_tag_pg','fm_pg', pgTag, pgLbl);
 
   // values for the printed calc book (display only)
-  window.CB={d,bf,t,A,xbar,ybar,Iz,rz,rw,Sw,Sz,betaW,Lb,Cb,Lt_rz,Me,Myw,Myz,Mnw_LLB,Mnw_LTB,Mnx,Mnz_LLB,Mny,fcls,wcls,lf,lw,lpf,lrf,lrf_c,Aw,Afy,htw,bftf,lsh,lsh2,KLrw,KLrz,rw_,rz_,Aew,Aez,btMax,ftReq,FeFT,FcrFT,PnFT,Pn_gov,gov_mode,Pap,Mxap,Myap,Vxap,Vyap,nSec,isASD,Pc,Mcx,Mcy,Vcx,Vcy,prr,IR,Vrx,Vry,Vnx,Vny,E,Fy};
+  window.CB={d,bf,t,A,xbar,ybar,Iz,rz,rw,Sw,Sz,betaW,Lb,Cb,Lt_rz,Me,Myw,Myz,Mnw_LLB,Mnw_LTB,Mnx,Mnz_LLB,Mny,fcls,wcls,zcls,lf,lw,lz,lpf,lrf,lrf_c,Aw,Afy,htw,bftf,lsh,lsh2,KLrw,KLrz,rw_,rz_,Aew,Aez,btMax,ftReq,FeFT,FcrFT,PnFT,Pn_gov,gov_mode,Pap,Mxap,Myap,Vxap,Vyap,nSec,isASD,Pc,Mcx,Mcy,Vcx,Vcy,prr,IR,Vrx,Vry,Vnx,Vny,E,Fy};
   try{buildCalcBook();}catch(e){console.error(e);}
   drawSection(d,bf,t,xbar,ybar);
 }
@@ -1341,11 +1342,11 @@ function buildCalcBook(){
   b+=S('λ<sub>p</sub>','0.54√(E/F<sub>y</sub>)',`0.54 × √(${E} / ${Fy})`,T('cl_lpf'))+S('λ<sub>r</sub>','0.91√(E/F<sub>y</sub>)',`0.91 × √(${E} / ${Fy})`,T('cl_lrf'));
   b+=S('λ<sub>r,c</sub>','0.45√(E/F<sub>y</sub>)',`0.45 × √(${E} / ${Fy})`,T('cl_lrf_c'));
   b+=sub('ขายาว');
-  b+=S('λ<sub>d</sub>','d / t',`${V('inp_d')} / ${V('inp_tf')}`,T('cl_lf'));
+  b+=S('λ<sub>d</sub>','max(d, b<sub>f</sub>) / t',`${Math.max(+V('inp_d'),+V('inp_bf'))} / ${V('inp_tf')}`,T('cl_lf'));
   b+=`<div class="rp-ck">รับแรงดัด: ${cls(c.lf,c.lpf,c.lrf,'λ<sub>d</sub>',T('cl_lf'),T('cl_lpf'),T('cl_lrf'))}</div>`;
   b+=`<div class="rp-ck">รับแรงอัด: ${clsC(c.lf,c.lrf_c,'λ<sub>d</sub>',T('cl_lf'),T('cl_lrf_c'))}</div>`;
   b+=sub('ขาสั้น');
-  b+=S('λ<sub>b</sub>','b<sub>f</sub> / t',`${V('inp_bf')} / ${V('inp_tf')}`,T('cl_lw'));
+  b+=S('λ<sub>b</sub>','min(d, b<sub>f</sub>) / t',`${Math.min(+V('inp_d'),+V('inp_bf'))} / ${V('inp_tf')}`,T('cl_lw'));
   b+=`<div class="rp-ck">รับแรงดัด: ${cls(c.lw,c.lpf,c.lrf,'λ<sub>b</sub>',T('cl_lw'),T('cl_lpf'),T('cl_lrf'))}</div>`;
   b+=`<div class="rp-ck">รับแรงอัด: ${clsC(c.lw,c.lrf_c,'λ<sub>b</sub>',T('cl_lw'),T('cl_lrf_c'))}</div>`;
   h+=H(3,'การจำแนกหน้าตัด','AISC 360-22 Table B4.1a / B4.1b')+`<div class="rp-bd">${b}</div>`;
@@ -1365,10 +1366,16 @@ function buildCalcBook(){
   const lx=llb(c.fcls,c.lf,'λ<sub>d</sub>',c.Myw,T('fx_My'),c.Mnw_LLB,c.Sw,'S<sub>w</sub>','M<sub>n2</sub>');b+=lx.h;
   b+=sub('การโก่งเดาะทางข้าง (F10.2)');
   const bw=c.betaW<0?'('+f(c.betaW/10,3).replace('-','−')+')':f(c.betaW/10,3),Lc=f(c.Lb/10,1);
+  if(c.Lb>0){
   b+=S('L<sub>b</sub>t / r<sub>z</sub>','',`${Lc} × ${cm(c.t,2)} / ${cm(c.rz,3)}`,f(c.Lt_rz/10,1),'cm');
   b+=S('M<sub>e</sub>','(4.9EI<sub>z</sub>C<sub>b</sub>/L<sub>b</sub>²)[β<sub>w</sub> + √(β<sub>w</sub>² + 0.052(L<sub>b</sub>t/r<sub>z</sub>)²)]',
     `4.9 × ${E} × ${f(c.Iz/1e4,2)} × ${f(c.Cb,2)} / ${Lc}² × [${bw} + √(${bw}² + 0.052 × ${f(c.Lt_rz/10,1)}²)] / 100`,f(c.Me*k,1),'kg·m');
-  if(c.Me<=c.Myw){
+  }
+  b+=N(`β<sub>w</sub> คิดกรณีปลายขายาวรับแรงอัด (ค่าอนุรักษ์นิยม) และ C<sub>b</sub> ถูกจำกัดไม่เกิน 1.5 สำหรับเหล็กฉาก`);
+  if(!(c.Lb>0)){
+    b+=N(`L<sub>b</sub> = 0 จึงไม่ต้องตรวจ LTB ใช้ M<sub>n3</sub> = 1.5M<sub>y</sub>`);
+    b+=S('M<sub>n3</sub>','1.5M<sub>y</sub>',`1.5 × ${T('fx_My')}`,f(c.Mnw_LTB*k,1),'kg·m');
+  }else if(c.Me<=c.Myw){
     b+=N(`M<sub>e</sub> ≤ M<sub>y</sub> จึงใช้สมการ F10-2`);
     b+=S('M<sub>n3</sub>','(0.92 − 0.17M<sub>e</sub>/M<sub>y</sub>)M<sub>e</sub>',`(0.92 − 0.17 × ${f(c.Me*k,1)} / ${T('fx_My')}) × ${f(c.Me*k,1)}`,f(c.Mnw_LTB*k,1),'kg·m');
   }else{
@@ -1388,7 +1395,8 @@ function buildCalcBook(){
   b+=S('M<sub>y</sub>','F<sub>y</sub>S<sub>z</sub>',`${Fy} × ${f(c.Sz/1e3,2)} / 100`,T('fy_My'),'kg·m');
   b+=S('M<sub>n1</sub>','1.5M<sub>y</sub>',`1.5 × ${T('fy_My')}`,T('fy_Mp'),'kg·m');
   b+=sub('การโก่งเดาะเฉพาะที่ของขา (F10.3)');
-  const ly=llb(c.wcls,c.lw,'λ<sub>b</sub>',c.Myz,T('fy_My'),c.Mnz_LLB,c.Sz,'S<sub>z</sub>','M<sub>n2</sub>');b+=ly.h;
+  b+=N(`ดัดรอบแกน z ปลายขาใดก็อาจรับแรงอัด จึงใช้ขายาว λ<sub>z</sub> = max(d, b<sub>f</sub>) / t = ${f(c.lz,2)}`);
+  const ly=llb(c.zcls,c.lz,'λ<sub>z</sub>',c.Myz,T('fy_My'),c.Mnz_LLB,c.Sz,'S<sub>z</sub>','M<sub>n2</sub>');b+=ly.h;
   b+=N('ดัดรอบแกนหลักรอง z ไม่เกิดการโก่งเดาะทางข้าง');
   b+=sub('กำลังดัดที่ใช้');
   b+=S('M<sub>n,y</sub>',`min(M<sub>n1</sub>${ly.v!==null?', M<sub>n2</sub>':''})`,ly.v!==null?`min(${T('fy_Mp')}, ${f(ly.v*k,1)})`:'',T('fy_Mn'),'kg·m');

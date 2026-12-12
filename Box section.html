@@ -628,7 +628,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
     <div style="display:flex;gap:20px;margin-bottom:10px;flex-wrap:wrap">
       <div style="font-size:12px">Flange class: <span id="co_fl_cls">—</span></div>
       <div style="font-size:12px">Web class: <span id="co_wb_cls">—</span></div>
-      <div style="font-size:12px">A<sub>e</sub> = <span style="color:var(--yellow);font-weight:700" id="co_Ae">—</span> mm²</div>
+      <div style="font-size:12px">A<sub>e-x</sub> = <span style="color:var(--yellow);font-weight:700" id="co_Ae">—</span> mm² &nbsp; A<sub>e-y</sub> = <span style="color:var(--yellow);font-weight:700" id="co_Aey">—</span> mm²</div>
       <div style="font-size:12px">4.71·√(E/F<sub>y</sub>) = <span style="color:var(--yellow);font-weight:700" id="co_lim">—</span></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:0">
@@ -1185,11 +1185,12 @@ function calc(){
   tx('co_fl_cls', cls_fc.html);
   tx('co_wb_cls', cls_wc.html);
 
-  if (cls_fc.cls === 'Slender' || cls_wc.cls === 'Slender'){
-    const f_stress = Fcr_gov;
+  // Ae depends on the stress f = Fcr of the axis considered (E7.1), so compute per axis
+  function calcAe(f_stress){
+    if (!(cls_fc.cls === 'Slender' || cls_wc.cls === 'Slender')) return A;
     const c1 = 0.20, c2 = 1.38;
     function be_eff(lam){
-      if (lam <= lam_r_c) return lam*t;  // non-slender: use full width
+      if (lam <= lam_r_c*Math.sqrt(Fy/f_stress)) return lam*t;  // E7.1: be = b when lam <= lam_r*sqrt(Fy/Fcr)
       const Fel = Math.pow(c2*lam_r_c/lam, 2)*Fy;
       const ratio = Math.sqrt(Fel/f_stress);
       const factor = (1 - c1*ratio)*ratio;
@@ -1198,23 +1199,27 @@ function calc(){
     let dA = 0;
     if (cls_fc.cls === 'Slender'){
       const be_f = be_eff(lam_f);
-      if (be_f < bflat*t) dA += 2*(bflat*t - be_f);
+      if (be_f < bflat) dA += 2*(bflat - be_f)*t;
     }
     if (cls_wc.cls === 'Slender'){
       const be_w = be_eff(lam_w);
-      if (be_w < hflat*t) dA += 2*(hflat*t - be_w);
+      if (be_w < hflat) dA += 2*(hflat - be_w)*t;
     }
-    Ae = A - dA;
+    return A - dA;
   }
+  const Aex = calcAe(rx_res.Fcr);
+  const Aey = calcAe(ry_res.Fcr);
+  Ae = Math.min(Aex, Aey);
 
-  sv('co_Ae', Ae, 1);
+  sv('co_Ae', Aex, 1);
+  sv('co_Aey', Aey, 1);
   sv('co_lim', lim_c, 2);
 
   sv('co_KLrx', KLrx, 1);
   sv('co_Fex', rx_res.Fe*ksc, 1);
   tx('co_regime_x', 'F<sub>crx</sub>: '+rx_res.reg);
   sv('co_Fcrx', rx_res.Fcr*ksc, 1);
-  const Pnx_kgf = rx_res.Fcr*Ae/1000*kgf;
+  const Pnx_kgf = rx_res.Fcr*Aex/1000*kgf;
   sv('co_phiPnx', 0.9*Pnx_kgf, 0);
   sv('co_ASDPnx', Pnx_kgf/1.67, 0);
 
@@ -1222,7 +1227,7 @@ function calc(){
   sv('co_Fey', ry_res.Fe*ksc, 1);
   tx('co_regime_y', 'F<sub>cry</sub>: '+ry_res.reg);
   sv('co_Fcry', ry_res.Fcr*ksc, 1);
-  const Pny_kgf = ry_res.Fcr*Ae/1000*kgf;
+  const Pny_kgf = ry_res.Fcr*Aey/1000*kgf;
   sv('co_phiPny', 0.9*Pny_kgf, 0);
   sv('co_ASDPny', Pny_kgf/1.67, 0);
 
@@ -1360,7 +1365,7 @@ function calc(){
   setFM('fm_tag_pg','fm_pg', pgTag, pgLbl);
 
   // values for the printed calc book (display only)
-  window.CB={H,B,t,A,Zx,Zy,Sx,Sy,C_tors,lam_f,lam_w,lam_p_f,lam_r_f,lam_p_w,lam_r_w,lam_r_c,cls_f,cls_w,cls_fc,cls_wc,cls_fy,cls_wy,lim_vy1,lim_vy2,Aw_y,Aw_x,lam_t_max,lim_t1,lim_t2,KLrx,KLry,lim_c,rx_res,ry_res,Ae,Pnx_kgf,Pny_kgf,Pn_gov_kgf,Pap,Mxap,Myap,Vxap,Vyap,nSec,isASD,Pc,Mcx,Mcy,Vcx,Vcy,prr,IR,Vrx,Vry,Tap,Tc,Trat,pr32,IR32,Mnx_kgm,Mny_kgm,Vnx_kgf,Vny_kgf,Tn_kgm,ksc,kgf};
+  window.CB={H,B,t,A,Zx,Zy,Sx,Sy,C_tors,lam_f,lam_w,lam_p_f,lam_r_f,lam_p_w,lam_r_w,lam_r_c,cls_f,cls_w,cls_fc,cls_wc,cls_fy,cls_wy,lim_vy1,lim_vy2,Aw_y,Aw_x,lam_t_max,lim_t1,lim_t2,KLrx,KLry,lim_c,rx_res,ry_res,Ae,Aex,Aey,Pnx_kgf,Pny_kgf,Pn_gov_kgf,Pap,Mxap,Myap,Vxap,Vyap,nSec,isASD,Pc,Mcx,Mcy,Vcx,Vcy,prr,IR,Vrx,Vry,Tap,Tc,Trat,pr32,IR32,Mnx_kgm,Mny_kgm,Vnx_kgf,Vny_kgf,Tn_kgm,ksc,kgf};
   try{buildCalcBook();}catch(e){console.error(e);}
 }
 
@@ -1698,21 +1703,26 @@ function buildCalcBook(){
   const lim=T('co_lim');
   b+=S('4.71√(E/F<sub>y</sub>)','',`4.71 × √(${E} / ${Fy})`,lim);
   const slender=c.cls_fc.cls==='Slender'||c.cls_wc.cls==='Slender';
-  b+=S('A<sub>e</sub>',slender?'A<sub>g</sub> − Σ(b − b<sub>e</sub>)t (E7)':'A<sub>g</sub>','',T('co_Ae'),'mm²');
-  if(!slender)b+=N('ผนังทุกด้านเป็น Nonslender จึงใช้ A<sub>e</sub> = A<sub>g</sub>');
-  const col=(ax,Kv,Lv,rS,KLr,res,FeS,FcrS,PnS,phiS,asdS)=>{
+  if(slender){
+    b+=S('A<sub>e-x</sub>','A<sub>g</sub> − Σ(b − b<sub>e</sub>)t (E7, f = F<sub>cr-x</sub>)','',T('co_Ae'),'mm²');
+    b+=S('A<sub>e-y</sub>','A<sub>g</sub> − Σ(b − b<sub>e</sub>)t (E7, f = F<sub>cr-y</sub>)','',T('co_Aey'),'mm²');
+  }else{
+    b+=S('A<sub>e</sub>','A<sub>g</sub>','',T('co_Ae'),'mm²');
+    b+=N('ผนังทุกด้านเป็น Nonslender จึงใช้ A<sub>e</sub> = A<sub>g</sub>');
+  }
+  const col=(ax,Kv,Lv,rS,KLr,res,FeS,FcrS,PnS,phiS,asdS,AeV)=>{
     let s=sub(`โก่งเดาะรอบแกน ${ax}`);
     s+=S(`KL/r<sub>${ax}</sub>`,`K<sub>${ax}</sub>L<sub>${ax}</sub> / r<sub>${ax}</sub>`,`${Kv} × ${Lv} / ${rS}`,f(KLr,1));
     s+=S('F<sub>e</sub>',`π²E / (KL/r<sub>${ax}</sub>)²`,`π² × ${E} / ${f(KLr,1)}²`,FeS,'ksc');
     s+=KLr<=c.lim_c?S('F<sub>cr</sub>','0.658<sup>F<sub>y</sub>/F<sub>e</sub></sup>F<sub>y</sub>',`0.658<sup>${Fy}/${FeS}</sup> × ${Fy}`,FcrS,'ksc')+N(`KL/r ≤ ${lim} จึงใช้สมการ E3-2`)
       :S('F<sub>cr</sub>','0.877F<sub>e</sub>',`0.877 × ${FeS}`,FcrS,'ksc')+N(`KL/r > ${lim} จึงใช้สมการ E3-3`);
-    s+=S('P<sub>n</sub>','F<sub>cr</sub>A<sub>e</sub>',`${FcrS} × ${f(c.Ae/100,2)}`,PnS,'kg');
+    s+=S('P<sub>n</sub>','F<sub>cr</sub>A<sub>e</sub>',`${FcrS} × ${f(AeV/100,2)}`,PnS,'kg');
     s+=S('φ<sub>c</sub>P<sub>n</sub>','0.90P<sub>n</sub>',`0.90 × ${PnS}`,phiS,'kg');
     s+=S('P<sub>n</sub>/Ω<sub>c</sub>','P<sub>n</sub> / 1.67',`${PnS} / 1.67`,asdS,'kg');
     return s;
   };
-  b+=col('x',V('inp_Kx'),V('inp_Lx'),T('m_rx'),c.KLrx,c.rx_res,T('co_Fex'),T('co_Fcrx'),T('sum_Pnx'),T('co_phiPnx'),T('co_ASDPnx'));
-  b+=col('y',V('inp_Ky'),V('inp_Ly'),T('m_ry'),c.KLry,c.ry_res,T('co_Fey'),T('co_Fcry'),T('sum_Pny'),T('co_phiPny'),T('co_ASDPny'));
+  b+=col('x',V('inp_Kx'),V('inp_Lx'),T('m_rx'),c.KLrx,c.rx_res,T('co_Fex'),T('co_Fcrx'),T('sum_Pnx'),T('co_phiPnx'),T('co_ASDPnx'),c.Aex);
+  b+=col('y',V('inp_Ky'),V('inp_Ly'),T('m_ry'),c.KLry,c.ry_res,T('co_Fey'),T('co_Fcry'),T('sum_Pny'),T('co_phiPny'),T('co_ASDPny'),c.Aey);
   b+=sub('กำลังรับแรงอัดที่ใช้');
   b+=S('P<sub>n</sub>','min(P<sub>n,x</sub>, P<sub>n,y</sub>)',`min(${T('sum_Pnx')}, ${T('sum_Pny')})`,f(c.Pn_gov_kgf,0),'kg');
   b+=N(c.Pn_gov_kgf===c.Pnx_kgf?'แกน x ควบคุม':'แกน y ควบคุม');

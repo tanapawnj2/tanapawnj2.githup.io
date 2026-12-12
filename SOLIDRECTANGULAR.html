@@ -537,9 +537,9 @@ canvas{display:block;border-radius:4px;background:#0f1117}
   </div>
 </div>
 
-<!-- ── TORSION H3.2 ── -->
+<!-- ── TORSION H3.3 ── -->
 <div class="sec-block">
-  <div class="sec-hdr"><span class="sec-tag tag-yellow">H3.2 Torsion</span><span class="sec-title">Torsional Strength: Solid Rectangular Bar</span><span class="sec-ref">AISC 360-22 H3.2</span></div>
+  <div class="sec-hdr"><span class="sec-tag tag-yellow">H3.3 Torsion</span><span class="sec-title">Torsional Strength: Solid Rectangular Bar</span><span class="sec-ref">AISC 360-22 H3.3</span></div>
   <div class="rep-grid">
     <div class="rep-col">
       <div class="sdiv" style="color:var(--cyan)">Torsional Constants</div>
@@ -549,7 +549,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="to_J">—</span><span class="calc-unit">×10⁶ mm⁴</span></span></div>
       </div>
       <div class="calc-block">
-        <div class="calc-line1"><span class="cl-body">C = J / t &nbsp;(ค่าประมาณ)</span></div>
+        <div class="calc-line1"><span class="cl-body">C = bt²/[3(1 + 0.6095r + 0.8865r² − 1.8023r³ + 0.91r⁴)], r = t/b</span></div>
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="to_C">—</span><span class="calc-unit">×10³ mm³</span></span></div>
       </div>
       <div class="calc-block">
@@ -558,7 +558,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
       </div>
     </div>
     <div class="rep-col">
-      <div class="sdiv" style="color:var(--cyan)">T<sub>n</sub> = F<sub>cr</sub> · C &nbsp;(H3-1)</div>
+      <div class="sdiv" style="color:var(--cyan)">T<sub>n</sub> = F<sub>cr</sub> · C &nbsp;(H3.3)</div>
       <div class="calc-block">
         <div class="calc-line1"><span class="cl-body">T<sub>n</sub> = F<sub>cr</sub> · C</span></div>
         <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="to_Tn_sub">—</span></div>
@@ -671,7 +671,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
           <td class="val"><span id="s_Vny">—</span> kg</td><td>0.90</td>
           <td class="val"><span id="s_phiVny">—</span> kg</td><td>1.67</td>
           <td class="val"><span id="s_ASDVny">—</span> kg</td></tr>
-        <tr><td>Torsion T<sub>n</sub></td><td style="color:rgba(255,255,255,.5)">H3.2</td>
+        <tr><td>Torsion T<sub>n</sub></td><td style="color:rgba(255,255,255,.5)">H3.3</td>
           <td class="val"><span id="s_Tn">—</span> kg·m</td><td>0.90</td>
           <td class="val"><span id="s_phiTn">—</span> kg·m</td><td>1.67</td>
           <td class="val"><span id="s_ASDTn">—</span> kg·m</td></tr>
@@ -870,8 +870,8 @@ function calculate(){
   const J  = beta*bT*Math.pow(tT,3);
   // Warping constant for solid rect (very small, often ignored, but included)
   const Cw = 0; // negligible for solid rect
-  // Torsion modulus C ≈ J/t (approx for Saint-Venant, max shear stress point)
-  const C  = J/tT;
+  // Torsion modulus C = J/t was wrong (tau_max = T/(alpha*b*t^2)); use Roark polynomial, ratio = t/b <= 1
+  const C  = bT*tT*tT/(3*(1+0.6095*ratio+0.8865*ratio**2-1.8023*ratio**3+0.91*ratio**4));
 
   // update display
   sv('m_b',b,1); sv('m_d',d,1); sv('m_Ag',Ag,0); sv('m_wt',wt,2);
@@ -924,7 +924,7 @@ function calculate(){
       reg: `L<sub>b</sub>d/t² = ${f(lam,1)} > 1.9E/F<sub>y</sub> = ${f(lim2,1)} เกิด LTB แบบยืดหยุ่น (F11-3)`,
       formula: `F<sub>cr</sub> = 1.9EC<sub>b</sub>/(L<sub>b</sub>d/t²) = ${f(Fcr*ksc,1)} ksc, M<sub>n${sub}</sub> = F<sub>cr</sub>·S`};
   }
-  sv('flx_Mp', Mpx*kgf, 1); tx('flx_Mp_sub', f(Fy_ksc,1)+' ksc × '+f(Zx/1e6,5)+' m³');
+  sv('flx_Mp', Mpx*kgf, 1); tx('flx_Mp_sub', f(Fy_ksc,1)+' ksc × '+f(Zx/1e3,2)+' cm³ / 100');
   sv('flx_My', Myx*kgf, 1);
   const LX = ltbRect(Mpx, Myx, Sx, d, b, 'x');
   sv('flx_Lp', lim1, 1); sv('flx_Lr', lim2, 1); sv('flx_Lb_mm', Lb, 0);
@@ -942,7 +942,7 @@ function calculate(){
   const Mny = LY.Mn;
   const flyMode = LY.mode;
   hx('fly_info', LY.lam === null ? 'ดัดรอบแกนรอง (b ≤ d) ไม่เกิด LTB ใช้ F11-1: M<sub>ny</sub> = min(M<sub>py</sub>, 1.6M<sub>yy</sub>)' : LY.reg);
-  sv('fly_Mp', Mpy*kgf,1); tx('fly_Mp_sub', f(Fy_ksc,1)+' ksc × '+f(Zy/1e6,5)+' m³');
+  sv('fly_Mp', Mpy*kgf,1); tx('fly_Mp_sub', f(Fy_ksc,1)+' ksc × '+f(Zy/1e3,2)+' cm³ / 100');
   sv('fly_My', Myy*kgf,1);
   hx('fly_limit_note', LY.formula);
   sv('fly_Mn',    Mny*kgf,1); sv('fly_phiMn', 0.90*Mny*kgf,1); sv('fly_ASDMn', Mny/1.67*kgf,1);
@@ -958,12 +958,12 @@ function calculate(){
   tx('shy_sub', f(Fcr_sh*ksc,1)+' ksc × '+f(Ag,0)+' mm² / 1.5');
   sv('shy_Vn', Vn*kgf,0); sv('shy_phiVn', 0.90*Vn*kgf,0); sv('shy_ASDVn', Vn/1.67*kgf,0);
 
-  // ── Torsion H3.2 ──
+  // ── Torsion H3.3 ──
   const Fcr_to = 0.6*Fy;
   const Tn = Fcr_to*C/1e6;  // kN·m
   sv('to_J',   J/1e6,3); sv('to_C', C/1e3,2);
   sv('to_Fcr', Fcr_to*ksc,1);
-  tx('to_Tn_sub', f(Fcr_to*ksc,1)+' ksc × '+f(C/1e3,2)+' ×10³ mm³');
+  tx('to_Tn_sub', f(Fcr_to*ksc,1)+' ksc × '+f(C/1e3,2)+' cm³ / 100');
   sv('to_Tn',    Tn*kgf,1); sv('to_phiTn', 0.90*Tn*kgf,1); sv('to_ASDTn', Tn/1.67*kgf,1);
 
   // ── Compression E3 ──
@@ -1097,7 +1097,7 @@ function buildBook(k){
   h += L('Z<sub>x</sub>', 'โมดูลัสหน้าตัดพลาสติก', 'bd²/4', f(k.Zx/1e3,1), '×10³ mm³') + L('r<sub>x</sub>', 'รัศมีไจเรชัน', '√(I<sub>x</sub>/A<sub>g</sub>)', f(k.rx,2), 'mm');
   h += L('I<sub>y</sub>', 'โมเมนต์ความเฉื่อย', 'db³/12', f(k.Iy/1e6,2), '×10⁶ mm⁴') + L('S<sub>y</sub>', 'โมดูลัสหน้าตัดยืดหยุ่น', 'db²/6', f(k.Sy/1e3,1), '×10³ mm³');
   h += L('Z<sub>y</sub>', 'โมดูลัสหน้าตัดพลาสติก', 'db²/4', f(k.Zy/1e3,1), '×10³ mm³') + L('r<sub>y</sub>', 'รัศมีไจเรชัน', '√(I<sub>y</sub>/A<sub>g</sub>)', f(k.ry,2), 'mm');
-  h += L('J', 'ค่าคงที่การบิด', 'βbt³', f(k.J/1e6,3), '×10⁶ mm⁴') + L('C', 'ค่าคงที่การบิด', 'J/t', f(k.C/1e3,2), '×10³ mm³');
+  h += L('J', 'ค่าคงที่การบิด', 'βbt³', f(k.J/1e6,3), '×10⁶ mm⁴') + L('C', 'ค่าคงที่การบิด', 'bt²/[3(1+0.6095r+0.8865r²−1.8023r³+0.91r⁴)]', f(k.C/1e3,2), '×10³ mm³');
 
   // 3 ─ tension
   H('กำลังรับแรงดึง', 'AISC 360-22 D2');
@@ -1152,12 +1152,13 @@ function buildBook(k){
   h += design('<sub>v</sub>V<sub>n</sub>', ['V<sub>n</sub>', k.Vn], '0.90', '1.67', kg, 'kg');
 
   // 7 ─ torsion
-  H('กำลังรับแรงบิด', 'AISC 360-22 H3.2');
+  H('กำลังรับแรงบิด', 'AISC 360-22 H3.3');
   h += N(`b = ด้านยาว ${f(k.bT,1)} mm, t = ด้านสั้น ${f(k.tT,1)} mm`);
   h += S('t/b', '', `${f(k.tT,1)} / ${f(k.bT,1)}`, f(k.ratio,4));
   h += S('β', '1/3 − 0.21(t/b)[1 − (t/b)⁴/12]', `1/3 − 0.21 × ${f(k.ratio,4)} × [1 − ${f(k.ratio,4)}⁴/12]`, f(k.beta,4));
   h += S('J', 'βbt³', `${f(k.beta,4)} × ${f(k.bT,1)} × ${f(k.tT,1)}³`, f(k.J/1e6,3), '×10⁶ mm⁴');
-  h += S('C', 'J/t', `${f(k.J/1e6,3)}×10⁶ / ${f(k.tT,1)}`, f(k.C/1e3,2), '×10³ mm³');
+  const rr = k.ratio, rPoly = 1 + 0.6095*rr + 0.8865*rr**2 - 1.8023*rr**3 + 0.91*rr**4;
+  h += S('C', 'bt²/[3(1 + 0.6095r + 0.8865r² − 1.8023r³ + 0.91r⁴)], r = t/b', `${f(k.bT,1)} × ${f(k.tT,1)}² / [3 × ${f(rPoly,4)}]`, f(k.C/1e3,2), '×10³ mm³');
   h += S('F<sub>cr</sub>', '0.6F<sub>y</sub>', `0.6 × ${Fy}`, f(k.Fcr_to*ksc,1), 'ksc');
   h += S('T<sub>n</sub>', 'F<sub>cr</sub>C', `${f(k.Fcr_to*ksc,1)} × ${f(k.C/1e3,2)} / 100`, km(k.Tn), 'kg·m');
   h += design('<sub>T</sub>T<sub>n</sub>', ['T<sub>n</sub>', k.Tn], '0.90', '1.67', km, 'kg·m');
@@ -1219,7 +1220,7 @@ function buildBook(k){
   const rows = [
     ['แรงดึง (คราก)', 'D2', k.Pn_y, 0.90, 1.67, kg, 'kg'], ['แรงดึง (แตกหัก)', 'D2', k.Pn_r, 0.75, 2.00, kg, 'kg'],
     ['โมเมนต์ดัดรอบแกน x', 'F11', k.Mnx, 0.90, 1.67, km, 'kg·m'], ['โมเมนต์ดัดรอบแกน y', 'F11', k.Mny, 0.90, 1.67, km, 'kg·m'],
-    ['แรงเฉือน V<sub>nx</sub> = V<sub>ny</sub>', 'G6', k.Vn, 0.90, 1.67, kg, 'kg'], ['แรงบิด', 'H3.2', k.Tn, 0.90, 1.67, km, 'kg·m'],
+    ['แรงเฉือน V<sub>nx</sub> = V<sub>ny</sub>', 'G6', k.Vn, 0.90, 1.67, kg, 'kg'], ['แรงบิด', 'H3.3', k.Tn, 0.90, 1.67, km, 'kg·m'],
     ['แรงอัด', 'E3', k.Pn_gov, 0.90, 1.67, kg, 'kg'],
   ];
   const cks = [['แรงอัดร่วมกับโมเมนต์ดัด', 'H1.1', k.IR], ['แรงเฉือน', 'G6', k.Vrat], ['แรงบิด', 'H3', k.Trat], ['แรงเฉือนร่วมกับแรงบิด', 'H3.3', k.IR33]];
@@ -1287,7 +1288,7 @@ document.getElementById('btn-print').addEventListener('click',()=>{
 <script src="mobile-tabs.js"></script>
 <script>
 initMobileTabs({after:'.hdr', top:52, tabs:[{label:'ข้อมูล', el:'.sidebar'}].concat(
-  ['รูปหน้าตัด','Properties','D2 Tension','F11 Flex-X','F11 Flex-Y','G6 Shear','H3.2 Torsion','E3 Compr','สรุป']
+  ['รูปหน้าตัด','Properties','D2 Tension','F11 Flex-X','F11 Flex-Y','G6 Shear','H3.3 Torsion','E3 Compr','สรุป']
     .map((label,i)=>({label, el:document.querySelectorAll('.main > .sec-block')[i]})))});
 </script>
 <script src="print-cols.js"></script><!-- iPhone/Safari: จัดรายการคำนวณ 2 คอลัมน์ตอนพิมพ์ -->

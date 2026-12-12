@@ -341,7 +341,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
     <div class="rep-col">
       <div class="sdiv">Web: h/t<sub>w</sub></div>
       <div class="calc-block">
-        <div class="calc-line1"><span class="cl-body">h = d−2k = <span id="cl_h_val">—</span> mm</span></div>
+        <div class="calc-line1"><span class="cl-body">h = d−2t<sub>f</sub> = <span id="cl_h_val">—</span> mm</span></div>
         <div class="calc-line1"><span class="cl-body">λ<sub>w</sub> = h/t<sub>w</sub> = <span class="calc-val" id="cl_lw">—</span></span></div>
       </div>
       <div style="font-size:11px;color:rgba(255,255,255,.6);margin:4px 0 2px">Flexure limits (B4.1b):</div>
@@ -384,7 +384,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
       </div>
     </div>
     <div class="rep-col">
-      <div class="sdiv" style="color:var(--cyan)">LTB Check: L<sub>b</sub> = <span id="fx_Lb_show" style="color:var(--yellow)">—</span> mm</div>
+      <div class="sdiv" style="color:var(--cyan)">LTB Check: L<sub>b</sub> = <span id="fx_Lb_show" style="color:var(--yellow)">—</span> m</div>
       <div class="calc-block">
         <div class="calc-line1"><span class="cl-body" id="fx_regime">—</span></div>
         <div class="calc-line1"><span class="cl-body" id="fx_Mn_formula">—</span></div>
@@ -436,9 +436,9 @@ canvas{display:block;border-radius:4px;background:#0f1117}
   </div>
 </div>
 
-<!-- SHEAR G2/G3 (flows after Flexure on same page) -->
+<!-- SHEAR G2/G6 (flows after Flexure on same page) -->
 <div class="sec-block">
-  <div class="sec-hdr"><span class="sec-tag tag-red">Shear</span><span class="sec-title">Shear Strength — Strong Axis (Web) &amp; Weak Axis (Flanges)</span><span class="sec-ref">AISC 360-22 G2 / G3</span></div>
+  <div class="sec-hdr"><span class="sec-tag tag-red">Shear</span><span class="sec-title">Shear Strength — Strong Axis (Web) &amp; Weak Axis (Flanges)</span><span class="sec-ref">AISC 360-22 G2 / G6</span></div>
   <div class="rep-grid">
     <div class="rep-col">
       <div class="sdiv" style="color:var(--cyan)">Strong Axis V<sub>n-x</sub>: Web (G2)</div>
@@ -462,7 +462,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
         <div class="gov-val"><span class="gov-tag">so</span><span id="shx_ASDVn">—</span><span class="gov-unit">kg</span></div></div>
     </div>
     <div class="rep-col">
-      <div class="sdiv" style="color:var(--purple)">Weak Axis V<sub>n-y</sub>: Flanges (G3)</div>
+      <div class="sdiv" style="color:var(--purple)">Weak Axis V<sub>n-y</sub>: Flanges (G6)</div>
       <div class="calc-block">
         <div class="calc-line1"><span class="cl-body">A<sub>fy</sub> = 2·b<sub>f</sub>·t<sub>f</sub> &nbsp; (shear area = both flanges)</span></div>
         <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="shy_Afy_sub">—</span></div>
@@ -473,7 +473,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
         <div class="calc-line1"><span class="cl-body">C<sub>v2</sub> = <span id="shy_Cv2">—</span></span></div>
       </div>
       <div class="calc-block">
-        <div class="calc-line1"><span class="cl-body">V<sub>n-y</sub> = 0.6F<sub>y</sub>·A<sub>fy</sub>·C<sub>v2</sub> &nbsp;(Eq. G3-1)</span></div>
+        <div class="calc-line1"><span class="cl-body">V<sub>n-y</sub> = 0.6F<sub>y</sub>·A<sub>fy</sub>·C<sub>v2</sub> &nbsp;(Eq. G6-1)</span></div>
         <div class="calc-line2"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body" id="shy_Vn_sub">—</span></div>
         <div class="calc-line3"><span class="cl-ind"></span><span class="cl-eq">=</span><span class="cl-body"><span class="calc-val" id="shy_Vn">—</span><span class="calc-unit">kg</span></span></div>
       </div>
@@ -481,7 +481,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
         <div class="gov-val"><span class="gov-tag">so</span><span id="shy_phiVn">—</span><span class="gov-unit">kg</span></div></div>
       <div class="gov" style="margin-top:6px"><div class="gov-lbl">V<sub>n-y</sub>/Ω<sub>v</sub> (ASD, Ω<sub>v</sub>=1.67)</div>
         <div class="gov-val"><span class="gov-tag">so</span><span id="shy_ASDVn">—</span><span class="gov-unit">kg</span></div></div>
-      <div style="margin-top:8px;font-size:11px;color:rgba(255,255,255,.5)">G3: φ<sub>v</sub>=0.90 (ต่างจาก G2 ที่ φ<sub>v</sub>=1.00)</div>
+      <div style="margin-top:8px;font-size:11px;color:rgba(255,255,255,.5)">G6: φ<sub>v</sub>=0.90 (ต่างจาก G2 ที่ φ<sub>v</sub>=1.00)</div>
     </div>
   </div>
 </div>
@@ -575,7 +575,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
         <td class="val"><span id="sum_ASDVnx">—</span> kg</td>
       </tr>
       <tr>
-        <td>Shear V<sub>n</sub></td><td><span class="ax ax-y">Weak Y</span></td><td style="color:rgba(255,255,255,.5)">G3</td>
+        <td>Shear V<sub>n</sub></td><td><span class="ax ax-y">Weak Y</span></td><td style="color:rgba(255,255,255,.5)">G6</td>
         <td class="val"><span id="sum_Vny">—</span> kg</td><td>0.90</td>
         <td class="val"><span id="sum_phiVny">—</span> kg</td><td>1.67</td>
         <td class="val"><span id="sum_ASDVny">—</span> kg</td>
@@ -599,7 +599,7 @@ canvas{display:block;border-radius:4px;background:#0f1117}
       <div class="gov"><div class="gov-lbl">Flexure: Weak axis (F6)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_fy">—</span><span id="fm_fy">—</span></div></div>
       <div class="gov"><div class="gov-lbl">Flexure: Governing</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_fg">—</span><span id="fm_fg">—</span></div></div>
       <div class="gov"><div class="gov-lbl">Shear: Strong axis (G2)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_vx">—</span><span id="fm_vx">—</span></div></div>
-      <div class="gov"><div class="gov-lbl">Shear: Weak axis (G3)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_vy">—</span><span id="fm_vy">—</span></div></div>
+      <div class="gov"><div class="gov-lbl">Shear: Weak axis (G6)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_vy">—</span><span id="fm_vy">—</span></div></div>
       <div class="gov"><div class="gov-lbl">Compression: Governing (E3)</div><div class="gov-val" style="font-size:13px"><span class="gov-tag" id="fm_tag_pg">—</span><span id="fm_pg">—</span></div></div>
     </div>
   </div>
@@ -749,8 +749,8 @@ function calculate(){
   const c1=J/(Sx*ho);
   const Lr_=1.95*rts*(E/(0.7*Fy))*Math.sqrt(c1+Math.sqrt(c1**2+6.76*(0.7*Fy/E)**2)); // mm
   // Fy in MPa, Zx/Sx in mm³ → kN·m; convert display to kg·m
-  sv('fx_Mp',Mpx*kgf,1);tx('fx_Mp_sub',f(Fy*ksc,1)+' ksc × '+f(Zx/1e6,4)+' m³');
-  sv('fx_My',Myx*kgf,1);tx('fx_My_sub',f(Fy*ksc,1)+' ksc × '+f(Sx/1e6,4)+' m³');
+  sv('fx_Mp',Mpx*kgf,1);tx('fx_Mp_sub',f(Fy*ksc,1)+' ksc × '+f(Zx/1e3,1)+' cm³ / 100');
+  sv('fx_My',Myx*kgf,1);tx('fx_My_sub',f(Fy*ksc,1)+' ksc × '+f(Sx/1e3,1)+' cm³ / 100');
   sv('fx_Lp',Lp_/1000,3);tx('fx_Lp_sub','1.76 × '+f(ry,1)+' mm × √('+f(E*ksc,0)+'/'+f(Fy*ksc,1)+')');
   sv('fx_Lr',Lr_/1000,3);tx('fx_Lb_show',f(Lb/1000,3));
   let Mnx,ltb;
@@ -788,7 +788,7 @@ function calculate(){
   const Mpy_raw=Fy*Zy/1e6,Myy=Fy*Sy/1e6;   // kN·m
   const Mpy=Math.min(Mpy_raw,1.6*Myy);
   sv('fy_Mp',Mpy*kgf,1);tx('fy_Mp_sub','min('+f(Mpy_raw*kgf,0)+', 1.6×'+f(Myy*kgf,0)+') kg·m');
-  sv('fy_My',Myy*kgf,1);tx('fy_My_sub',f(Fy*ksc,1)+' ksc × '+f(Sy/1e6,4)+' m³');
+  sv('fy_My',Myy*kgf,1);tx('fy_My_sub',f(Fy*ksc,1)+' ksc × '+f(Sy/1e3,1)+' cm³ / 100');
   let Mny,wy;
   if(fcls==='Compact'){
     Mny=Mpy;wy='Compact ใช้ Mn=Mp-y';
@@ -817,7 +817,7 @@ function calculate(){
   const OmVx  = shx_case1 ? 1.50 : 1.67;
   const Vnx=0.6*Fy*Aw*Cv1/1e3;   // kN
   sv('shx_Aw',Aw,0);tx('shx_Aw_sub',d+' × '+tw);sv('shx_htw',htw,2);tx('shx_limit', shx_case1 ? f(lsh,2)+' (G2.1a)' : f(lsh_b,2)+' = 1.10√(5.34E/Fy) (G2.1b)');sv('shx_Cv1',Cv1,3);
-  tx('shx_Vn_sub','0.6 × '+f(Fy*ksc,1)+' ksc × '+f(Aw/1e4,4)+' m² × '+f(Cv1,3));
+  tx('shx_Vn_sub','0.6 × '+f(Fy*ksc,1)+' ksc × '+f(Aw/100,2)+' cm² × '+f(Cv1,3));
   sv('shx_Vn',Vnx*kgf,0);
   sv('shx_phiVn',phiVx*Vnx*kgf,0);
   sv('shx_ASDVn',Vnx/OmVx*kgf,0);
@@ -829,8 +829,8 @@ function calculate(){
   hx('sum_OmVx_lbl',OmVx.toFixed(2));
   sv('sum_phiVnx',phiVx*Vnx*kgf,0);sv('sum_ASDVnx',Vnx/OmVx*kgf,0);
 
-  // ── Shear Y — G3 (display in kg) ────────────────────────────
-  // G3: Vn-y = 0.6Fy·Afy·Cv2,  φv=0.90, Ωv=1.67
+  // ── Shear Y — G6 (display in kg) ────────────────────────────
+  // G6: Vn-y = 0.6Fy·Afy·Cv2,  φv=0.90, Ωv=1.67
   // Cv2 based on kv=1.2 for outstanding flange element (Table B4.1a note)
   // limit = 1.10√(kv·E/Fy) where kv=1.2
   const Afy=2*bf*tf,bftf=bf/(2*tf);   // G6: b = bf/2 (I-shape), bf (channel)
@@ -839,7 +839,7 @@ function calculate(){
   const Cv2=bftf<=lsh_f?1.0:(bftf<=lsh_f2?lsh_f/bftf:1.51*1.2*E/(bftf**2*Fy));   // G2-9..G2-11
   const Vny=0.6*Fy*Afy*Cv2/1e3;   // kN
   sv('shy_Afy',Afy,0);tx('shy_Afy_sub','2 × '+bf+' × '+tf);sv('shy_bftf',bftf,2);sv('shy_limit',lsh_f,2);sv('shy_Cv2',Cv2,3);
-  tx('shy_Vn_sub','0.6 × '+f(Fy*ksc,1)+' ksc × '+f(Afy/1e4,4)+' m² × '+f(Cv2,3));
+  tx('shy_Vn_sub','0.6 × '+f(Fy*ksc,1)+' ksc × '+f(Afy/100,2)+' cm² × '+f(Cv2,3));
   sv('shy_Vn',Vny*kgf,0);sv('shy_phiVn',0.9*Vny*kgf,0);sv('shy_ASDVn',Vny/1.67*kgf,0);
 
   // ── Compression E3/E7 (Fcr in MPa internally, display ksc/kg) ─
@@ -913,7 +913,7 @@ function calculate(){
       ? f(Pap,0)+'/'+f(Pc,0)+' + (8/9)('+f(Mxap,1)+'/'+f(Mcx,1)+' + '+f(Myap,1)+'/'+f(Mcy,1)+')'
       : f(Pap,0)+'/(2·'+f(Pc,0)+') + ('+f(Mxap,1)+'/'+f(Mcx,1)+' + '+f(Myap,1)+'/'+f(Mcy,1)+')')
     +'  [H1-1'+(prr>=0.2?'a':'b')+', '+(isASD?'ASD Ω=1.67':'LRFD φ=0.90')+']');
-  tx('ck_vx_sub',f(Vxap,0)+' / '+f(Vcx,0)+'  [G, '+(isASD?'Vnx/1.67':'0.9·Vnx')+' ×n='+f(nSec,0)+']');
+  tx('ck_vx_sub',f(Vxap,0)+' / '+f(Vcx,0)+'  [G, '+(isASD?'Vnx/'+OmVx.toFixed(2):phiVx.toFixed(2)+'·Vnx')+' ×n='+f(nSec,0)+']');
   tx('ck_vy_sub',f(Vyap,0)+' / '+f(Vcy,0)+'  [G, '+(isASD?'Vny/1.67':'0.9·Vny')+' ×n='+f(nSec,0)+']');
 
   // ── Failure Mode blocks ───────────────────────────────────────
@@ -1093,7 +1093,7 @@ function buildBook(drawLight){
 
   // 6 เฉือน
   const phV=V('sum_phiVx_lbl'),omV=V('sum_OmVx_lbl'),lim=V('shx_limit').split(' ')[0];
-  h+=Hd(++n,'กำลังรับแรงเฉือน','AISC 360-22 G2, G3')+'<div class="rp-bd">'
+  h+=Hd(++n,'กำลังรับแรงเฉือน','AISC 360-22 G2, G6')+'<div class="rp-bd">'
     +SB('แกน x: เอวรับแรงเฉือน')
     +S('A<sub>w</sub>','dt<sub>w</sub>',V('shx_Aw_sub'),Rb(V('shx_Aw'),'mm²'))
     +S('h/t<sub>w</sub>','(d − 2t<sub>f</sub>)/t<sub>w</sub>',Rb(V('shx_htw')))
@@ -1180,7 +1180,7 @@ function buildBook(drawLight){
     +row('โมเมนต์ดัด แกน x','F2','sum_Mnx','sum_phiMnx','sum_ASDMnx','kg·m')
     +row('โมเมนต์ดัด แกน y','F6','sum_Mny','sum_phiMny','sum_ASDMny','kg·m')
     +row('แรงเฉือน แกน x','G2','sum_Vnx','sum_phiVnx','sum_ASDVnx','kg')
-    +row('แรงเฉือน แกน y','G3','sum_Vny','sum_phiVny','sum_ASDVny','kg')
+    +row('แรงเฉือน แกน y','G6','sum_Vny','sum_phiVny','sum_ASDVny','kg')
     +row('แรงอัด แกน x','E3','sum_Pnx','sum_phiPnx','sum_ASDPnx','kg')
     +row('แรงอัด แกน y','E3','sum_Pny','sum_phiPny','sum_ASDPny','kg')
     +(isC?row('แรงอัด ดัด-บิด','E4','sum_PnFT','sum_phiPnFT','sum_ASDPnFT','kg'):'')

@@ -720,7 +720,7 @@ function calc(pfx,isTop){
   const fc = parseFloat(g('fc').value);          // K7
   const b1 = parseFloat(g('beta1').value);       // K20
   const Fy = parseFloat(g('mainFy').value);      // K14
-  const Fys= parseFloat(g('stirrupFy').value);   // K18
+  const Fys= Math.min(parseFloat(g('stirrupFy').value), 4200);   // K18 · fyt สำหรับแรงเฉือน ≤ 4200 ksc (ACI 20.2.2.4)
   const sl = parseFloat(g('spacing_layer').value); // K11
   const sDia = parseFloat(g(pfx+'_stirrup_dia').value)/10; // J28/J39 → cm
   const sSp  = parseFloat(g(pfx+'_stirrup_sp').value);     // M28/M39
@@ -751,10 +751,10 @@ function calc(pfx,isTop){
       : H - c - sDia - ADt[0] - sl*2 - ADt[1]        - ADt[2]/2; // mid: K11*2
   // AG30=AF0, AG31=AVERAGE(AF0:AF1), AG32=AVERAGE(AF0:AF2)
   // R32 = IF(J31<>0, AG32, IF(J30<>0, AG31, AG30))
-  let d;
-  if(tD[2]!==0 && tN[2]>0)      d=(AF0+AF1+AF2)/3;
-  else if(tD[1]!==0 && tN[1]>0) d=(AF0+AF1)/2;
-  else                            d=AF0;
+  // d = ศูนย์ถ่วงถ่วงน้ำหนักด้วยพื้นที่ของชั้นเหล็กดึง (ไม่รวมชั้นที่ไม่มีเหล็ก)
+  const wCen=(ys,Ns,Ds)=>{ let sa=0, say=0; ys.forEach((y,k)=>{ const a=sA(Ns[k],Ds[k]); if(a>0){ sa+=a; say+=a*y; } }); return sa>0 ? say/sa : null; };
+  let d = wCen([AF0,AF1,AF2], tN, tD);
+  if(d===null) d=AF0;
 
   // ─── d' (compression side) ────────────────────────────────────
   // AF35 = K5+J28/10+AD35/2
@@ -765,10 +765,8 @@ function calc(pfx,isTop){
   const BF0 = c + sDia + ADc[0]/2;
   const BF1 = (cD[1]===0) ? 0 : c + sDia + ADc[0] + sl + ADc[1]/2;
   const BF2 = (cD[2]===0) ? 0 : c + sDia + ADc[0] + sl + ADc[1] + sl + ADc[2]/2;
-  let dp;
-  if(cD[2]!==0 && cN[2]>0)      dp=(BF0+BF1+BF2)/3;
-  else if(cD[1]!==0 && cN[1]>0) dp=(BF0+BF1)/2;
-  else                            dp=BF0;
+  let dp = wCen([BF0,BF1,BF2], cN, cD);   // d' = ศูนย์ถ่วงถ่วงน้ำหนักด้วยพื้นที่ของชั้นเหล็กอัด
+  if(dp===null) dp=BF0;
 
   // ─── Steel areas  M=PI()*(J/10)^2/4*H ─────────────────────────
   const As  = tN.reduce((s,n,i)=>s+sA(n,tD[i]),0);  // M32/M49
@@ -824,20 +822,21 @@ function calc(pfx,isTop){
   const VsMax = 2.12*sqfc*W*d;                                       // 22.5.1.2
   const sMax  = Vs <= 1.06*sqfc*W*d ? Math.min(d/2, 60) : Math.min(d/4, 30);   // 9.7.6.2.2
   const phiVc = 0.75*Vc;
-  const phiVs = 0.75*Vs;
+  const VsEff = Math.min(Vs, VsMax);                                 // Vs ที่ใช้ได้ ≤ 2.12√fc'·b·d
+  const phiVs = 0.75*VsEff;
   const phiVb = phiVc + phiVs;
 
   // ─── Behavior (ACI 21.2.2, 9.3.3.1, 9.6.1) ─────────────────────
   let beh;
   if (rho < rhomin)            beh = (isTop ? 'Required more Top Main Steel' : 'Required more Bottom Main Steel') + ' (As < As,min)';
-  else if (et < 0.004)         beh = 'Not permitted: εt < 0.004 (ACI 9.3.3.1) — Concrete Crushing';
-  else if (et < ety + 0.003)   beh = 'Transition: Steel Yielding, φ < 0.90';
+  else if (et < ety + 0.003)   beh = 'Not permitted: εt < εty + 0.003 (ACI 9.3.3.1) — Concrete Crushing';
   else                         beh = 'Tension-controlled: Steel Yielding';
   const cbeh = !cLay.length ? 'No Compression Steel' : (mode === 1 ? 'Steel Compression Yielding' : 'Steel Compression Not Yielding');
-  const shearOK = Vs <= VsMax && sSp <= sMax;
+  const vsOK = Vs <= VsMax, sOK = sSp <= sMax;
+  const shearOK = vsOK && sOK;
 
   return{As,As2,d,dp,dt,rho,rho2,rhob,rhomin,rd,rdmin,mode,a:ao,c:co,c_val:co,fs2:fs2o,et,ety,phi,Mn,phiMn,
-         Av,Avmin,vcMethod,lamS,Vc,Vs,VsMax,sMax,shearOK,phiVc,phiVs,phiVb,beh,cbeh,lays};
+         Av,Avmin,vcMethod,lamS,Vc,Vs,VsMax,sMax,shearOK,vsOK,sOK,phiVc,phiVs,phiVb,beh,cbeh,lays};
 }
 
 function fill(p,r){
@@ -865,7 +864,8 @@ function fill(p,r){
   g(`r${p}_compbeh`).textContent=r.cbeh;
   g(`r${p}_Mn`).textContent=fmt(Math.abs(r.phiMn),0);
   g(`r${p}_Vb`).textContent=fmt(r.phiVb,0);
-  g(`r${p}_beh`).textContent=r.beh;
+  g(`r${p}_Vb`).style.color=r.shearOK?'var(--orange)':'var(--red)';
+  g(`r${p}_beh`).textContent=r.beh+(r.shearOK?'':' — '+[r.vsOK?'':'Vs > Vs,max', r.sOK?'':'s > s,max'].filter(Boolean).join(' / '));
   // Stirrup label (Results section)
   const pfx = p==='c' ? 'col' : 'mid';
   const stirrupType = g('stirrupGrade').value==='SR24' ? 'RB' : 'DB';
@@ -951,7 +951,7 @@ function fillSteps(elId, r, pfx){
   const fc =parseFloat(g('fc').value);
   const b1 =parseFloat(g('beta1').value);
   const Fy =parseFloat(g('mainFy').value);
-  const Fys=parseFloat(g('stirrupFy').value);
+  const Fys=Math.min(parseFloat(g('stirrupFy').value), 4200);   // fyt สำหรับแรงเฉือน ≤ 4200 ksc
   const phi=r.phi;
   const W  =parseFloat(g('W').value);
   const H  =parseFloat(g('H').value);
@@ -993,7 +993,7 @@ function fillSteps(elId, r, pfx){
     row('β₁','',b1.toFixed(2))+
     row('φ','',phi.toFixed(2))+
     row('Fy','',f0(Fy)+' ksc')+
-    row('Fy','',f0(Fys)+' ksc')
+    row('Fyt (stirrup) (≤ 4200)','fyt สำหรับแรงเฉือน ≤ 4200 ksc',f0(Fys)+' ksc')
   );
 
   // ── 2. พื้นที่เหล็กและ d ────────────────────────────────
@@ -1022,7 +1022,7 @@ function fillSteps(elId, r, pfx){
     row('a = β₁·c',`${b1} × ${f2(co)}`,f2(ao)+' cm')+
     layRows+
     row('dt (เหล็กดึงชั้นนอกสุด)','',f2(r.dt)+' cm')+
-    row('εt = 0.003·(dt − c)/c',`0.003×(${f2(r.dt)}−${f2(co)})/${f2(co)}`,r.et.toFixed(5), r.et>=0.004?'ok':'bad')+
+    row('εt = 0.003·(dt − c)/c',`0.003×(${f2(r.dt)}−${f2(co)})/${f2(co)}`,r.et.toFixed(5), r.et>=r.ety+0.003?'ok':'bad')+
     row('εty = Fy / Es',`${Fy} / 2,040,000`,r.ety.toFixed(5))+
     row('φ (Table 21.2.2)', r.et>=r.ety+0.003 ? 'εt ≥ εty + 0.003 → 0.90' : (r.et<=r.ety ? 'εt ≤ εty → 0.65' : '0.65 + 0.25(εt − εty)/0.003'), phi.toFixed(3), phi>=0.9?'ok':'warn')
   );
@@ -1046,7 +1046,7 @@ function fillSteps(elId, r, pfx){
     row('Vc', r.vcMethod==='a' ? "0.53√fc' · b · d" : `2.12·λs·ρ^⅓·√fc'·b·d (λs = ${r.lamS.toFixed(3)})`, f0(r.Vc)+' kg')+
     row('Vs','Av · Fyt · d / s',f0(r.Vs)+' kg', r.Vs<=r.VsMax?'':'bad', `Vs,max = 2.12√fc'·b·d = ${f0(r.VsMax)} kg`)+
     row('φVc','0.75 · Vc',f0(phiVc)+' kg')+
-    row('φVs','0.75 · Vs',f0(phiVs)+' kg')+
+    row('φVs','0.75 · min(Vs, Vs,max)',f0(phiVs)+' kg')+
     row('φVn = φVc + φVs','',f0(phiVb)+' kg','hi')
   );
 

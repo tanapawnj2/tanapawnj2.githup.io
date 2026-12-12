@@ -574,7 +574,7 @@ function readAllLoads(){ Object.keys(loads).forEach(function(id){readLoad(+id);}
 //  Internal conversion: E→kgf/m², A→m², I→m⁴  so EA[kgf], EI[kgf·m²]
 //
 //  Sign convention (local member coords, x = i→j axis):
-//    N > 0  tension
+//    N > 0  compression  (table Ni/Nj; AFD integrates with this sign)
 //    V > 0  shear upward on left face (i-end)
 //    M > 0  sagging (CCW at i-end)
 // ══════════════════════════════════════════════════════════════════════════
@@ -835,12 +835,12 @@ function solve(){
 //  INTERNAL FORCE DIAGRAMS (equilibrium integration, local coords)
 //
 //  Differential equilibrium from i-end rightward:
-//    dN/dx = −wx_l        →  N(x) = Ni − wx_l·x
+//    dN/dx = −wx_l        →  N(x) = Ni + wx_l·x   (N compression +)
 //    dV/dx = +wy_l        →  V(x) = Vi + wy_l·x        (wy_l<0 for downward load)
 //    dM/dx = +V(x)        →  M(x) = Mi + Vi·x + wy_l·x²/2
 //
 //  Point load (Px_l, Py_l) at x=a:
-//    N jumps: −Px_l
+//    N jumps: +Px_l
 //    V jumps: +Py_l
 //    M: continuous (no jump)
 // ══════════════════════════════════════════════════════════════════════════
@@ -873,12 +873,12 @@ function memberDiag(mid, res){
   var Ns=[], Vs=[], Ms=[];
   for(var i=0;i<xs.length;i++){
     var x=xs[i];
-    var N=N0 - wx_l*x;
+    var N=N0 + wx_l*x;
     var V=V0 + wy_l*x;
     var M=-M0 + V0*x + wy_l*x*x/2;  // -Mi because fl[2] is the wall reaction (opposite to internal moment)
     for(var k=0;k<ptLoads.length;k++){
       if(x>ptLoads[k].a+1e-9){
-        N-=ptLoads[k].Px;
+        N+=ptLoads[k].Px;
         V+=ptLoads[k].Py;
         M+=ptLoads[k].Py*(x-ptLoads[k].a);
       }
@@ -1366,6 +1366,8 @@ function drawDiagView(type,_W,_H){
   ctx2d.fillText(lbl+'  max: '+maxV.toFixed(1)+' '+unit, 60, 24);
 }
 
+function memPtTerm(mid,g,x){ var s=0; Object.keys(loads).forEach(function(k){ var ld=loads[k];
+  if(ld.type==='point'&&+ld.mem===mid){ var a=Math.min(Math.max(+(ld.a)||0,0),g.L); if(x>a) s+=g2l(ld.Px||0,ld.Py||0,g.c,g.s).y*Math.pow(x-a,3)/6; } }); return s; }
 // ── Deflected shape ──
 function drawDefView(_W,_H,phase){
   // Ghost original frame
@@ -1425,10 +1427,10 @@ function drawDefView(_W,_H,phase){
     for(var rr=0;rr<6;rr++) for(var ccc=0;ccc<6;ccc++) dl_fp[rr]+=T_fp[rr][ccc]*dg_fp[ccc];
     var vi_fp=dl_fp[1], vj_fp=dl_fp[4];
     var C2_fp=EI*vi_fp;
-    var C1=( EI*vj_fp + Mi_l*L*L/2 - Vi_l*L*L*L/6 - wy_l*L*L*L*L/24 - C2_fp )/L;
+    var C1=( EI*vj_fp + Mi_l*L*L/2 - Vi_l*L*L*L/6 - wy_l*L*L*L*L/24 - memPtTerm(mid,g,L) - C2_fp )/L;
     for(var k=0;k<=nPts;k++){
       var x=k/nPts*L;
-      var v_l=(-Mi_l*x*x/2 + Vi_l*x*x*x/6 + wy_l*x*x*x*x/24 + C1*x + C2_fp)/EI;
+      var v_l=(-Mi_l*x*x/2 + Vi_l*x*x*x/6 + wy_l*x*x*x*x/24 + memPtTerm(mid,g,x) + C1*x + C2_fp)/EI;
       maxD=Math.max(maxD,Math.abs(v_l));
     }
   }
@@ -1487,14 +1489,14 @@ function drawDefView(_W,_H,phase){
     //     v(L)=vj_l → C1=(EI·vj_l + Mi_l·L²/2 - Vi_l·L³/6 - wy·L⁴/24 - C2)/L
     var Vi_l=mf.Vi, Mi_l=mf.Mi;
     var C2_ei = EI*vi_l;
-    var C1_ei = (EI*vj_l + Mi_l*L*L/2 - Vi_l*L*L*L/6 - wy_l2*L*L*L*L/24 - C2_ei) / L;
+    var C1_ei = (EI*vj_l + Mi_l*L*L/2 - Vi_l*L*L*L/6 - wy_l2*L*L*L*L/24 - memPtTerm(mid,g,L) - C2_ei) / L;
 
     ctx2d.beginPath();
     for(var k=0;k<=nPts;k++){
       var x=k/nPts*L;
       var t2=x/L;
       var u_l=ui_l*(1-t2)+uj_l*t2;
-      var v_l_ei=-Mi_l*x*x/2 + Vi_l*x*x*x/6 + wy_l2*x*x*x*x/24 + C1_ei*x + C2_ei;
+      var v_l_ei=-Mi_l*x*x/2 + Vi_l*x*x*x/6 + wy_l2*x*x*x*x/24 + memPtTerm(mid,g,x) + C1_ei*x + C2_ei;
       var v_l=v_l_ei/EI;
       var gx=ni.x+c*L*t2 + (u_l*c - v_l*s)*dsc*amp;
       var gy=ni.y+s*L*t2 + (u_l*s + v_l*c)*dsc*amp;
@@ -1536,9 +1538,14 @@ function drawDefView(_W,_H,phase){
         if(ld.type==='udl' && +ld.mem===mid){ var loc=g2l(ld.wx||0,ld.wy||0,g2.c,g2.s); wy_l3+=loc.y; }
       });
       var C2_lbl=EI2*vi_lbl;
-      var C1_lbl=(EI2*vj_lbl + mf2.Mi*L2*L2/2 - mf2.Vi*L2*L2*L2/6 - wy_l3*L2*L2*L2*L2/24 - C2_lbl)/L2;
-      var xm=L2/2;
-      var vmax=(-mf2.Mi*xm*xm/2 + mf2.Vi*xm*xm*xm/6 + wy_l3*xm*xm*xm*xm/24 + C1_lbl*xm + C2_lbl)/EI2;
+      var C1_lbl=(EI2*vj_lbl + mf2.Mi*L2*L2/2 - mf2.Vi*L2*L2*L2/6 - wy_l3*L2*L2*L2*L2/24 - memPtTerm(mid,g2,L2) - C2_lbl)/L2;
+      // F3: scan the plotted points (same grid as the curve) for the true max |v|
+      var xm=L2/2, vmax=0;
+      for(var kk=0;kk<=nPts;kk++){
+        var xk=kk/nPts*L2;
+        var vk=(-mf2.Mi*xk*xk/2 + mf2.Vi*xk*xk*xk/6 + wy_l3*xk*xk*xk*xk/24 + memPtTerm(mid,g2,xk) + C1_lbl*xk + C2_lbl)/EI2;
+        if(Math.abs(vk)>Math.abs(vmax)){vmax=vk;xm=xk;}
+      }
       if(Math.abs(vmax)>1e-14){
         var gxm=ni2.x+c2*xm + (-vmax*s2)*dsc;
         var gym=ni2.y+s2*xm + ( vmax*c2)*dsc;
@@ -1550,7 +1557,7 @@ function drawDefView(_W,_H,phase){
   }
   ctx2d.restore();
 
-  var scFactor=(1/dsc).toFixed(0);
+  var scFactor=dsc.toFixed(0);
   ctx2d.fillStyle=CDef.defLabel; ctx2d.font='bold 12px Space Mono,monospace'; ctx2d.textAlign='left';
   ctx2d.fillText('Deflected Shape  (×'+scFactor+' exaggeration)'+(animating?' ◉ LIVE':''), 60, 24);
 }
@@ -1632,7 +1639,7 @@ function frameEquilibrium(res){
         var cx=(ni.x+nj.x)/2, cy=(ni.y+nj.y)/2;
         sumFx+=Fx; sumFy+=Fy; sumMz+=Fy*cx-Fx*cy;
       } else {
-        var t=(+(ld.a)||0)/g.L;
+        var t=Math.min(Math.max(+(ld.a)||0,0),g.L)/g.L;
         var lx=ni.x+(nj.x-ni.x)*t, ly=ni.y+(nj.y-ni.y)*t;
         sumFx+=(ld.Px||0); sumFy+=(ld.Py||0);
         sumMz+=(ld.Py||0)*lx-(ld.Px||0)*ly;
@@ -1655,10 +1662,10 @@ function renderResults(res){
 
   // Member forces
   var mIds=Object.keys(members).map(Number);
-  var mh='<table class="rtbl"><tr><th>Member</th><th style="text-align:right">Ni (kg)</th><th style="text-align:right">Vi (kg)</th><th style="text-align:right">Mi (kg·m)</th><th style="text-align:right">Nj (kg)</th><th style="text-align:right">Vj (kg)</th><th style="text-align:right">Mj (kg·m)</th></tr>';
+  var mh='<table class="rtbl"><tr><th>Member</th><th style="text-align:right">Ni (kg, + = อัด)</th><th style="text-align:right">Vi (kg)</th><th style="text-align:right">Mi (kg·m, sagging +)</th><th style="text-align:right">Nj (kg, + = อัด)</th><th style="text-align:right">Vj (kg)</th><th style="text-align:right">Mj (kg·m, sagging +)</th></tr>';
   mIds.forEach(function(mid){
     var mf=res.mForces[mid];
-    mh+='<tr><td style="color:var(--green)">m'+mid+'</td>'+tdV(mf.Ni)+tdV(mf.Vi)+tdV(mf.Mi)+tdV(mf.Nj)+tdV(mf.Vj)+tdV(mf.Mj)+'</tr>';
+    mh+='<tr><td style="color:var(--green)">m'+mid+'</td>'+tdV(mf.Ni)+tdV(mf.Vi)+tdV(-mf.Mi)+tdV(mf.Nj)+tdV(mf.Vj)+tdV(-mf.Mj)+'</tr>';
   });
   mh+='</table>';
   document.getElementById('rb-members').innerHTML=mh;
@@ -2002,8 +2009,8 @@ function printReport(){
 
   // 7 ─ member end forces + diagrams
   b+=HD('แรงภายในชิ้นส่วน','');
-  b+=TB(['ชิ้นส่วน','N<sub>i</sub> (kg)','V<sub>i</sub> (kg)','M<sub>i</sub> (kg·m)','N<sub>j</sub> (kg)','V<sub>j</sub> (kg)','M<sub>j</sub> (kg·m)'],mIds.map(function(id){var f=res.mForces[id];return TR([TDc('m'+id),fN(f.Ni,3),fN(f.Vi,3),fN(f.Mi,3),fN(f.Nj,3),fN(f.Vj,3),fN(f.Mj,3)]);}));
-  b+=N('แรงปลายชิ้นส่วนในแกนท้องถิ่น แกน x ชี้จากจุด i ไปจุด j');
+  b+=TB(['ชิ้นส่วน','N<sub>i</sub> (kg, + = อัด)','V<sub>i</sub> (kg)','M<sub>i</sub> (kg·m, sagging +)','N<sub>j</sub> (kg, + = อัด)','V<sub>j</sub> (kg)','M<sub>j</sub> (kg·m, sagging +)'],mIds.map(function(id){var f=res.mForces[id];return TR([TDc('m'+id),fN(f.Ni,3),fN(f.Vi,3),fN(-f.Mi,3),fN(f.Nj,3),fN(f.Vj,3),fN(-f.Mj,3)]);}));
+  b+=N('แรงปลายชิ้นส่วนในแกนท้องถิ่น แกน x ชี้จากจุด i ไปจุด j โมเมนต์ M<sub>i</sub>, M<sub>j</sub> ใช้เครื่องหมายเดียวกับ BMD (บวก = sagging)');
   var mx={N:0,V:0,M:0}, mxAt={N:'',V:'',M:''};
   var dRows=mIds.map(function(id){
     var d=memberDiag(id,res), r=[TDc('m'+id)];

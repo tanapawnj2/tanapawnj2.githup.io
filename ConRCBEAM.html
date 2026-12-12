@@ -2076,11 +2076,11 @@ function drawSpacingPanel(viols){
    ───────────────────────────────────────────────────────────── */
 const mnToggle={mainTop:false,mainBot:false,colExt:false,midExt:false,total:true,demand:true};
 // ACI 318-19 Table 25.4.2.3 (case: clear spacing ≥ db, cover ≥ db, min. stirrups), ksc units:
-//   DB ≤ 20: ld = fy·ψt·ψe / (6.6·λ·√fc') · db      DB > 20: ld = fy·ψt·ψe / (5.3·λ·√fc') · db
+//   DB ≤ 19 (No.19 และเล็กกว่า): ld = fy·ψt·ψe / (6.6·λ·√fc') · db      DB > 19: ld = fy·ψt·ψe / (5.3·λ·√fc') · db
 //   ψt = 1.3 for top bars (> 30 cm of fresh concrete below), ψe = 1.0 (uncoated), ld ≥ 30 cm
 function getLdCm(dia_mm, side){
   const db = dia_mm/10, psiT = side==='top' ? 1.3 : 1.0;
-  const k = dia_mm <= 20 ? 6.6 : 5.3;
+  const k = dia_mm <= 19 ? 6.6 : 5.3;
   return Math.max(30, MAT.Fy*psiT/(k*Math.sqrt(MAT.fc))*db);
 }
 function getAllBars(){
@@ -2224,10 +2224,21 @@ function secxStir(x){   // หา stirrup (Ø, spacing) ที่ตำแหน
     } xL+=L; }
   return {d:9,sp:10};
 }
-function secxShearCap(b,d,stir){   // ACI 318-22: φVn=0.75(Vc+Vs)
+// กำลังเฉือนของหนึ่งโซน (ksc, kg, cm): Vc ตาม Av,min (ตาราง 22.5.5.1) · Vs ≤ 2.12√f'c·b·d (22.5.1.2) · s,max (9.7.6.2.2)
+function shearZoneCap(b,d,As,stir){
+  const fc=MAT.fc, fyt=MAT.Fys, sq=Math.sqrt(fc), dS=(stir.d||9)/10, Av=2*Math.PI*dS*dS/4, s=stir.sp||10;
+  const AvMin=Math.max(0.2*sq,3.5)*b*s/fyt;                                  // 9.6.3.4
+  const useMin=Av>=AvMin, lamS=Math.min(1,Math.sqrt(2/(1+d/25.4))), rhow=As>0?As/(b*d):0;
+  const VcMax=1.33*sq*b*d;                                                   // 22.5.5.1.1
+  const Vc=useMin?0.53*sq*b*d:Math.min(2.12*lamS*Math.cbrt(rhow)*sq*b*d,VcMax);   // ตาราง 22.5.5.1(a) / (c)
+  const VsRaw=Av*fyt*d/s, VsMax=2.12*sq*b*d, Vs=Math.min(VsRaw,VsMax);
+  const sMax=VsRaw>1.06*sq*b*d?Math.min(d/4,30):Math.min(d/2,60);            // 9.7.6.2.2
+  return {Vc,Vs,Av,s,AvMin,useMin,lamS,rhow,VsRaw,VsMax,sMax,sOK:s<=sMax+1e-9};
+}
+function secxShearCap(b,d,stir,As){   // ACI 318-22: φVn=0.75(Vc+Vs)
   if(!d||d<=0) return null;
-  const Vc=0.53*Math.sqrt(MAT.fc)*b*d, dS=(stir.d||9)/10, Av=2*Math.PI*dS*dS/4, s=stir.sp||10, VsMax=2.12*Math.sqrt(MAT.fc)*b*d, Vs=Math.min(Av*MAT.Fys*d/s, VsMax);   // ACI 22.5.1.2
-  return {d, Vc, Vs, phiVn:0.75*(Vc+Vs), dS, s, Av};
+  const c=shearZoneCap(b,d,As,stir);
+  return {d, Vc:c.Vc, Vs:c.Vs, phiVn:0.75*(c.Vc+c.Vs), dS:(stir.d||9)/10, s:c.s, Av:c.Av, AvMin:c.AvMin, useMin:c.useMin, lamS:c.lamS, rhow:c.rhow, sMax:c.sMax, sOK:c.sOK};
 }
 function secxWhitney(tensBars,b){   // กำลังออกแบบ ACI Whitney (เหล็กดึงอย่างเดียว) — ตรงกับ Mn envelope + RC tools
   let As=0,Asd=0,dt=0; tensBars.forEach(t=>{As+=t.As; Asd+=t.As*t.d; if(t.d>dt)dt=t.d;});
@@ -2262,8 +2273,9 @@ function secxAnalyze(x){
   r.neg=secxDirFull(top.map(s=>({As:s.As,d:h-s.yt})),   slNeg, b, h);   // −M: เหล็กดึง=บน (d=h−ลึกจากบน)
   const cen=arr=>{ let sA=0,sAy=0; arr.forEach(o=>{sA+=o.As;sAy+=o.As*o.yt;}); return sA>0?sAy/sA:null; };
   const cb=cen(bot), ct=cen(top); r.stir=secxStir(x);
-  r.vPos = cb!=null? secxShearCap(b, cb,     r.stir):null;   // +shear: d=centroid เหล็กล่าง (จากบน)
-  r.vNeg = ct!=null? secxShearCap(b, h-ct,   r.stir):null;   // −shear: d=h−centroid เหล็กบน
+  const sAs=arr=>arr.reduce((a,o)=>a+o.As,0);
+  r.vPos = cb!=null? secxShearCap(b, cb,     r.stir, sAs(bot)):null;   // +shear: d=centroid เหล็กล่าง (จากบน)
+  r.vNeg = ct!=null? secxShearCap(b, h-ct,   r.stir, sAs(top)):null;   // −shear: d=h−centroid เหล็กบน
   return r;
 }
 function drawSectionExplorer(x){
@@ -2384,6 +2396,13 @@ function drawSecxStatus(r){
   if(govV){ const dcrV=govV.phiVn>0?Math.abs(r.Vu)/govV.phiVn:0; h+=badge('Vu/φVn',dcrV.toFixed(2),dcrV<=1?'#4ade80':'#ff4d6d'); }
   el.innerHTML = h || '<span style="color:#8896b8;font-size:12px">ไม่มีเหล็กที่หน้าตัดนี้</span>';
 }
+// As,min (ACI 9.6.1.2) หรือ As ≥ 4/3 As,req (9.6.1.3) สำหรับหน้าตัดใน section explorer (As,req จาก |Mu| ด้วย φ = 0.9)
+function secxAsMin(g,b,Mu){
+  if(!g||!(g.As>0)) return null;
+  const fc=MAT.fc, fy=MAT.Fy, asmin=Math.max(0.8*Math.sqrt(fc),14)/fy*b*g.d, Rn=Math.abs(Mu)*100/(0.9*b*g.d*g.d), q=1-2*Rn/(0.85*fc);
+  const asreq=q>=0?0.85*fc*b*g.d/fy*(1-Math.sqrt(q)):Infinity, direct=g.As>=asmin-1e-9, via43=!direct&&g.As>=4/3*asreq-1e-9;
+  return {asmin,asreq,ok:direct||via43,via43};
+}
 function drawSecxReport(r){
   const el=document.getElementById('secx-report'); if(!el) return;
   const f=(v,u,dp=0)=> (v==null||!isFinite(v))?'—':(v.toLocaleString(undefined,{maximumFractionDigits:dp})+(u?' '+u:''));
@@ -2405,6 +2424,10 @@ function drawSecxReport(r){
   h+=row('Stress block a = β1·c (cm)', f(P&&P.a,'',2), f(N&&N.a,'',2));
   h+=row('Mn (kg·m)', f(P&&P.Mn,''), f(N&&N.Mn,''));
   h+=row('φ (ACI 21.2.2)', f(P&&P.phi,'',3), f(N&&N.phi,'',3));
+  const am=(g,pos)=>secxAsMin(g,r.b,(pos?r.Mu>0:r.Mu<0)?r.Mu:0);   // As,req ใช้ Mu เฉพาะทิศที่ตรงกับเครื่องหมาย
+  const AP=am(P,true), AN=am(N,false);
+  const amc=(a,act)=>!a?'—':(a.ok?`<span style="color:#4ade80">${f(a.asmin,'',2)} · PASS${a.via43?' (≥ 4/3 As,req)':''}</span>`:`<span style="color:#ff4d6d">${f(a.asmin,'',2)} · FAIL</span>`);
+  h+=row('As,min (cm²) 9.6.1.2', amc(AP), amc(AN));
   h+=row('φMn (kg·m)', P?'<span style="color:#a8ff78">'+f(P.phiMn,'')+'</span>':'—', N?'<span style="color:#38bdf8">'+f(N.phiMn,'')+'</span>':'—', true);
   h+=row('DCR = Mu / φMn', pf(P&&P.phiMn>0&&r.Mu>0?r.Mu/P.phiMn:null), pf(N&&N.phiMn>0&&r.Mu<0?-r.Mu/N.phiMn:null));
   h+=sec('รูปแบบการวิบัติ (Failure Mode)');
@@ -2418,8 +2441,10 @@ function drawSecxReport(r){
   h+=sec('กำลังรับแรงเฉือน (Shear, ACI 318-22)');
   h+=row('d ประสิทธิผล (cm)', f(VP&&VP.d,'',1), f(VN&&VN.d,'',1));
   h+=row('เหล็กปลอก', `Ø${r.stir.d}@${r.stir.sp} cm`, `Ø${r.stir.d}@${r.stir.sp} cm`);
-  h+=row("Vc = 0.53√f'c·b·d (kg)", f(VP&&VP.Vc,''), f(VN&&VN.Vc,''));
+  h+=row("Vc ตาราง 22.5.5.1 (kg)", f(VP&&VP.Vc,''), f(VN&&VN.Vc,''));
   h+=row('Vs = Av·fyt·d/s (kg)', f(VP&&VP.Vs,''), f(VN&&VN.Vs,''));
+  const smx=v=>!v?'—':(v.sOK?`<span style="color:#4ade80">${f(v.s,'',1)} ≤ ${f(v.sMax,'cm',1)}</span>`:`<span style="color:#ff4d6d">${f(v.s,'',1)} > ${f(v.sMax,'cm',1)} FAIL</span>`);
+  h+=row('s ≤ s,max (cm)', smx(VP), smx(VN));
   h+=row('φVn = 0.75(Vc+Vs) (kg)', VP?'<span style="color:#a8ff78">'+f(VP.phiVn,'')+'</span>':'—', VN?'<span style="color:#38bdf8">'+f(VN.phiVn,'')+'</span>':'—', true);
   h+=row('DCR = Vu / φVn', pf(VP&&VP.phiVn>0?Math.abs(r.Vu)/VP.phiVn:null), pf(VN&&VN.phiVn>0?Math.abs(r.Vu)/VN.phiVn:null));
   h+='</table>';
@@ -2645,10 +2670,11 @@ function drawMnEnvelope(){
       ctx.font='bold 11px "Space Mono",monospace'; ctx.fillStyle='#4ade80'; ctx.textAlign='left';
       ctx.fillText('PASS: φMn ≥ Mu ตลอดความยาว', ml+8, mt+18);
     }
-    // เตือนหน้าตัดเหล็กแน่นเกิน (ACI 9.3.3.1: εt ≥ 0.004 สำหรับคาน)
-    if(isFinite(env.minEt) && env.minEt < 0.004){
+    // เตือนหน้าตัดเหล็กแน่นเกิน (ACI 9.3.3.1: εt ≥ εty + 0.003 สำหรับคาน)
+    const etLimW=MAT.Fy/MAT.Es+0.003;
+    if(isFinite(env.minEt) && env.minEt < etLimW){
       ctx.font='bold 10px "Space Mono",monospace'; ctx.fillStyle='#fb923c'; ctx.textAlign='left';
-      ctx.fillText('εt,min='+env.minEt.toFixed(4)+' < 0.004 (ACI 9.3.3.1) เหล็กมากเกินไป ควรเพิ่มขนาดหน้าตัด', ml+8, mt+34);
+      ctx.fillText('εt,min='+env.minEt.toFixed(5)+' < εty+0.003='+etLimW.toFixed(5)+' (ACI 9.3.3.1) เหล็กมากเกินไป ควรเพิ่มขนาดหน้าตัด', ml+8, mt+34);
     }
   }
   ctx.font='10px "Space Mono",monospace';
@@ -2670,7 +2696,7 @@ const vToggle = {phiVnBot:false, phiVnTop:false, phiVnGov:true, demand:true, dSh
 // side='bot' (sagging zones, +M) — d = depth from top
 // side='top' (hogging zones, −M) — d = depth from bottom = H − y_centroid
 // zone: 'colL'(support spanIdx) · 'colR'(support spanIdx+1) · 'mid'(span spanIdx)
-function computeDForZone(spanIdx, zone, side){
+function computeDForZone(spanIdx, zone, side, wantAs){   // wantAs=true → คืนค่า As (cm²) ของเหล็กดึงในโซนแทน d
   const B = data.beam, maxD = 2.5;
   const yTopL = i => B.cover + B.sDia + maxD/2 + i*(maxD + B.sl);
   const yBotL = i => B.H - B.cover - B.sDia - maxD/2 - i*(maxD + B.sl);
@@ -2688,12 +2714,13 @@ function computeDForZone(spanIdx, zone, side){
     if(su) su.top.forEach((m,i)=>{ if(m.n>0&&m.d>0) bars.push({n:m.n,d:m.d,y:yTopL(i)}); });
     if(sp && zone==='mid') sp.midTop.forEach((m,i)=>{ if(m.n>0&&m.d>0) bars.push({n:m.n,d:m.d,y:yTopL(i)}); });
   }
-  if(bars.length === 0) return 0.85 * B.H;
+  if(bars.length === 0) return wantAs ? 0 : 0.85 * B.H;
   let sumAsY=0, sumAs=0;
   bars.forEach(b=>{
     const As = b.n * Math.PI * (b.d/10) * (b.d/10) / 4;
     sumAsY += As * b.y; sumAs += As;
   });
+  if(wantAs) return sumAs;
   const yC = sumAsY / sumAs;
   return side==='bot' ? yC : (B.H - yC);
 }
@@ -2711,17 +2738,17 @@ function computeShearEnvelope(side){
     const dColL = computeDForZone(idx, 'colL', side);
     const dColR = computeDForZone(idx, 'colR', side);
     const dMid  = computeDForZone(idx, 'mid', side);
-    function phiVn(d, st){
-      const Vc = 0.53 * Math.sqrt(fc) * B.W * d;
-      const dStirCm = (st.d||9)/10;
-      const Av = 2 * Math.PI * dStirCm * dStirCm / 4;  // 2 legs
-      const sSp = st.sp||10;
-      const Vs = Math.min(Av * Fys * d / sSp, 2.12 * Math.sqrt(fc) * B.W * d);   // Vs ≤ 2.12√fc'·b·d (ACI 22.5.1.2)
-      return phiV * (Vc + Vs);
+    const aColL = computeDForZone(idx, 'colL', side, true);
+    const aColR = computeDForZone(idx, 'colR', side, true);
+    const aMid  = computeDForZone(idx, 'mid', side, true);
+    function phiVn(d, st, As){   // 2 ขา · Vc ตาม Av,min (22.5.5.1) · Vs ≤ 2.12√fc'·b·d (22.5.1.2)
+      const c = shearZoneCap(B.W, d, As, st);
+      return {phiVn: phiV * (c.Vc + c.Vs), sOK:c.sOK, sMax:c.sMax};
     }
-    segs.push({x0:xL,            x1:xL+third,    phiVn:phiVn(dColL,colSL), d:dColL});
-    segs.push({x0:xL+third,      x1:xL+2*third,  phiVn:phiVn(dMid,midS),   d:dMid});
-    segs.push({x0:xL+2*third,    x1:xL+L,        phiVn:phiVn(dColR,colSR), d:dColR});
+    const pL = phiVn(dColL,colSL,aColL), pM = phiVn(dMid,midS,aMid), pR = phiVn(dColR,colSR,aColR);
+    segs.push({x0:xL,            x1:xL+third,    phiVn:pL.phiVn, d:dColL, As:aColL, sOK:pL.sOK, sMax:pL.sMax});
+    segs.push({x0:xL+third,      x1:xL+2*third,  phiVn:pM.phiVn, d:dMid,  As:aMid,  sOK:pM.sOK, sMax:pM.sMax});
+    segs.push({x0:xL+2*third,    x1:xL+L,        phiVn:pR.phiVn, d:dColR, As:aColR, sOK:pR.sOK, sMax:pR.sMax});
     xL += L;
   });
   return segs;
@@ -3052,7 +3079,11 @@ function buildCalcBook(){
       crit.push({x:xc,pos:false,lbl:j>=0?`จุดรองรับ ${j+1}`:`ช่วง ${i+1}`}); } }
   });
   crit.sort((a,b)=>a.x-b.x);
-  crit.forEach(c=>{ const r=secxAnalyze(c.x); c.r=r; c.g=c.pos?r.pos:r.neg; c.bars=c.pos?r.bot:r.top; c.Mu=Math.abs(r.Mu); c.rat=c.g&&c.g.phiMn>0?c.Mu/c.g.phiMn:Infinity; });
+  crit.forEach(c=>{ const r=secxAnalyze(c.x); c.r=r; c.g=c.pos?r.pos:r.neg; c.bars=c.pos?r.bot:r.top; c.Mu=Math.abs(r.Mu); c.rat=c.g&&c.g.phiMn>0?c.Mu/c.g.phiMn:Infinity;
+    if(c.g){ const dd=c.g.d, Rn=c.Mu*100/(0.9*B.W*dd*dd), q=1-2*Rn/(0.85*fc);   // A_s,req จาก M_u (φ = 0.9)
+      c.asmin=Math.max(0.8*Math.sqrt(fc),14)/fy*B.W*dd;                          // 9.6.1.2
+      c.asreq=q>=0?0.85*fc*B.W*dd/fy*(1-Math.sqrt(q)):Infinity;
+      c.asOK=c.g.As>=c.asmin-1e-9||c.g.As>=4/3*c.asreq-1e-9; } });
   const worked=[true,false].map(sg=>crit.filter(c=>c.pos===sg).sort((a,b)=>b.rat-a.rat)[0]).filter(Boolean);
   h+='<div class="rp-bd">';
   h+=S('β<sub>1</sub>','0.85 − 0.05(f′<sub>c</sub> − 280)/70, 0.65 ≤ β<sub>1</sub> ≤ 0.85',`f′<sub>c</sub> = ${f0(fc)} ksc`,f3(MAT.beta1));
@@ -3074,6 +3105,10 @@ function buildCalcBook(){
     h+=S('M<sub>n</sub>','A<sub>s</sub> f<sub>y</sub> (d − a/2)',`${f2(g.As)} × ${f0(fy)} × (${f2(g.d)} − ${f2(g.a)}/2) / 100`,f0(g.Mn),'kg·m');
     h+=S('φM<sub>n</sub>','φ · M<sub>n</sub>',`${f3(g.phi)} × ${f0(g.Mn)}`,f0(g.phiMn),'kg·m');
     h+=CK(`M<sub>u</sub> = ${f0(c.Mu)} ${c.Mu<=g.phiMn?'≤':'>'} φM<sub>n</sub> = ${f0(g.phiMn)} kg·m`,c.Mu<=g.phiMn);
+    h+=S('A<sub>s,min</sub>','max(0.8√f′<sub>c</sub>, 14) b d / f<sub>y</sub>',`max(0.8 × √${f0(fc)}, 14) × ${f1(B.W)} × ${f2(g.d)} / ${f0(fy)}`,f2(c.asmin),'cm²');
+    if(g.As>=c.asmin-1e-9) h+=CK(`A<sub>s</sub> = ${f2(g.As)} ≥ A<sub>s,min</sub> = ${f2(c.asmin)} cm² (ACI 318-22 ข้อ 9.6.1.2)`,true);
+    else if(c.asOK) h+=CK(`A<sub>s</sub> = ${f2(g.As)} < A<sub>s,min</sub> = ${f2(c.asmin)} cm² แต่ A<sub>s</sub> ≥ 4/3 A<sub>s,req</sub> = ${f2(4/3*c.asreq)} cm² (ACI 318-22 ข้อ 9.6.1.3)`,true);
+    else h+=CK(`A<sub>s</sub> = ${f2(g.As)} < A<sub>s,min</sub> = ${f2(c.asmin)} cm² และ < 4/3 A<sub>s,req</sub> = ${isFinite(c.asreq)?f2(4/3*c.asreq):'—'} cm² (ACI 318-22 ข้อ 9.6.1.2, 9.6.1.3)`,false);
   });
   h+='</div>';
   h+=`<table class="rp-tb"><tr><th>หน้าตัด</th><th>x (m)</th><th>M<sub>u</sub> (kg·m)</th><th>A<sub>s</sub> (cm²)</th><th>d (cm)</th><th>a (cm)</th><th>ε<sub>t</sub></th><th>φ</th><th>φM<sub>n</sub> (kg·m)</th><th>M<sub>u</sub>/φM<sub>n</sub></th><th>ผล</th></tr>`+
@@ -3090,7 +3125,12 @@ function buildCalcBook(){
   h+='<div class="rp-bd">';
   h+=CK(mF.length?`M<sub>u</sub> > φM<sub>n</sub> ที่ x = ${mF.map(q=>`${f2(q[0]/100)}–${f2(q[1]/100)}`).join(', ')} m (เกินสูงสุด ${f0(mGap)} kg·m)`:'ตลอดความยาวคาน M<sub>u</sub> ≤ φM<sub>n</sub>',!mF.length);
   summary.push(['กำลังรับโมเมนต์ดัด M<sub>u</sub>/φM<sub>n</sub>',isFinite(mMax)?f2(mMax):'ไม่มีเหล็ก',!mF.length]);
-  if(isFinite(env.minEt)){ const ok=env.minEt>=0.004; h+=CK(`ε<sub>t,min</sub> = ${f4(env.minEt)} ${ok?'≥':'<'} 0.004 (ACI 318-22 ข้อ 9.3.3.1)`,ok); if(!ok) h+=N('เหล็กรับแรงดึงมากเกินไป ควรเพิ่มขนาดหน้าตัด'); summary.push(['ความเครียดเหล็กดึง ε<sub>t,min</sub> ≥ 0.004',f4(env.minEt),ok]); }
+  if(isFinite(env.minEt)){ const etLim=ey+0.003, ok=env.minEt>=etLim; h+=CK(`ε<sub>t,min</sub> = ${f5(env.minEt)} ${ok?'≥':'<'} ε<sub>ty</sub> + 0.003 = ${f5(etLim)} (ACI 318-22 ข้อ 9.3.3.1)`,ok); if(!ok) h+=N('เหล็กรับแรงดึงมากเกินไป ควรเพิ่มขนาดหน้าตัด'); summary.push(['ความเครียดเหล็กดึง ε<sub>t,min</sub> ≥ ε<sub>ty</sub> + 0.003',f5(env.minEt),ok]); }
+  { const al=crit.filter(c=>c.asmin!=null), bad=al.filter(c=>!c.asOK);
+    if(al.length){
+      h+=bad.length?CK(`A<sub>s</sub> < A<sub>s,min</sub> และ < 4/3 A<sub>s,req</sub> ที่ ${bad.map(c=>c.lbl+(c.pos?' (+M)':' (−M)')).join(', ')} (ACI 318-22 ข้อ 9.6.1.2, 9.6.1.3)`,false)
+               :CK('ทุกหน้าตัดวิกฤต A<sub>s</sub> ≥ A<sub>s,min</sub> หรือ A<sub>s</sub> ≥ 4/3 A<sub>s,req</sub> (ACI 318-22 ข้อ 9.6.1.2, 9.6.1.3)',true);
+      summary.push(['เหล็กรับแรงดึงต่ำสุด A<sub>s</sub> / A<sub>s,min</sub>',f2(Math.min(...al.map(c=>c.g.As/c.asmin)))+(!bad.length&&al.some(c=>c.g.As<c.asmin-1e-9)?' (≥ 4/3·A<sub>s,req</sub>)':''),!bad.length]); } }
   h+='</div>';
   const mn=img('cv_mn_env',70,drawMnEnvelope);
   if(mn) h+=fig(mn,'กำลังรับโมเมนต์ออกแบบ ±φM<sub>n</sub> ตามตำแหน่งเหล็กและระยะฝังยึด เทียบกับ M<sub>u</sub> (เส้นประ) โมเมนต์ลบอยู่ด้านบน');
@@ -3099,7 +3139,7 @@ function buildCalcBook(){
   H('ระยะฝังยึดเหล็กรับแรงดึง','ACI 318-22 ตาราง 25.4.2.3');
   const ldSeen={};
   getAllBars().forEach(b=>{ const key=b.side+b.d; if(ldSeen[key]) return; ldSeen[key]=1;
-    const db=b.d/10, psi=b.side==='top'?1.3:1.0, kk=b.d<=20?6.6:5.3;
+    const db=b.d/10, psi=b.side==='top'?1.3:1.0, kk=b.d<=19?6.6:5.3;
     h+=S(`ℓ<sub>d</sub> ${mP}${b.d} ${b.side==='top'?'บน':'ล่าง'}`,`f<sub>y</sub>ψ<sub>t</sub>ψ<sub>e</sub> d<sub>b</sub> / (${kk}λ√f′<sub>c</sub>) ≥ 30 cm`,`${f0(fy)} × ${f1(psi)} × 1.0 × ${f1(db)} / (${kk} × √${f0(fc)})`,f1(getLdCm(b.d,b.side)),'cm'); });
   h+=N('ψ<sub>t</sub> = 1.3 สำหรับเหล็กบน ψ<sub>e</sub> = 1.0 เหล็กไม่เคลือบ λ = 1.0 คอนกรีตน้ำหนักปกติ กำลังของเหล็กที่ปลายตัดเพิ่มเป็นเส้นตรงภายในระยะ ℓ<sub>d</sub>');
 
@@ -3110,28 +3150,41 @@ function buildCalcBook(){
   vd.xs.forEach((x,i)=>{ const k=eG.findIndex(s=>x>=s.x0-1e-6&&x<=s.x1+1e-6); if(k>=0) vMax[k]=Math.max(vMax[k],Math.abs(vs.Vu_clipped[i])); });
   const ZN=['ซ้าย','กลาง','ขวา'];
   const zr=eG.map((sg,k)=>{ const si=Math.floor(k/3), z=k%3, st=z===1?(data.spans[si].midStir||{d:9,sp:15}):((data.supports[z===0?si:si+1]||{}).stir||{d:9,sp:10});
-    return {sg,si,z,st,cap:secxShearCap(B.W,sg.d,st),side:sg===eB[k]?'ล่าง':'บน',vu:vMax[k],ok:vMax[k]<=sg.phiVn,rat:sg.phiVn>0?vMax[k]/sg.phiVn:Infinity}; });
+    return {sg,si,z,st,cap:secxShearCap(B.W,sg.d,st,sg.As),side:sg===eB[k]?'ล่าง':'บน',vu:vMax[k],ok:vMax[k]<=sg.phiVn,rat:sg.phiVn>0?vMax[k]/sg.phiVn:Infinity}; });
   const vRat=Math.max(0,...zr.map(q=>q.rat)), vFail=zr.filter(q=>!q.ok).length, ex=zr.slice().sort((a,b)=>b.rat-a.rat)[0];
   h+='<div class="rp-bd">';
-  h+=S('V<sub>c</sub>','0.53√f′<sub>c</sub> b d');
+  h+=S('A<sub>v,min</sub>','max(0.2√f′<sub>c</sub>, 3.5) b s / f<sub>yt</sub>');
+  h+=S('V<sub>c</sub>','0.53√f′<sub>c</sub> b d เมื่อ A<sub>v</sub> ≥ A<sub>v,min</sub> มิฉะนั้น min(2.12 λ<sub>s</sub> ρ<sub>w</sub><sup>1/3</sup>√f′<sub>c</sub> b d, 1.33√f′<sub>c</sub> b d)');
   h+=S('V<sub>s</sub>','A<sub>v</sub> f<sub>yt</sub> d / s ≤ 2.12√f′<sub>c</sub> b d');
+  h+=S('s<sub>max</sub>','min(d/2, 60 cm) หรือ min(d/4, 30 cm) เมื่อ V<sub>s</sub> > 1.06√f′<sub>c</sub> b d');
   h+=S('φV<sub>n</sub>','0.75 (V<sub>c</sub> + V<sub>s</sub>)');
   h+=N('A<sub>v</sub> คิดปลอก 2 ขา d ใช้ศูนย์ถ่วงเหล็กรับแรงดึงของโซนนั้น V<sub>u</sub> ในช่วงระยะ d จากจุดรองรับใช้ค่าที่ระยะ d (ACI 318-22 ข้อ 9.4.3.2) แสดงวิธีคำนวณเต็มเฉพาะโซนที่วิกฤตที่สุด');
   if(ex){ const {sg,st,cap}=ex, dS=(st.d||9)/10;
     h+=sub(`ช่วง ${ex.si+1} โซน${ZN[ex.z]} x = ${f2(sg.x0/100)}–${f2(sg.x1/100)} m ปลอก ${stir(st)}`);
     h+=S('d',`ศูนย์ถ่วงเหล็ก${ex.side}`,'',f2(sg.d),'cm');
     h+=S('A<sub>v</sub>','2 × π d<sub>s</sub>² / 4',`2 × π × ${f1(dS)}² / 4`,f3(cap.Av),'cm²');
-    h+=S('V<sub>c</sub>','0.53√f′<sub>c</sub> b d',`0.53 × √${f0(fc)} × ${f1(B.W)} × ${f2(sg.d)}`,f0(cap.Vc),'kg');
+    h+=S('A<sub>v,min</sub>','max(0.2√f′<sub>c</sub>, 3.5) b s / f<sub>yt</sub>',`max(0.2 × √${f0(fc)}, 3.5) × ${f1(B.W)} × ${f1(cap.s)} / ${f0(fyt)}`,f3(cap.AvMin),'cm²');
+    if(cap.useMin) h+=S('V<sub>c</sub>','0.53√f′<sub>c</sub> b d (A<sub>v</sub> ≥ A<sub>v,min</sub>)',`0.53 × √${f0(fc)} × ${f1(B.W)} × ${f2(sg.d)}`,f0(cap.Vc),'kg');
+    else{
+      h+=S('λ<sub>s</sub>','min(1, √(2 / (1 + d/25.4)))',`min(1, √(2 / (1 + ${f2(sg.d)}/25.4)))`,f3(cap.lamS));
+      h+=S('ρ<sub>w</sub>','A<sub>s</sub> / (b d)',`${f2(sg.As)} / (${f1(B.W)} × ${f2(sg.d)})`,f5(cap.rhow));
+      h+=S('V<sub>c</sub>','min(2.12 λ<sub>s</sub> ρ<sub>w</sub><sup>1/3</sup>√f′<sub>c</sub> b d, 1.33√f′<sub>c</sub> b d)',`min(2.12 × ${f3(cap.lamS)} × ${f5(cap.rhow)}<sup>1/3</sup> × √${f0(fc)} × ${f1(B.W)} × ${f2(sg.d)}, 1.33 × √${f0(fc)} × ${f1(B.W)} × ${f2(sg.d)})`,f0(cap.Vc),'kg');
+      h+=N('A<sub>v</sub> < A<sub>v,min</sub> ใช้ V<sub>c</sub> ตามตาราง 22.5.5.1(c) (ปรับผลของขนาดและอัตราส่วนเหล็กดึง) ซึ่งน้อยกว่า 0.53√f′<sub>c</sub> b d');
+    }
     h+=S('V<sub>s</sub>','min(A<sub>v</sub> f<sub>yt</sub> d / s, 2.12√f′<sub>c</sub> b d)',`min(${f3(cap.Av)} × ${f0(fyt)} × ${f2(sg.d)} / ${f1(st.sp||10)}, 2.12 × √${f0(fc)} × ${f1(B.W)} × ${f2(sg.d)})`,f0(cap.Vs),'kg');
     h+=S('φV<sub>n</sub>','0.75 (V<sub>c</sub> + V<sub>s</sub>)',`0.75 × (${f0(cap.Vc)} + ${f0(cap.Vs)})`,f0(sg.phiVn),'kg');
     h+=CK(`V<sub>u</sub> = ${f0(ex.vu)} ${ex.ok?'≤':'>'} φV<sub>n</sub> = ${f0(sg.phiVn)} kg`,ex.ok);
+    h+=CK(`s = ${f1(cap.s)} ${cap.sOK?'≤':'>'} s<sub>max</sub> = ${f1(cap.sMax)} cm (ACI 318-22 ข้อ 9.7.6.2.2)`,cap.sOK);
   }
   h+='</div>';
-  h+=`<table class="rp-tb"><tr><th>ช่วง</th><th>โซน</th><th>x (m)</th><th>เหล็กปลอก</th><th>d (cm)</th><th>V<sub>c</sub> (kg)</th><th>V<sub>s</sub> (kg)</th><th>φV<sub>n</sub> (kg)</th><th>V<sub>u</sub> (kg)</th><th>V<sub>u</sub>/φV<sub>n</sub></th><th>ผล</th></tr>`+
-    zr.map(q=>`<tr><td>${q.si+1}</td><td>${ZN[q.z]}</td><td>${f2(q.sg.x0/100)}–${f2(q.sg.x1/100)}</td><td>${stir(q.st)}</td><td class="r">${f2(q.sg.d)}</td><td class="r">${f0(q.cap.Vc)}</td><td class="r">${f0(q.cap.Vs)}</td><td class="r">${f0(q.sg.phiVn)}</td><td class="r">${f0(q.vu)}</td><td>${f2(q.rat)}</td><td>${PF(q.ok)}</td></tr>`).join('')+'</table>';
+  h+=`<table class="rp-tb"><tr><th>ช่วง</th><th>โซน</th><th>x (m)</th><th>เหล็กปลอก</th><th>s<sub>max</sub> (cm)</th><th>d (cm)</th><th>V<sub>c</sub> (kg)</th><th>V<sub>s</sub> (kg)</th><th>φV<sub>n</sub> (kg)</th><th>V<sub>u</sub> (kg)</th><th>V<sub>u</sub>/φV<sub>n</sub></th><th>ผล</th></tr>`+
+    zr.map(q=>`<tr><td>${q.si+1}</td><td>${ZN[q.z]}</td><td>${f2(q.sg.x0/100)}–${f2(q.sg.x1/100)}</td><td>${stir(q.st)}</td><td>${f1(q.sg.sMax)}${q.sg.sOK?'':' '+PF(false)}</td><td class="r">${f2(q.sg.d)}</td><td class="r">${f0(q.cap.Vc)}</td><td class="r">${f0(q.cap.Vs)}</td><td class="r">${f0(q.sg.phiVn)}</td><td class="r">${f0(q.vu)}</td><td>${f2(q.rat)}</td><td>${PF(q.ok)}</td></tr>`).join('')+'</table>';
+  const sBad=zr.filter(q=>!q.sg.sOK);
+  if(sBad.length) h+='<div class="rp-bd">'+sBad.map(q=>CK(`ช่วง ${q.si+1} โซน${ZN[q.z]}: s = ${f1(q.cap.s)} > s<sub>max</sub> = ${f1(q.sg.sMax)} cm (ACI 318-22 ข้อ 9.7.6.2.2)`,false)).join('')+N('ระยะเรียงเหล็กปลอกเกินค่าสูงสุดที่ ACI กำหนด ควรลดระยะเรียงเหล็กปลอก')+'</div>';
   const vimg=img('cv_v_env',56,drawShearEnvelope);
   if(vimg) h+=fig(vimg,'กำลังรับแรงเฉือนออกแบบ ±φV<sub>n</sub> (เส้นขั้นบันได) เทียบกับ V<sub>u</sub> (เส้นประ) และ V<sub>u</sub> ที่ระยะ d จากจุดรองรับ (เส้นทึบ)');
   summary.push(['กำลังรับแรงเฉือน V<sub>u</sub>/φV<sub>n</sub>',f2(vRat),!vFail]);
+  summary.push(['ระยะเรียงเหล็กปลอก s ≤ s<sub>max</sub>',`${f2(Math.max(0,...zr.map(q=>q.cap.s/q.sg.sMax)))} (s/s<sub>max</sub>)`,!sBad.length]);
 
   // 8 ─ การแอ่นตัว
   const D=lastDefl;
