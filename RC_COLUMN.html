@@ -141,12 +141,7 @@ td:first-child{text-align:left;color:rgba(255,255,255,.6)}
 tr:hover td{background:rgba(74,144,217,.04)}
 .td-x{color:var(--cyan)}.td-y{color:var(--orange)}.td-point{color:var(--yellow);font-weight:600}
 
-/* ── CHART AREA ── */
-.chart-area{padding:14px;overflow:hidden;display:flex;flex-direction:column;min-height:300px;flex:1}
-.chart-axis-label{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  margin-bottom:8px;display:flex;align-items:center;gap:8px}
-.chart-axis-label .bar{width:20px;height:3px;border-radius:2px}
-.chart-canvas-wrap{flex:1;position:relative;min-height:0}
+.tag-purple{background:#6d28d9}
 
 /* ── SECTION SVG / PROPS ── */
 .section-panel{padding:14px 20px 16px;border-bottom:1px solid var(--border);
@@ -427,38 +422,19 @@ tr:hover td{background:rgba(74,144,217,.04)}
   </div>
 </div>
 
-<!-- ③ INTERACTION DIAGRAMS -->
+<!-- ③ INTERACTION SURFACE 3D -->
 <div class="sec-block">
   <div class="sec-hdr">
-    <span class="sec-tag tag-cyan">Diagrams</span>
-    <span class="sec-title">Interaction Diagrams Mx &amp; My</span>
+    <span class="sec-tag tag-purple">3D</span>
+    <span class="sec-title">Interaction Surface 3D (P–Mx–My) · กำลังระบุ Pn, Mn และกำลังออกแบบ φPn, φMn</span>
+    <span style="margin-left:auto;font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.5)">ลากเพื่อหมุน · ล้อเมาส์/บีบนิ้วเพื่อซูม · ดับเบิลคลิกรีเซ็ต</span>
   </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border)">
-    <div style="border-right:1px solid var(--border)">
-      <div class="chart-area" style="min-height:320px">
-        <div class="chart-axis-label" style="color:var(--cyan);text-transform:none"><div class="bar" style="background:var(--cyan)"></div>Mx · ดัดตามด้าน H (แกนสะเทินขนานด้าน W)</div>
-        <div class="chart-canvas-wrap"><canvas id="chartX" style="width:100%;height:300px;display:block;"></canvas></div>
-      </div>
-    </div>
-    <div>
-      <div class="chart-area" style="min-height:320px">
-        <div class="chart-axis-label" style="color:var(--orange);text-transform:none"><div class="bar" style="background:var(--orange)"></div>My · ดัดตามด้าน W (แกนสะเทินขนานด้าน H)</div>
-        <div class="chart-canvas-wrap"><canvas id="chartY" style="width:100%;height:300px;display:block;"></canvas></div>
-      </div>
-    </div>
-  </div>
-  <!-- 3D interaction surface (visual aid) -->
-  <div id="surf3dCard" style="border-top:1px solid var(--border)">
-    <div class="chart-area" style="min-height:0">
-      <div class="chart-axis-label" style="color:var(--purple);text-transform:none"><div class="bar" style="background:var(--purple)"></div>Interaction Surface 3D (P–Mx–My) · ภาพประกอบ</div>
-      <div style="position:relative">
-        <div id="surf3dPlot" style="width:100%;height:clamp(340px,52vw,540px)"></div>
-        <div id="surf3dMsg" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:12px;color:rgba(255,255,255,.7);flex-direction:column;gap:8px"></div>
-      </div>
-      <div class="fnote" style="margin:6px 0 0">ภาพประกอบเท่านั้น การตรวจสอบกำลังยังใช้ PCA load contour (Bresler) ตามเดิม · ผิวนี้คำนวณจาก strain compatibility โดยหมุนแกนสะเทิน 0°–360° ใช้ตำแหน่งเหล็กจริงของหน้าตัด · เส้นสีฟ้า/ส้มคือแผนภาพ 2D ของ Mx/My ที่ใช้ตรวจสอบ (เป็นแนวตัดของผิวนี้ที่ My = 0 และ Mx = 0 จุดที่คำนวณตรงกันกับผิว เพราะนับเหล็กทุกเส้นเหมือนกัน ช่วงระหว่างจุดเป็นเส้นตรงจึงอยู่ด้านในผิวเล็กน้อย) · ลากเพื่อหมุน เลื่อนล้อเมาส์หรือบีบนิ้วเพื่อซูม</div>
-    </div>
+  <div style="border-top:1px solid var(--border);padding:12px 14px">
+    <canvas id="surf3dCv" style="display:block;width:100%;height:auto;cursor:grab;touch-action:none"></canvas>
+    <div class="fnote" style="margin:8px 0 0">เส้นประสีเทาคือกำลังระบุ (P<sub>n</sub>, M<sub>n</sub>) เส้นทึบสีน้ำเงินคือกำลังออกแบบ (φP<sub>n</sub>, φM<sub>n</sub>) เส้นแนวตั้งคือแนวแกนสะเทินทุก 11.25° วงแนวนอนคือ φM<sub>n</sub> ที่แรงอัดเท่ากัน จุดสีเขียวคือผ่าน สีแดงคือไม่ผ่าน · ภาพประกอบเท่านั้น การตรวจสอบกำลังยังใช้ PCA load contour (Bresler) ตามเดิม · คำนวณด้วย strain compatibility หมุนแกนสะเทิน 0°–360° นับเหล็กทุกเส้นตามตำแหน่งจริง ตรงกับแผนภาพในตารางข้อมูลที่แกน Mx และ My</div>
   </div>
 </div>
+
 
 <!-- ④ TABLES -->
 <div class="sec-block">
@@ -511,7 +487,6 @@ tr:hover td{background:rgba(74,144,217,.04)}
 <div class="noti" id="noti" style="display:none"></div>
 
 <div id="calcbook" class="cbk"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 // ── Draw column section onto canvas (print-friendly colours) ──────────
 function drawSectionCanvas(i, bars) {
@@ -919,8 +894,6 @@ function drawSection(i, d_x, dp_x, d_y, dp_y, Ast, Ast_x, Ast_y) {
 }
 
 function checkStirrup() { calculate(); }
-
-// charts managed via window._chartX / window._chartY
 
 function getInputs() {
   return {
@@ -1574,159 +1547,6 @@ function calculate() {
     pointLabels: ['Pure Compression','Moment Zero Tension','Balance Failure','Tension Controlled Limit','Pure Bending','Pure Tension'] };
   scheduleBook();
 
-  // CHARTS
-  const pointLabels = [
-    'Pure Compression',
-    'Moment Zero Tension',
-    'Balance Failure',
-    'Tension Controlled Limit',
-    'Pure Bending',
-    'Pure Tension'
-  ];
-
-  const keyOf = [0, 1, 2, null, null, null, null, 3, 4, 5];   // ดัชนีจุดบน curveChk → จุดหลัก 6 จุด
-  const labelPlugin = {
-    id: 'pointLabels',
-    afterDatasetsDraw(chart) {
-      const ctx2 = chart.ctx;
-      const ds = chart.data.datasets[0];
-      if (!ds) return;
-      ctx2.save();
-      ctx2.font = 'bold 12px DM Mono, monospace';
-      const chartW = chart.chartArea.right;
-      const centerAbove = new Set([1, 3, 4]);
-      ds.data.forEach((pt, idx) => {
-        const kIdx = keyOf[idx];                    // จุดแทรกไม่มีป้ายชื่อ
-        if (kIdx == null) return;
-        const meta = chart.getDatasetMeta(0);
-        const el = meta.data[idx];
-        if (!el) return;
-        const x = el.x, y = el.y;
-        const label = pointLabels[kIdx];
-        ctx2.fillStyle = chart._printMode ? 'rgba(0,0,0,0.85)' : 'rgba(255,255,255,0.9)';
-        if (kIdx === 5) {
-          ctx2.textAlign = 'left';
-          ctx2.fillText(label, x + 10, y + 5);
-        } else if (centerAbove.has(kIdx)) {
-          ctx2.textAlign = 'center';
-          ctx2.fillText(label, x, y - 12);
-        } else {
-          const labelW = ctx2.measureText(label).width;
-          const rightEdge = x + 10 + labelW;
-          if (rightEdge < chartW) {
-            ctx2.textAlign = 'left';
-            ctx2.fillText(label, x + 10, y - 10);
-          } else {
-            ctx2.textAlign = 'right';
-            ctx2.fillText(label, x - 10, y - 10);
-          }
-        }
-      });
-      ctx2.restore();
-    }
-  };
-
-  function makeChartOptions(color, demandLabel) {
-    return {
-      responsive: false,
-      maintainAspectRatio: false,
-      animation: { duration: 500, easing: 'easeInOutQuart' },
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          backgroundColor: '#1e222d',
-          borderColor: '#2a2f3e',
-          borderWidth: 1,
-          titleColor: '#e8ecf4',
-          bodyColor: 'rgba(255,255,255,0.8)',
-          titleFont: { family: 'DM Mono', size: 14 },
-          bodyFont: { family: 'DM Mono', size: 14 },
-          callbacks: {
-            title: (items) => {
-              const idx = items[0].dataIndex;
-              if (keyOf[idx] != null) return pointLabels[keyOf[idx]];
-              return '';
-            },
-            label: (item) => `ϕMn = ${item.parsed.x.toFixed(3)} t-m   ϕPn = ${item.parsed.y.toFixed(2)} t`
-          }
-        }
-      },
-      scales: {
-        x: {
-          title: { display: true, text: 'ϕMn (t-m)', color: 'rgba(255,255,255,0.85)', font: { family: 'DM Mono', size: 14 } },
-          ticks: { color: 'rgba(255,255,255,0.75)', font: { family: 'DM Mono', size: 13 } },
-          grid: { color: 'rgba(255,255,255,0.06)' },
-          min: 0
-        },
-        y: {
-          title: { display: true, text: 'ϕPn (t)', color: 'rgba(255,255,255,0.85)', font: { family: 'DM Mono', size: 14 } },
-          ticks: { color: 'rgba(255,255,255,0.75)', font: { family: 'DM Mono', size: 13 } },
-          grid: { color: 'rgba(255,255,255,0.06)' }
-        }
-      }
-    };
-  }
-
-  if (window._chartX) window._chartX.destroy();
-  if (window._chartY) window._chartY.destroy();
-
-  window._chartX = new Chart(document.getElementById('chartX').getContext('2d'), {
-    type: 'scatter',
-    plugins: [labelPlugin],
-    data: {
-      datasets: [
-        {
-          label: 'X-axis Envelope',
-          data: curveXc,
-          showLine: true,
-          borderColor: '#00e5ff',
-          backgroundColor: 'rgba(0,229,255,0.08)',
-          borderWidth: 2,
-          pointRadius: c => keyOf[c.dataIndex] != null ? 5 : 2,
-          pointBackgroundColor: '#00e5ff',
-          pointBorderColor: '#0d0f14',
-          pointBorderWidth: 1,
-          fill: true,
-          tension: 0.15,
-        },
-
-      ]
-    },
-    options: makeChartOptions('#00e5ff', 'Demand (Mx, P)')
-  });
-
-  window._chartY = new Chart(document.getElementById('chartY').getContext('2d'), {
-    type: 'scatter',
-    plugins: [labelPlugin],
-    data: {
-      datasets: [
-        {
-          label: 'Y-axis Envelope',
-          data: curveYc,
-          showLine: true,
-          borderColor: '#ff6b35',
-          backgroundColor: 'rgba(255,107,53,0.08)',
-          borderWidth: 2,
-          pointRadius: c => keyOf[c.dataIndex] != null ? 5 : 2,
-          pointBackgroundColor: '#ff6b35',
-          pointBorderColor: '#0d0f14',
-          pointBorderWidth: 1,
-          fill: true,
-          tension: 0.15,
-        },
-
-      ]
-    },
-    options: makeChartOptions('#ff6b35', 'Demand (My, P)')
-  });
-
-  // Store data for SVG print generation
-  window._printChartData = {
-    curveX: curveXc, curveY: curveYc,
-    demandMx, demandMy, demandP,
-    pointLabels: ['Pure Compression','Moment Zero Tension','Balance Failure',
-                  'Tension Controlled Limit','Pure Bending','Pure Tension']
-  };
   try { surf3dSchedule(); } catch (e) { console.error(e); }   // กราฟ 3 มิติ (ภาพประกอบ) ไม่กระทบผลคำนวณ
 } // end calculate()
 
@@ -1739,155 +1559,6 @@ window.addEventListener('load', calculate);
 let bookT = null, bookDirty = true;
 function scheduleBook() { bookDirty = true; clearTimeout(bookT); bookT = setTimeout(() => { try { buildCalcBook(); } catch (e) { console.error(e); } }, 400); }
 const cbN = (v, dp = 0) => (v == null || !isFinite(v)) ? '—' : Number(v).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
-
-function cbChartSVG(axis, lineColor, fillColor, pointColor) {
-  const pd = window._RC;
-  if (!pd) return null;
-  const curve   = axis === 'X' ? pd.curveXc : pd.curveYc;   // เส้นเดียวกับที่ใช้ตรวจกำลัง (10 จุด)
-  const demandM = axis === 'X' ? pd.demandMx : pd.demandMy;
-  const demandP = pd.demandP;
-  const labels  = pd.pointLabels;
-
-  const W = 380, H = 200;
-  const ml = 46, mr = 12, mt = 20, mb = 38;
-  const pw = W - ml - mr, ph = H - mt - mb;
-
-  // Data extents
-  const allX = curve.map(p => p.x);
-  const allY = curve.map(p => p.y);
-  const xMin = 0, xMax = Math.max(...allX) * 1.08;
-  const yMin = Math.min(...allY, demandP) * 1.08;
-  const yMax = Math.max(...allY, demandP) * 1.08;
-
-  const sx = v => ml + (v - xMin) / (xMax - xMin) * pw;
-  const sy = v => mt + ph - (v - yMin) / (yMax - yMin) * ph;
-
-  // Tick helpers
-  function niceStep(range, n) {
-    const rough = range / n;
-    const p = Math.pow(10, Math.floor(Math.log10(rough)));
-    for (const m of [1,2,2.5,5,10]) if (m*p >= rough) return m*p;
-    return p * 10;
-  }
-  function ticks(min, max, n=5) {
-    const s = niceStep(max - min, n);
-    const start = Math.ceil(min / s) * s;
-    const out = [];
-    for (let v = start; v <= max + 1e-9; v += s) out.push(+v.toFixed(6));
-    return out;
-  }
-
-  const xTicks = ticks(xMin, xMax, 6);
-  const yTicks = ticks(yMin, yMax, 6);
-
-  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 ${W} ${H}" font-family="IBM Plex Mono,monospace" style="display:block;">`;
-  s += `<rect width="${W}" height="${H}" fill="#fff"/>`;
-  s += `<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="${fillColor}" stroke="none"/>`;
-
-  // Grid
-  xTicks.forEach(v => {
-    const x = sx(v);
-    s += `<line x1="${x}" y1="${mt}" x2="${x}" y2="${mt+ph}" stroke="rgba(0,0,0,0.08)" stroke-width="0.7"/>`;
-  });
-  yTicks.forEach(v => {
-    const y = sy(v);
-    s += `<line x1="${ml}" y1="${y}" x2="${ml+pw}" y2="${y}" stroke="rgba(0,0,0,0.08)" stroke-width="0.7"/>`;
-  });
-
-  // Axes
-  s += `<line x1="${ml}" y1="${mt}" x2="${ml}" y2="${mt+ph}" stroke="#555" stroke-width="1"/>`;
-  s += `<line x1="${ml}" y1="${mt+ph}" x2="${ml+pw}" y2="${mt+ph}" stroke="#555" stroke-width="1"/>`;
-
-  // Tick labels
-  xTicks.forEach(v => {
-    const x = sx(v);
-    s += `<line x1="${x}" y1="${mt+ph}" x2="${x}" y2="${mt+ph+4}" stroke="#555" stroke-width="0.8"/>`;
-    s += `<text x="${x}" y="${mt+ph+13}" text-anchor="middle" font-size="9" fill="#333">${v % 1 === 0 ? v : v.toFixed(1)}</text>`;
-  });
-  yTicks.forEach(v => {
-    const y = sy(v);
-    s += `<line x1="${ml-4}" y1="${y}" x2="${ml}" y2="${y}" stroke="#555" stroke-width="0.8"/>`;
-    s += `<text x="${ml-6}" y="${y+3.5}" text-anchor="end" font-size="9" fill="#333">${v % 1 === 0 ? v : v.toFixed(1)}</text>`;
-  });
-
-  // Axis titles
-  s += `<text x="${ml+pw/2}" y="${H-4}" text-anchor="middle" font-size="10" font-weight="600" fill="#222">ϕMn (t-m)</text>`;
-  s += `<text transform="rotate(-90,${ml-38},${mt+ph/2})" x="${ml-38}" y="${mt+ph/2+4}" text-anchor="middle" font-size="10" font-weight="600" fill="#222">ϕPn (t)</text>`;
-
-  // Filled area (polygon)
-  const pts = curve.map(p => `${sx(p.x).toFixed(1)},${sy(p.y).toFixed(1)}`).join(' ');
-  s += `<polygon points="${pts}" fill="${fillColor}" stroke="none" opacity="0.5"/>`;
-
-  // Curve line with tension=0.15 approximation (Catmull-Rom)
-  function catmullRomPath(pts) {
-    if (pts.length < 2) return '';
-    let d = `M ${sx(pts[0].x).toFixed(1)} ${sy(pts[0].y).toFixed(1)}`;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const p0 = pts[Math.max(0, i-1)];
-      const p1 = pts[i];
-      const p2 = pts[i+1];
-      const p3 = pts[Math.min(pts.length-1, i+2)];
-      const t = 0.15;
-      const cp1x = sx(p1.x) + (sx(p2.x) - sx(p0.x)) * t;
-      const cp1y = sy(p1.y) + (sy(p2.y) - sy(p0.y)) * t;
-      const cp2x = sx(p2.x) - (sx(p3.x) - sx(p1.x)) * t;
-      const cp2y = sy(p2.y) - (sy(p3.y) - sy(p1.y)) * t;
-      d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${sx(p2.x).toFixed(1)} ${sy(p2.y).toFixed(1)}`;
-    }
-    return d;
-  }
-  s += `<path d="${catmullRomPath(curve)}" fill="none" stroke="${lineColor}" stroke-width="1.8" stroke-linejoin="round"/>`;
-
-  // Points + labels (first 6 = named points)
-  [0, 1, 2, 7, 8, 9].forEach((ci, idx) => {   // จุดหลัก 6 จุดบนเส้น 10 จุด
-    const p = curve[ci];
-    const x = sx(p.x), y = sy(p.y);
-    s += `<circle cx="${x}" cy="${y}" r="4.5" fill="${pointColor}" stroke="#fff" stroke-width="1"/>`;
-    const lbl = labels[idx] || '';
-    const lblLen = lbl.length * 5.2; // approx px width at font-size 8.5
-    let tx = x, ty = y, anchor = 'middle', dy = -10;
-    const centerAbove = new Set([1, 3, 4]);
-    if (idx === 5) {
-      // Pure Tension — right of point if space, else left
-      if (x + 8 + lblLen < ml + pw) { tx = x + 8; anchor = 'start'; dy = 4; }
-      else { tx = x - 8; anchor = 'end'; dy = 4; }
-    } else if (idx === 1 || idx === 2) {
-      // ป้ายจุดที่อยู่ใกล้กันวางใต้จุดทางซ้าย เพื่อไม่ให้ทับป้ายข้างเคียง
-      tx = x - 6; anchor = 'end'; dy = 14;
-    } else if (centerAbove.has(idx)) {
-      anchor = 'middle'; dy = -10;
-      // clamp horizontally
-      if (x - lblLen/2 < ml) tx = ml + lblLen/2;
-      if (x + lblLen/2 > ml + pw) tx = ml + pw - lblLen/2;
-    } else {
-      // Default: right of point — flip to left if would overflow
-      if (x + 8 + lblLen > ml + pw) { tx = x - 8; anchor = 'end'; dy = -6; }
-      else { tx = x + 8; anchor = 'start'; dy = -6; }
-    }
-    s += `<text x="${tx.toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="${anchor}" font-size="8.5" fill="#111">${lbl}</text>`;
-  });
-
-  // Zero line
-  if (yMin < 0 && yMax > 0) {
-    const y0 = sy(0);
-    s += `<line x1="${ml}" y1="${y0}" x2="${ml+pw}" y2="${y0}" stroke="#888" stroke-width="0.6" stroke-dasharray="3,2"/>`;
-  }
-
-  // Clip to chart area
-  s = s.replace(`<rect width="${W}" height="${H}" fill="#fff"/>`,
-    `<rect width="${W}" height="${H}" fill="#fff"/>
-     <defs><clipPath id="cp${axis}"><rect x="${ml}" y="${mt}" width="${pw}" height="${ph}"/></clipPath></defs>`);
-  // Wrap fill+line+points in clipPath group
-  // แรงกระทำ (Mu, Pu)
-  if (isFinite(demandM) && isFinite(demandP)) {
-    const dx = sx(Math.min(Math.max(demandM, xMin), xMax)), dy = sy(demandP);
-    s += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="4" fill="#111" stroke="#fff" stroke-width="1"/>`;
-    s += `<text x="${(dx + 7).toFixed(1)}" y="${(dy + 3).toFixed(1)}" font-size="8.5" font-weight="600" fill="#111">(Mu, Pu)</text>`;
-  }
-  s += `</svg>`;
-  return s;
-}
-
 
 function buildCalcBook() {
   const root = document.getElementById('calcbook'), R = window._RC;
@@ -2001,12 +1672,10 @@ function buildCalcBook() {
           : `<td>—</td><td>—</td><td>${k === 0 ? f2(R.PHI_C) : '0.900'}</td><td class="r">${k === 0 ? f2(R.Pnmax) : f2(R.Pnt)}</td><td class="r">0.000</td>`) +
           `<td class="r">${f2(cv[k].y)}</td><td class="r">${f3(cv[k].x)}</td></tr>`; }).join('') +
       `<tr><td class="l"><b>แรงกระทำ (P<sub>u</sub>, M<sub>u${ax.toLowerCase()}</sub>)</b></td><td colspan="5"></td><td class="r"><b>${f2(R.demandP)}</b></td><td class="r"><b>${f3(X ? R.demandMx : R.demandMy)}</b></td></tr></table>`;
-    const svg = cbChartSVG(ax, X ? '#1a6aaa' : '#b84400', X ? 'rgba(26,106,170,0.06)' : 'rgba(184,68,0,0.06)', X ? '#1a6aaa' : '#b84400');
-    if (svg) h += fig(`<div style="width:125mm;margin:0 auto">${svg}</div>`, `แผนภาพปฏิสัมพันธ์ φP<sub>n</sub>–φM<sub>n</sub> M${ax.toLowerCase()} ดัดตามด้าน ${hN} (แกนสะเทินขนานด้าน ${bN}) จุดสีดำคือแรงกระทำ (M<sub>u${ax.toLowerCase()}</sub>, P<sub>u</sub>)`);
   });
   // ผิวปฏิสัมพันธ์ 3 มิติ (ภาพประกอบ) — มีเฉพาะเมื่อสร้างภาพได้ (ออฟไลน์/โหลด Plotly ไม่ได้ จะข้ามไป)
-  if (typeof surf3dSig === 'function' && window._surf3dImg && window._surf3dImg.key === surf3dSig(R))
-    h += fig(`<img alt="" src="${window._surf3dImg.url}" style="width:125mm;max-width:100%">`, `ผิวปฏิสัมพันธ์สามมิติ φP<sub>n</sub>–φM<sub>nx</sub>–φM<sub>ny</sub> เป็นภาพประกอบเท่านั้น การตรวจสอบกำลังใช้ PCA load contour (Bresler) · จุดคือแรงกระทำ (M<sub>ux</sub>, M<sub>uy</sub>, P<sub>u</sub>)`);
+  { const sImg = typeof surf3dImage === 'function' ? surf3dImage(R) : '';
+    if (sImg) h += fig(`<img alt="" src="${sImg}" style="width:150mm;max-width:100%">`, `ผิวปฏิสัมพันธ์สามมิติ P–M<sub>x</sub>–M<sub>y</sub> เส้นประคือกำลังระบุ (P<sub>n</sub>, M<sub>n</sub>) เส้นทึบคือกำลังออกแบบ (φP<sub>n</sub>, φM<sub>n</sub>) จุดคือแรงกระทำ (M<sub>ux</sub>, M<sub>uy</sub>, P<sub>u</sub>) ตัวเลขในวงเล็บคือผลรวม Bresler · เป็นภาพประกอบเท่านั้น การตรวจสอบกำลังใช้ PCA load contour (Bresler)`); }
 
   // 7 ─ ความชะลูด
   H('ความชะลูด', 'ACI 318-19 ข้อ 6.2.5, 6.6.4');
@@ -2107,11 +1776,6 @@ function buildCalcBook() {
 function printReport() {
   clearTimeout(bookT);
   if (!window._RC) { try { calculate(); } catch (e) { console.error(e); } }
-  // สร้างภาพผิว 3 มิติสำหรับพิมพ์ก่อน (ถ้าทำไม่ได้ เช่นออฟไลน์ ข้ามไป) แล้วค่อยพิมพ์
-  let go0; try { go0 = surf3dForPrint(); } catch (e) { go0 = Promise.resolve(); }
-  go0.then(printNow, printNow);
-}
-function printNow() {
   buildCalcBook();
   const imgs = [...document.querySelectorAll('#calcbook img')].filter(m => !m.complete);
   let done = false; const go = () => { if (!done) { done = true; window.print(); } };
@@ -2125,11 +1789,7 @@ window.addEventListener('beforeprint', () => { if (bookDirty) { clearTimeout(boo
 <script>
 // ══ Interaction Surface 3D (P–Mx–My) — ภาพประกอบเท่านั้น ไม่ใช้ตัดสินผ่าน/ไม่ผ่าน (การตรวจสอบใช้ PCA load contour / Bresler ใน calculate()) ══
 // strain compatibility หมุนแกนสะเทิน θ ใช้โมเดลวัสดุ φ (Table 21.2.2) Pn,max และ Pnt เดียวกับ calculate() (อ่านจาก window._RC)
-const SURF3D_DTHETA = 10;   // ° ขั้นการหมุนแกนสะเทิน (10–15)
-const SURF3D_URLS = [
-  'https://cdn.plot.ly/plotly-gl3d-2.35.2.min.js',
-  'https://cdn.jsdelivr.net/npm/plotly.js-gl3d-dist-min@2.35.2/plotly-gl3d.min.js'
-];
+const SURF3D_DTHETA = 11.25;   // ° ขั้นการหมุนแกนสะเทิน (เท่ากับกราฟ 3 มิติของ PILE DESIGN)
 
 // ตำแหน่งเหล็กยืนตามรูปหน้าตัด (ศูนย์กลางหน้าตัด, x ตามด้าน H, y ตามด้าน W)
 function surf3dBars(R) {
@@ -2227,206 +1887,157 @@ function surf3dCompute(R, dTheta, bars) {
   X.push(row(() => 0)); Y.push(row(() => 0)); Z.push(row(() => R.phiPnmax));        // ยอดอัดล้วน φPn,max
   for (let j = 0; j < nR; j++) { X.push(row(r => r.pts[j].Mx)); Y.push(row(r => r.pts[j].My)); Z.push(row(r => r.pts[j].P)); }
   X.push(row(() => 0)); Y.push(row(() => 0)); Z.push(row(() => R.phiPnt));          // ยอดดึงล้วน φPnt
-  return { X, Y, Z, rings, nT, dTheta, bars };
-}
-
-// เส้นชั้น P = Pu บนผิว : ต่อทิศ θ เลือกจุดไกลที่สุดที่ตัดระดับ Pu
-function surf3dContour(S, Pu) {
-  const nC = S.X[0].length, cx = [], cy = [];
-  for (let i = 0; i < nC; i++) {
-    let best = null, br = -1;
-    for (let j = 0; j < S.X.length - 1; j++) {
-      const p1 = S.Z[j][i], p2 = S.Z[j + 1][i];
-      if (Pu < Math.min(p1, p2) || Pu > Math.max(p1, p2)) continue;
-      const t = p2 === p1 ? 1 : (Pu - p1) / (p2 - p1);
-      const x = S.X[j][i] + t * (S.X[j + 1][i] - S.X[j][i]), y = S.Y[j][i] + t * (S.Y[j + 1][i] - S.Y[j][i]), r = Math.hypot(x, y);
-      if (r > br) { br = r; best = [x, y]; }
-    }
-    if (!best) return null;
-    cx.push(best[0]); cy.push(best[1]);
+  // เส้นทิศ θ (meridian) : กำลังออกแบบ (φ, cap φPn,max) และกำลังระบุ (ไม่คูณ φ, cap Pn,max) จากรูทีนเดียวกัน
+  const merid = [];
+  for (let k = 0; k < nT; k++) {
+    const r = rings[k], pts = [{ Mx: 0, My: 0, P: R.phiPnmax }], nom = [{ Mx: 0, My: 0, P: R.Pnmax }];
+    r.pts.forEach(p => { pts.push({ Mx: p.Mx, My: p.My, P: p.P }); nom.push({ Mx: p.Mnx, My: p.Mny, P: Math.min(p.Pn, R.Pnmax) }); });
+    pts.push({ Mx: 0, My: 0, P: R.phiPnt }); nom.push({ Mx: 0, My: 0, P: R.Pnt });
+    merid.push({ theta: r.theta, pts, nom });
   }
-  return { x: cx, y: cy };
+  // วงที่ P คงที่ : ต่อทิศ θ เลือกจุดไกลที่สุดที่เส้น meridian ตัดระดับ P
+  const contour = P => {
+    const cs = [];
+    merid.forEach(m => {
+      let best = null, br = -1;
+      for (let j = 0; j < m.pts.length - 1; j++) {
+        const p1 = m.pts[j], p2 = m.pts[j + 1];
+        if (P < Math.min(p1.P, p2.P) || P > Math.max(p1.P, p2.P)) continue;
+        const t = p2.P === p1.P ? 1 : (P - p1.P) / (p2.P - p1.P);
+        const x = p1.Mx + t * (p2.Mx - p1.Mx), y = p1.My + t * (p2.My - p1.My), rr = Math.hypot(x, y);
+        if (rr > br) { br = rr; best = { Mx: x, My: y }; }
+      }
+      if (best) cs.push(best);
+    });
+    return cs;
+  };
+  return { X, Y, Z, rings, nT, dTheta, bars, merid, contour };
 }
 
 function surf3dSig(R) {
-  return JSON.stringify([R.i, R.demandMx, R.demandMy, R.demandP, R.biaxOK, R.biaxVal]);
+  return JSON.stringify([R.i, R.demandMx, R.demandMy, R.demandP, R.biaxOK, R.biaxVal, R.unstable]);
 }
-
-function surf3dTraces(S, R, light) {
-  const T = light
-    ? { surf: [[0, '#f3b27a'], [0.5, '#b9a8f2'], [1, '#79cfe3']], cl: 'rgba(60,60,60,.35)', op: 0.62, ref: '#111', cx: '#1a6aaa', cy: '#b84400', pu: '#6a3fb5', ok: '#1a9a4a', ng: '#d12c2c', mk: '#111' }
-    : { surf: [[0, '#f0883e'], [0.5, '#a78bfa'], [1, '#22d3ee']], cl: 'rgba(255,255,255,.28)', op: 0.5, ref: '#fff', cx: '#00e5ff', cy: '#ff6b35', pu: '#f5c842', ok: '#4ade80', ng: '#e05252', mk: '#fff' };
-  const zs = S.Z.flat(), zmin = Math.min(...zs), zmax = Math.max(...zs);
-  const tr = [{
-    type: 'surface', x: S.X, y: S.Y, z: S.Z, surfacecolor: S.Z, colorscale: T.surf, showscale: false, opacity: T.op,
-    name: 'ผิว φPn–φMnx–φMny', showlegend: true, cmin: zmin, cmax: zmax,
-    contours: { z: { show: true, usecolormap: false, color: T.cl, width: 1, start: zmin, end: zmax, size: (zmax - zmin) / 12 },
-                x: { show: false }, y: { show: false } },
-    lighting: { ambient: 0.8, diffuse: 0.5, specular: 0.1, roughness: 0.8 },
-    hovertemplate: 'Mx %{x:.2f} t·m<br>My %{y:.2f} t·m<br>P %{z:.1f} t<extra></extra>'
-  }];
-  const cX = R.curveXc, cY = R.curveYc;
-  tr.push({ type: 'scatter3d', mode: 'lines', name: 'แผนภาพ 2D Mx (ใช้ตรวจ)', x: cX.map(p => p.x), y: cX.map(() => 0), z: cX.map(p => p.y),
-            line: { color: T.cx, width: 5 }, hovertemplate: 'Mx %{x:.2f}<br>P %{z:.1f}<extra>2D Mx</extra>' });
-  tr.push({ type: 'scatter3d', mode: 'lines', name: 'แผนภาพ 2D My (ใช้ตรวจ)', x: cY.map(() => 0), y: cY.map(p => p.x), z: cY.map(p => p.y),
-            line: { color: T.cy, width: 5 }, hovertemplate: 'My %{y:.2f}<br>P %{z:.1f}<extra>2D My</extra>' });
-  const ct = surf3dContour(S, R.demandP);
-  if (ct) tr.push({ type: 'scatter3d', mode: 'lines', name: 'P = Pu', x: ct.x, y: ct.y, z: ct.x.map(() => R.demandP),
-                    line: { color: T.pu, width: 4, dash: 'dash' }, hoverinfo: 'skip' });
-  const okc = R.unstable ? T.ng : (R.biaxOK ? T.ok : T.ng);
-  tr.push({ type: 'scatter3d', mode: 'markers', name: 'แรงกระทำ (Mux, Muy, Pu) ' + (R.biaxOK ? 'ผ่าน' : 'ไม่ผ่าน'),
-            x: [R.demandMx], y: [R.demandMy], z: [R.demandP],
-            marker: { size: 7, color: okc, line: { color: T.mk, width: 2 } },
-            hovertemplate: 'Mux %{x:.2f} t·m<br>Muy %{y:.2f} t·m<br>Pu %{z:.2f} t<extra>Demand</extra>' });
-  return tr;
-}
-
-function surf3dLayout(S, R, light, small) {
-  const fg = light ? '#111' : 'rgba(255,255,255,.85)', grid = light ? 'rgba(0,0,0,.18)' : 'rgba(255,255,255,.14)';
-  const mx = Math.max(...S.X.flat().map(Math.abs), 1e-6), my = Math.max(...S.Y.flat().map(Math.abs), 1e-6);
-  const ez = small ? 0.82 : light ? 0.9 : 1;      // ระยะกล้อง (จอเล็ก/ภาพพิมพ์ ให้ผิวใหญ่ขึ้น)
-  const ax = t => ({ title: { text: t, font: { size: small ? 10 : light ? 14 : 12 } }, gridcolor: grid, zerolinecolor: light ? 'rgba(0,0,0,.4)' : 'rgba(255,255,255,.4)',
-                     showbackground: false, color: fg, tickfont: { size: small ? 9 : light ? 12 : 10 } });
-  return {
-    paper_bgcolor: light ? '#ffffff' : 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', margin: { l: 0, r: 0, t: 0, b: 0 },
-    font: { color: fg, family: 'IBM Plex Mono, monospace', size: 11 }, uirevision: 'keep',
-    legend: { orientation: 'h', x: 0, y: 0, yanchor: 'top', font: { size: small ? 9 : light ? 14 : 11, color: fg }, bgcolor: 'rgba(0,0,0,0)' },
-    scene: {
-      aspectmode: 'manual', aspectratio: { x: 1, y: Math.max(0.45, Math.min(2.2, my / mx)), z: 0.9 },
-      xaxis: ax('Mx (ton·m)'), yaxis: ax('My (ton·m)'), zaxis: ax('P (ton)'),
-      camera: { eye: { x: 1.5 * ez, y: -1.7 * ez, z: 0.9 * ez } }, bgcolor: 'rgba(0,0,0,0)', uirevision: 'keep'
-    }
-  };
-}
-
-// ── โหลด Plotly แบบ lazy (เฉพาะเมื่อการ์ดถูกมองเห็น/ต้องพิมพ์) ──
-let surf3dP = null, surf3dFailed = false;
-function surf3dLoad() {
-  if (window.Plotly) return Promise.resolve();
-  if (surf3dFailed) return Promise.reject(new Error('plotly-load-failed'));
-  if (surf3dP) return surf3dP;
-  surf3dP = new Promise((res, rej) => {
-    let k = 0;
-    const next = () => {
-      if (k >= SURF3D_URLS.length) return rej(new Error('plotly-load-failed'));
-      const s = document.createElement('script'); let done = false;
-      const fail = () => { if (done) return; done = true; s.remove(); next(); };
-      s.src = SURF3D_URLS[k++]; s.async = true;
-      s.onload = () => { if (done) return; done = true; window.Plotly ? res() : next(); };
-      s.onerror = fail; setTimeout(fail, 20000);
-      document.head.appendChild(s);
-    };
-    next();
-  });
-  surf3dP.catch(() => { surf3dFailed = true; surf3dP = null; });
-  return surf3dP;
-}
-
-let surf3dWanted = false, surf3dDirty = true, surf3dT = null, surf3dTok = 0, surf3dImgT = null;
-function surf3dMsg(html) {
-  const m = document.getElementById('surf3dMsg'); if (!m) return;
-  m.style.display = html ? 'flex' : 'none'; m.innerHTML = html || '';
-}
-function surf3dRetry() { surf3dFailed = false; surf3dP = null; surf3dSchedule(0); }
-
-function surf3dSchedule(delay) {
-  if (!surf3dWanted || !window._RC) { surf3dDirty = true; return; }
-  surf3dDirty = true; clearTimeout(surf3dT);
-  surf3dT = setTimeout(surf3dRender, delay == null ? 250 : delay);
-}
-
-async function surf3dRender() {
-  const el = document.getElementById('surf3dPlot'), R = window._RC;
-  if (!el || !R) return;
-  if (!el.clientWidth) { surf3dDirty = true; return; }                // แท็บซ่อนอยู่ (มือถือ) รอให้แสดงก่อน
-  const tok = ++surf3dTok;
-  try {
-    surf3dMsg('<span>กำลังโหลดกราฟ 3 มิติ…</span>');
-    await surf3dLoad();
-    if (tok !== surf3dTok) return;
-    if (![R.phiPnmax, R.phiPnt, R.demandP, R.demandMx, R.demandMy, R.beta1].every(isFinite) || !(R.i.H > 0) || !(R.i.W > 0)) throw new Error('bad-input');
-    const S = surf3dCompute(R);
-    window._surf3d = S;
-    const small = el.clientWidth < 520;
-    const cfg = { responsive: true, displaylogo: false, scrollZoom: true, modeBarButtonsToRemove: ['toImage', 'sendDataToCloud'] };
-    const tr = surf3dTraces(S, R, false), lay = surf3dLayout(S, R, false, small);
-    if (el.data) await Plotly.react(el, tr, lay, cfg); else await Plotly.newPlot(el, tr, lay, cfg);
-    if (tok !== surf3dTok) return;
-    surf3dMsg(''); surf3dDirty = false;
-    clearTimeout(surf3dImgT);                                          // เตรียมภาพสำหรับพิมพ์ไว้ล่วงหน้า (เผื่อกด Ctrl+P)
-    surf3dImgT = setTimeout(() => { surf3dMakeImage().then(() => { try { scheduleBook(); } catch (e) {} }).catch(() => {}); }, 1500);
-  } catch (e) {
-    if (tok !== surf3dTok) return;
-    if (e && e.message === 'plotly-load-failed')
-      surf3dMsg('<span>โหลดไลบรารีกราฟ 3 มิติ (Plotly) ไม่สำเร็จ ตรวจสอบอินเทอร์เน็ต<br>ผลคำนวณและการตรวจสอบกำลังไม่ได้รับผลกระทบ</span><button type="button" onclick="surf3dRetry()" style="font:600 11px var(--mono);padding:5px 12px;border-radius:4px;border:1px solid var(--border2);background:var(--bg3);color:#fff;cursor:pointer">ลองใหม่</button>');
-    else if (e && e.message === 'bad-input') surf3dMsg('<span>กรอกข้อมูลให้ครบเพื่อแสดงกราฟ 3 มิติ</span>');
-    else { console.error(e); surf3dMsg('<span>แสดงกราฟ 3 มิติไม่สำเร็จ (ผลคำนวณไม่ได้รับผลกระทบ)</span>'); }
-  }
-}
-
-// ── ภาพนิ่งสำหรับรายการคำนวณพิมพ์ (สีโทนสว่าง) ──
-let surf3dImgP = null, surf3dImgKey = '';
-function surf3dMakeImage() {
-  const R = window._RC; if (!R) return Promise.reject(new Error('no-data'));
+function surf3dData(R) {
   const key = surf3dSig(R);
-  if (window._surf3dImg && window._surf3dImg.key === key) return Promise.resolve(window._surf3dImg.url);
-  if (surf3dImgP && surf3dImgKey === key) return surf3dImgP;
-  surf3dImgKey = key;
-  surf3dImgP = surf3dLoad().then(async () => {
-    if (![R.phiPnmax, R.phiPnt, R.demandP, R.demandMx, R.demandMy].every(isFinite)) throw new Error('bad-input');
-    const S = surf3dCompute(R), d = document.createElement('div');
-    d.style.cssText = 'position:fixed;left:-10000px;top:0;width:900px;height:640px;pointer-events:none';
-    document.body.appendChild(d);
-    try {
-      await Plotly.newPlot(d, surf3dTraces(S, R, true), surf3dLayout(S, R, true, false), { staticPlot: true, displayModeBar: false });
-      const url = await Plotly.toImage(d, { format: 'png', width: 900, height: 640, scale: 1.5 });
-      window._surf3dImg = { key, url };
-      return url;
-    } finally { try { Plotly.purge(d); } catch (e) {} d.remove(); }
-  });
-  surf3dImgP.catch(() => { if (surf3dImgKey === key) surf3dImgP = null; });
-  return surf3dImgP;
-}
-// ก่อนพิมพ์: สร้างภาพถ้ายังไม่มี ถ้าล้มเหลว (ออฟไลน์) ข้ามไปเงียบ ๆ
-function surf3dForPrint() {
-  if (!window._RC) return Promise.resolve();
-  return Promise.race([surf3dMakeImage(), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 6000))]).then(() => {}, () => {});
+  if (!window._surf3d || window._surf3d.key !== key) { const S = surf3dCompute(R); S.key = key; window._surf3d = S; }
+  return window._surf3d;
 }
 
-(function () {
-  const card = document.getElementById('surf3dCard');
-  if (card && 'IntersectionObserver' in window) {
-    new IntersectionObserver(es => {
-      if (!es.some(e => e.isIntersecting)) return;
-      surf3dWanted = true;
-      const el = document.getElementById('surf3dPlot');
-      if (surf3dDirty || !el.data) surf3dSchedule(0);
-      else if (window.Plotly) { try { Plotly.Plots.resize(el); } catch (e) {} }
-    }, { rootMargin: '200px' }).observe(card);
-  } else { surf3dWanted = true; }
-  // มือถือ: การ์ดถูกสร้างตอนแท็บซ่อนอยู่ (ความกว้าง 0) แสดงแท็บแล้ว mobile-tabs.js ส่ง resize → วาด/ปรับขนาดใหม่
-  window.addEventListener('resize', () => {
-    const el = document.getElementById('surf3dPlot');
-    if (!el || !el.clientWidth || !surf3dWanted) return;
-    if (surf3dDirty || !el.data) surf3dSchedule(0);
-    else if (window.Plotly) { try { Plotly.Plots.resize(el); } catch (e) {} }
+// ── วาดผิวปฏิสัมพันธ์ลง canvas 2D (ภาพฉายแบบ orthographic, ลากหมุน) — แนวเดียวกับ render3D() ของ PILE DESIGN.html ──
+const surf3dView = { yaw: -0.65, pitch: 0.42, zoom: 1 };
+function surf3dDraw(cv, light, cssW) {
+  const R = window._RC; if (!cv || !R) return;
+  const m3 = surf3dData(R);
+  const Wd = cssW, Ht = Math.round(cssW * 0.62), dpr = Math.max(window.devicePixelRatio || 1, 2);
+  cv.width = Wd * dpr; cv.height = Ht * dpr; cv.style.height = 'auto';
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const C = light ? { bg: '#ffffff', axis: '#333', grid: '#c9d2de', text: '#222', mer: 'rgba(37,99,168,.55)', ring: 'rgba(37,99,168,.9)', fill: 'rgba(74,144,217,.10)' }
+                  : { bg: '#0f1117', axis: '#8fa3c0', grid: '#2a3650', text: '#e6edf7', mer: 'rgba(74,144,217,.55)', ring: 'rgba(34,211,238,.85)', fill: 'rgba(74,144,217,.10)' };
+  const fMono = light ? "'TH Sarabun New','Sarabun',sans-serif" : 'IBM Plex Mono, monospace', fTh = light ? "'TH Sarabun New',sans-serif" : 'IBM Plex Sans Thai, sans-serif';
+  const sz = n => (light ? n + 2 : n) + 'px ';
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, Wd, Ht);
+  const view = surf3dView;
+  let Mmax = 0; m3.merid.forEach(m => m.pts.concat(m.nom).forEach(p => { Mmax = Math.max(Mmax, Math.abs(p.Mx), Math.abs(p.My)); }));
+  Mmax = Math.max(Mmax, Math.abs(R.demandMx), Math.abs(R.demandMy), 1e-6);
+  const Pt = Math.max(R.phiPnmax, R.Pnmax), Pb = Math.min(R.phiPnt, R.Pnt, R.demandP);
+  const sM = 1 / Mmax, sP = 1.25 / (Pt - Pb), Pmid = (Pt + Pb) / 2;
+  const cy = Math.cos(view.yaw), sy = Math.sin(view.yaw), cp = Math.cos(view.pitch), sp = Math.sin(view.pitch);
+  const scale = Math.min(Wd, Ht) * 0.36 * view.zoom, ox = Wd * 0.5, oy = Ht * 0.53;
+  const prj = (Mx, My, P) => {
+    const x = Mx * sM, y = My * sM, z = (P - Pmid) * sP;
+    const x1 = x * cy - y * sy, y1 = x * sy + y * cy;            // yaw รอบแกนตั้ง (P)
+    const yy = z * cp - y1 * sp;                                   // pitch
+    return [ox + x1 * scale, oy - yy * scale];
+  };
+  const line = (a, b, col, w) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); };
+  // แกน Mx / My / P
+  const ax = [[prj(-Mmax * 1.15, 0, 0), prj(Mmax * 1.2, 0, 0), 'Mx'], [prj(0, -Mmax * 1.15, 0), prj(0, Mmax * 1.2, 0), 'My'], [prj(0, 0, Pb * 1.05), prj(0, 0, Pt * 1.12), 'P']];
+  ctx.font = sz(12) + fMono;
+  ax.forEach(a => { line(a[0], a[1], C.axis, 1); ctx.fillStyle = C.text; ctx.fillText(a[2], a[1][0] + 4, a[1][1] - 4); });
+  // พื้นตาราง P = 0
+  const gstep = Mmax / 2;
+  for (let k = -2; k <= 2; k++) { line(prj(k * gstep, -Mmax, 0), prj(k * gstep, Mmax, 0), C.grid, 0.6); line(prj(-Mmax, k * gstep, 0), prj(Mmax, k * gstep, 0), C.grid, 0.6); }
+  // กำลังระบุ (เส้นประ)
+  ctx.setLineDash([4, 3]);
+  m3.merid.forEach(m => {
+    ctx.strokeStyle = light ? 'rgba(90,90,90,.6)' : 'rgba(200,210,225,.45)'; ctx.lineWidth = 1; ctx.beginPath();
+    m.nom.forEach((p, i) => { const q = prj(p.Mx, p.My, p.P); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); });
+    ctx.stroke();
   });
+  ctx.setLineDash([]);
+  // กำลังออกแบบ (เส้นทึบ)
+  m3.merid.forEach(m => {
+    ctx.strokeStyle = C.mer; ctx.lineWidth = 1; ctx.beginPath();
+    m.pts.forEach((p, i) => { const q = prj(p.Mx, p.My, p.P); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); });
+    ctx.stroke();
+  });
+  // วงที่ P คงที่
+  const nR = 8;
+  for (let k = 1; k < nR; k++) {
+    const P = Pb + (Pt - Pb) * k / nR, cs = m3.contour(P); if (cs.length < 3) continue;
+    ctx.strokeStyle = C.ring; ctx.lineWidth = 1.3; ctx.beginPath();
+    cs.forEach((c, i) => { const q = prj(c.Mx, c.My, P); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); });
+    ctx.closePath(); ctx.stroke();
+    const lab = prj(cs[0].Mx, cs[0].My, P); ctx.fillStyle = C.text; ctx.font = sz(10) + fMono;
+    ctx.fillText(P.toFixed(0) + ' t', lab[0] + 4, lab[1]);
+  }
+  // จุดแรงกระทำ + เส้นดิ่ง (สีตามผลตรวจ Bresler เดิม)
+  const q = prj(R.demandMx, R.demandMy, R.demandP), g0 = prj(R.demandMx, R.demandMy, 0);
+  line(g0, q, C.axis, 0.7);
+  ctx.fillStyle = (R.biaxOK && !R.unstable) ? '#22c55e' : '#e05252'; ctx.beginPath(); ctx.arc(q[0], q[1], 5, 0, 2 * Math.PI); ctx.fill();
+  ctx.strokeStyle = C.text; ctx.lineWidth = 0.8; ctx.stroke();
+  ctx.fillStyle = C.text; ctx.font = sz(11) + fTh;
+  ctx.fillText(`(${isFinite(R.biaxVal) && R.biaxVal < 999 ? R.biaxVal.toFixed(2) : '—'})`, q[0] + 8, q[1] - 6);
+  // คำอธิบาย
+  ctx.fillStyle = C.text;
+  const lg = Wd < 560
+    ? [`Pn,max = ${R.Pnmax.toFixed(1)} t (เส้นประ)`, `φPn,max = ${R.phiPnmax.toFixed(1)} t (เส้นทึบ), φPnt = ${R.phiPnt.toFixed(1)} t`, 'ตัวเลขในวงเล็บ = (Mux/φMnx)^α + (Muy/φMny)^α', 'เส้นประ = Pn, Mn · เส้นทึบ = φPn, φMn']
+    : [`Pn,max = ${R.Pnmax.toFixed(1)} t (เส้นประ), φPn,max = ${R.phiPnmax.toFixed(1)} t (เส้นทึบ), φPnt = ${R.phiPnt.toFixed(1)} t`, 'ตัวเลขในวงเล็บคือ (Mux/φMnx)^α + (Muy/φMny)^α (Bresler) · เส้นประ = Pn, Mn · เส้นทึบ = φPn, φMn'];
+  ctx.font = sz(Wd < 560 ? 9 : 11) + fMono;
+  const lh = Wd < 560 ? 12 : 15;
+  lg.forEach((t, k) => ctx.fillText(t, 10, Ht - 8 - (lg.length - 1 - k) * lh));
+  const tk = prj(Mmax, 0, 0); ctx.fillText(Mmax.toFixed(1) + ' t·m', tk[0] - 10, tk[1] + 14);
+}
+function surf3dRedraw() {
+  const cv = document.getElementById('surf3dCv'); if (!cv || !window._RC) return;
+  surf3dDraw(cv, false, cv.clientWidth || 720);
+}
+// ภาพโทนสว่างสำหรับรายการคำนวณพิมพ์ (ทำแบบ synchronous ไม่ต้องรอ)
+let surf3dImgCache = { key: '', url: '' };
+function surf3dImage(R) {
+  const key = surf3dSig(R);
+  if (surf3dImgCache.key === key) return surf3dImgCache.url;
+  let url = '';
+  try {
+    if (![R.phiPnmax, R.phiPnt, R.Pnmax, R.Pnt, R.demandP, R.demandMx, R.demandMy].every(isFinite)) return '';
+    const cv = document.createElement('canvas'); surf3dDraw(cv, true, 720); url = cv.toDataURL('image/png');
+  } catch (e) { console.error(e); }
+  surf3dImgCache = { key, url };
+  return url;
+}
+function surf3dSchedule() {   // เรียกท้าย calculate() — ภาพประกอบ ไม่กระทบผลคำนวณ
+  const R = window._RC;
+  if (!R || ![R.phiPnmax, R.phiPnt, R.Pnmax, R.Pnt, R.demandP, R.demandMx, R.demandMy, R.beta1].every(isFinite) || !(R.i.H > 0) || !(R.i.W > 0)) return;
+  surf3dRedraw();
+}
+(function bind3D() {
+  const cv = document.getElementById('surf3dCv'); if (!cv) return;
+  let drag = null; const v = surf3dView;
+  cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw: v.yaw, pitch: v.pitch }; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
+  cv.addEventListener('pointermove', e => { if (!drag) return; v.yaw = drag.yaw - (e.clientX - drag.x) * 0.01; v.pitch = Math.max(-1.4, Math.min(1.4, drag.pitch + (e.clientY - drag.y) * 0.01)); surf3dRedraw(); });
+  const end = () => { drag = null; cv.style.cursor = 'grab'; };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  cv.addEventListener('wheel', e => { e.preventDefault(); v.zoom = Math.max(0.5, Math.min(3, v.zoom * (e.deltaY < 0 ? 1.1 : 0.9))); surf3dRedraw(); }, { passive: false });
+  cv.addEventListener('dblclick', () => { v.yaw = -0.65; v.pitch = 0.42; v.zoom = 1; surf3dRedraw(); });
+  window.addEventListener('resize', surf3dRedraw);   // มือถือ: mobile-tabs.js ส่ง resize เมื่อแสดงแท็บ → วาดใหม่ตามความกว้างจริง
 })();
 </script>
 <script src="mobile-tabs.js"></script>
 <script>
 initMobileTabs({after:'.hdr', top:52, tabs:[{label:'ข้อมูล', el:'.sidebar'}].concat(
-  ['หน้าตัด','Properties','Diagrams','Tables','ขั้นตอน']
+  ['หน้าตัด','Properties','3D','Tables','ขั้นตอน']
     .map((label,i)=>({label, el:document.querySelectorAll('.main > .sec-block')[i]})))});
-// มือถือ: กราฟ Chart.js (responsive:false) ถูกสร้างตอนแท็บซ่อนอยู่ ปรับขนาดใหม่เมื่อแท็บแสดง
-window.addEventListener('resize', () => {
-  if (!matchMedia('screen and (max-width:900px)').matches) return;
-  [window._chartX, window._chartY].forEach(c => {
-    if (!c) return;
-    const w = c.canvas.parentElement.clientWidth;
-    if (w && Math.abs(w - c.width) > 1) c.resize(w, 300);
-  });
-});
+// มือถือ: กราฟ 3 มิติ (canvas) วาดใหม่เองเมื่อได้รับ resize ที่ mobile-tabs.js ส่งตอนแสดงแท็บ (ดู surf3dRedraw)
 </script>
 <script src="print-cols.js"></script><!-- iPhone/Safari: จัดรายการคำนวณ 2 คอลัมน์ตอนพิมพ์ -->
 </body>
