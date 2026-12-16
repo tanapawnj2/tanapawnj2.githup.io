@@ -447,6 +447,17 @@ tr:hover td{background:rgba(74,144,217,.04)}
       </div>
     </div>
   </div>
+  <!-- 3D interaction surface (visual aid) -->
+  <div id="surf3dCard" style="border-top:1px solid var(--border)">
+    <div class="chart-area" style="min-height:0">
+      <div class="chart-axis-label" style="color:var(--purple);text-transform:none"><div class="bar" style="background:var(--purple)"></div>Interaction Surface 3D (P–Mx–My) · ภาพประกอบ</div>
+      <div style="position:relative">
+        <div id="surf3dPlot" style="width:100%;height:clamp(340px,52vw,540px)"></div>
+        <div id="surf3dMsg" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:12px;color:rgba(255,255,255,.7);flex-direction:column;gap:8px"></div>
+      </div>
+      <div class="fnote" style="margin:6px 0 0">ภาพประกอบเท่านั้น การตรวจสอบกำลังยังใช้ PCA load contour (Bresler) ตามเดิม · ผิวนี้คำนวณจาก strain compatibility โดยหมุนแกนสะเทิน 0°–360° ใช้ตำแหน่งเหล็กจริงของหน้าตัด · เส้นสีฟ้า/ส้มคือแผนภาพ 2D ของ Mx/My ที่ใช้ตรวจสอบ (เป็นแนวตัดของผิวนี้ที่ My = 0 และ Mx = 0 จุดที่คำนวณตรงกันกับผิว เพราะนับเหล็กทุกเส้นเหมือนกัน ช่วงระหว่างจุดเป็นเส้นตรงจึงอยู่ด้านในผิวเล็กน้อย) · ลากเพื่อหมุน เลื่อนล้อเมาส์หรือบีบนิ้วเพื่อซูม</div>
+    </div>
+  </div>
 </div>
 
 <!-- ④ TABLES -->
@@ -990,7 +1001,7 @@ function calculate() {
   const clampFy = s => Math.max(-fy, Math.min(fy, s));
 
   // ── Longitudinal bar layout ──
-  // tied/crossties/seismic: bars on 4 faces (calc uses the 2 faces normal to bending — conservative)
+  // tied/crossties/seismic: bars on 4 faces — every bar counted at its actual depth (layersFor groups bars by depth)
   // spiral: all bars on a circle inside the spiral (ACI 10.7.3.1: ≥ 6 bars)
   const nBars   = Math.round(Ast / barArea);
   const Dch     = Math.min(i.H, i.W) - 2 * i.cover;                 // spiral outside diameter
@@ -999,12 +1010,24 @@ function calculate() {
     const th = 2 * Math.PI * k / nBars + Math.PI / nBars;
     return { x: rBar * Math.cos(th), y: rBar * Math.sin(th) };
   });
+  // tied: นับเหล็กทุกเส้นตามตำแหน่งจริงเหมือน drawSection (ทุกด้าน รวมเหล็กกลางด้าน) แล้วจัดกลุ่มตามระยะจากผิวรับแรงอัด 1 แถวต่อระยะ
+  const tiedBars = (() => {
+    const xs = i.H / 2 - dp_x, ys = i.W / 2 - dp_x, bs = [];
+    for (let k = 0; k < i.nX; k++) { const x = i.nX > 1 ? -xs + 2 * xs * k / (i.nX - 1) : 0; bs.push({ x, y: -ys }, { x, y: ys }); }
+    for (let k = 1; k < i.nY - 1; k++) { const y = -ys + 2 * ys * k / (i.nY - 1); bs.push({ x: -xs, y }, { x: xs, y }); }
+    return bs;
+  })();
   function layersFor(axis) {
     const h = axis === 'X' ? i.H : i.W;
     if (isSpiral) return circleXY.map(q => ({ y: h / 2 - (axis === 'X' ? q.x : q.y), As: barArea }));
-    return axis === 'X'
-      ? [{ y: dp_x, As: Ast_y }, { y: d_x, As: Ast_y }]
-      : [{ y: dp_y, As: Ast_x }, { y: d_y, As: Ast_x }];
+    const m = new Map();
+    tiedBars.forEach(q => {
+      const y = h / 2 - (axis === 'X' ? q.x : q.y), key = y.toFixed(6), L = m.get(key);
+      if (L) { L.As += barArea; L.n++; } else m.set(key, { y, As: barArea, n: 1 });
+    });
+    const dd = axis === 'X' ? d_x : d_y, dpp = axis === 'X' ? dp_x : dp_y;                                // แถวนอกสุดใช้ค่า d′ และ d ตัวเดิมของหน้า (ตัดเศษทศนิยมจากการหารช่วง)
+    m.forEach(L => { if (Math.abs(L.y - dpp) < 1e-9) L.y = dpp; if (Math.abs(L.y - dd) < 1e-9) L.y = dd; });
+    return [...m.values()].sort((p, q) => p.y - q.y);   // [0] = แถวใกล้ผิวรับแรงอัด, สุดท้าย = เหล็กดึงนอกสุด
   }
 
   // Strain compatibility at neutral-axis depth c.
@@ -1025,6 +1048,7 @@ function calculate() {
     const Mn   = (Cc * (h / 2 - a / 2) + Mc) / 100000;                // t-m
     const phi  = phiOf(epsT);
     return { c, a, Cc: Cc / 1000, epsT, fsC: fsL[0], fsT: -fsL[fsL.length - 1], Fs: F / 1000,
+             lay: isSpiral ? null : layers.map((L, k) => ({ y: L.y, As: L.As, n: L.n, fs: fsL[k], inB: L.y < a, F: L.As * (fsL[k] - (L.y < a ? 0.85 * fc : 0)) / 1000 })),
              Pn, Mn, phi, phiPn: phi * Pn, phiMn: phi * Mn };
   }
 
@@ -1068,7 +1092,7 @@ function calculate() {
       ...mid.map(p => ({ x: Math.max(0, p.phiMn), y: capP(p.phiPn) })),
       curve[3], curve[4], curve[5],
     ];
-    return { mzt, bal, tcl, pb, curve, curveChk, cB, cT, d, dp: Math.min(...layers.map(L => L.y)) };
+    return { mzt, bal, tcl, pb, curve, curveChk, cB, cT, d, dp: Math.min(...layers.map(L => L.y)), layers };
   }
   // X axis: depth H, compression face width W (face bars n(Y) → Ast_y)
   const AX = axisPoints(i.W, i.H, layersFor('X'));
@@ -1460,14 +1484,14 @@ function calculate() {
         stepRow('a', 'β₁ × c', `${f4(beta1)} × ${f2(pt.c)}`, f2(pt.a), 'cm'),
         stepRow('Cc', `0.85f'c × ${bN} × a / 1000`, `0.85×${fc}×${b}×${f2(pt.a)}/1000`, f3(pt.Cc), 'tons'),
         ...(isSpiral ? [
-        stepRow('ΣFs', "Σ As,i·(fs,i − 0.85f'c ถ้าอยู่ในบล็อก), fs,i = 0.003·Es·(c−yi)/c ≤ fy", `เหล็ก ${nBars} เส้น รัศมีวง ${f2(rBar)} cm`, f2(pt.Fs), 'tons'),
+        stepRow('ΣFs', "Σ As,i·(fs,i − 0.85f'c ถ้าอยู่ในบล็อก), fs,i = 0.003·Es·(c−yi)/c, |fs,i| ≤ fy", `เหล็ก ${nBars} เส้น รัศมีวง ${f2(rBar)} cm`, f2(pt.Fs), 'tons'),
         stepRow('Pn', 'Cc + ΣFs', `${f3(pt.Cc)} + ${f2(pt.Fs)}`, f2(pt.Pn), 'tons'),
         stepRow('Mn', `Cc(${hN}/2−a/2) + ΣFs,i(${hN}/2−yi)`, '', f3(pt.Mn), 't-m'),
         ] : [
-        stepRow("fs'", "0.003·Es·(c−d')/c ≤ fy", `0.003×${Es}×(${f2(pt.c)}−${f2(dp)})/${f2(pt.c)}`, f2(pt.fsC), 'ksc'),
-        stepRow('fs', '0.003·Es·(d−c)/c ≤ fy', `0.003×${Es}×(${f2(d)}−${f2(pt.c)})/${f2(pt.c)}`, f2(pt.fsT), 'ksc'),
-        stepRow('Pn', "Cc + As'(fs'−0.85f'c) − As·fs", `${f3(pt.Cc)} + ${f2(As1)}×(${f2(pt.fsC)}${dp < pt.a ? '−' + (0.85*fc).toFixed(1) : ''})/1000 − ${f2(As1)}×${f2(pt.fsT)}/1000`, f2(pt.Pn), 'tons'),
-        stepRow('Mn', `Cc(${hN}/2−a/2) + Cs(${hN}/2−d') + T(d−${hN}/2)`, '', f3(pt.Mn), 't-m'),
+        ...pt.lay.map((L, k) => stepRow(`F${k + 1}`, `As${k + 1}·(fs${k + 1}−0.85f'c ถ้าอยู่ในบล็อก), fs${k + 1} = 0.003·Es·(c−y${k + 1})/c, |fs${k + 1}| ≤ fy  (y${k + 1} = ${f2(L.y)} cm, ${L.n} เส้น)`,
+          `0.003×${Es}×(${f2(pt.c)}−${f2(L.y)})/${f2(pt.c)} → fs = ${f2(L.fs)} ksc ; ${f2(L.As)}×(${f2(L.fs)}${L.inB ? '−' + (0.85 * fc).toFixed(1) : ''})/1000`, f3(L.F), 'tons')),
+        stepRow('Pn', 'Cc + ΣFi', `${f3(pt.Cc)} + ${f2(pt.Fs)}`, f2(pt.Pn), 'tons'),
+        stepRow('Mn', `Cc(${hN}/2−a/2) + ΣFi(${hN}/2−yi)`, '', f3(pt.Mn), 't-m'),
         ]),
         stepRow('εt', '0.003·(d−c)/c', `0.003×(${f2(d)}−${f2(pt.c)})/${f2(pt.c)}`, pt.epsT.toFixed(5), ''),
         stepRow('ϕ', phiTxt(pt), '', f3(pt.phi), ''),
@@ -1485,7 +1509,7 @@ function calculate() {
       ] : [
       stepRow('d', `${hN} − Covering − ∅stirrup − ∅bar/2`, `${h} − ${i.cover} − ${(i.RB/10).toFixed(1)} − ${(i.DB/20).toFixed(2)}`, f2(d), 'cm'),
       stepRow("d'", 'Covering + ∅stirrup + ∅bar/2', `${i.cover} + ${(i.RB/10).toFixed(1)} + ${(i.DB/20).toFixed(2)}`, f2(dp), 'cm'),
-      stepRow('As (ต่อด้าน)', `(π/4) × (DB/10)² × n(${X ? 'Y' : 'X'})`, `(π/4) × ${(i.DB/10).toFixed(1)}² × ${nFace}`, f2(As1), 'cm²'),
+      ...P.layers.map((L, k) => stepRow(`As${k + 1}`, `${L.n} เส้น × (π/4) × (DB/10)²  ที่ y${k + 1} = ${f2(L.y)} cm จากผิวรับแรงอัด`, `${L.n} × ${f3(barArea)}`, f2(L.As), 'cm²')),
       ]),
       stepRow('β₁', "0.85 − 0.05(f'c − 280)/70, 0.65 ≤ β₁ ≤ 0.85", `f'c = ${fc} ksc`, f4(beta1), ''),
       stepRow('εty', 'fy / Es', `${fy} / ${Es}`, ety.toFixed(5), ''),
@@ -1703,6 +1727,7 @@ function calculate() {
     pointLabels: ['Pure Compression','Moment Zero Tension','Balance Failure',
                   'Tension Controlled Limit','Pure Bending','Pure Tension']
   };
+  try { surf3dSchedule(); } catch (e) { console.error(e); }   // กราฟ 3 มิติ (ภาพประกอบ) ไม่กระทบผลคำนวณ
 } // end calculate()
 
 // Auto-calculate on load
@@ -1945,7 +1970,7 @@ function buildCalcBook() {
     } else {
       h += S('d', `${hN} − c<sub>c</sub> − d<sub>s</sub> − d<sub>b</sub>/2`, `${f0(hh)} − ${f1(i.cover)} − ${f1(i.RB / 10)} − ${f2(i.DB / 20)}`, f2(d), 'cm');
       h += S('d′', 'c<sub>c</sub> + d<sub>s</sub> + d<sub>b</sub>/2', `${f1(i.cover)} + ${f1(i.RB / 10)} + ${f2(i.DB / 20)}`, f2(dp), 'cm');
-      h += S('A<sub>s</sub> = A′<sub>s</sub>', `n<sub>${X ? 'Y' : 'X'}</sub> × A<sub>b</sub> (เหล็กหนึ่งด้าน)`, `${nF} × ${f3(R.barArea)}`, f2(As1), 'cm²');
+      P.layers.forEach((L, k) => { h += S(`A<sub>s${k + 1}</sub>`, `${L.n} × A<sub>b</sub> ที่ y<sub>${k + 1}</sub> = ${f2(L.y)} cm จากผิวรับแรงอัด`, `${L.n} × ${f3(R.barArea)}`, f2(L.As), 'cm²'); });
     }
     // ตัวอย่างการคำนวณเต็ม: จุดสมดุล
     const pt = P.bal;
@@ -1954,18 +1979,14 @@ function buildCalcBook() {
     h += S('a', 'β<sub>1</sub> c ≤ h', `${f4(R.beta1)} × ${f2(pt.c)}`, f2(pt.a), 'cm');
     h += S('C<sub>c</sub>', '0.85 f′<sub>c</sub> b a', `0.85 × ${f0(fc)} × ${f0(b)} × ${f2(pt.a)} / 1000`, f2(pt.Cc), 't');
     if (R.isSpiral) {
-      h += S('ΣF<sub>s</sub>', 'Σ A<sub>b</sub>(f<sub>s,i</sub> − 0.85f′<sub>c</sub> ถ้าอยู่ในบล็อกแรงอัด), f<sub>s,i</sub> = 0.003E<sub>s</sub>(c − y<sub>i</sub>)/c ≤ f<sub>y</sub>', '', f2(pt.Fs), 't');
+      h += S('ΣF<sub>s</sub>', 'Σ A<sub>b</sub>(f<sub>s,i</sub> − 0.85f′<sub>c</sub> ถ้าอยู่ในบล็อกแรงอัด), f<sub>s,i</sub> = 0.003E<sub>s</sub>(c − y<sub>i</sub>)/c, |f<sub>s,i</sub>| ≤ f<sub>y</sub>', '', f2(pt.Fs), 't');
       h += S('P<sub>n</sub>', 'C<sub>c</sub> + ΣF<sub>s</sub>', `${f2(pt.Cc)} + ${f2(pt.Fs)}`, f2(pt.Pn), 't');
       h += S('M<sub>n</sub>', `C<sub>c</sub>(${hN}/2 − a/2) + ΣF<sub>s,i</sub>(${hN}/2 − y<sub>i</sub>)`, '', f3(pt.Mn), 't·m');
     } else {
-      const inB = dp < pt.a, Cs = As1 * (pt.fsC - (inB ? 0.85 * fc : 0)) / 1000, T = As1 * pt.fsT / 1000;
-      h += S('f′<sub>s</sub>', '0.003 E<sub>s</sub>(c − d′)/c ≤ f<sub>y</sub>', `0.003 × ${f0(Es)} × (${f2(pt.c)} − ${f2(dp)}) / ${f2(pt.c)}`, f0(pt.fsC), 'ksc');
-      h += S('f<sub>s</sub>', '0.003 E<sub>s</sub>(d − c)/c ≤ f<sub>y</sub>', `0.003 × ${f0(Es)} × (${f2(d)} − ${f2(pt.c)}) / ${f2(pt.c)}`, f0(pt.fsT), 'ksc');
-      h += S('C<sub>s</sub>', `A′<sub>s</sub>(f′<sub>s</sub>${inB ? ' − 0.85f′<sub>c</sub>' : ''})`, `${f2(As1)} × (${f0(pt.fsC)}${inB ? ` − ${f1(0.85 * fc)}` : ''}) / 1000`, f2(Cs), 't');
-      h += S('T', 'A<sub>s</sub> f<sub>s</sub>', `${f2(As1)} × ${f0(pt.fsT)} / 1000`, f2(T), 't');
-      h += S('P<sub>n</sub>', 'C<sub>c</sub> + C<sub>s</sub> − T', `${f2(pt.Cc)} + ${f2(Cs)} − ${f2(T)}`, f2(pt.Pn), 't');
-      h += S('M<sub>n</sub>', `C<sub>c</sub>(${hN}/2 − a/2) + C<sub>s</sub>(${hN}/2 − d′) + T(d − ${hN}/2)`,
-        `[${f2(pt.Cc)} × (${f2(hh / 2)} − ${f2(pt.a / 2)}) + ${f2(Cs)} × (${f2(hh / 2)} − ${f2(dp)}) + ${f2(T)} × (${f2(d)} − ${f2(hh / 2)})] / 100`, f3(pt.Mn), 't·m');
+      pt.lay.forEach((L, k) => { h += S(`F<sub>s${k + 1}</sub>`, `A<sub>s${k + 1}</sub>(f<sub>s${k + 1}</sub>${L.inB ? ' − 0.85f′<sub>c</sub>' : ''}), f<sub>s${k + 1}</sub> = 0.003E<sub>s</sub>(c − y<sub>${k + 1}</sub>)/c, |f<sub>s${k + 1}</sub>| ≤ f<sub>y</sub>`,
+        `${f2(L.As)} × (${f0(L.fs)}${L.inB ? ` − ${f1(0.85 * fc)}` : ''}) / 1000`, f2(L.F), 't'); });
+      h += S('P<sub>n</sub>', 'C<sub>c</sub> + ΣF<sub>s</sub>', `${f2(pt.Cc)} + ${f2(pt.Fs)}`, f2(pt.Pn), 't');
+      h += S('M<sub>n</sub>', `C<sub>c</sub>(${hN}/2 − a/2) + ΣF<sub>si</sub>(${hN}/2 − y<sub>i</sub>)`, '', f3(pt.Mn), 't·m');
     }
     h += S('ε<sub>t</sub>', '0.003(d<sub>t</sub> − c)/c', `0.003 × (${f2(d)} − ${f2(pt.c)}) / ${f2(pt.c)}`, f5(pt.epsT));
     h += S('φ', pt.epsT <= R.ety ? 'ε<sub>t</sub> ≤ ε<sub>ty</sub> ควบคุมด้วยแรงอัด' : pt.epsT >= R.etTC ? 'ε<sub>t</sub> ≥ ε<sub>ty</sub> + 0.003 ควบคุมด้วยแรงดึง' : `${f2(R.PHI_C)} + ${f2(0.9 - R.PHI_C)}(ε<sub>t</sub> − ε<sub>ty</sub>)/0.003`, '', f3(pt.phi));
@@ -1983,6 +2004,9 @@ function buildCalcBook() {
     const svg = cbChartSVG(ax, X ? '#1a6aaa' : '#b84400', X ? 'rgba(26,106,170,0.06)' : 'rgba(184,68,0,0.06)', X ? '#1a6aaa' : '#b84400');
     if (svg) h += fig(`<div style="width:125mm;margin:0 auto">${svg}</div>`, `แผนภาพปฏิสัมพันธ์ φP<sub>n</sub>–φM<sub>n</sub> M${ax.toLowerCase()} ดัดตามด้าน ${hN} (แกนสะเทินขนานด้าน ${bN}) จุดสีดำคือแรงกระทำ (M<sub>u${ax.toLowerCase()}</sub>, P<sub>u</sub>)`);
   });
+  // ผิวปฏิสัมพันธ์ 3 มิติ (ภาพประกอบ) — มีเฉพาะเมื่อสร้างภาพได้ (ออฟไลน์/โหลด Plotly ไม่ได้ จะข้ามไป)
+  if (typeof surf3dSig === 'function' && window._surf3dImg && window._surf3dImg.key === surf3dSig(R))
+    h += fig(`<img alt="" src="${window._surf3dImg.url}" style="width:125mm;max-width:100%">`, `ผิวปฏิสัมพันธ์สามมิติ φP<sub>n</sub>–φM<sub>nx</sub>–φM<sub>ny</sub> เป็นภาพประกอบเท่านั้น การตรวจสอบกำลังใช้ PCA load contour (Bresler) · จุดคือแรงกระทำ (M<sub>ux</sub>, M<sub>uy</sub>, P<sub>u</sub>)`);
 
   // 7 ─ ความชะลูด
   H('ความชะลูด', 'ACI 318-19 ข้อ 6.2.5, 6.6.4');
@@ -2083,6 +2107,11 @@ function buildCalcBook() {
 function printReport() {
   clearTimeout(bookT);
   if (!window._RC) { try { calculate(); } catch (e) { console.error(e); } }
+  // สร้างภาพผิว 3 มิติสำหรับพิมพ์ก่อน (ถ้าทำไม่ได้ เช่นออฟไลน์ ข้ามไป) แล้วค่อยพิมพ์
+  let go0; try { go0 = surf3dForPrint(); } catch (e) { go0 = Promise.resolve(); }
+  go0.then(printNow, printNow);
+}
+function printNow() {
   buildCalcBook();
   const imgs = [...document.querySelectorAll('#calcbook img')].filter(m => !m.complete);
   let done = false; const go = () => { if (!done) { done = true; window.print(); } };
@@ -2092,6 +2121,297 @@ function printReport() {
   setTimeout(go, 1200);
 }
 window.addEventListener('beforeprint', () => { if (bookDirty) { clearTimeout(bookT); try { buildCalcBook(); } catch (e) { console.error(e); } } });
+</script>
+<script>
+// ══ Interaction Surface 3D (P–Mx–My) — ภาพประกอบเท่านั้น ไม่ใช้ตัดสินผ่าน/ไม่ผ่าน (การตรวจสอบใช้ PCA load contour / Bresler ใน calculate()) ══
+// strain compatibility หมุนแกนสะเทิน θ ใช้โมเดลวัสดุ φ (Table 21.2.2) Pn,max และ Pnt เดียวกับ calculate() (อ่านจาก window._RC)
+const SURF3D_DTHETA = 10;   // ° ขั้นการหมุนแกนสะเทิน (10–15)
+const SURF3D_URLS = [
+  'https://cdn.plot.ly/plotly-gl3d-2.35.2.min.js',
+  'https://cdn.jsdelivr.net/npm/plotly.js-gl3d-dist-min@2.35.2/plotly-gl3d.min.js'
+];
+
+// ตำแหน่งเหล็กยืนตามรูปหน้าตัด (ศูนย์กลางหน้าตัด, x ตามด้าน H, y ตามด้าน W)
+function surf3dBars(R) {
+  const i = R.i, bars = [];
+  if (R.isSpiral) {
+    for (let k = 0; k < R.nBars; k++) {
+      const th = 2 * Math.PI * k / R.nBars + Math.PI / R.nBars;
+      bars.push({ x: R.rBar * Math.cos(th), y: R.rBar * Math.sin(th), As: R.barArea });
+    }
+    return bars;
+  }
+  const off = i.cover + i.RB / 10 + i.DB / 20;          // cover + ปลอก + DB/2
+  const xs = i.H / 2 - off, ys = i.W / 2 - off, nX = i.nX, nY = i.nY;
+  for (let k = 0; k < nX; k++) {
+    const x = nX > 1 ? -xs + 2 * xs * k / (nX - 1) : 0;
+    bars.push({ x, y: -ys, As: R.barArea }); bars.push({ x, y: ys, As: R.barArea });
+  }
+  for (let k = 1; k < nY - 1; k++) {
+    const y = -ys + 2 * ys * k / (nY - 1);
+    bars.push({ x: -xs, y, As: R.barArea }); bars.push({ x: xs, y, As: R.barArea });
+  }
+  return bars;
+}
+
+// พื้นที่และจุดศูนย์กลางของสี่เหลี่ยม [-H/2,H/2]×[-W/2,W/2] ส่วนที่ p·u ≥ k (Sutherland–Hodgman)
+function surf3dClip(H2, W2, ux, uy, k) {
+  const poly = [[-H2, -W2], [H2, -W2], [H2, W2], [-H2, W2]], out = [];
+  for (let j = 0; j < 4; j++) {
+    const p = poly[j], q = poly[(j + 1) % 4];
+    const dp = p[0] * ux + p[1] * uy - k, dq = q[0] * ux + q[1] * uy - k;
+    if (dp >= 0) out.push(p);
+    if ((dp >= 0) !== (dq >= 0)) { const t = dp / (dp - dq); out.push([p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])]); }
+  }
+  let A = 0, cx = 0, cy = 0;
+  for (let j = 0; j < out.length; j++) {
+    const p = out[j], q = out[(j + 1) % out.length], cr = p[0] * q[1] - q[0] * p[1];
+    A += cr; cx += (p[0] + q[0]) * cr; cy += (p[1] + q[1]) * cr;
+  }
+  A /= 2;
+  return Math.abs(A) < 1e-12 ? { A: 0, cx: 0, cy: 0 } : { A, cx: cx / (6 * A), cy: cy / (6 * A) };
+}
+
+// หน้าตัดที่แกนสะเทินลึก c (วัดจากขอบรับแรงอัดสูงสุดในทิศ u) — สูตรเดียวกับ sectionAt() ใน calculate()
+function surf3dSection(c, G) {
+  const a = Math.min(G.beta1 * c, G.hT);
+  const cl = surf3dClip(G.H2, G.W2, G.ux, G.uy, G.Dmax - a);
+  const Cc = 0.85 * G.fc * cl.A;                                     // kg
+  let F = 0, Mx = Cc * cl.cx, My = Cc * cl.cy, dt = 0;
+  for (const b of G.bars) {
+    const t = G.Dmax - (b.x * G.ux + b.y * G.uy);                    // ระยะจากขอบรับแรงอัด
+    const fs = Math.max(-G.fy, Math.min(G.fy, 0.003 * (c - t) / c * G.Es));   // + = อัด
+    const net = b.As * (fs - (t < a ? 0.85 * G.fc : 0));             // หักคอนกรีตที่ถูกแทนที่
+    F += net; Mx += net * b.x; My += net * b.y; dt = Math.max(dt, t);
+  }
+  const epsT = 0.003 * (dt - c) / c;
+  const Pn = (Cc + F) / 1000, Mnx = Mx / 100000, Mny = My / 100000;
+  const phi = epsT <= G.ety ? G.PHI_C : (epsT >= G.etTC ? 0.9 : G.PHI_C + (0.9 - G.PHI_C) * (epsT - G.ety) / 0.003);
+  return { c, a, epsT, phi, Pn, Mnx, Mny, phiPn: phi * Pn, P: Math.min(phi * Pn, G.phiPnmax), Mx: phi * Mnx, My: phi * Mny };
+}
+
+function surf3dCtx(R, thetaDeg, bars) {
+  const th = thetaDeg * Math.PI / 180, ux = Math.cos(th), uy = Math.sin(th);
+  const H2 = R.i.H / 2, W2 = R.i.W / 2, Dmax = H2 * Math.abs(ux) + W2 * Math.abs(uy);
+  return { fc: R.fc, fy: R.fy, Es: R.Es, beta1: R.beta1, ety: R.ety, etTC: R.etTC, PHI_C: R.PHI_C, phiPnmax: R.phiPnmax,
+           ux, uy, H2, W2, Dmax, hT: 2 * Dmax, bars };
+}
+
+// วงรอบหนึ่งทิศ θ : ไล่ c จากมาก (อัดล้วน) ไปน้อย (ดึงล้วน)
+function surf3dRing(R, thetaDeg, bars) {
+  const G = surf3dCtx(R, thetaDeg, bars);
+  const d = Math.max(...bars.map(b => G.Dmax - (b.x * G.ux + b.y * G.uy)));
+  const cB = 0.003 / (0.003 + R.ety) * d, cT = 0.003 / (0.003 + R.etTC) * d, hT = G.hT;
+  let lo = 1e-4 * hT, hi = hT;
+  for (let k = 0; k < 80; k++) { const mid = (lo + hi) / 2; if (surf3dSection(mid, G).Pn > 0) hi = mid; else lo = mid; }
+  const cPb = (lo + hi) / 2;
+  const cs = [{ c: hT, tag: 'mzt' }];
+  for (let k = 4; k >= 1; k--) cs.push({ c: cB + (hT - cB) * k / 5, tag: '' });
+  for (let k = 0; k <= 10; k++) cs.push({ c: cB + (cT - cB) * k / 10, tag: k === 0 ? 'bal' : k === 10 ? 'tcl' : (k % 2 === 0 ? 'mid' + (k / 2) : '') });
+  cs.push({ c: cPb, tag: 'pb' });
+  [0.75, 0.5, 0.3, 0.15, 0.07, 0.03].forEach(f => cs.push({ c: cT * f, tag: '' }));
+  cs.sort((p, q) => q.c - p.c);
+  const pts = [];
+  cs.forEach(e => { if (!pts.length || pts[pts.length - 1].c - e.c > 1e-9) { const s = surf3dSection(e.c, G); s.tag = e.tag; pts.push(s); } });
+  return { theta: thetaDeg, G, d, cB, cT, cPb, pts };
+}
+
+// ผิวทั้งหมด: rows[j][i] = จุด (Mx, My, P) ; j = ระดับ c (ยอดอัดล้วน … ยอดดึงล้วน), i = ทิศ θ (ปิดวงที่ 360°)
+function surf3dCompute(R, dTheta, bars) {
+  dTheta = dTheta || SURF3D_DTHETA; bars = bars || surf3dBars(R);
+  const nT = Math.round(360 / dTheta), rings = [];
+  for (let k = 0; k < nT; k++) rings.push(surf3dRing(R, k * dTheta, bars));
+  rings.push(rings[0]);                                              // ปิดวงที่ θ = 360°
+  const nR = rings[0].pts.length, X = [], Y = [], Z = [];
+  const row = f => rings.map(f);
+  X.push(row(() => 0)); Y.push(row(() => 0)); Z.push(row(() => R.phiPnmax));        // ยอดอัดล้วน φPn,max
+  for (let j = 0; j < nR; j++) { X.push(row(r => r.pts[j].Mx)); Y.push(row(r => r.pts[j].My)); Z.push(row(r => r.pts[j].P)); }
+  X.push(row(() => 0)); Y.push(row(() => 0)); Z.push(row(() => R.phiPnt));          // ยอดดึงล้วน φPnt
+  return { X, Y, Z, rings, nT, dTheta, bars };
+}
+
+// เส้นชั้น P = Pu บนผิว : ต่อทิศ θ เลือกจุดไกลที่สุดที่ตัดระดับ Pu
+function surf3dContour(S, Pu) {
+  const nC = S.X[0].length, cx = [], cy = [];
+  for (let i = 0; i < nC; i++) {
+    let best = null, br = -1;
+    for (let j = 0; j < S.X.length - 1; j++) {
+      const p1 = S.Z[j][i], p2 = S.Z[j + 1][i];
+      if (Pu < Math.min(p1, p2) || Pu > Math.max(p1, p2)) continue;
+      const t = p2 === p1 ? 1 : (Pu - p1) / (p2 - p1);
+      const x = S.X[j][i] + t * (S.X[j + 1][i] - S.X[j][i]), y = S.Y[j][i] + t * (S.Y[j + 1][i] - S.Y[j][i]), r = Math.hypot(x, y);
+      if (r > br) { br = r; best = [x, y]; }
+    }
+    if (!best) return null;
+    cx.push(best[0]); cy.push(best[1]);
+  }
+  return { x: cx, y: cy };
+}
+
+function surf3dSig(R) {
+  return JSON.stringify([R.i, R.demandMx, R.demandMy, R.demandP, R.biaxOK, R.biaxVal]);
+}
+
+function surf3dTraces(S, R, light) {
+  const T = light
+    ? { surf: [[0, '#f3b27a'], [0.5, '#b9a8f2'], [1, '#79cfe3']], cl: 'rgba(60,60,60,.35)', op: 0.62, ref: '#111', cx: '#1a6aaa', cy: '#b84400', pu: '#6a3fb5', ok: '#1a9a4a', ng: '#d12c2c', mk: '#111' }
+    : { surf: [[0, '#f0883e'], [0.5, '#a78bfa'], [1, '#22d3ee']], cl: 'rgba(255,255,255,.28)', op: 0.5, ref: '#fff', cx: '#00e5ff', cy: '#ff6b35', pu: '#f5c842', ok: '#4ade80', ng: '#e05252', mk: '#fff' };
+  const zs = S.Z.flat(), zmin = Math.min(...zs), zmax = Math.max(...zs);
+  const tr = [{
+    type: 'surface', x: S.X, y: S.Y, z: S.Z, surfacecolor: S.Z, colorscale: T.surf, showscale: false, opacity: T.op,
+    name: 'ผิว φPn–φMnx–φMny', showlegend: true, cmin: zmin, cmax: zmax,
+    contours: { z: { show: true, usecolormap: false, color: T.cl, width: 1, start: zmin, end: zmax, size: (zmax - zmin) / 12 },
+                x: { show: false }, y: { show: false } },
+    lighting: { ambient: 0.8, diffuse: 0.5, specular: 0.1, roughness: 0.8 },
+    hovertemplate: 'Mx %{x:.2f} t·m<br>My %{y:.2f} t·m<br>P %{z:.1f} t<extra></extra>'
+  }];
+  const cX = R.curveXc, cY = R.curveYc;
+  tr.push({ type: 'scatter3d', mode: 'lines', name: 'แผนภาพ 2D Mx (ใช้ตรวจ)', x: cX.map(p => p.x), y: cX.map(() => 0), z: cX.map(p => p.y),
+            line: { color: T.cx, width: 5 }, hovertemplate: 'Mx %{x:.2f}<br>P %{z:.1f}<extra>2D Mx</extra>' });
+  tr.push({ type: 'scatter3d', mode: 'lines', name: 'แผนภาพ 2D My (ใช้ตรวจ)', x: cY.map(() => 0), y: cY.map(p => p.x), z: cY.map(p => p.y),
+            line: { color: T.cy, width: 5 }, hovertemplate: 'My %{y:.2f}<br>P %{z:.1f}<extra>2D My</extra>' });
+  const ct = surf3dContour(S, R.demandP);
+  if (ct) tr.push({ type: 'scatter3d', mode: 'lines', name: 'P = Pu', x: ct.x, y: ct.y, z: ct.x.map(() => R.demandP),
+                    line: { color: T.pu, width: 4, dash: 'dash' }, hoverinfo: 'skip' });
+  const okc = R.unstable ? T.ng : (R.biaxOK ? T.ok : T.ng);
+  tr.push({ type: 'scatter3d', mode: 'markers', name: 'แรงกระทำ (Mux, Muy, Pu) ' + (R.biaxOK ? 'ผ่าน' : 'ไม่ผ่าน'),
+            x: [R.demandMx], y: [R.demandMy], z: [R.demandP],
+            marker: { size: 7, color: okc, line: { color: T.mk, width: 2 } },
+            hovertemplate: 'Mux %{x:.2f} t·m<br>Muy %{y:.2f} t·m<br>Pu %{z:.2f} t<extra>Demand</extra>' });
+  return tr;
+}
+
+function surf3dLayout(S, R, light, small) {
+  const fg = light ? '#111' : 'rgba(255,255,255,.85)', grid = light ? 'rgba(0,0,0,.18)' : 'rgba(255,255,255,.14)';
+  const mx = Math.max(...S.X.flat().map(Math.abs), 1e-6), my = Math.max(...S.Y.flat().map(Math.abs), 1e-6);
+  const ez = small ? 0.82 : light ? 0.9 : 1;      // ระยะกล้อง (จอเล็ก/ภาพพิมพ์ ให้ผิวใหญ่ขึ้น)
+  const ax = t => ({ title: { text: t, font: { size: small ? 10 : light ? 14 : 12 } }, gridcolor: grid, zerolinecolor: light ? 'rgba(0,0,0,.4)' : 'rgba(255,255,255,.4)',
+                     showbackground: false, color: fg, tickfont: { size: small ? 9 : light ? 12 : 10 } });
+  return {
+    paper_bgcolor: light ? '#ffffff' : 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', margin: { l: 0, r: 0, t: 0, b: 0 },
+    font: { color: fg, family: 'IBM Plex Mono, monospace', size: 11 }, uirevision: 'keep',
+    legend: { orientation: 'h', x: 0, y: 0, yanchor: 'top', font: { size: small ? 9 : light ? 14 : 11, color: fg }, bgcolor: 'rgba(0,0,0,0)' },
+    scene: {
+      aspectmode: 'manual', aspectratio: { x: 1, y: Math.max(0.45, Math.min(2.2, my / mx)), z: 0.9 },
+      xaxis: ax('Mx (ton·m)'), yaxis: ax('My (ton·m)'), zaxis: ax('P (ton)'),
+      camera: { eye: { x: 1.5 * ez, y: -1.7 * ez, z: 0.9 * ez } }, bgcolor: 'rgba(0,0,0,0)', uirevision: 'keep'
+    }
+  };
+}
+
+// ── โหลด Plotly แบบ lazy (เฉพาะเมื่อการ์ดถูกมองเห็น/ต้องพิมพ์) ──
+let surf3dP = null, surf3dFailed = false;
+function surf3dLoad() {
+  if (window.Plotly) return Promise.resolve();
+  if (surf3dFailed) return Promise.reject(new Error('plotly-load-failed'));
+  if (surf3dP) return surf3dP;
+  surf3dP = new Promise((res, rej) => {
+    let k = 0;
+    const next = () => {
+      if (k >= SURF3D_URLS.length) return rej(new Error('plotly-load-failed'));
+      const s = document.createElement('script'); let done = false;
+      const fail = () => { if (done) return; done = true; s.remove(); next(); };
+      s.src = SURF3D_URLS[k++]; s.async = true;
+      s.onload = () => { if (done) return; done = true; window.Plotly ? res() : next(); };
+      s.onerror = fail; setTimeout(fail, 20000);
+      document.head.appendChild(s);
+    };
+    next();
+  });
+  surf3dP.catch(() => { surf3dFailed = true; surf3dP = null; });
+  return surf3dP;
+}
+
+let surf3dWanted = false, surf3dDirty = true, surf3dT = null, surf3dTok = 0, surf3dImgT = null;
+function surf3dMsg(html) {
+  const m = document.getElementById('surf3dMsg'); if (!m) return;
+  m.style.display = html ? 'flex' : 'none'; m.innerHTML = html || '';
+}
+function surf3dRetry() { surf3dFailed = false; surf3dP = null; surf3dSchedule(0); }
+
+function surf3dSchedule(delay) {
+  if (!surf3dWanted || !window._RC) { surf3dDirty = true; return; }
+  surf3dDirty = true; clearTimeout(surf3dT);
+  surf3dT = setTimeout(surf3dRender, delay == null ? 250 : delay);
+}
+
+async function surf3dRender() {
+  const el = document.getElementById('surf3dPlot'), R = window._RC;
+  if (!el || !R) return;
+  if (!el.clientWidth) { surf3dDirty = true; return; }                // แท็บซ่อนอยู่ (มือถือ) รอให้แสดงก่อน
+  const tok = ++surf3dTok;
+  try {
+    surf3dMsg('<span>กำลังโหลดกราฟ 3 มิติ…</span>');
+    await surf3dLoad();
+    if (tok !== surf3dTok) return;
+    if (![R.phiPnmax, R.phiPnt, R.demandP, R.demandMx, R.demandMy, R.beta1].every(isFinite) || !(R.i.H > 0) || !(R.i.W > 0)) throw new Error('bad-input');
+    const S = surf3dCompute(R);
+    window._surf3d = S;
+    const small = el.clientWidth < 520;
+    const cfg = { responsive: true, displaylogo: false, scrollZoom: true, modeBarButtonsToRemove: ['toImage', 'sendDataToCloud'] };
+    const tr = surf3dTraces(S, R, false), lay = surf3dLayout(S, R, false, small);
+    if (el.data) await Plotly.react(el, tr, lay, cfg); else await Plotly.newPlot(el, tr, lay, cfg);
+    if (tok !== surf3dTok) return;
+    surf3dMsg(''); surf3dDirty = false;
+    clearTimeout(surf3dImgT);                                          // เตรียมภาพสำหรับพิมพ์ไว้ล่วงหน้า (เผื่อกด Ctrl+P)
+    surf3dImgT = setTimeout(() => { surf3dMakeImage().then(() => { try { scheduleBook(); } catch (e) {} }).catch(() => {}); }, 1500);
+  } catch (e) {
+    if (tok !== surf3dTok) return;
+    if (e && e.message === 'plotly-load-failed')
+      surf3dMsg('<span>โหลดไลบรารีกราฟ 3 มิติ (Plotly) ไม่สำเร็จ ตรวจสอบอินเทอร์เน็ต<br>ผลคำนวณและการตรวจสอบกำลังไม่ได้รับผลกระทบ</span><button type="button" onclick="surf3dRetry()" style="font:600 11px var(--mono);padding:5px 12px;border-radius:4px;border:1px solid var(--border2);background:var(--bg3);color:#fff;cursor:pointer">ลองใหม่</button>');
+    else if (e && e.message === 'bad-input') surf3dMsg('<span>กรอกข้อมูลให้ครบเพื่อแสดงกราฟ 3 มิติ</span>');
+    else { console.error(e); surf3dMsg('<span>แสดงกราฟ 3 มิติไม่สำเร็จ (ผลคำนวณไม่ได้รับผลกระทบ)</span>'); }
+  }
+}
+
+// ── ภาพนิ่งสำหรับรายการคำนวณพิมพ์ (สีโทนสว่าง) ──
+let surf3dImgP = null, surf3dImgKey = '';
+function surf3dMakeImage() {
+  const R = window._RC; if (!R) return Promise.reject(new Error('no-data'));
+  const key = surf3dSig(R);
+  if (window._surf3dImg && window._surf3dImg.key === key) return Promise.resolve(window._surf3dImg.url);
+  if (surf3dImgP && surf3dImgKey === key) return surf3dImgP;
+  surf3dImgKey = key;
+  surf3dImgP = surf3dLoad().then(async () => {
+    if (![R.phiPnmax, R.phiPnt, R.demandP, R.demandMx, R.demandMy].every(isFinite)) throw new Error('bad-input');
+    const S = surf3dCompute(R), d = document.createElement('div');
+    d.style.cssText = 'position:fixed;left:-10000px;top:0;width:900px;height:640px;pointer-events:none';
+    document.body.appendChild(d);
+    try {
+      await Plotly.newPlot(d, surf3dTraces(S, R, true), surf3dLayout(S, R, true, false), { staticPlot: true, displayModeBar: false });
+      const url = await Plotly.toImage(d, { format: 'png', width: 900, height: 640, scale: 1.5 });
+      window._surf3dImg = { key, url };
+      return url;
+    } finally { try { Plotly.purge(d); } catch (e) {} d.remove(); }
+  });
+  surf3dImgP.catch(() => { if (surf3dImgKey === key) surf3dImgP = null; });
+  return surf3dImgP;
+}
+// ก่อนพิมพ์: สร้างภาพถ้ายังไม่มี ถ้าล้มเหลว (ออฟไลน์) ข้ามไปเงียบ ๆ
+function surf3dForPrint() {
+  if (!window._RC) return Promise.resolve();
+  return Promise.race([surf3dMakeImage(), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 6000))]).then(() => {}, () => {});
+}
+
+(function () {
+  const card = document.getElementById('surf3dCard');
+  if (card && 'IntersectionObserver' in window) {
+    new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      surf3dWanted = true;
+      const el = document.getElementById('surf3dPlot');
+      if (surf3dDirty || !el.data) surf3dSchedule(0);
+      else if (window.Plotly) { try { Plotly.Plots.resize(el); } catch (e) {} }
+    }, { rootMargin: '200px' }).observe(card);
+  } else { surf3dWanted = true; }
+  // มือถือ: การ์ดถูกสร้างตอนแท็บซ่อนอยู่ (ความกว้าง 0) แสดงแท็บแล้ว mobile-tabs.js ส่ง resize → วาด/ปรับขนาดใหม่
+  window.addEventListener('resize', () => {
+    const el = document.getElementById('surf3dPlot');
+    if (!el || !el.clientWidth || !surf3dWanted) return;
+    if (surf3dDirty || !el.data) surf3dSchedule(0);
+    else if (window.Plotly) { try { Plotly.Plots.resize(el); } catch (e) {} }
+  });
+})();
 </script>
 <script src="mobile-tabs.js"></script>
 <script>
