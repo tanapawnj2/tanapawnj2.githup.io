@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="th"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotational Spring — Steel Beam End Spring from Section Stiffness</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1117;--bg2:#161b25;--bg3:#1c2333;--bg4:#222c3c;
+  --border:#2a3650;--border2:#334166;
+  --text:#ffffff;
+  --blue:#4a90d9;--blue2:#2563a8;
+  --orange:#f0883e;--red:#e05252;--green:#4ade80;
+  --yellow:#f5c842;--purple:#a78bfa;--cyan:#22d3ee;
+  --mono:'IBM Plex Mono',monospace;
+  --sans:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:13px;line-height:1.5}
+sub,sup{font-size:.72em;font-weight:600;line-height:0;position:relative;vertical-align:baseline}
+sub{bottom:-.3em}sup{top:-.4em}
+.hdr{background:linear-gradient(135deg,#0d1520,#1a2540);border-bottom:1px solid var(--border2);
+  padding:0 24px;display:flex;align-items:center;gap:14px;height:52px;position:sticky;top:0;z-index:100}
+.hdr-logo{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--blue);letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid var(--blue2);padding:3px 9px;border-radius:3px;white-space:nowrap}
+.hdr-title{font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);flex-shrink:0}
+.btn-print{background:#2563a8;color:#fff;border:1px solid #4a90d9;border-radius:4px;font-family:var(--mono);
+  font-size:10px;font-weight:600;letter-spacing:.1em;padding:6px 14px;cursor:pointer;text-transform:uppercase;margin-left:auto}
+.btn-print:hover{background:#4a90d9}
+.layout{display:flex;align-items:flex-start}
+.sidebar{width:360px;min-width:360px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);
+  position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sidebar::-webkit-scrollbar{width:4px}.sidebar::-webkit-scrollbar-thumb{background:var(--border2)}
+.main{flex:1;min-width:0;max-width:1500px;padding:20px}
+.sg{border-bottom:1px solid var(--border);padding:12px 14px}
+.sg-title{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sg-title::after{content:'';flex:1;height:1px;background:var(--border2)}
+.inp-row{display:flex;align-items:center;margin-bottom:7px;gap:6px}
+.inp-row .lbl{font-size:12px;width:110px;flex-shrink:0;font-weight:500}
+.inp-row .sym{font-size:11px;width:12px;text-align:center;flex-shrink:0;color:rgba(255,255,255,.5)}
+.inp-row input,.inp-row select{flex:1;min-width:0;background:var(--bg3);border:1px solid var(--border);color:#fff;
+  font-size:13px;font-weight:600;padding:5px 10px;border-radius:4px;text-align:center;font-family:var(--sans)}
+.inp-row select{text-align:left}
+.inp-row select optgroup{color:#9fb0c8;font-style:normal}.inp-row select option{color:#fff}
+.inp-row input:focus,.inp-row select:focus{outline:none;border-color:var(--blue);background:var(--bg4)}
+.inp-row .unit{font-size:11px;color:rgba(255,255,255,.6);width:40px;flex-shrink:0}
+.inp-hint{font-size:10px;color:rgba(255,255,255,.45);margin:-2px 0 6px;line-height:1.45}
+/* section blocks */
+.sec-block{border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:14px;background:var(--bg2)}
+.sec-hdr{background:var(--bg3);border-bottom:1px solid var(--border);padding:7px 14px;display:flex;align-items:center;gap:10px}
+.sec-tag{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:2px 7px;border-radius:2px}
+.tag-blue{background:var(--blue2)}.tag-orange{background:#b45309}.tag-green{background:#166534}.tag-teal{background:#0f766e}
+.sec-title{font-size:12px;font-weight:600}
+.sec-ref{margin-left:auto;font-size:10px;color:rgba(255,255,255,.6)}
+.sec-body{padding:14px}
+.top-grid{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:14px}
+.fig-box{background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:6px}
+.fig-box svg{display:block;width:100%;height:auto}
+.calc-line{font-size:12.5px;padding:3px 0;display:flex;gap:8px;flex-wrap:wrap}
+.calc-line .k{color:rgba(255,255,255,.75);min-width:170px}
+.calc-line b{color:var(--yellow);font-weight:700}
+.res-tbl{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px}
+.res-tbl th,.res-tbl td{border-bottom:1px solid var(--border);padding:7px 10px;text-align:right}
+.res-tbl th{background:var(--bg3);color:var(--blue);font-size:10px;font-weight:600}
+.res-tbl td.l,.res-tbl th.l{text-align:left;font-family:var(--sans)}
+.res-tbl td.c,.res-tbl th.c{text-align:center}
+.res-tbl td.big{color:var(--cyan);font-weight:700;font-size:14px}
+.res-tbl td.dim{color:rgba(255,255,255,.55)}
+.res-tbl tr.main td{background:rgba(37,99,168,.12)}
+.note{font-size:11px;color:rgba(255,255,255,.55);line-height:1.6;margin-top:10px}
+.warn{color:var(--orange)}
+/* printed calc book: light for white paper; hidden on screen, shown in print */
+#calcBook{display:none;background:#fff;color:#1f2937;font-family:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif;font-size:10.5px;line-height:1.85}
+.rp-pg{width:100%;border-collapse:collapse}.rp-pg>thead>tr>td,.rp-pg>tfoot>tr>td,.rp-pg>tbody>tr>td{padding:0}
+.rp-pg>thead{display:table-header-group}.rp-pg>tfoot{display:table-footer-group}
+.rp-pg>thead>tr>td{padding:0 0 3mm}.rp-pg>tfoot>tr>td{padding:3mm 0 0}
+.rp-hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.6px solid #1a365d;padding-bottom:3px}
+.rp-ttl{font-size:17px;font-weight:600;color:#1a365d;line-height:1.15}
+.rp-st{font-size:7.5px;color:#8a94a6;letter-spacing:.04em}
+.rp-hr{text-align:right;font-size:8px;color:#555;line-height:1.5}
+.rp-ft{border-top:.6px solid #ccc;font-size:7px;color:#999;text-align:center;padding-top:2px}
+.rp-h{display:flex;align-items:baseline;gap:10px;font-size:14px;font-weight:600;color:#5b3cc4;border-bottom:1px solid #1a365d;margin:12px 0 6px;padding-bottom:1px;break-after:avoid}
+.rp-c2t .rp-h{margin-top:0}
+.rp-hr2{margin-left:auto;font-size:8px;font-weight:400;color:#7b8494}
+.rp-bd{padding:0 2px;column-count:2;column-gap:7mm;column-rule:.5px solid #e5e7eb}
+.rp-c2t{display:grid;grid-template-columns:1fr 1fr;gap:7mm;align-items:start}
+.rp-eq{display:grid;grid-template-columns:30% 10px 1fr;column-gap:3px;margin:0 0 3px;break-inside:avoid}
+.rp-l{text-align:right}.rp-e{text-align:center;color:#666}.rp-x{overflow-wrap:anywhere}.rp-x b{color:#111}
+.rp-sub{font-weight:600;margin:4px 0 2px;break-after:avoid}
+.rp-nt{font-size:8.5px;color:#7b8494;margin:0 0 3px;break-inside:avoid}
+.rp-tb{width:100%;border-collapse:collapse;font-size:10px;line-height:1.5;margin:2px 0 6px}
+.rp-tb th,.rp-tb td{border:1px solid #d5dde8;padding:3px 7px;text-align:center}
+.rp-tb th{background:#eef3f8;color:#1a365d;font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp-tb td.l{text-align:left}.rp-tb td.r{text-align:right}.rp-tb tr{break-inside:avoid}
+.rp-fig svg{display:block;margin:0 auto;width:62mm;height:auto}
+.rp-ov{border:1.2px solid #1a365d;background:#eef3f8;color:#1a365d;padding:5px 10px;font-size:11px;font-weight:600;margin-top:6px;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  .hdr,.sidebar,.btn-print,.ctk-nav{display:none!important}
+  body{background:#fff!important;color:#1f2937!important}
+  .layout{display:block}.main{padding:0;max-width:none}
+  .main>*:not(#calcBook){display:none!important}
+  #calcBook{display:block}
+}
+/* ── มือถือ: เรียงเป็นแนวเดียว ใช้คู่กับ mobile-tabs.js (บนคอมไม่มีผล) ── */
+@media screen and (max-width:900px){
+  .hdr{padding:0 10px;gap:8px}
+  .hdr-logo{display:none}
+  .hdr-title{font-size:13px;min-width:0}
+  .hdr-dot{display:none}
+  .btn-print{padding:6px 10px;white-space:nowrap}
+  .layout{display:block}
+  .sidebar{width:auto;min-width:0;position:static;height:auto;overflow:visible;border-right:none}
+  .main{padding:10px}
+  .top-grid{grid-template-columns:1fr}
+  .sec-hdr{flex-wrap:wrap}
+  .sec-ref{margin-left:0}
+  .calc-line .k{min-width:0}
+  .inp-row input,.inp-row select{font-size:16px}
+  .res-tbl{font-size:11px}.res-tbl th,.res-tbl td{padding:6px 5px}
+  .tbl-scroll{overflow-x:auto}
+}
+</style>
+<script type="module" src="site-nav.js"></script>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-logo">ROTATIONAL SPRING</div>
+  <div class="hdr-title">Steel Beam End Spring from Section Stiffness</div>
+  <button class="btn-print" id="btn-print">⎙ Print</button>
+  <div class="hdr-dot" style="margin-left:12px"></div>
+</div>
+
+<div class="layout">
+
+<!-- ════════ SIDEBAR ════════ -->
+<div class="sidebar">
+  <div class="sg">
+    <div class="sg-title">หน้าตัดเหล็ก</div>
+    <div class="inp-row"><span class="lbl">มาตรฐาน</span><span class="sym"></span><select id="std"></select><span class="unit"></span></div>
+    <div class="inp-row"><span class="lbl">รูปแบบหน้าตัด</span><span class="sym"></span><select id="fam"></select><span class="unit"></span></div>
+    <div class="inp-row"><span class="lbl">ขนาด</span><span class="sym"></span><select id="size"></select><span class="unit"></span></div>
+    <div class="inp-hint">ตารางขนาดเดียวกับหน้าวิเคราะห์หน้าตัดอื่นในเว็บนี้ ค่า I คำนวณด้วยสูตรเดียวกับหน้านั้น ๆ<br>
+      ไม่มีเหล็กฉากและ Z เพราะแกนหลักเอียงจากแกน x-x / y-y</div>
+  </div>
+  <div class="sg">
+    <div class="sg-title">คาน</div>
+    <div class="inp-row"><span class="lbl">L (ความยาวช่วงคาน)</span><span class="sym">=</span><input id="L" type="number" value="7" step="0.5" min="0"><span class="unit">m</span></div>
+    <div class="inp-row"><span class="lbl">E (โมดูลัสยืดหยุ่น)</span><span class="sym">=</span><input id="E" type="number" value="2040000" step="10000" min="0"><span class="unit">ksc</span></div>
+    <div class="inp-hint">สปริงต้านการหมุนที่ปลายคาน = ความแข็งของคานหน้าตัดเดียวกันยาว L ที่ต่อออกไป<br>
+      k [kg-m/deg] = k [kg-m/rad] × π/180</div>
+    <div class="inp-row"><span class="lbl">หน่วยของ k</span><span class="sym"></span><select id="unit"><option value="deg">kg-m/deg</option><option value="rad">kg-m/rad</option></select><span class="unit"></span></div>
+  </div>
+</div>
+
+<!-- ════════ MAIN ════════ -->
+<div class="main">
+  <div class="top-grid">
+    <div class="sec-block">
+      <div class="sec-hdr"><span class="sec-tag tag-blue">Section</span><span class="sec-title" id="secName">—</span></div>
+      <div class="sec-body"><div class="fig-box"><svg id="figSec" viewBox="0 0 300 300"></svg></div></div>
+    </div>
+    <div class="sec-block">
+      <div class="sec-hdr"><span class="sec-tag tag-teal">Properties</span><span class="sec-title">คุณสมบัติหน้าตัด</span><span class="sec-ref" id="propRef">—</span></div>
+      <div class="sec-body" id="props"></div>
+    </div>
+  </div>
+
+  <div class="sec-block">
+    <div class="sec-hdr"><span class="sec-tag tag-orange">Spring</span><span class="sec-title">ค่าสปริงต้านการหมุนที่ปลายคาน k</span><span class="sec-ref">k = c·EI / L &nbsp;·&nbsp; γ = kL / (kL + 3EI)</span></div>
+    <div class="sec-body">
+      <div class="tbl-scroll"><table class="res-tbl">
+        <thead><tr><th class="l">กรณี</th><th class="c">c</th><th>k แกน x-x<br>(<span class="uName">kg-m/deg</span>)</th><th>k แกน y-y<br>(<span class="uName">kg-m/deg</span>)</th><th class="c">% Fixity</th></tr></thead>
+        <tbody id="kBody"></tbody>
+      </table></div>
+      <div class="note">c = 4 : คานที่ต่อออกไปปลายไกลยึดแน่น &nbsp;·&nbsp; c = 3 : ปลายไกลเป็นหมุด &nbsp;·&nbsp; c = 2√3 : กรณีสมมติว่าปลายไกลยึดด้วยสปริง k แบบเดียวกับปลายที่พิจารณา (k = (EI/L)(4a + 12)/(a + 4), a = kL/EI → a² = 12) ได้ % Fixity ≈ 53.6%<br>
+        % Fixity ไม่ขึ้นกับหน้าตัด เพราะ k แปรตาม EI/L เหมือนกันทุกกรณี
+        <span id="kWarn" class="warn"></span></div>
+    </div>
+  </div>
+
+  <div class="sec-block">
+    <div class="sec-hdr"><span class="sec-tag tag-green">Calc</span><span class="sec-title">ค่าคำนวณระหว่างทาง</span></div>
+    <div class="sec-body" id="steps"></div>
+  </div>
+
+  <div id="calcBook"></div>
+</div>
+</div>
+
+<script src="steel-sections.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+const fmt = (v, d = 0) => isFinite(v) ? v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—';
+const PI = Math.PI, DEG = PI / 180;
+
+/* ── section list from steel-sections.js (same table as the other section pages) ── */
+const DB = window.STEEL_DB;
+const STD = [['TIS', 'มอก. (ไทย)'], ['JIS', 'JIS (ญี่ปุ่น)'], ['AISC', 'AISC (อเมริกา)'], ['EN', 'EN (ยุโรป)']];
+const FAM = [['H', 'H-beam'], ['I', 'I-beam'], ['C', 'รางน้ำ (C)'], ['LipC', 'C มีขอบพับ'], ['CHS', 'ท่อกลม'], ['RHS', 'ท่อเหลี่ยม']];
+const FAMNAME = Object.fromEntries(FAM);
+let items = [];
+
+function fillStd() {
+  $('std').innerHTML = STD.map(s => `<option value="${s[0]}">${s[1]}</option>`).join('');
+  let saved = null; try { saved = localStorage.getItem('steelStd'); } catch (e) {}
+  $('std').value = STD.some(s => s[0] === saved) ? saved : 'TIS';
+}
+function fillFam(keep) {
+  const std = $('std').value, prev = keep || $('fam').value;
+  const fams = FAM.filter(f => DB[std][f[0]]);
+  $('fam').innerHTML = fams.map(f => `<option value="${f[0]}">${f[1]}</option>`).join('');
+  $('fam').value = fams.some(f => f[0] === prev) ? prev : fams[0][0];
+}
+function fillSize(keepName) {
+  const std = $('std').value, fam = $('fam').value;
+  items = []; let h = '';
+  (DB[std][fam] || []).forEach(g => {
+    h += `<optgroup label="${g[0]}">`;
+    g[1].forEach(r => { h += `<option value="${items.length}">${r[0]}${r[r.length - 1] ? ' — ' + r[r.length - 1] + ' kg/m' : ''}</option>`; items.push({ grp: g[0], row: r }); });
+    h += '</optgroup>';
+  });
+  $('size').innerHTML = h;
+  const i = keepName ? items.findIndex(it => it.row[0] === keepName) : -1;
+  $('size').value = String(i >= 0 ? i : 0);
+}
+
+/* ── section properties: same formulas as the web app's own section pages ── */
+function rrect(Bw, Hw, r) {   // Box section.html: rounded rectangle, quarter-disc corners
+  const qd = PI * r * r / 4, off = 4 * r / (3 * PI), q0 = PI * r ** 4 / 16 - qd * off * off;
+  const yc = Hw / 2 - r + off, xc = Bw / 2 - r + off;
+  return { A: Bw * Hw - (4 - PI) * r * r,
+    Ix: (Bw - 2 * r) * Hw ** 3 / 12 + 2 * r * (Hw - 2 * r) ** 3 / 12 + 4 * (q0 + qd * yc * yc),
+    Iy: (Hw - 2 * r) * Bw ** 3 / 12 + 2 * r * (Bw - 2 * r) ** 3 / 12 + 4 * (q0 + qd * xc * xc) };
+}
+function props(fam, r) {   // mm in, mm out
+  let A, Ix, Iy, xb, H, B, g = {}, src;
+  if (fam === 'H' || fam === 'I') {           // H-Section.html
+    const [, d, bf, tw, tf] = r, hw = d - 2 * tf;
+    A = 2 * bf * tf + hw * tw; Ix = (bf * d ** 3 - (bf - tw) * hw ** 3) / 12; Iy = (2 * tf * bf ** 3 + hw * tw ** 3) / 12;
+    xb = bf / 2; H = d; B = bf; g = { d, bf, tw, tf }; src = 'H-Section';
+  } else if (fam === 'C') {                   // C_Channel.html (parallel flanges, no root radius)
+    const [, d, bf, tw, tf] = r, hw = d - 2 * tf;
+    A = 2 * bf * tf + hw * tw; xb = (tw * hw * (tw / 2) + 2 * bf * tf * (bf / 2)) / A;
+    Ix = 2 * (bf * tf ** 3 / 12 + bf * tf * ((d - tf) / 2) ** 2) + tw * hw ** 3 / 12;
+    Iy = hw * tw ** 3 / 12 + tw * hw * (tw / 2 - xb) ** 2 + 2 * (tf * bf ** 3 / 12 + bf * tf * (bf / 2 - xb) ** 2);
+    H = d; B = bf; g = { d, bf, tw, tf }; src = 'C_Channel';
+  } else if (fam === 'LipC') {                // CChannelwithLip.html, r = t (as when a table size is picked there)
+    const [, Hh, Bb, C, t] = r, rr = t, J1 = Hh - t, J2 = Bb - t, J3 = C - t / 2;
+    const P1 = J1 - 2 * rr, P2 = J2 - 2 * rr, P3 = J3 - rr, P4 = PI * rr / 2;
+    A = t * (P1 + 2 * P2 + 2 * P4 + 2 * P3 + 2 * P4);
+    Ix = 2 * t * (0.0417 * P1 ** 3 + P2 * (P1 / 2 + rr) ** 2 + P4 * (P1 / 2 + 0.637 * rr) ** 2 + 0.149 * rr ** 3 + 0.0833 * P3 ** 3 + P3 / 4 * (P1 - P3) ** 2 + P4 * (P1 / 2 + 0.637 * rr) ** 2 + 0.149 * rr ** 3);
+    const xc = 2 * t / A * (P2 * (P2 / 2 + rr) + P4 * 0.363 * rr + P4 * (P2 + 1.637 * rr) + P3 * (P2 + 2 * rr));
+    Iy = 2 * t * (P2 * (P2 / 2 + rr) ** 2 + P2 ** 3 / 12 + 0.356 * rr ** 3 + P3 * (P2 + 2 * rr) ** 2 + P4 * (P2 + 1.637 * rr) ** 2 + 0.149 * rr ** 3) - A * xc * xc;
+    xb = xc + t / 2; H = Hh; B = Bb; g = { H: Hh, B: Bb, C, t }; src = 'CChannelwithLip (r = t)';
+  } else if (fam === 'RHS') {                 // Box section.html: ro = 2t, ri = t
+    const [, Hh, Bb, t] = r, Ro = rrect(Bb, Hh, 2 * t), Ri = rrect(Bb - 2 * t, Hh - 2 * t, t);
+    A = Ro.A - Ri.A; Ix = Ro.Ix - Ri.Ix; Iy = Ro.Iy - Ri.Iy; xb = Bb / 2; H = Hh; B = Bb; g = { H: Hh, B: Bb, t }; src = 'Box section (ro = 2t, ri = t)';
+  } else {                                    // CHS — PIPE SECTION ANALYSIS.html
+    const [, D, t] = r;
+    A = PI * (D * D - (D - 2 * t) ** 2) / 4; Ix = Iy = PI * (D ** 4 - (D - 2 * t) ** 4) / 64; xb = D / 2; H = B = D; g = { D, t }; src = 'PIPE SECTION ANALYSIS';
+  }
+  return { A, Ix, Iy, xb, H, B, g, src };
+}
+
+/* ── calculation ── */
+const CASES = [
+  { c: 4, name: '4EI/L — ปลายไกลยึดแน่น (Fixed)', cs: '4' },
+  { c: Math.sqrt(12), name: '2√3·EI/L — ปลายไกลยึดแบบเดียวกัน (กรณีสมมติ)', cs: '2√3', main: true },
+  { c: 3, name: '3EI/L — ปลายไกลเป็นหมุด (Pin)', cs: '3' },
+];
+let R = null;
+function calc() {
+  const fam = $('fam').value, it = items[+$('size').value];
+  if (!it) return;
+  const P = props(fam, it.row);
+  const L = num('L'), E = num('E');
+  const Ix = P.Ix / 1e4, Iy = P.Iy / 1e4;                 // cm⁴
+  const EIx = E * Ix / 1e4, EIy = E * Iy / 1e4;           // ksc·cm⁴ → kg·m²
+  const ok = L > 0 && E > 0;
+  const U = $('unit').value === 'rad' ? { n: 'kg-m/rad', f: 1, d: 0 } : { n: 'kg-m/deg', f: DEG, d: 1 };
+  const rows = CASES.map(cs => {
+    const kx = ok ? cs.c * EIx / L : NaN, ky = ok ? cs.c * EIy / L : NaN;
+    return { ...cs, kx, ky, kxu: kx * U.f, kyu: ky * U.f, g: cs.c / (cs.c + 3) };
+  });
+  R = { std: $('std').value, fam, it, P, L, E, Ix, Iy, EIx, EIy, rows, ok, U };
+  render();
+}
+
+/* ── output ── */
+function render() {
+  const { std, fam, it, P, L, E, Ix, Iy, EIx, EIy, rows, ok, U } = R;
+  const stdName = STD.find(s => s[0] === std)[1];
+  document.querySelectorAll('.uName').forEach(e => { e.textContent = U.n; });
+  const w = it.row[it.row.length - 1];
+  $('secName').textContent = `${FAMNAME[fam]} ${it.row[0]}`;
+  $('propRef').textContent = `${stdName} · ${it.grp}`;
+  const dims = Object.entries(P.g).map(([k, v]) => `${k} = ${fmt(v, v % 1 ? 2 : 0)}`).join(', ');
+  $('props').innerHTML = `
+    <div class="calc-line"><span class="k">ขนาด (mm)</span><span>${dims}</span></div>
+    <div class="calc-line"><span class="k">น้ำหนักตามตาราง</span><span><b>${fmt(w, 2)}</b> kg/m</span></div>
+    <div class="calc-line"><span class="k">A</span><span>= <b>${fmt(P.A / 100, 2)}</b> cm²</span></div>
+    <div class="calc-line"><span class="k">I<sub>x</sub> (แกนแข็ง x-x)</span><span>= <b>${fmt(Ix, 2)}</b> cm⁴</span></div>
+    <div class="calc-line"><span class="k">I<sub>y</sub> (แกนอ่อน y-y)</span><span>= <b>${fmt(Iy, 2)}</b> cm⁴</span></div>
+    <div class="note">สูตรคุณสมบัติหน้าตัดตามหน้า ${P.src}</div>`;
+  $('kBody').innerHTML = rows.map(r => `
+    <tr class="${r.main ? 'main' : ''}"><td class="l">${r.name}</td><td class="c">${r.cs}</td>
+      <td class="big">${fmt(r.kxu, U.d)}</td><td class="big">${fmt(r.kyu, U.d)}</td><td class="c">${fmt(r.g * 100, 1)}%</td></tr>`).join('');
+  $('kWarn').textContent = ok ? '' : ' · กรุณากรอก L และ E มากกว่า 0';
+  $('steps').innerHTML = `
+    <div class="calc-line"><span class="k">EI<sub>x</sub> = E·I<sub>x</sub></span><span>= ${fmt(E)} ksc × ${fmt(Ix, 2)} cm⁴ = <b>${fmt(EIx)}</b> kg·m²</span></div>
+    <div class="calc-line"><span class="k">EI<sub>y</sub> = E·I<sub>y</sub></span><span>= ${fmt(E)} ksc × ${fmt(Iy, 2)} cm⁴ = <b>${fmt(EIy)}</b> kg·m²</span></div>
+    <div class="calc-line"><span class="k">EI<sub>x</sub> / L</span><span>= ${fmt(EIx)} / ${fmt(L, 2)} = <b>${ok ? fmt(EIx / L) : '—'}</b> kg-m/rad${U.f !== 1 ? ` = <b>${ok ? fmt(EIx / L * DEG, 1) : '—'}</b> kg-m/deg` : ''}</span></div>
+    <div class="calc-line"><span class="k">EI<sub>y</sub> / L</span><span>= ${fmt(EIy)} / ${fmt(L, 2)} = <b>${ok ? fmt(EIy / L) : '—'}</b> kg-m/rad${U.f !== 1 ? ` = <b>${ok ? fmt(EIy / L * DEG, 1) : '—'}</b> kg-m/deg` : ''}</span></div>
+    ${U.f !== 1 ? '<div class="calc-line"><span class="k">k (kg-m/deg)</span><span>= k (kg-m/rad) × π / 180</span></div>' : ''}`;
+  drawSection($('figSec'), PAL_DARK);
+  buildBook();
+}
+
+/* ── section figure ── */
+const SVGNS = 'http://www.w3.org/2000/svg';
+function el(tag, a, txt) { const e = document.createElementNS(SVGNS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt !== undefined) e.textContent = txt; return e; }
+const PAL_DARK = { fill: 'rgba(74,144,217,.28)', line: '#4a90d9', axis: 'rgba(255,255,255,.45)', txt: '#ffffff', dim: 'rgba(255,255,255,.65)' };
+const PAL_LIGHT = { fill: '#dbe6f3', line: '#1a365d', axis: '#8a94a6', txt: '#1a2233', dim: '#555e6e' };
+function outline(fam, g) {   // mm, x from the back/left edge, y up from mid-depth; returns [outer, hole?]
+  if (fam === 'H' || fam === 'I') {
+    const { d, bf, tw, tf } = g, h = d / 2, a = bf / 2 - tw / 2, b = bf / 2 + tw / 2;
+    return [[[0, h], [bf, h], [bf, h - tf], [b, h - tf], [b, -h + tf], [bf, -h + tf], [bf, -h], [0, -h], [0, -h + tf], [a, -h + tf], [a, h - tf], [0, h - tf]]];
+  }
+  if (fam === 'C') {
+    const { d, bf, tw, tf } = g, h = d / 2;
+    return [[[0, h], [bf, h], [bf, h - tf], [tw, h - tf], [tw, -h + tf], [bf, -h + tf], [bf, -h], [0, -h]]];
+  }
+  if (fam === 'LipC') {
+    const { H, B, C, t } = g, h = H / 2;
+    return [[[0, h], [B, h], [B, h - C], [B - t, h - C], [B - t, h - t], [t, h - t], [t, -h + t], [B - t, -h + t], [B - t, -h + C], [B, -h + C], [B, -h], [0, -h]]];
+  }
+  if (fam === 'RHS') {
+    const { H, B, t } = g, h = H / 2;
+    return [[[0, h], [B, h], [B, -h], [0, -h]], [[t, h - t], [B - t, h - t], [B - t, -h + t], [t, -h + t]]];
+  }
+  const { D, t } = g, c = (r) => Array.from({ length: 72 }, (_, k) => [D / 2 + r * Math.cos(k * 5 * DEG), r * Math.sin(k * 5 * DEG)]);
+  return [c(D / 2), c(D / 2 - t)];
+}
+function drawSection(svg, P) {
+  svg.innerHTML = '';
+  const { fam, P: S } = R, loops = outline(fam, S.g);
+  const size = 300, pad = 56, sc = (size - 2 * pad) / Math.max(S.H, S.B);
+  const cx = size / 2, cy = size / 2;
+  const X = x => cx + (x - S.xb) * sc, Y = y => cy - y * sc;
+  const d = loops.map(l => 'M' + l.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('L') + 'Z').join(' ');
+  svg.appendChild(el('path', { d, fill: P.fill, stroke: P.line, 'stroke-width': 1.6, 'fill-rule': 'evenodd', 'stroke-linejoin': 'round' }));
+  const ax = (x1, y1, x2, y2) => svg.appendChild(el('line', { x1, y1, x2, y2, stroke: P.axis, 'stroke-dasharray': '5 3', 'stroke-width': 1 }));
+  ax(14, cy, size - 14, cy); ax(cx, 14, cx, size - 14);
+  const t = (x, y, s, a = 'middle', col = P.txt) => svg.appendChild(el('text', { x, y, 'text-anchor': a, fill: col, 'font-size': 11, 'font-family': 'IBM Plex Mono' }, s));
+  t(size - 14, cy - 5, 'x', 'end'); t(cx + 6, 24, 'y', 'start');
+  // overall dimensions
+  const top = Y(S.H / 2), bot = Y(-S.H / 2), left = X(0), right = X(S.B);
+  const dl = (x1, y1, x2, y2) => svg.appendChild(el('line', { x1, y1, x2, y2, stroke: P.dim, 'stroke-width': .8 }));
+  dl(right + 16, top, right + 16, bot); dl(right + 12, top, right + 20, top); dl(right + 12, bot, right + 20, bot);
+  dl(left, bot + 16, right, bot + 16); dl(left, bot + 12, left, bot + 20); dl(right, bot + 12, right, bot + 20);
+  const hl = fam === 'CHS' ? 'D' : (fam === 'H' || fam === 'I' || fam === 'C') ? 'd' : 'H';
+  const bl = fam === 'CHS' ? 'D' : (fam === 'H' || fam === 'I' || fam === 'C') ? 'bf' : 'B';
+  const tx = el('text', { x: right + 31, y: cy, 'text-anchor': 'middle', fill: P.dim, 'font-size': 10, 'font-family': 'IBM Plex Mono', transform: `rotate(-90 ${right + 31} ${cy})` }, `${hl} = ${fmt(S.H, S.H % 1 ? 1 : 0)}`);
+  svg.appendChild(tx);
+  t((left + right) / 2, bot + 30, `${bl} = ${fmt(S.B, S.B % 1 ? 1 : 0)} mm`, 'middle', P.dim);
+}
+
+/* ── printed calc book ── */
+function buildBook() {
+  const { std, fam, it, P, L, E, Ix, Iy, EIx, EIy, rows, ok, U } = R;
+  const date = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+  const S = (v, f, sub, res, unit = '') => {
+    const ls = [f, sub, res !== undefined && res !== '' ? `<b>${res}${unit ? ' ' + unit : ''}</b>` : ''].filter(x => x);
+    return `<div class="rp-eq">${ls.map((x, k) => `<div class="rp-l">${k === 0 ? v : ''}</div><div class="rp-e">=</div><div class="rp-x">${x}</div>`).join('')}</div>`;
+  };
+  const Lr = (v, name, val, unit = '') => `<tr><td class="l">${name}</td><td>${v}</td><td class="r">${val}</td><td>${unit || '—'}</td></tr>`;
+  const hd = (k, t, ref) => `<h2 class="rp-h">${k} — ${t}${ref ? `<span class="rp-hr2">${ref}</span>` : ''}</h2>`;
+  const head = '<tr><th>รายการ</th><th>สัญลักษณ์</th><th>ค่า</th><th>หน่วย</th></tr>';
+  const stdName = STD.find(s => s[0] === std)[1];
+  const dims = Object.entries(P.g).map(([k, v]) => `${k} = ${fmt(v, v % 1 ? 2 : 0)}`).join(', ');
+  const t1 = Lr('', 'มาตรฐาน', stdName) + Lr('', 'รูปแบบหน้าตัด', FAMNAME[fam]) + Lr('', 'ขนาด', it.row[0]) + Lr('', 'มิติ', dims, 'mm')
+    + Lr('L', 'ความยาวช่วงคาน', fmt(L, 2), 'm') + Lr('E', 'โมดูลัสยืดหยุ่น', fmt(E), 'ksc');
+  const t2 = Lr('A', 'พื้นที่หน้าตัด', fmt(P.A / 100, 2), 'cm²') + Lr('I<sub>x</sub>', 'โมเมนต์ความเฉื่อยแกนแข็ง', fmt(Ix, 2), 'cm⁴')
+    + Lr('I<sub>y</sub>', 'โมเมนต์ความเฉื่อยแกนอ่อน', fmt(Iy, 2), 'cm⁴') + Lr('w', 'น้ำหนักตามตาราง', fmt(it.row[it.row.length - 1], 2), 'kg/m');
+  let h = `<div class="rp-c2t"><div>${hd(1, 'ข้อมูล')}<table class="rp-tb">${head}${t1}</table></div>`
+    + `<div>${hd(2, 'คุณสมบัติหน้าตัด', P.src)}<table class="rp-tb">${head}${t2}</table><div class="rp-fig"><svg id="figSecP" viewBox="0 0 300 300"></svg></div></div></div>`;
+  h += hd(3, 'ความแข็งดัด', 'EI') + '<div class="rp-bd">'
+    + S('EI<sub>x</sub>', 'E·I<sub>x</sub>', `${fmt(E)} × ${fmt(Ix, 2)} / 10⁴`, fmt(EIx), 'kg·m²')
+    + S('EI<sub>y</sub>', 'E·I<sub>y</sub>', `${fmt(E)} × ${fmt(Iy, 2)} / 10⁴`, fmt(EIy), 'kg·m²')
+    + S('EI<sub>x</sub>/L', `${fmt(EIx)} / ${fmt(L, 2)}`, '', ok ? fmt(EIx / L) : '—', 'kg-m/rad')
+    + S('EI<sub>y</sub>/L', `${fmt(EIy)} / ${fmt(L, 2)}`, '', ok ? fmt(EIy / L) : '—', 'kg-m/rad') + '</div>';
+  h += hd(4, 'ค่าสปริงต้านการหมุนที่ปลายคาน', 'k = c·EI/L' + (U.f !== 1 ? ' · k [kg-m/deg] = k [kg-m/rad] × π/180' : ''))
+    + `<table class="rp-tb"><tr><th>กรณี</th><th>c</th><th>k<sub>x</sub> (${U.n})</th><th>k<sub>y</sub> (${U.n})</th><th>% Fixity</th></tr>`
+    + rows.map(r => `<tr><td class="l">${r.name}</td><td>${r.cs}</td><td class="r"><b>${fmt(r.kxu, U.d)}</b></td><td class="r"><b>${fmt(r.kyu, U.d)}</b></td><td>${fmt(r.g * 100, 1)}%</td></tr>`).join('')
+    + '</table><div class="rp-nt">γ = kL / (kL + 3EI) ไม่ขึ้นกับหน้าตัด · c = 4 ปลายไกลของคานที่ต่อออกไปยึดแน่น · c = 3 ปลายไกลเป็นหมุด · c = 2√3 สมมติว่าปลายไกลยึดด้วยสปริง k แบบเดียวกัน</div>';
+  const m = rows.find(r => r.main);
+  h += `<div class="rp-ov">k (2√3·EI/L) แกน x-x = ${fmt(m.kxu, U.d)} ${U.n} &nbsp;·&nbsp; แกน y-y = ${fmt(m.kyu, U.d)} ${U.n}</div>`;
+  $('calcBook').innerHTML = `<table class="rp-pg"><thead><tr><td><div class="rp-hd"><div><div class="rp-ttl">ROTATIONAL SPRING — Steel Beam End Spring</div><div class="rp-st">ROTATIONAL STIFFNESS FROM SECTION · k = c·EI / L</div></div>`
+    + `<div class="rp-hr">${date}<br>CivilToolsKit — Automated Calculation</div></div></td></tr></thead>`
+    + `<tfoot><tr><td><div class="rp-ft">ROTATIONAL SPRING — CivilToolsKit · พิมพ์ ${date} · เอกสารนี้สร้างโดยโปรแกรม โปรดตรวจสอบโดยวิศวกรผู้ควบคุม</div></td></tr></tfoot>`
+    + `<tbody><tr><td>${h}</td></tr></tbody></table>`;
+  drawSection($('figSecP'), PAL_LIGHT);
+}
+$('btn-print').addEventListener('click', () => window.print());
+
+/* ── events ── */
+$('std').addEventListener('change', () => {
+  try { localStorage.setItem('steelStd', $('std').value); } catch (e) {}
+  const name = (items[+$('size').value] || {}).row?.[0];
+  fillFam(); fillSize(name); calc();
+});
+$('fam').addEventListener('change', () => { fillSize(); calc(); });
+$('size').addEventListener('change', calc);
+$('unit').addEventListener('change', () => { try { localStorage.setItem('springUnit', $('unit').value); } catch (e) {} calc(); });
+try { if (localStorage.getItem('springUnit') === 'rad') $('unit').value = 'rad'; } catch (e) {}
+['L', 'E'].forEach(id => $(id).addEventListener('input', calc));
+fillStd(); fillFam('H'); fillSize(); calc();
+</script>
+<script src="mobile-tabs.js"></script>
+<script>
+initMobileTabs({after:'.hdr', top:52, tabs:[
+  {label:'ข้อมูล', el:'.sidebar'},
+  {label:'หน้าตัด', el:'.top-grid'},
+  {label:'ค่าสปริง', el:document.querySelectorAll('.main > .sec-block')[0]},
+  {label:'คำนวณ', el:document.querySelectorAll('.main > .sec-block')[1]}]});
+</script>
+<script src="print-cols.js"></script><!-- iPhone/Safari: จัดรายการคำนวณ 2 คอลัมน์ตอนพิมพ์ -->
+</body></html>
