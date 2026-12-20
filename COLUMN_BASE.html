@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="th"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freestanding Column Base — ฐานเสาแบบตั้งพื้น</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1117;--bg2:#161b25;--bg3:#1c2333;--bg4:#222c3c;
+  --border:#2a3650;--border2:#334166;
+  --text:#ffffff;
+  --blue:#4a90d9;--blue2:#2563a8;
+  --orange:#f0883e;--red:#e05252;--green:#4ade80;
+  --yellow:#f5c842;--purple:#a78bfa;--cyan:#22d3ee;
+  --mono:'IBM Plex Mono',monospace;
+  --sans:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:13px;line-height:1.5}
+sub,sup{font-size:.72em;font-weight:600;line-height:0;position:relative;vertical-align:baseline}
+sub{bottom:-.3em}sup{top:-.4em}
+.hdr{background:linear-gradient(135deg,#0d1520,#1a2540);border-bottom:1px solid var(--border2);
+  padding:0 24px;display:flex;align-items:center;gap:14px;height:52px;position:sticky;top:0;z-index:100}
+.hdr-logo{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--blue);letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid var(--blue2);padding:3px 9px;border-radius:3px;white-space:nowrap}
+.hdr-title{font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);flex-shrink:0}
+.btn-print{background:#2563a8;color:#fff;border:1px solid #4a90d9;border-radius:4px;font-family:var(--mono);
+  font-size:10px;font-weight:600;letter-spacing:.1em;padding:6px 14px;cursor:pointer;text-transform:uppercase;margin-left:auto}
+.btn-print:hover{background:#4a90d9}
+.layout{display:flex;align-items:flex-start}
+.sidebar{width:360px;min-width:360px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);
+  position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sidebar::-webkit-scrollbar{width:4px}.sidebar::-webkit-scrollbar-thumb{background:var(--border2)}
+.main{flex:1;min-width:0;max-width:1500px;padding:20px}
+.sg{border-bottom:1px solid var(--border);padding:12px 14px}
+.sg-title{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sg-title::after{content:'';flex:1;height:1px;background:var(--border2)}
+.inp-row{display:flex;align-items:center;margin-bottom:7px;gap:6px}
+.inp-row .lbl{font-size:12px;width:110px;flex-shrink:0;font-weight:500}
+.inp-row .sym{font-size:11px;width:12px;text-align:center;flex-shrink:0;color:rgba(255,255,255,.5)}
+.inp-row input,.inp-row select{flex:1;min-width:0;background:var(--bg3);border:1px solid var(--border);color:#fff;
+  font-size:13px;font-weight:600;padding:5px 10px;border-radius:4px;text-align:center;font-family:var(--sans)}
+.inp-row select{text-align:left}
+.inp-row select optgroup{color:#9fb0c8;font-style:normal}.inp-row select option{color:#fff}
+.inp-row input:focus,.inp-row select:focus{outline:none;border-color:var(--blue);background:var(--bg4)}
+.inp-row .unit{font-size:11px;color:rgba(255,255,255,.6);width:40px;flex-shrink:0}
+.inp-hint{font-size:10px;color:rgba(255,255,255,.45);margin:-2px 0 6px;line-height:1.45}
+/* section blocks */
+.sec-block{border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:14px;background:var(--bg2)}
+.sec-hdr{background:var(--bg3);border-bottom:1px solid var(--border);padding:7px 14px;display:flex;align-items:center;gap:10px}
+.sec-tag{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:2px 7px;border-radius:2px}
+.tag-blue{background:var(--blue2)}.tag-orange{background:#b45309}.tag-green{background:#166534}.tag-teal{background:#0f766e}
+.sec-title{font-size:12px;font-weight:600}
+.sec-ref{margin-left:auto;font-size:10px;color:rgba(255,255,255,.6)}
+.sec-body{padding:14px}
+.top-grid{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:14px}
+.fig-box{background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:6px}
+.fig-box svg{display:block;width:100%;height:auto}
+.calc-line{font-size:12.5px;padding:3px 0;display:flex;gap:8px;flex-wrap:wrap}
+.calc-line .k{color:rgba(255,255,255,.75);min-width:170px}
+.calc-line b{color:var(--yellow);font-weight:700}
+.res-tbl{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px}
+.res-tbl th,.res-tbl td{border-bottom:1px solid var(--border);padding:7px 10px;text-align:right}
+.res-tbl th{background:var(--bg3);color:var(--blue);font-size:10px;font-weight:600}
+.res-tbl td.l,.res-tbl th.l{text-align:left;font-family:var(--sans)}
+.res-tbl td.c,.res-tbl th.c{text-align:center}
+.res-tbl td.big{color:var(--cyan);font-weight:700;font-size:14px}
+.res-tbl td.dim{color:rgba(255,255,255,.55)}
+.res-tbl tr.main td{background:rgba(37,99,168,.12)}
+.note{font-size:11px;color:rgba(255,255,255,.55);line-height:1.6;margin-top:10px}
+.warn{color:var(--orange)}
+/* printed calc book: light for white paper; hidden on screen, shown in print */
+#calcBook{display:none;background:#fff;color:#1f2937;font-family:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif;font-size:10.5px;line-height:1.85}
+.rp-pg{width:100%;border-collapse:collapse}.rp-pg>thead>tr>td,.rp-pg>tfoot>tr>td,.rp-pg>tbody>tr>td{padding:0}
+.rp-pg>thead{display:table-header-group}.rp-pg>tfoot{display:table-footer-group}
+.rp-pg>thead>tr>td{padding:0 0 3mm}.rp-pg>tfoot>tr>td{padding:3mm 0 0}
+.rp-hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.6px solid #1a365d;padding-bottom:3px}
+.rp-ttl{font-size:17px;font-weight:600;color:#1a365d;line-height:1.15}
+.rp-st{font-size:7.5px;color:#8a94a6;letter-spacing:.04em}
+.rp-hr{text-align:right;font-size:8px;color:#555;line-height:1.5}
+.rp-ft{border-top:.6px solid #ccc;font-size:7px;color:#999;text-align:center;padding-top:2px}
+.rp-h{display:flex;align-items:baseline;gap:10px;font-size:14px;font-weight:600;color:#5b3cc4;border-bottom:1px solid #1a365d;margin:12px 0 6px;padding-bottom:1px;break-after:avoid}
+.rp-c2t .rp-h{margin-top:0}
+.rp-hr2{margin-left:auto;font-size:8px;font-weight:400;color:#7b8494}
+.rp-bd{padding:0 2px;column-count:2;column-gap:7mm;column-rule:.5px solid #e5e7eb}
+.rp-c2t{display:grid;grid-template-columns:1fr 1fr;gap:7mm;align-items:start}
+.rp-eq{display:grid;grid-template-columns:30% 10px 1fr;column-gap:3px;margin:0 0 3px;break-inside:avoid}
+.rp-l{text-align:right}.rp-e{text-align:center;color:#666}.rp-x{overflow-wrap:anywhere}.rp-x b{color:#111}
+.rp-sub{font-weight:600;margin:4px 0 2px;break-after:avoid}
+.rp-nt{font-size:8.5px;color:#7b8494;margin:0 0 3px;break-inside:avoid}
+.rp-tb{width:100%;border-collapse:collapse;font-size:10px;line-height:1.5;margin:2px 0 6px}
+.rp-tb th,.rp-tb td{border:1px solid #d5dde8;padding:3px 7px;text-align:center}
+.rp-tb th{background:#eef3f8;color:#1a365d;font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp-tb td.l{text-align:left}.rp-tb td.r{text-align:right}.rp-tb tr{break-inside:avoid}
+.rp-fig{break-inside:avoid;text-align:center;font-size:9px;color:#555}.rp-fig svg,.rp-fig img{display:block;margin:0 auto;max-width:100%;height:auto}
+.rp-ov{border:1.2px solid #1a365d;background:#eef3f8;color:#1a365d;padding:5px 10px;font-size:11px;font-weight:600;margin-top:6px;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  .hdr,.sidebar,.btn-print,.ctk-nav{display:none!important}
+  body{background:#fff!important;color:#1f2937!important}
+  .layout{display:block}.main{padding:0;max-width:none}
+  .main>*:not(#calcBook){display:none!important}
+  #calcBook{display:block}
+}
+/* ── มือถือ: เรียงเป็นแนวเดียว ใช้คู่กับ mobile-tabs.js (บนคอมไม่มีผล) ── */
+@media screen and (max-width:900px){
+  .hdr{padding:0 10px;gap:8px}
+  .hdr-logo{display:none}
+  .hdr-title{font-size:13px;min-width:0}
+  .hdr-dot{display:none}
+  .btn-print{padding:6px 10px;white-space:nowrap}
+  .layout{display:block}
+  .sidebar{width:auto;min-width:0;position:static;height:auto;overflow:visible;border-right:none}
+  .main{padding:10px}
+  .top-grid{grid-template-columns:1fr}
+  .sec-hdr{flex-wrap:wrap}
+  .sec-ref{margin-left:0}
+  .calc-line .k{min-width:0}
+  .inp-row input,.inp-row select{font-size:16px}
+  .res-tbl{font-size:11px}.res-tbl th,.res-tbl td{padding:6px 5px}
+  .tbl-scroll{overflow-x:auto}
+}
+
+.scene-wrap{background:var(--bg);border:1px solid var(--border);border-radius:4px;overflow:hidden}
+#scene{height:540px;touch-action:none;cursor:grab}#scene canvas{display:block}
+.sc-tools{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:12px}
+.sc-tools label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.sc-tools button{background:var(--bg3);color:#fff;border:1px solid var(--border2);border-radius:4px;padding:5px 12px;font:600 12px var(--sans);cursor:pointer}
+.two{display:grid;grid-template-columns:minmax(280px,440px) minmax(0,1fr);gap:14px}
+.ok{color:var(--green)!important;font-weight:700}.ng{color:#ff8f8f!important;font-weight:700}
+.verdict{border-radius:5px;padding:9px 14px;font-weight:700;font-size:14px;margin-bottom:14px;border:1px solid}
+.verdict.p{color:var(--green);border-color:#166534;background:rgba(22,101,52,.18)}.verdict.f{color:#ff8f8f;border-color:#8f2b2b;background:rgba(224,82,82,.14)}
+.verdict div{font-weight:500;font-size:12px;color:#fff}
+.dsec{margin-bottom:14px}.dsec h3{font-size:13px;color:var(--blue);border-bottom:1px solid var(--border);padding-bottom:3px;margin-bottom:5px;display:flex;gap:10px}
+.dsec h3 span{margin-left:auto;font-size:10px;font-weight:400;color:rgba(255,255,255,.6)}
+.rp-tb .ok{color:#166534!important}.rp-tb .ng{color:#b91c1c!important}
+.rp-figs{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:end;break-inside:avoid}.rp-keep{break-inside:avoid;align-items:center}
+@media screen and (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}#scene{height:420px}}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="site-nav.js"></script>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-logo">COLUMN BASE</div>
+  <div class="hdr-title">Freestanding Column Base on Rigid Floor</div>
+  <button class="btn-print" id="btn-print">⎙ Print</button>
+  <div class="hdr-dot" style="margin-left:12px"></div>
+</div>
+<div class="layout">
+<div class="sidebar">
+  <div class="sg">
+    <div class="sg-title">รูปทรงฐาน</div>
+    <div class="inp-row"><span class="lbl">รูปทรง</span><span class="sym"></span><select id="type"><option value="combo">พีระมิดหัวตัดบนฐานสี่เหลี่ยมตัน</option><option value="solid">สี่เหลี่ยมตัน</option><option value="frustum">พีระมิดหัวตัด</option></select><span class="unit"></span></div>
+    <div class="inp-row "><span class="lbl">B ก้นฐานแนว X</span><span class="sym">=</span><input id="B" type="number" value="80" step="5"><span class="unit">cm</span></div>
+    <div class="inp-row "><span class="lbl">L ก้นฐานแนว Y</span><span class="sym">=</span><input id="L" type="number" value="80" step="5"><span class="unit">cm</span></div>
+    <div class="inp-row g-block"><span class="lbl">H<sub>1</sub> สูงสี่เหลี่ยมตัน</span><span class="sym">=</span><input id="H1" type="number" value="20" step="5"><span class="unit">cm</span></div>
+    <div class="inp-row g-combo"><span class="lbl">b<sub>2</sub> ก้นพีระมิดแนว X</span><span class="sym">=</span><input id="b2" type="number" value="80" step="5"><span class="unit">cm</span></div>
+    <div class="inp-row g-combo"><span class="lbl">l<sub>2</sub> ก้นพีระมิดแนว Y</span><span class="sym">=</span><input id="l2" type="number" value="80" step="5"><span class="unit">cm</span></div>
+    <div class="inp-row g-fr"><span class="lbl">b<sub>t</sub> หลังฐานแนว X</span><span class="sym">=</span><input id="bt" type="number" value="40" step="5"><span class="unit">cm</span></div>
+    <div class="inp-row g-fr"><span class="lbl">l<sub>t</sub> หลังฐานแนว Y</span><span class="sym">=</span><input id="lt" type="number" value="40" step="5"><span class="unit">cm</span></div>
+    <div class="inp-row g-fr"><span class="lbl">H<sub>2</sub> สูงพีระมิด</span><span class="sym">=</span><input id="H2" type="number" value="40" step="5"><span class="unit">cm</span></div>
+  </div>
+  <div class="sg">
+    <div class="sg-title">เสาเหล็กบนหลังฐาน</div>
+    <div class="inp-row"><span class="lbl">มาตรฐาน</span><span class="sym"></span><select id="std"></select><span class="unit"></span></div>
+    <div class="inp-row"><span class="lbl">รูปแบบ</span><span class="sym"></span><select id="fam"></select><span class="unit"></span></div>
+    <div class="inp-row"><span class="lbl">ขนาด</span><span class="sym"></span><select id="size"></select><span class="unit"></span></div>
+    <div class="inp-row"><span class="lbl">ความลึกเสา</span><span class="sym"></span><select id="rot"><option value="0">ขนานแกน X</option><option value="1">ขนานแกน Y</option></select><span class="unit"></span></div>
+    <div class="inp-hint">แผ่นฐานหนา 10 mm และสลักเกลียว 4 ตัวจัดขนาดให้อัตโนมัติเพื่อแสดงรูปเท่านั้น ไม่ได้คำนวณกำลัง</div>
+  </div>
+  <div class="sg">
+    <div class="sg-title">แรงใช้งานที่หลังฐาน</div>
+    <div class="inp-row "><span class="lbl">P แรงกดลง</span><span class="sym">=</span><input id="P" type="number" value="1000" step="100" min="0"><span class="unit">kg</span></div>
+    <div class="inp-row "><span class="lbl">M<sub>x</sub> รอบแกน X</span><span class="sym">=</span><input id="Mx" type="number" value="150" step="10"><span class="unit">kg-m</span></div>
+    <div class="inp-row "><span class="lbl">M<sub>y</sub> รอบแกน Y</span><span class="sym">=</span><input id="My" type="number" value="150" step="10"><span class="unit">kg-m</span></div>
+    <div class="inp-row "><span class="lbl">H<sub>x</sub> แนวนอน</span><span class="sym">=</span><input id="Hx" type="number" value="0" step="10"><span class="unit">kg</span></div>
+    <div class="inp-row "><span class="lbl">H<sub>y</sub> แนวนอน</span><span class="sym">=</span><input id="Hy" type="number" value="0" step="10"><span class="unit">kg</span></div>
+    <div class="inp-hint">แรงกระทำที่กึ่งกลางหลังฐาน P รวมน้ำหนักเสาแล้ว ไม่รวมน้ำหนักฐาน<br>M<sub>y</sub> และ H<sub>x</sub> ค่าบวกดันไปทาง +X ส่วน M<sub>x</sub> และ H<sub>y</sub> ดันไปทาง +Y<br>ตรวจพลิกคว่ำด้วย P ต่ำสุดที่เกิดพร้อมโมเมนต์ และตรวจแรงกดด้วย P สูงสุด</div>
+  </div>
+  <div class="sg">
+    <div class="sg-title">วัสดุและเกณฑ์</div>
+    <div class="inp-row "><span class="lbl">f<sub>c</sub>' ฐาน</span><span class="sym">=</span><input id="fc" type="number" value="240" step="10"><span class="unit">ksc</span></div>
+    <div class="inp-row "><span class="lbl">f<sub>c</sub>' พื้น</span><span class="sym">=</span><input id="fcf" type="number" value="240" step="10"><span class="unit">ksc</span></div>
+    <div class="inp-row "><span class="lbl">γ คอนกรีต</span><span class="sym">=</span><input id="gam" type="number" value="2400" step="50"><span class="unit">kg/m³</span></div>
+    <div class="inp-row "><span class="lbl">μ ฐานกับพื้น</span><span class="sym">=</span><input id="mu" type="number" value="0.4" step="0.05"><span class="unit"></span></div>
+    <div class="inp-row "><span class="lbl">FS พลิกคว่ำ</span><span class="sym">=</span><input id="FSo" type="number" value="1.5" step="0.1"><span class="unit"></span></div>
+    <div class="inp-row "><span class="lbl">FS ไถล</span><span class="sym">=</span><input id="FSs" type="number" value="1.5" step="0.1"><span class="unit"></span></div>
+    <div class="inp-row "><span class="lbl">LF ตัวคูณแรง</span><span class="sym">=</span><input id="LF" type="number" value="1.6" step="0.1"><span class="unit"></span></div>
+    <div class="inp-hint">μ = 0.4 และ FS = 1.5 เป็นค่าเริ่มต้นที่สมมติไว้ ผู้ออกแบบต้องยืนยันตามผิวพื้นจริง<br>LF ใช้ตรวจกำลังคอนกรีต 1.6 คือตัวคูณน้ำหนักจรใน ACI 318-19 ข้อ 5.3.1</div>
+  </div>
+  <div class="sg">
+    <div class="sg-title">เหล็กเสริมกันร้าวขั้นต่ำ</div>
+    <div class="inp-row"><span class="lbl">ขนาดเหล็ก DB</span><span class="sym"></span><select id="db"><option>10</option><option selected>12</option><option>16</option><option>20</option></select><span class="unit">mm</span></div>
+    <div class="inp-row"><span class="lbl">ระยะเรียง</span><span class="sym"></span><select id="sp"><option value="0">อัตโนมัติ</option><option>10</option><option>12.5</option><option>15</option><option>20</option><option>25</option><option>30</option></select><span class="unit">cm</span></div>
+    <div class="inp-row "><span class="lbl">ระยะหุ้ม</span><span class="sym">=</span><input id="cov" type="number" value="5" step="0.5"><span class="unit">cm</span></div>
+  </div>
+</div>
+
+<div class="main">
+  <div id="verdict" class="verdict p"></div>
+  <div class="sec-block" id="blk3d">
+    <div class="sec-hdr"><span class="sec-tag tag-blue">3D</span><span class="sec-title">รูป 3 มิติ (หน่วย cm)</span><span class="sec-ref" id="colRef"></span></div>
+    <div class="sec-body">
+      <div class="sc-tools"><label><input type="checkbox" id="shDim" checked> เส้นบอกขนาด</label><label><input type="checkbox" id="shBar"> เหล็กเสริม</label><button type="button" id="resetV">มุมเริ่มต้น</button></div>
+      <div class="scene-wrap"><div id="scene"></div></div>
+      <div class="note">ลากเพื่อหมุน ใช้ล้อเมาส์หรือสองนิ้วเพื่อซูม ความสูงเสาในรูปตัดให้พอดีภาพ ไม่ใช่ความสูงจริง</div>
+    </div>
+  </div>
+  <div class="two" id="blkRes">
+    <div class="sec-block"><div class="sec-hdr"><span class="sec-tag tag-teal">Pressure</span><span class="sec-title">แรงกดใต้ฐาน (แรงใช้งาน, ksc)</span></div><div class="sec-body"><div class="fig-box"><svg id="figQ" viewBox="0 0 400 400"></svg></div><div class="note" id="qNote"></div></div></div>
+    <div class="sec-block"><div class="sec-hdr"><span class="sec-tag tag-orange">Summary</span><span class="sec-title">สรุปผลการตรวจ</span></div><div class="sec-body"><div class="tbl-scroll"><table class="res-tbl"><thead><tr><th class="l">รายการ</th><th>ค่า</th><th>เกณฑ์</th><th class="c">ผล</th></tr></thead><tbody id="sumBody"></tbody></table></div></div></div>
+  </div>
+  <div class="sec-block" id="blkCalc"><div class="sec-hdr"><span class="sec-tag tag-green">Calc</span><span class="sec-title">รายการคำนวณ</span></div><div class="sec-body" id="detail"></div></div>
+  <div id="calcBook"></div>
+</div>
+</div>
+<script src="steel-sections.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+const fmt = (v, d = 0) => isFinite(v) ? v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—';
+const len = v => fmt(v, v % 1 ? 1 : 0);
+const PI = Math.PI, KSC = 0.0980665;   // 1 ksc = 0.0980665 MPa
+
+/* ══ steel column list (steel-sections.js) ══ */
+const DB = window.STEEL_DB;
+const STD = [['TIS', 'มอก. (ไทย)'], ['JIS', 'JIS (ญี่ปุ่น)'], ['AISC', 'AISC (อเมริกา)'], ['EN', 'EN (ยุโรป)']];
+const FAM = [['RHS', 'ท่อเหลี่ยม'], ['CHS', 'ท่อกลม'], ['H', 'H-beam'], ['I', 'I-beam'], ['C', 'รางน้ำ (C)'], ['LipC', 'C มีขอบพับ']];
+let items = [];
+function fillFam() {
+  const prev = $('fam').value, f = FAM.filter(x => DB[$('std').value][x[0]]);
+  $('fam').innerHTML = f.map(x => `<option value="${x[0]}">${x[1]}</option>`).join('');
+  $('fam').value = f.some(x => x[0] === prev) ? prev : f[0][0];
+}
+function fillSize(prefer) {
+  items = []; let h = '';
+  (DB[$('std').value][$('fam').value] || []).forEach(g => {
+    h += `<optgroup label="${g[0]}">` + g[1].map(r => `<option value="${items.push(r) - 1}">${r[0]}</option>`).join('') + '</optgroup>';
+  });
+  $('size').innerHTML = h;
+  let i = items.findIndex(r => r[0] === prefer);        // keep the same size, else start about 100 mm deep
+  if (i < 0) i = items.reduce((b, r, k) => Math.abs(r[1] - 100) < Math.abs(items[b][1] - 100) ? k : b, 0);
+  $('size').value = String(i);
+}
+/* column + illustrative base plate and bolts, mm (drawing only) */
+function column() {
+  const fam = $('fam').value, r = items[+$('size').value], rot = $('rot').value === '1';
+  const d = r[1], b = fam === 'CHS' ? r[1] : r[2], m = Math.max(d, b);
+  const bolt = m <= 125 ? 16 : m <= 250 ? 20 : m <= 450 ? 24 : 30;
+  const margin = Math.ceil(3.4 * bolt / 5) * 5, edge = Math.ceil(1.75 * bolt / 5) * 5, up = v => Math.ceil((v + 2 * margin) / 10) * 10;
+  const pd = up(d), pb = up(b);
+  return { fam, r, rot, d, b, name: r[0], bolt, edge, pd, pb, cx: (rot ? b : d) / 10, cy: (rot ? d : b) / 10, px: (rot ? pb : pd) / 10, py: (rot ? pd : pb) / 10 };
+}
+
+/* ══ geometry: pieces whose sides vary linearly with z (cm), z = 0 at the floor ══ */
+const simpson = (f, a, b) => b <= a ? 0 : (b - a) / 6 * (f(a) + 4 * f((a + b) / 2) + f(b));   // exact up to cubic
+function pieces(g) {
+  const out = [];
+  if (g.type !== 'frustum') out.push({ z0: 0, z1: g.H1, b0: g.B, b1: g.B, l0: g.L, l1: g.L, block: true });
+  if (g.type !== 'solid') {
+    const c = g.type === 'combo', z = c ? g.H1 : 0;
+    out.push({ z0: z, z1: z + g.H2, b0: c ? g.b2 : g.B, b1: g.bt, l0: c ? g.l2 : g.L, l1: g.lt });
+  }
+  out.forEach(p => {
+    const h = p.z1 - p.z0;
+    p.b = z => p.b0 + (p.b1 - p.b0) * (z - p.z0) / h; p.l = z => p.l0 + (p.l1 - p.l0) * (z - p.z0) / h;
+    p.V = simpson(z => p.b(z) * p.l(z), p.z0, p.z1);
+  });
+  return out;
+}
+/* vertical cut at distance c from the centre; dir 'x' cuts across B. Section A, S, depth and the volume outside */
+function cut(ps, dir, c) {
+  let A = 0, Q = 0, I = 0, V = 0, VM = 0, top = 0;
+  ps.forEach(p => {
+    const s = dir === 'x' ? p.b : p.l, w = dir === 'x' ? p.l : p.b, s0 = s(p.z0) / 2, s1 = s(p.z1) / 2;
+    if (s0 <= c + 1e-9) return;
+    const z1 = s1 >= c ? p.z1 : p.z0 + (s0 - c) / (s0 - s1) * (p.z1 - p.z0);
+    A += simpson(w, p.z0, z1); Q += simpson(z => w(z) * z, p.z0, z1); I += simpson(z => w(z) * z * z, p.z0, z1);
+    V += simpson(z => w(z) * (s(z) / 2 - c), p.z0, z1); VM += simpson(z => w(z) * (s(z) / 2 - c) ** 2 / 2, p.z0, z1);
+    top = Math.max(top, z1);
+  });
+  if (!(A > 0)) return null;
+  const zc = Q / A, Ic = I - A * zc * zc;
+  return { A, Sbot: Ic / zc, Stop: Ic / (top - zc), h: top, V, VM };
+}
+
+/* ══ contact pressure q = max(0, a + bξ + cη): no tension, exact polygon integrals (ξ = x/B, η = y/L) ══ */
+function clip(poly, f) {
+  const o = [];
+  for (let i = 0; i < poly.length; i++) {
+    const p = poly[i], q = poly[(i + 1) % poly.length], fp = f(p), fq = f(q);
+    if (fp >= 0) o.push(p);
+    if (fp * fq < 0) { const t = fp / (fp - fq); o.push([p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])]); }
+  }
+  return o;
+}
+function integ(poly, f) {        // degree-2 exact on each triangle
+  let s = 0; const m = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  for (let i = 1; i < poly.length - 1; i++) {
+    const a = poly[0], b = poly[i], c = poly[i + 1], ar = ((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])) / 2;
+    s += ar / 3 * (f(m(a, b)) + f(m(b, c)) + f(m(c, a)));
+  }
+  return s;
+}
+const UNIT = [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]];
+function solve3(M, r) {
+  const a = M.map((x, i) => [...x, r[i]]);
+  for (let i = 0; i < 3; i++) {
+    let k = i; for (let j = i + 1; j < 3; j++) if (Math.abs(a[j][i]) > Math.abs(a[k][i])) k = j;
+    [a[i], a[k]] = [a[k], a[i]]; if (Math.abs(a[i][i]) < 1e-30) return null;
+    for (let j = 0; j < 3; j++) if (j !== i) { const t = a[j][i] / a[i][i]; for (let n = i; n < 4; n++) a[j][n] -= t * a[i][n]; }
+  }
+  return a.map((x, i) => x[3] / x[i]);
+}
+function contact(ex, ey) {      // ex, ey = eccentricity / width; unit resultant on a unit square
+  if (!(Math.abs(ex) < .4999 && Math.abs(ey) < .4999)) return null;
+  const val = (p, u) => p[0] + p[1] * u[0] + p[2] * u[1];
+  let p = [1, 0, 0];
+  const steps = Math.max(1, Math.ceil(Math.max(Math.abs(ex), Math.abs(ey)) * 40));
+  for (let s = 1; s <= steps; s++) {
+    const r = [1, ex * s / steps, ey * s / steps];
+    const energy = q => { const g = clip(UNIT, u => val(q, u)); return integ(g, u => val(q, u) ** 2) / 2 - q[0] * r[0] - q[1] * r[1] - q[2] * r[2]; };
+    for (let it = 0; it < 80; it++) {
+      const g = clip(UNIT, u => val(p, u)), m = (i, j) => integ(g, u => [1, u[0], u[1]][i] * [1, u[0], u[1]][j]);
+      const n = solve3([0, 1, 2].map(i => [0, 1, 2].map(j => m(i, j))), r); if (!n) return null;
+      let t = 1, q = n; const E0 = energy(p);
+      while (t > 1e-6 && energy(q) > E0 + 1e-12 * Math.abs(E0)) { t /= 2; q = p.map((v, i) => v + t * (n[i] - v)); }
+      const d = Math.max(...q.map((v, i) => Math.abs(v - p[i]))) / Math.max(...q.map(Math.abs));
+      p = q; if (d < 1e-12) break;
+    }
+  }
+  const poly = clip(UNIT, u => val(p, u)), tot = f => integ(poly, u => val(p, u) * f(u));
+  const err = Math.max(Math.abs(tot(() => 1) - 1), Math.abs(tot(u => u[0]) - ex), Math.abs(tot(u => u[1]) - ey));
+  if (!(err < 1e-6)) return null;
+  return {
+    p, poly, ratio: integ(poly, () => 1), q: u => Math.max(0, val(p, u)), max: Math.max(...UNIT.map(u => val(p, u))),
+    beyond(dir, side, c) {      // force and first moment outside the cut
+      const k = dir === 'x' ? 0 : 1, g = clip(poly, u => side * u[k] - c);
+      return g.length < 3 ? [0, 0] : [integ(g, u => val(p, u)), integ(g, u => val(p, u) * (side * u[k] - c))];
+    },
+    inside(a, b) {
+      let g = poly; [u => a - u[0], u => a + u[0], u => b - u[1], u => b + u[1]].forEach(f => { g = clip(g, f); });
+      return g.length < 3 ? 0 : integ(g, u => val(p, u));
+    }
+  };
+}
+
+/* ══ minimum crack-control steel: straight mats, hoops and face bars ══ */
+const nBar = (L, s) => L <= 0 ? 0 : Math.ceil(L / s - 1e-9) + 1;
+function cage(g, ps, db, s, cov) {
+  const Ab = PI * db * db / 400;
+  const hx = (p, z) => p.b(z) / 2 - cov * Math.hypot(1, (p.b0 - p.b1) / 2 / (p.z1 - p.z0)), hy = (p, z) => p.l(z) / 2 - cov * Math.hypot(1, (p.l0 - p.l1) / 2 / (p.z1 - p.z0));
+  const bot = ps[0], top = ps[ps.length - 1], step = ps.length === 2 && (g.b2 < g.B - .5 || g.l2 < g.L - .5), H = top.z1;
+  const mats = [], mat = (p, z) => { const X = hx(p, z), Y = hy(p, z); mats.push({ z, X, Y, nx: nBar(2 * Y, s), ny: nBar(2 * X, s) }); };   // nx = bars running along X
+  mat(bot, cov); mat(top, H - cov); if (step) mat(bot, bot.z1 - cov);
+  const groups = step || ps.length === 1 ? ps.map(p => [p]) : [ps];
+  const verts = groups.map(gr => {
+    const p0 = gr[0], z0 = p0 === bot ? cov : p0.z0, X = hx(p0, z0), Y = hy(p0, z0), nx = nBar(2 * X, s), ny = nBar(2 * Y, s);
+    const V = gr.reduce((a, p) => a + p.V, 0), h = gr[gr.length - 1].z1 - p0.z0, n = 2 * (nx + ny) - 4;
+    return { gr, nx, ny, n, As: n * Ab, Aavg: V / h, req: .0018 * V / h };
+  });
+  const nl = Math.max(0, nBar(H - 2 * cov, s) - 2), hoops = [];
+  for (let i = 1; i <= nl; i++) { const z = cov + (H - 2 * cov) * i / (nl + 1), p = ps.find(q => z <= q.z1 + 1e-9); hoops.push({ z, X: hx(p, z), Y: hy(p, z) }); }
+  const AsX = (mats.reduce((a, m) => a + m.nx, 0) + 2 * nl) * Ab, AsY = (mats.reduce((a, m) => a + m.ny, 0) + 2 * nl) * Ab;
+  const AgX = ps.reduce((a, p) => a + simpson(p.l, p.z0, p.z1), 0), AgY = ps.reduce((a, p) => a + simpson(p.b, p.z0, p.z1), 0);
+  const smax = Math.min(5 * H, 45), fit = H > 2 * cov + db / 5 && mats.every(m => m.X > 0 && m.Y > 0);
+  return { db, s, cov, mats, verts, hoops, nl, AsX, AsY, AgX, AgY, rX: .0018 * AgX, rY: .0018 * AgY, smax, fit,
+    ok: fit && s <= smax && AsX >= .0018 * AgX && AsY >= .0018 * AgY && verts.every(v => v.As >= v.req) };
+}
+function autoCage(g, ps, db, sp, cov) {
+  if (sp > 0) return cage(g, ps, db, sp, cov);
+  let c; for (const s of [30, 25, 20, 15, 12.5, 10]) { c = cage(g, ps, db, s, cov); if (c.ok) break; }
+  return c;
+}
+
+/* ══ calculation (kg, cm) ══ */
+let R = null;
+window._R = () => R;
+function calc() {
+  const g = { type: $('type').value }; ['B', 'L', 'H1', 'b2', 'l2', 'bt', 'lt', 'H2'].forEach(k => { g[k] = num(k); });
+  const fr = g.type !== 'solid', cb = g.type === 'combo', show = (c, on) => document.querySelectorAll(c).forEach(e => { e.style.display = on ? '' : 'none'; });
+  show('.g-block', g.type !== 'frustum'); show('.g-combo', cb); show('.g-fr', fr);
+  const err = [], warn = [], col = column();
+  const P = num('P'), Mx = num('Mx') * 100, My = num('My') * 100, Hx = num('Hx'), Hy = num('Hy');
+  const fc = num('fc'), fcf = num('fcf'), gam = num('gam') / 1e6, mu = num('mu'), FSo = num('FSo'), FSs = num('FSs'), LF = num('LF'), cov = num('cov');
+  if (!(g.B > 0 && g.L > 0)) err.push('B และ L ต้องมากกว่า 0');
+  if (g.type !== 'frustum' && !(g.H1 > 0)) err.push('H₁ ต้องมากกว่า 0');
+  if (fr && !(g.H2 > 0 && g.bt > 0 && g.lt > 0)) err.push('ขนาดพีระมิดต้องมากกว่า 0');
+  if (cb && (g.b2 > g.B || g.l2 > g.L)) err.push('ก้นพีระมิดต้องไม่ใหญ่กว่าฐานสี่เหลี่ยมตัน');
+  if (fr && (g.bt > (cb ? g.b2 : g.B) || g.lt > (cb ? g.l2 : g.L))) err.push('หลังฐานต้องไม่ใหญ่กว่าก้นพีระมิด');
+  if (P < 0) err.push('P ต้องเป็นแรงกด (ไม่ติดลบ) เพราะฐานไม่ได้ยึดกับพื้น');
+  if (!(fc > 0 && fcf > 0 && gam > 0 && LF > 0 && mu >= 0 && cov > 0 && FSo > 0 && FSs > 0)) err.push('ค่าวัสดุและเกณฑ์ต้องมากกว่า 0');
+  if (!err.length && (col.cx > (fr ? g.bt : g.B) || col.cy > (fr ? g.lt : g.L))) err.push('เสาใหญ่กว่าหลังฐาน กรุณาเพิ่มขนาดหลังฐานหรือลดขนาดเสา');
+  if (err.length) { R = { err, g, col }; renderErr(); return; }
+  if (col.px > (fr ? g.bt : g.B) || col.py > (fr ? g.lt : g.L)) warn.push('แผ่นฐานที่จัดให้อัตโนมัติใหญ่กว่าหลังฐาน');
+
+  const ps = pieces(g), H = ps[ps.length - 1].z1, V = ps.reduce((a, p) => a + p.V, 0), W = V * gam, N = P + W, A = g.B * g.L;
+  const Mby = My + Hx * H, Mbx = Mx + Hy * H, ex = Mby / N, ey = Mbx / N;      // My tips along X, Mx tips along Y
+  const FSx = Mby ? N * g.B / 2 / Math.abs(Mby) : Infinity, FSy = Mbx ? N * g.L / 2 / Math.abs(Mbx) : Infinity;
+  const Hr = Math.hypot(Hx, Hy), FSsl = Hr ? mu * N / Hr : Infinity;
+  const kern = 6 * Math.abs(ex) / g.B + 6 * Math.abs(ey) / g.L, ct = contact(ex / g.B, ey / g.L), qmax = ct ? ct.max * N / A : NaN;
+  const phi = .6, ft = .42 * Math.sqrt(fc * KSC) / KSC, v1 = .11 * Math.sqrt(fc * KSC) / KSC;
+  const S = { qu: LF * qmax, qcap: phi * .85 * Math.min(fc, fcf) };
+
+  // horizontal sections: P + weight above, M + H·arm (ACI 318-19 Table 14.5.4.1)
+  ps.forEach(p => {
+    for (let i = 0; i <= 40; i++) {
+      const z = p.z0 + (p.z1 - p.z0) * i / 40, b = p.b(z), l = p.l(z);
+      const Wa = gam * ps.reduce((a, q) => a + simpson(t => q.b(t) * q.l(t), Math.max(z, q.z0), q.z1), 0);
+      const Nu = LF * (P + Wa), m1 = LF * Math.abs(My + Hx * (H - z)), m2 = LF * Math.abs(Mx + Hy * (H - z)), Sx = l * b * b / 6, Sy = b * l * l / 6;
+      const ten = m1 / Sx + m2 / Sy - Nu / (b * l), Pn = .6 * fc * b * l * (1 - (H / (32 * Math.min(b, l))) ** 2);
+      const com = Pn > 0 ? Nu / (phi * Pn) + (m1 / Sx + m2 / Sy) / (phi * .85 * fc) : Infinity;
+      if (!S.hz || ten > S.hz.ten) S.hz = { z, b, l, Nu, m1, m2, Sx, Sy, ten, cap: phi * ft };
+      if (!S.hc || com > S.hc.com) S.hc = { z, com };
+    }
+  });
+  // vertical sections outside the column face (steel ignored, ACI 14.5.1.6)
+  if (ct) [['x', g.B, col.cx / 2], ['y', g.L, col.cy / 2]].forEach(([dir, D, c0]) => [1, -1].forEach(side => {
+    const cs = []; for (let i = 0; i < 120; i++) cs.push(c0 + (D / 2 - c0) * i / 120);
+    if (cb) { const e = (dir === 'x' ? g.b2 : g.l2) / 2; if (e > c0 && e < D / 2) cs.push(e); }
+    cs.forEach(c => {
+      const k = cut(ps, dir, c); if (!k) return;
+      const [r, m] = ct.beyond(dir, side, c / D), Mu = LF * (m * N * D - gam * k.VM), Vu = LF * Math.abs(r * N - gam * k.V), Sm = Mu >= 0 ? k.Sbot : k.Stop;
+      const Mc = phi * Math.min(ft * Sm, .85 * fc * (Mu >= 0 ? k.Stop : k.Sbot)), rf = Math.abs(Mu) / Mc, Vc = phi * v1 * k.A;
+      if (!S.fl || rf > S.fl.r) S.fl = { dir, side, c, Mu, Sm, h: k.h, cap: Mc, r: rf };
+      if (c - c0 >= k.h - 1e-9 && (!S.sh || Vu / Vc > S.sh.r)) S.sh = { dir, side, c, Vu, A: k.A, cap: Vc, r: Vu / Vc };
+    });
+  }));
+  // two-way shear at h/2 from the column face and from a change of thickness (ACI 14.4.3.4.1)
+  const per = [[col.cx / 2, col.cy / 2, H]]; if (cb && (g.b2 < g.B || g.l2 < g.L)) per.push([g.b2 / 2, g.l2 / 2, g.H1]);
+  if (ct) per.forEach(([a, b, h]) => {
+    const x = a + h / 2, y = b + h / 2; if (x >= g.B / 2 || y >= g.L / 2) return;
+    const hh = Math.min(cut(ps, 'x', x).h, cut(ps, 'y', y).h), bo = 4 * (x + y), be = Math.max(a, b) / Math.min(a, b);
+    const cap = phi * Math.min(v1 * (1 + 2 / be), 2 * v1) * bo * hh, Vu = LF * N * (1 - ct.inside(x / g.B, y / g.L));
+    if (!S.pu || Vu / cap > S.pu.r) S.pu = { bo, h: hh, Vu, cap, r: Vu / cap };
+  });
+  const lat = Math.min(...['b', 'l'].map(k => ps.reduce((a, p) => a + simpson(p[k], p.z0, p.z1), 0) / H)), slender = H / lat;
+  const st = autoCage(g, ps, num('db'), num('sp'), cov);
+  const shear = s => [s ? `${fmt(s.Vu)} kg` : ct ? 'อยู่นอกฐาน' : 'ฐานพลิก', s ? `≤ ${fmt(s.cap)} kg` : '—', ct ? !s || s.r <= 1 : false];
+  const ck = [
+    ['พลิกคว่ำแนว X', `FS ${isFinite(FSx) ? fmt(FSx, 2) : '∞'}`, `≥ ${fmt(FSo, 2)}`, FSx >= FSo],
+    ['พลิกคว่ำแนว Y', `FS ${isFinite(FSy) ? fmt(FSy, 2) : '∞'}`, `≥ ${fmt(FSo, 2)}`, FSy >= FSo],
+    ['ไถล', Hr ? `FS ${fmt(FSsl, 2)}` : 'ไม่มีแรงแนวนอน', `≥ ${fmt(FSs, 2)}`, FSsl >= FSs],
+    ['แรงกดคอนกรีตฐานและพื้น', ct ? `${fmt(S.qu, 2)} ksc` : 'ฐานพลิก', `≤ ${fmt(S.qcap, 1)} ksc`, S.qu <= S.qcap],
+    ['แรงดึงหน้าตัดแนวนอน', `${fmt(Math.max(0, S.hz.ten), 2)} ksc`, `≤ ${fmt(S.hz.cap, 2)} ksc`, S.hz.ten <= S.hz.cap],
+    ['แรงอัดร่วมโมเมนต์', fmt(S.hc.com, 3), '≤ 1.000', S.hc.com <= 1],
+    ['โมเมนต์ดัดปีกฐาน', S.fl ? `${fmt(Math.abs(S.fl.Mu) / 100, 1)} kg-m` : 'ฐานพลิก', S.fl ? `≤ ${fmt(S.fl.cap / 100, 1)} kg-m` : '—', !!S.fl && S.fl.r <= 1],
+    ['เฉือนทางเดียว', ...shear(S.sh)], ['เฉือนทะลุ', ...shear(S.pu)],
+    ['ความสูงฐานรวม', `${fmt(H, 1)} cm`, '≥ 20 cm', H >= 20],
+    ['ความสูง / ด้านแคบเฉลี่ย', fmt(slender, 2), '≤ 3', slender <= 3],
+    ['เหล็กกันร้าว', `DB${st.db} @ ${len(st.s)} cm`, `ρ ≥ 0.0018, s ≤ ${fmt(st.smax)} cm`, st.ok]];
+  if (ct && ct.ratio < .5) warn.push(`ฐานสัมผัสพื้นเพียง ${fmt(ct.ratio * 100, 0)}% ของพื้นที่`);
+  R = { err, warn, g, col, ps, H, V, W, N, A, P, Mx, My, Hx, Hy, Mbx, Mby, ex, ey, FSx, FSy, FSsl, FSo, FSs, Hr, mu, kern, ct, qmax, S, ft, v1, fc, fcf, gam, LF, slender, st, ck, ok: ck.every(c => c[3]) };
+  render();
+}
+
+/* ══ output ══ */
+const TYPE = { solid: 'สี่เหลี่ยมตัน', frustum: 'พีระมิดหัวตัด', combo: 'พีระมิดหัวตัดบนฐานสี่เหลี่ยมตัน' };
+const colName = c => `${FAM.find(f => f[0] === c.fam)[1]} ${c.name}`;
+const failed = () => R.ck.filter(c => !c[3]).map(c => c[0]).join(', ');
+function renderErr() {
+  $('verdict').className = 'verdict f'; $('verdict').innerHTML = 'ข้อมูลไม่ถูกต้อง' + R.err.map(e => `<div>${e}</div>`).join('');
+  ['sumBody', 'detail', 'figQ', 'qNote', 'colRef'].forEach(i => { $(i).innerHTML = ''; });
+  $('calcBook').innerHTML = `<p>ข้อมูลไม่ถูกต้อง: ${R.err.join(', ')}</p>`;
+  if (window._draw3D) window._draw3D();
+}
+function sections() {      // [title, ref, [[symbol, expression, …]], note]
+  const { g, S, ct, st } = R, m = v => fmt(v / 100, 1), full = ct && R.kern <= 1 + 1e-9, out = [], a = v => `${fmt(v, 2)} cm²`;
+  const where = s => `ฝั่ง ${s.side > 0 ? '+' : '−'}${s.dir.toUpperCase()} ห่างศูนย์กลาง ${fmt(s.c, 1)} cm`;
+  out.push(['น้ำหนักฐานและแรงลัพธ์ที่พื้น', '', [
+    ...R.ps.map(p => p.block ? ['V<sub>1</sub>', 'B·L·H<sub>1</sub>', `${len(p.b0)} × ${len(p.l0)} × ${len(p.z1)} / 10<sup>6</sup>`, `${fmt(p.V / 1e6, 4)} m³`]
+      : ['V<sub>2</sub>', 'H<sub>2</sub>/6 · (A<sub>ล่าง</sub> + 4A<sub>กลาง</sub> + A<sub>บน</sub>)', `${len(p.z1 - p.z0)}/6 × (${fmt(p.b0 * p.l0)} + 4×${fmt((p.b0 + p.b1) * (p.l0 + p.l1) / 4)} + ${fmt(p.b1 * p.l1)}) / 10<sup>6</sup>`, `${fmt(p.V / 1e6, 4)} m³`]),
+    ['W', 'γ·V', `${fmt(R.gam * 1e6)} × ${fmt(R.V / 1e6, 4)}`, `${fmt(R.W)} kg`], ['N', 'P + W', `${fmt(R.P)} + ${fmt(R.W)}`, `${fmt(R.N)} kg`],
+    ['ΣM<sub>y</sub>', 'M<sub>y</sub> + H<sub>x</sub>·H', `${m(R.My)} + ${fmt(R.Hx)} × ${fmt(R.H / 100, 2)}`, `${m(R.Mby)} kg-m`], ['ΣM<sub>x</sub>', 'M<sub>x</sub> + H<sub>y</sub>·H', `${m(R.Mx)} + ${fmt(R.Hy)} × ${fmt(R.H / 100, 2)}`, `${m(R.Mbx)} kg-m`],
+    ['e<sub>x</sub>', 'ΣM<sub>y</sub> / N', `${fmt(R.ex, 2)} cm`], ['e<sub>y</sub>', 'ΣM<sub>x</sub> / N', `${fmt(R.ey, 2)} cm`]], 'H คือความสูงฐานรวม · ΣM<sub>y</sub> ทำให้พลิกไปทางแนว X และ ΣM<sub>x</sub> ไปทางแนว Y']);
+  const fs = (s, D, d, n, M, F) => M ? [s, `N·(${d}/2) / |ΣM<sub>${n}</sub>|`, `${fmt(R.N)} × ${fmt(D / 200, 3)} / ${m(Math.abs(M))}`, fmt(F, 2)] : [s, '∞ (ไม่มีโมเมนต์)'];
+  out.push(['เสถียรภาพ (แรงใช้งาน)', '', [fs('FS<sub>X</sub>', g.B, 'B', 'y', R.Mby, R.FSx), fs('FS<sub>Y</sub>', g.L, 'L', 'x', R.Mbx, R.FSy),
+    R.Hr ? ['FS<sub>ไถล</sub>', 'μN / √(H<sub>x</sub>² + H<sub>y</sub>²)', `${fmt(R.mu, 2)} × ${fmt(R.N)} / ${fmt(R.Hr)}`, fmt(R.FSsl, 2)] : ['FS<sub>ไถล</sub>', '∞ (ไม่มีแรงแนวนอน)']], `ต้องการ FS พลิกคว่ำ ≥ ${fmt(R.FSo, 2)} และ FS ไถล ≥ ${fmt(R.FSs, 2)}`]);
+  const q = [['k', '6|e<sub>x</sub>|/B + 6|e<sub>y</sub>|/L', `${fmt(R.kern, 3)} ${full ? '≤ 1 สัมผัสเต็มพื้นที่' : '> 1 ฐานเผยอบางส่วน'}`]];
+  if (ct) {
+    if (full) q.push(['q<sub>max</sub>', 'N/A · (1 + k)', `${fmt(R.N)}/${fmt(R.A)} × (1 + ${fmt(R.kern, 3)})`, `${fmt(R.qmax, 3)} ksc`]);
+    else { const f = R.N / R.A, t = (v, s) => `${v < 0 ? '−' : '+'} ${fmt(Math.abs(v), 5)}${s}`; q.push(['q(x, y)', `${fmt(ct.p[0] * f, 4)} ${t(ct.p[1] * f / g.B, 'x')} ${t(ct.p[2] * f / g.L, 'y')} ≥ 0`], ['q<sub>max</sub>', 'q ที่มุมกดมากสุด', `${fmt(R.qmax, 3)} ksc`]); }
+    q.push(['A<sub>c</sub>/A', `${fmt(ct.ratio * 100, 1)}% (ส่วนที่สัมผัสพื้น)`], ['q<sub>u</sub>', 'LF·q<sub>max</sub>', `${fmt(R.LF, 2)} × ${fmt(R.qmax, 3)}`, `${fmt(S.qu, 2)} ksc`]);
+  }
+  q.push(['φB<sub>n</sub>/A', "φ·0.85·min(f<sub>c</sub>')", `0.60 × 0.85 × ${fmt(Math.min(R.fc, R.fcf))}`, `${fmt(S.qcap, 1)} ksc`]);
+  out.push(['แรงกดใต้ฐาน', 'ACI 318-19 14.5.6', q, !ct ? 'แรงลัพธ์อยู่นอกฐาน ฐานพลิก จึงหาแรงกดไม่ได้' : full ? '' : 'สัมประสิทธิ์ของ q(x, y) ได้จากสมดุล ΣN, ΣM<sub>x</sub>, ΣM<sub>y</sub> โดยพื้นรับแรงดึงไม่ได้ x, y เป็น cm วัดจากกึ่งกลางฐาน']);
+  const z = S.hz, k = [["φf<sub>t</sub>", "φ·0.42·√f<sub>c</sub>' (MPa)", `0.60 × 0.42 × √${fmt(R.fc * KSC, 2)} MPa`, `${fmt(z.cap, 2)} ksc`],
+    ['f<sub>t,u</sub>', 'M<sub>uy</sub>/S<sub>y</sub> + M<sub>ux</sub>/S<sub>x</sub> − P<sub>u</sub>/A<sub>g</sub>', `${fmt(z.m1)}/${fmt(z.Sx)} + ${fmt(z.m2)}/${fmt(z.Sy)} − ${fmt(z.Nu)}/${fmt(z.b * z.l)}`, `${fmt(z.ten, 2)} ksc (ที่ z = ${fmt(z.z, 1)} cm ขนาด ${len(z.b)} × ${len(z.l)} cm)`],
+    ['อัดร่วมดัด', 'P<sub>u</sub>/φP<sub>n</sub> + M<sub>u</sub>/φM<sub>n</sub>', `${fmt(S.hc.com, 3)} (ที่ z = ${fmt(S.hc.z, 1)} cm)`]];
+  if (S.fl) k.push(['M<sub>u</sub> ปีกฐาน', 'LF·(∫q·s dA − โมเมนต์น้ำหนักปีก)', `${m(S.fl.Mu)} kg-m (${where(S.fl)} ลึก ${fmt(S.fl.h, 1)} cm)`], ['φM<sub>n</sub>', 'φ·f<sub>t</sub>·S<sub>m</sub>', `${fmt(z.cap, 2)} × ${fmt(S.fl.Sm)} / 100`, `${m(S.fl.cap)} kg-m`]);
+  if (S.sh) k.push(['V<sub>u</sub> ทางเดียว', 'LF·|∫q dA − W<sub>ปีก</sub>|', `${fmt(S.sh.Vu)} kg (${where(S.sh)})`], ['φV<sub>n</sub>', "φ·0.11·√f<sub>c</sub>'·A<sub>หน้าตัด</sub>", `0.60 × ${fmt(R.v1, 2)} × ${fmt(S.sh.A)}`, `${fmt(S.sh.cap)} kg`]);
+  if (S.pu) k.push(['V<sub>u</sub> ทะลุ', 'LF·∫q dA นอกเส้นรอบรูป', `${fmt(S.pu.Vu)} kg`], ['φV<sub>n</sub>', "φ·min[0.11(1+2/β), 0.22]·√f<sub>c</sub>'·b<sub>o</sub>h", `${fmt(S.pu.cap)} kg (b<sub>o</sub> = ${fmt(S.pu.bo, 1)}, h = ${fmt(S.pu.h, 1)} cm)`]);
+  out.push(['กำลังคอนกรีตแบบไม่นับเหล็กเสริม', 'ACI 318-19 บทที่ 14, φ = 0.60', k, 's คือระยะจากหน้าตัดที่ตรวจ · ตรวจทุกระดับความสูงและทุกระยะจากหน้าเสาถึงขอบฐาน แสดงเฉพาะจุดวิกฤต' + (ct && !S.sh ? ' · หน้าตัดเฉือนทางเดียวที่ระยะ h จากหน้าเสาอยู่นอกฐาน' : '') + (ct && !S.pu ? ' · เส้นรอบรูปเฉือนทะลุอยู่นอกฐาน' : '')]);
+  const bars = M => `แนว X ${M.nx} เส้น, แนว Y ${M.ny} เส้น`, part = i => st.verts.length > 1 ? (i ? ' พีระมิด' : ' ฐานล่าง') : '', e = [];
+  [['X', st.AgX, st.rX, st.AsX], ['Y', st.AgY, st.rY, st.AsY]].forEach(v => e.push([`A<sub>s</sub> แนว ${v[0]}`, '0.0018·A<sub>g</sub>', `0.0018 × ${fmt(v[1])}`, `${a(v[2])} (ใช้ ${a(v[3])})`]));
+  st.verts.forEach((v, i) => e.push([`A<sub>s</sub> แนวตั้ง${part(i)}`, '0.0018·A<sub>เฉลี่ย</sub>', `0.0018 × ${fmt(v.Aavg)}`, `${a(v.req)} (ใช้ ${v.n}-DB${st.db} = ${a(v.As)})`]));
+  e.push(['ตะแกรงล่าง', bars(st.mats[0])], ['ตะแกรงบน', bars(st.mats[1])]); if (st.mats[2]) e.push(['ตะแกรงบนฐานล่าง', bars(st.mats[2])]);
+  e.push(['ปลอกรอบฐาน', `${st.nl} ชั้น`], ['ระยะเรียงสูงสุด', 'min(5h, 45 cm)', `${fmt(st.smax)} cm (ใช้ ${len(st.s)} cm)`]);
+  out.push(['เหล็กเสริมกันร้าวขั้นต่ำ', 'ACI 318-19 24.4.3', e, (st.fit ? '' : 'ฐานเล็กเกินไปสำหรับระยะหุ้มที่กำหนด · ') + 'นำอัตราส่วนเหล็กกันร้าวของแผ่นพื้นมาใช้เป็นเกณฑ์ทั้ง 3 ทิศทาง']);
+  return out;
+}
+const ASSUME = ['พื้นแข็งเกร็ง ไม่ทรุดและไม่แอ่น แรงกดใต้ฐานกระจายเป็นระนาบและไม่มีแรงดึง', 'ฐานวางบนพื้นโดยไม่ยึดกับพื้น ความมั่นคงมาจาก P และน้ำหนักฐาน', 'ตัวคูณแรง LF คูณ P โมเมนต์ แรงแนวนอน และน้ำหนักฐานเท่ากันทั้งหมด', 'ไม่ได้ตรวจเสา แผ่นฐาน สลักเกลียว แรงกดเฉพาะที่ใต้แผ่นฐาน และกำลังของแผ่นพื้นด้านล่าง'];
+function render() {
+  const { warn, ck, ok, ct, col } = R;
+  $('verdict').className = 'verdict ' + (ok ? 'p' : 'f');
+  $('verdict').innerHTML = (ok ? '✔ ผ่านทุกรายการ' : `✘ ไม่ผ่าน: ${failed()}`) + warn.map(w => `<div>⚠ ${w}</div>`).join('');
+  $('colRef').innerHTML = `${colName(col)} · แผ่นฐาน ${fmt(col.px * 10)}×${fmt(col.py * 10)}×10 mm · 4-M${col.bolt}`;
+  const rows = ck.map(c => `<tr><td class="l">${c[0]}</td><td class="r">${c[1]}</td><td class="r">${c[2]}</td><td class="c ${c[3] ? 'ok' : 'ng'}">${c[3] ? 'ผ่าน' : 'ไม่ผ่าน'}</td></tr>`).join('');
+  $('sumBody').innerHTML = rows;
+  const secs = sections();
+  $('detail').innerHTML = secs.map((s, i) => `<div class="dsec"><h3>${i + 1}. ${s[0]}<span>${s[1]}</span></h3>${s[2].map(e => `<div class="calc-line"><span class="k">${e[0]}</span><span>= ${e.slice(1, -1).concat(`<b>${e[e.length - 1]}</b>`).join(' = ')}</span></div>`).join('')}${s[3] ? `<div class="note" style="margin-top:3px">${s[3]}</div>` : ''}</div>`).join('')
+    + `<div class="note">ขอบเขตการคำนวณ: ${ASSUME.join(' · ')}</div>`;
+  drawQ($('figQ'), false);
+  $('qNote').innerHTML = ct ? `จุดสีเหลืองคือตำแหน่งแรงลัพธ์ N = ${fmt(R.N)} kg · q<sub>max</sub> = ${fmt(R.qmax, 3)} ksc · สัมผัสพื้น ${fmt(ct.ratio * 100, 1)}%${ct.ratio < .9999 ? ' ส่วนสีเทาคือบริเวณที่เผยอ' : ''}` : '<span class="ng">แรงลัพธ์อยู่นอกฐาน ฐานพลิก</span>';
+  book(rows, secs);
+  if (window._draw3D) window._draw3D();
+}
+function drawQ(svg, light) {
+  const { g, ct, N, A, ex, ey } = R, sc = 270 / Math.max(g.B, g.L), w = g.B * sc, h = g.L * sc, X = x => 200 + x * sc, Y = y => 196 - y * sc;
+  const t = light ? '#1a2233' : '#fff', dim = light ? '#556' : 'rgba(255,255,255,.7)';
+  const T = (x, y, s, c, a = 'middle', z = 11) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" text-anchor="${a}" font-size="${z}" font-family="IBM Plex Mono,IBM Plex Sans Thai">${s}</text>`;
+  let o = `<rect x="${X(-g.B / 2)}" y="${Y(g.L / 2)}" width="${w}" height="${h}" fill="${light ? '#e5e7eb' : '#2b3038'}"/>`;
+  if (ct) {
+    const n = 14, p = ct.p;   // coloured bands between equal-pressure lines
+    for (let i = 0; i < n; i++) {
+      const pl = clip(ct.poly, u => p[0] + p[1] * u[0] + p[2] * u[1] - ct.max * i / n); if (pl.length < 3) continue;
+      o += `<polygon points="${pl.map(u => `${X(u[0] * g.B).toFixed(1)},${Y(u[1] * g.L).toFixed(1)}`).join(' ')}" fill="hsl(${(205 - 200 * (i + .5) / n).toFixed(0)} ${light ? 75 : 65}% ${light ? 72 : 42}%)"/>`;
+    }
+    UNIT.forEach(c => { o += T(X(c[0] * g.B) - Math.sign(c[0]) * 12, Y(c[1] * g.L) + (c[1] > 0 ? -6 : 14), fmt(ct.q(c) * N / A, 3), t); });
+  }
+  o += `<rect x="${X(-g.B / 2)}" y="${Y(g.L / 2)}" width="${w}" height="${h}" fill="none" stroke="${t}" stroke-width="1.4"/><path d="M${X(0)} ${Y(g.L / 2)}V${Y(-g.L / 2)}M${X(-g.B / 2)} ${Y(0)}H${X(g.B / 2)}" stroke="${dim}" stroke-dasharray="4 3" fill="none"/>`;
+  o += `<path d="M${X(g.B / 6)} ${Y(0)}L${X(0)} ${Y(g.L / 6)}L${X(-g.B / 6)} ${Y(0)}L${X(0)} ${Y(-g.L / 6)}Z" fill="none" stroke="${t}" stroke-dasharray="2 2"/>`;
+  if (ct) o += `<circle cx="${X(ex)}" cy="${Y(ey)}" r="5" fill="#f5c842" stroke="#000"/>`;
+  o += T(X(g.B / 2) + 8, Y(0) + 4, '+X', dim, 'start') + T(X(0), Y(g.L / 2) - 18, '+Y', dim) + T(200, Y(-g.L / 2) + 34, `B = ${len(g.B)} cm · L = ${len(g.L)} cm · เส้นประข้าวหลามตัด = kern`, dim, 'middle', 10);
+  svg.innerHTML = o;
+}
+function book(rows, secs) {
+  const { g, col } = R, date = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+  const L = (n, s, v, u) => `<tr><td class="l">${n}</td><td>${s || '—'}</td><td class="r">${v}</td><td>${u || '—'}</td></tr>`, hd = (k, t, r) => `<h2 class="rp-h">${k} — ${t}${r ? `<span class="rp-hr2">${r}</span>` : ''}</h2>`, head = '<tr><th>รายการ</th><th>สัญลักษณ์</th><th>ค่า</th><th>หน่วย</th></tr>';
+  const t1 = L('รูปทรง', '', TYPE[g.type]) + L('ก้นฐาน', 'B × L', `${len(g.B)} × ${len(g.L)}`, 'cm') + (g.type !== 'frustum' ? L('สูงสี่เหลี่ยมตัน', 'H<sub>1</sub>', len(g.H1), 'cm') : '') + (g.type === 'combo' ? L('ก้นพีระมิด', 'b<sub>2</sub> × l<sub>2</sub>', `${len(g.b2)} × ${len(g.l2)}`, 'cm') : '') + (g.type !== 'solid' ? L('หลังฐาน', 'b<sub>t</sub> × l<sub>t</sub>', `${len(g.bt)} × ${len(g.lt)}`, 'cm') + L('สูงพีระมิด', 'H<sub>2</sub>', len(g.H2), 'cm') : '') + L('น้ำหนักฐาน', 'W', fmt(R.W), 'kg') + L('เสา', '', colName(col));
+  const t2 = L('แรงกด', 'P', fmt(R.P), 'kg') + L('โมเมนต์', 'M<sub>x</sub> / M<sub>y</sub>', `${fmt(R.Mx / 100, 1)} / ${fmt(R.My / 100, 1)}`, 'kg-m') + L('แรงแนวนอน', 'H<sub>x</sub> / H<sub>y</sub>', `${fmt(R.Hx)} / ${fmt(R.Hy)}`, 'kg') + L('กำลังคอนกรีต ฐาน / พื้น', "f<sub>c</sub>'", `${fmt(R.fc)} / ${fmt(R.fcf)}`, 'ksc') + L('น้ำหนักคอนกรีต', 'γ', fmt(R.gam * 1e6), 'kg/m³') + L('สัมประสิทธิ์แรงเสียดทาน', 'μ', fmt(R.mu, 2)) + L('ตัวคูณแรง', 'LF', fmt(R.LF, 2)) + L('ระยะหุ้ม', '', len(R.st.cov), 'cm');
+  const eq = e => `<div class="rp-eq">${e.slice(1).map((x, k) => `<div class="rp-l">${k ? '' : e[0]}</div><div class="rp-e">=</div><div class="rp-x">${k === e.length - 2 ? `<b>${x}</b>` : x}</div>`).join('')}</div>`;
+  const h = `<div class="rp-c2t"><div>${hd(1, 'ขนาดฐาน')}<table class="rp-tb">${head}${t1}</table></div><div>${hd(2, 'แรงใช้งานและวัสดุ')}<table class="rp-tb">${head}${t2}</table></div></div>`
+    + `<div class="rp-figs"><div class="rp-fig"><img class="im3a" alt="">ฐานและเสา (cm)</div><div class="rp-fig"><img class="im3b" alt="">เหล็กเสริม DB${R.st.db} @ ${len(R.st.s)} cm</div></div>`
+    + `<div class="rp-c2t rp-keep"><div>${hd(3, 'สรุปผลการตรวจ')}<table class="rp-tb"><tr><th>รายการ</th><th>ค่า</th><th>เกณฑ์</th><th>ผล</th></tr>${rows}</table></div><div class="rp-fig"><svg id="figQP" viewBox="0 0 400 400" style="width:78mm"></svg>แรงกดใต้ฐาน (ksc)<div class="rp-ov" style="text-align:left">${R.ok ? 'ผ่านทุกรายการ' : 'ไม่ผ่าน: ' + failed()}${R.warn.length ? ' · ' + R.warn.join(' · ') : ''}</div></div></div>`
+    + secs.map((s, i) => hd(i + 4, s[0], s[1]) + `<div class="rp-bd">${s[2].map(eq).join('')}</div>${s[3] ? `<div class="rp-nt">${s[3]}</div>` : ''}`).join('')
+    + hd(secs.length + 4, 'ขอบเขตการคำนวณ') + ASSUME.map(a => `<div class="rp-nt">• ${a}</div>`).join('');
+  $('calcBook').innerHTML = `<table class="rp-pg"><thead><tr><td><div class="rp-hd"><div><div class="rp-ttl">FREESTANDING COLUMN BASE — ฐานเสาแบบตั้งพื้น</div><div class="rp-st">RIGID FLOOR · NO TENSION CONTACT · ACI 318-19 CHAPTER 14</div></div><div class="rp-hr">${date}<br>CivilToolsKit — Automated Calculation</div></div></td></tr></thead>`
+    + `<tfoot><tr><td><div class="rp-ft">COLUMN BASE — CivilToolsKit · พิมพ์ ${date} · เอกสารนี้สร้างโดยโปรแกรม โปรดตรวจสอบโดยวิศวกรผู้ควบคุม</div></td></tr></tfoot><tbody><tr><td>${h}</td></tr></tbody></table>`;
+  drawQ($('figQP'), true);
+}
+
+/* ══ events ══ */
+$('std').innerHTML = STD.map(s => `<option value="${s[0]}">${s[1]}</option>`).join('');
+try { const s = localStorage.getItem('steelStd'); if (STD.some(x => x[0] === s)) $('std').value = s; } catch (e) {}
+$('std').addEventListener('change', () => { try { localStorage.setItem('steelStd', $('std').value); } catch (e) {} const n = (items[+$('size').value] || [])[0]; fillFam(); fillSize(n); calc(); });
+$('fam').addEventListener('change', () => { fillSize(); calc(); });
+['type', 'size', 'rot', 'db', 'sp'].forEach(i => $(i).addEventListener('change', calc));
+document.querySelectorAll('.sidebar input').forEach(e => e.addEventListener('input', calc));
+$('btn-print').addEventListener('click', () => { if (window._snap3D) window._snap3D(); setTimeout(() => window.print(), 80); });
+fillFam(); fillSize(); calc();
+</script>
+<script type="module">
+let THREE, OrbitControls;
+const $ = id => document.getElementById(id), host = $('scene');
+try { THREE = await import('three'); ({ OrbitControls } = await import('three/addons/controls/OrbitControls.js')); }
+catch (e) { host.innerHTML = '<div style="color:#fff;padding:24px;text-align:center">รูป 3 มิติต้องใช้อินเทอร์เน็ต (โหลด Three.js ไม่ได้) ผลคำนวณยังใช้ได้ตามปกติ</div>'; throw e; }
+
+// model in cm; three.js x = X, y = up, z = −Y
+const DARK = { con: 0xaab2bf, edge: 0x1b2230, floor: 0x3a4354, steel: 0x3f7fc4, plate: 0x8fa3ba, bolt: 0xe0b040, dim: 0x7fe3f5, txt: '#ffffff', halo: 'rgba(15,17,23,.85)', bar: 0xf0883e, vert: 0xf5c842, hoop: 0x22d3ee };
+const LIGHT = { con: 0xd3d7dd, edge: 0x30363f, floor: 0xeceff3, steel: 0x4a7fb5, plate: 0x8c9aab, bolt: 0xb58517, dim: 0x1a365d, txt: '#12233d', halo: 'rgba(255,255,255,.9)', bar: 0xc2560c, vert: 0xa67c00, hoop: 0x0e7490 };
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); host.appendChild(renderer.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 1, 20000), ctl = new OrbitControls(camera, renderer.domElement);
+ctl.enableDamping = true; ctl.dampingFactor = .12;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa3b5, 1.5));
+const sun = new THREE.DirectionalLight(0xffffff, 1.9); sun.position.set(3, 6, 4.5); scene.add(sun);
+let grp = new THREE.Group(), key = ''; scene.add(grp);
+const V = (x, y, z) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0);
+
+function colShape(col) {       // depth along x, mm → cm
+  const r = col.r.map(v => typeof v === 'number' ? v / 10 : v), x = r[1] / 2, y = col.b / 20, sh = new THREE.Shape();
+  const poly = pts => pts.forEach((p, i) => i ? sh.lineTo(...p) : sh.moveTo(...p));
+  const round = (s, X, Y, q) => { s.moveTo(-X + q, -Y); s.lineTo(X - q, -Y); s.absarc(X - q, -Y + q, q, -Math.PI / 2, 0); s.lineTo(X, Y - q); s.absarc(X - q, Y - q, q, 0, Math.PI / 2); s.lineTo(-X + q, Y); s.absarc(-X + q, Y - q, q, Math.PI / 2, Math.PI); s.lineTo(-X, -Y + q); s.absarc(-X + q, -Y + q, q, Math.PI, 1.5 * Math.PI); };
+  if (col.fam === 'H' || col.fam === 'I') { const w = r[3] / 2, f = r[4]; poly([[-x, -y], [-x + f, -y], [-x + f, -w], [x - f, -w], [x - f, -y], [x, -y], [x, y], [x - f, y], [x - f, w], [-x + f, w], [-x + f, y], [-x, y]]); }
+  else if (col.fam === 'C') { const w = r[3], f = r[4]; poly([[-x, -y], [x, -y], [x, y], [x - f, y], [x - f, -y + w], [-x + f, -y + w], [-x + f, y], [-x, y]]); }
+  else if (col.fam === 'LipC') { const c = r[3], t = r[4]; poly([[-x, -y], [x, -y], [x, y], [x - c, y], [x - c, y - t], [x - t, y - t], [x - t, -y + t], [-x + t, -y + t], [-x + t, y - t], [-x + c, y - t], [-x + c, y], [-x, y]]); }
+  else if (col.fam === 'RHS') { const t = r[3], h = new THREE.Path(); round(sh, x, y, 2 * t); round(h, x - t, y - t, t); sh.holes.push(h); }
+  else { const h = new THREE.Path(); sh.absarc(0, 0, x, 0, 2 * Math.PI); h.absarc(0, 0, x - r[2], 0, 2 * Math.PI); sh.holes.push(h); }
+  return sh;
+}
+function build(R, C, o) {
+  const G = new THREE.Group(), { g, col, ps, H, st } = R, S = Math.max(g.B, g.L, H * 1.3), lineR = S * .0017;
+  const mat = (c, x = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .75, metalness: .05, ...x });
+  const rod = (a, b, r, m, seg = 8) => { const d = b.clone().sub(a), h = d.length(); if (h < 1e-6) return; const k = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), m); k.position.copy(a).addScaledVector(d, .5); k.quaternion.setFromUnitVectors(UP, d.normalize()); G.add(k); };
+  const edges = m => m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 25), new THREE.LineBasicMaterial({ color: C.edge })));
+  // concrete
+  const cm = mat(C.con, o.bars ? { transparent: true, opacity: .2, depthWrite: false } : {}), em = new THREE.MeshBasicMaterial({ color: o.bars ? C.con : C.edge });
+  ps.forEach(p => {
+    const q = (z, b, l) => [[-b / 2, z, l / 2], [b / 2, z, l / 2], [b / 2, z, -l / 2], [-b / 2, z, -l / 2]], v = [...q(p.z0, p.b0, p.l0), ...q(p.z1, p.b1, p.l1)], a = [];
+    [[0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7], [4, 5, 6, 7], [3, 2, 1, 0]].forEach(f => [0, 1, 2, 0, 2, 3].forEach(i => a.push(...v[f[i]])));
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); geo.computeVertexNormals(); G.add(new THREE.Mesh(geo, cm));
+    [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(e => rod(V(...v[e[0]]), V(...v[e[1]]), lineR * .8, em, 5));
+  });
+  // floor
+  const fl = new THREE.Mesh(new THREE.BoxGeometry(g.B + S, S * .04, g.L + S), mat(C.floor)); fl.position.y = -S * .02 - .05; edges(fl); G.add(fl);
+  // steel column, 10 mm base plate, 4 bolts with nut and washer
+  const hc = Math.max(S * .5, Math.max(col.d, col.b) * .16), cg = new THREE.Group();
+  const cmsh = new THREE.Mesh(new THREE.ExtrudeGeometry(colShape(col), { depth: hc, bevelEnabled: false, curveSegments: 16 }), mat(C.steel, { metalness: .25, roughness: .5, side: THREE.DoubleSide }));
+  cmsh.rotation.x = -Math.PI / 2; cmsh.position.y = H + 1; edges(cmsh); cg.add(cmsh);
+  const pl = new THREE.Mesh(new THREE.BoxGeometry(col.pd / 10, 1, col.pb / 10), mat(C.plate, { metalness: .3, roughness: .5 })); pl.position.y = H + .5; edges(pl); cg.add(pl);
+  const D = col.bolt / 10, bm = mat(C.bolt, { metalness: .45, roughness: .4 }), T = H + 1, lo = o.bars ? H - Math.min(H * .6, 12 * D) : H, top = T + .3 + 1.25 * D;
+  const cyl = (r, h, y, x, z, seg) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), bm); m.position.set(x, y, z); if (seg === 6) edges(m); cg.add(m); };
+  [-1, 1].forEach(i => [-1, 1].forEach(j => {
+    const x = i * (col.pd / 2 - col.edge) / 10, z = j * (col.pb / 2 - col.edge) / 10;
+    cyl(D, .3, T + .15, x, z, 24); cyl(D * .87, .8 * D, T + .3 + .4 * D, x, z, 6); cyl(D / 2, top - lo, (top + lo) / 2, x, z, 14);
+    if (o.bars) cyl(D * .87, .8 * D, lo + .4 * D, x, z, 6);
+  }));
+  if (col.rot) cg.rotation.y = Math.PI / 2;
+  G.add(cg);
+  // crack-control cage
+  if (o.bars && st.fit) {
+    const q = st.db / 20, mk = c => mat(c, { metalness: .3, roughness: .5 }), mb = mk(C.bar), mv = mk(C.vert), mh = mk(C.hoop), at = (n, i, X) => n > 1 ? -X + 2 * X * i / (n - 1) : 0;
+    st.mats.forEach((m, k) => {
+      const y2 = m.z + (k ? -2 : 2) * q;
+      for (let i = 0; i < m.nx; i++) { const y = at(m.nx, i, m.Y); rod(V(-m.X, m.z, y), V(m.X, m.z, y), q, mb); }
+      for (let i = 0; i < m.ny; i++) { const x = at(m.ny, i, m.X); rod(V(x, y2, -m.Y), V(x, y2, m.Y), q, mb); }
+    });
+    st.hoops.forEach(h => { const a = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(c => V(c[0] * h.X, h.z, c[1] * h.Y)); a.forEach((p, i) => rod(p, a[(i + 1) % 4], q, mh)); });
+    const inner = (p, z, u) => V(u[0] * (p.b(z) / 2 - st.cov * Math.hypot(1, (p.b0 - p.b1) / 2 / (p.z1 - p.z0)) - 2 * q), z, u[1] * (p.l(z) / 2 - st.cov * Math.hypot(1, (p.l0 - p.l1) / 2 / (p.z1 - p.z0)) - 2 * q));
+    st.verts.forEach(v => {
+      const pts = [];
+      for (let i = 0; i < v.nx; i++) pts.push([at(v.nx, i, 1), -1], [at(v.nx, i, 1), 1]);
+      for (let i = 1; i < v.ny - 1; i++) pts.push([-1, at(v.ny, i, 1)], [1, at(v.ny, i, 1)]);
+      const first = v.gr[0], last = v.gr[v.gr.length - 1];
+      pts.forEach(u => {
+        const path = [inner(first, first.z0 || st.cov, u)];
+        if (first.z0 > 0) path.unshift(path[0].clone().setY(st.cov));          // pyramid bars run straight down into the block
+        if (last !== first) path.push(inner(last, last.z0, u));
+        path.push(inner(last, last.z1 - st.cov, u));
+        for (let i = 1; i < path.length; i++) rod(path[i - 1], path[i], q, mv);
+      });
+    });
+  }
+  // dimension lines
+  if (o.dims) {
+    const dm = new THREE.MeshBasicMaterial({ color: C.dim }), f = v => String(+v.toFixed(1));
+    const label = (s, p) => {
+      const c = document.createElement('canvas'), x = c.getContext('2d'), fn = '600 56px "IBM Plex Sans",Arial,sans-serif'; x.font = fn;
+      c.width = Math.ceil(x.measureText(s).width) + 30; c.height = 76; x.font = fn; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = 12;
+      x.strokeStyle = C.halo; x.strokeText(s, c.width / 2, 40); x.fillStyle = C.txt; x.fillText(s, c.width / 2, 40);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })), h = S * (o.big || .075); sp.scale.set(h * c.width / 76, h, 1); sp.position.copy(p); sp.renderOrder = 10; G.add(sp);
+    };
+    const tip = (p, u, l) => { const c = new THREE.Mesh(new THREE.ConeGeometry(l * .28, l, 12), dm); c.position.copy(p).addScaledVector(u, -l / 2); c.quaternion.setFromUnitVectors(UP, u); G.add(c); };
+    const dim = (a, e, dir, off, s) => {
+      const p = a.clone().addScaledVector(dir, off), q = e.clone().addScaledVector(dir, off), u = q.clone().sub(p).normalize(), l = Math.min(S * .035, p.distanceTo(q) * .3);
+      rod(p, q, lineR, dm); tip(q, u, l); tip(p, u.clone().negate(), l);
+      [[a, p], [e, q]].forEach(([w, t]) => rod(w.clone().addScaledVector(dir, S * .012), t.clone().addScaledVector(dir, S * .02), lineR * .6, dm));
+      label(s, p.clone().add(q).multiplyScalar(.5).addScaledVector(dir, S * .06));
+    };
+    const o1 = S * .13, o2 = S * .27, fr = V(0, 0, 1), rt = V(1, 0, 0), lf = V(-1, 0, 0), hb = g.B / 2, hl = g.L / 2, combo = g.type === 'combo';
+    dim(V(-hb, 0, hl), V(hb, 0, hl), fr, o2, `B = ${f(g.B)}`); dim(V(hb, 0, hl), V(hb, 0, -hl), rt, o2, `L = ${f(g.L)}`);
+    if (combo && (g.b2 < g.B || g.l2 < g.L)) { const y = g.H1, p = g.b2 / 2, q = g.l2 / 2; dim(V(-p, y, q), V(p, y, q), fr, hl - q + o1 * .8, `b₂ = ${f(g.b2)}`); dim(V(p, y, q), V(p, y, -q), rt, hb - p + o1 * .8, `l₂ = ${f(g.l2)}`); }
+    if (g.type !== 'solid') { const p = g.bt / 2, q = g.lt / 2; dim(V(-p, H, q), V(p, H, q), fr, o1, `bt = ${f(g.bt)}`); dim(V(p, H, q), V(p, H, -q), rt, o1, `lt = ${f(g.lt)}`); }
+    const vd = (z0, z1, off, s) => dim(V(-hb, z0, hl), V(-hb, z1, hl), lf, off, s);
+    if (combo) { vd(0, g.H1, o1, `H₁ = ${f(g.H1)}`); vd(g.H1, H, o1, `H₂ = ${f(g.H2)}`); vd(0, H, o1 + S * .34, `H = ${f(H)}`); } else vd(0, H, o1, `${g.type === 'solid' ? 'H₁' : 'H₂'} = ${f(H)}`);
+    const ox = V(-hb - S * .42, .2, hl + S * .38), al = S * .17;                   // axes on the floor
+    [['+X', rt], ['+Y', V(0, 0, -1)]].forEach(([s, u]) => { const e = ox.clone().addScaledVector(u, al); rod(ox, e, lineR * 1.5, dm); tip(e, u, S * .04); label(s, e.clone().addScaledVector(u, S * .06)); });
+  }
+  return G;
+}
+function kill(G) { G.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); }
+function frame(cam, G, target) {        // centre the model and fit it in the view
+  const dir = V(.62, .5, 1).normalize(), tv = Math.tan(cam.fov * Math.PI / 360), th = tv * cam.aspect, r = V(0, 1, 0).cross(dir).normalize(), u = dir.clone().cross(r), pts = [];
+  G.updateMatrixWorld(true);
+  G.traverse(o => { if (!o.isMesh && !o.isSprite) return; o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox, m = o.isSprite ? new THREE.Matrix4().makeBasis(r.clone().multiplyScalar(o.scale.x), u.clone().multiplyScalar(o.scale.y), dir).setPosition(o.position) : o.matrixWorld;
+    for (let i = 0; i < 8; i++) pts.push(V(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(m)); });
+  const c = new THREE.Box3().setFromPoints(pts).getCenter(V(0, 0, 0)); let dist = 1;
+  for (let k = 0; k < 12; k++) {
+    dist = 0; const q = pts.map(p => { const d = p.clone().sub(c), a = [d.dot(r), d.dot(u), d.dot(dir)]; dist = Math.max(dist, a[2] + Math.abs(a[0]) / th, a[2] + Math.abs(a[1]) / tv); return a; });
+    const mid = n => { const v = q.map(a => a[n] / (dist - a[2])); return (Math.max(...v) + Math.min(...v)) / 2 * dist; }; c.addScaledVector(r, mid(0)).addScaledVector(u, mid(1));
+  }
+  dist *= 1.04; cam.position.copy(c).addScaledVector(dir, dist); cam.near = dist / 100; cam.far = dist * 10; cam.lookAt(c); cam.updateProjectionMatrix(); if (target) target.copy(c);
+}
+const ready = () => { const r = window._R(); return r && !r.err.length ? r : null; };
+let timer;
+window._draw3D = () => {
+  const r = ready(); scene.remove(grp); kill(grp); grp = r ? build(r, DARK, { dims: $('shDim').checked, bars: $('shBar').checked, big: host.clientWidth < 600 ? .105 : 0 }) : new THREE.Group(); scene.add(grp);
+  if (!r) return;
+  const k = JSON.stringify([r.g, r.col.d]); if (k !== key) { key = k; frame(camera, grp, ctl.target); ctl.update(); }
+  clearTimeout(timer); timer = setTimeout(window._snap3D, 500);
+};
+window._snap3D = () => {                // light pictures for the printed sheet
+  clearTimeout(timer); const r = ready(); if (!r) return;
+  const w = host.clientWidth, h = host.clientHeight, pr = renderer.getPixelRatio(), cam = new THREE.PerspectiveCamera(32, 1.12, 1, 20000);
+  scene.remove(grp); renderer.setPixelRatio(1); renderer.setSize(1120, 1000, false); renderer.setClearColor(0xffffff, 1);
+  [['.im3a', { dims: true, bars: false, big: .095 }], ['.im3b', { dims: false, bars: true }]].forEach(([s, o]) => {
+    const G = build(r, LIGHT, o), im = document.querySelector(s); scene.add(G); frame(cam, G); renderer.render(scene, cam); if (im) im.src = renderer.domElement.toDataURL('image/png'); scene.remove(G); kill(G);
+  });
+  renderer.setClearColor(0, 0); renderer.setPixelRatio(pr); renderer.setSize(w || 600, h || 540); scene.add(grp); renderer.render(scene, camera);
+};
+$('shDim').addEventListener('change', window._draw3D); $('shBar').addEventListener('change', window._draw3D);
+$('resetV').addEventListener('click', () => { frame(camera, grp, ctl.target); ctl.update(); });
+let lw = 0, lh = 0;
+(function loop() {
+  requestAnimationFrame(loop); const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+  if (w !== lw || h !== lh) { const re = Math.abs(w - lw) > 40; lw = w; lh = h; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); if (re) { key = ''; window._draw3D(); } }
+  ctl.update(); renderer.render(scene, camera);
+})();
+if (document.fonts) await document.fonts.ready;
+window._draw3D();
+</script>
+<script src="mobile-tabs.js"></script>
+<script>
+initMobileTabs({after:'.hdr', top:52, tabs:[
+  {label:'ข้อมูล', el:'.sidebar'},
+  {label:'รูป 3D', el:'#blk3d'},
+  {label:'ผลตรวจ', el:'#blkRes'},
+  {label:'คำนวณ', el:'#blkCalc'}]});
+</script>
+<script src="print-cols.js"></script><!-- iPhone/Safari: จัดรายการคำนวณ 2 คอลัมน์ตอนพิมพ์ -->
+</body></html>
