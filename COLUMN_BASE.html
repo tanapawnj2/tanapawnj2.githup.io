@@ -174,7 +174,7 @@ sub{bottom:-.3em}sup{top:-.4em}
     <div class="inp-row"><span class="lbl">รูปแบบ</span><span class="sym"></span><select id="fam"></select><span class="unit"></span></div>
     <div class="inp-row"><span class="lbl">ขนาด</span><span class="sym"></span><select id="size"></select><span class="unit"></span></div>
     <div class="inp-row"><span class="lbl">ความลึกเสา</span><span class="sym"></span><select id="rot"><option value="0">ขนานแกน X</option><option value="1">ขนานแกน Y</option></select><span class="unit"></span></div>
-    <div class="inp-hint">แผ่นฐานหนา 10 mm และสลักเกลียว 4 ตัวจัดขนาดให้อัตโนมัติเพื่อแสดงรูปเท่านั้น ไม่ได้คำนวณกำลัง</div>
+    <div class="inp-hint">Base Plate หนา 10 mm และ Bolt 4 ตัว ใส่ไว้ประกอบรูป ไม่ได้ออกแบบ</div>
   </div>
   <div class="sg">
     <div class="sg-title">แรงใช้งานที่หลังฐาน</div>
@@ -183,7 +183,7 @@ sub{bottom:-.3em}sup{top:-.4em}
     <div class="inp-row "><span class="lbl">M<sub>y</sub> รอบแกน Y</span><span class="sym">=</span><input id="My" type="number" value="150" step="10"><span class="unit">kg-m</span></div>
     <div class="inp-row "><span class="lbl">H<sub>x</sub> แนวนอน</span><span class="sym">=</span><input id="Hx" type="number" value="0" step="10"><span class="unit">kg</span></div>
     <div class="inp-row "><span class="lbl">H<sub>y</sub> แนวนอน</span><span class="sym">=</span><input id="Hy" type="number" value="0" step="10"><span class="unit">kg</span></div>
-    <div class="inp-hint">แรงกระทำที่กึ่งกลางหลังฐาน P รวมน้ำหนักเสาแล้ว ไม่รวมน้ำหนักฐาน<br>M<sub>y</sub> และ H<sub>x</sub> ค่าบวกดันไปทาง +X ส่วน M<sub>x</sub> และ H<sub>y</sub> ดันไปทาง +Y<br>ตรวจพลิกคว่ำด้วย P ต่ำสุดที่เกิดพร้อมโมเมนต์ และตรวจแรงกดด้วย P สูงสุด</div>
+    <div class="inp-hint">แรงที่กึ่งกลางหลังฐาน P ให้รวมน้ำหนักเสามาด้วย ส่วนน้ำหนักฐานโปรแกรมคิดให้<br>M<sub>y</sub> และ H<sub>x</sub> ค่าบวกดันไปทาง +X ส่วน M<sub>x</sub> และ H<sub>y</sub> ดันไปทาง +Y<br>เช็คพลิกคว่ำใช้ P น้อยสุดที่มาพร้อมโมเมนต์ เช็คแรงกดใช้ P มากสุด</div>
   </div>
   <div class="sg">
     <div class="sg-title">วัสดุและเกณฑ์</div>
@@ -194,7 +194,7 @@ sub{bottom:-.3em}sup{top:-.4em}
     <div class="inp-row "><span class="lbl">FS พลิกคว่ำ</span><span class="sym">=</span><input id="FSo" type="number" value="1.5" step="0.1"><span class="unit"></span></div>
     <div class="inp-row "><span class="lbl">FS ไถล</span><span class="sym">=</span><input id="FSs" type="number" value="1.5" step="0.1"><span class="unit"></span></div>
     <div class="inp-row "><span class="lbl">LF ตัวคูณแรง</span><span class="sym">=</span><input id="LF" type="number" value="1.6" step="0.1"><span class="unit"></span></div>
-    <div class="inp-hint">μ = 0.4 และ FS = 1.5 เป็นค่าเริ่มต้นที่สมมติไว้ ผู้ออกแบบต้องยืนยันตามผิวพื้นจริง<br>LF ใช้ตรวจกำลังคอนกรีต 1.6 คือตัวคูณน้ำหนักจรใน ACI 318-19 ข้อ 5.3.1</div>
+    <div class="inp-hint">μ = 0.4 และ FS = 1.5 เป็นค่าสมมติ ให้แก้ตามผิวพื้นจริงและเกณฑ์ที่ใช้<br>LF ใช้ตอนเช็คกำลังคอนกรีต ค่า 1.6 มาจากตัวคูณ LL ใน ACI 318-19 ข้อ 5.3.1</div>
   </div>
   <div class="sg">
     <div class="sg-title">เหล็กเสริมกันร้าวขั้นต่ำ</div>
@@ -211,7 +211,7 @@ sub{bottom:-.3em}sup{top:-.4em}
     <div class="sec-body">
       <div class="sc-tools"><label><input type="checkbox" id="shDim" checked> เส้นบอกขนาด</label><label><input type="checkbox" id="shLd" checked> แรงกระทำ</label><label><input type="checkbox" id="shBar"> เหล็กเสริม</label><button type="button" id="resetV">มุมเริ่มต้น</button></div>
       <div class="scene-wrap"><div id="scene"></div></div>
-      <div class="note">ลากเพื่อหมุน ใช้ล้อเมาส์หรือสองนิ้วเพื่อซูม ความสูงเสาในรูปตัดให้พอดีภาพ ไม่ใช่ความสูงจริง<br>ลูกศรสีแดงคือแรงใช้งานที่กรอก หัวลูกศรชี้ทิศที่แรงกระทำ ตัวเลขเป็นขนาดไม่ติดเครื่องหมาย ความยาวลูกศรไม่ได้วาดตามสเกล และไม่แสดงแรงที่เป็น 0<br><b>แรงวาดไว้ที่ปลายบนของเสาเพื่อให้ดูง่าย การคำนวณใช้แรงที่ระดับหลังฐาน ไม่รวมโมเมนต์จาก H × ความสูงเสา</b><br><b>หมายเหตุ: Base Plate, Bolt และ Nut เป็นเพียงการแสดงภาพเท่านั้น ยังไม่ได้พิจารณาออกแบบ</b></div>
+      <div class="note">ลากเพื่อหมุน · ล้อเมาส์หรือสองนิ้วเพื่อซูม · ความสูงเสาและความยาวลูกศรไม่ตามสเกล<br>ทิศแรงดูจากหัวลูกศร ตัวเลขไม่ใส่เครื่องหมายลบ แรงที่เป็น 0 ไม่แสดง<br><b>เขียนแรงไว้ที่ปลายเสา แต่คำนวณที่หลังฐาน ยังไม่รวมโมเมนต์จาก H × ความสูงเสา</b><br><b>หมายเหตุ: Base Plate, Bolt และ Nut เป็นเพียงการแสดงภาพเท่านั้น ยังไม่ได้พิจารณาออกแบบ</b></div>
     </div>
   </div>
   <div class="two" id="blkRes">
@@ -397,11 +397,11 @@ function calc() {
   if (fr && !(g.H2 > 0 && g.bt > 0 && g.lt > 0)) err.push('ขนาดพีระมิดต้องมากกว่า 0');
   if (cb && (g.b2 > g.B || g.l2 > g.L)) err.push('ก้นพีระมิดต้องไม่ใหญ่กว่าฐานสี่เหลี่ยมตัน');
   if (fr && (g.bt > (cb ? g.b2 : g.B) || g.lt > (cb ? g.l2 : g.L))) err.push('หลังฐานต้องไม่ใหญ่กว่าก้นพีระมิด');
-  if (P < 0) err.push('P ต้องเป็นแรงกด (ไม่ติดลบ) เพราะฐานไม่ได้ยึดกับพื้น');
+  if (P < 0) err.push('P ติดลบไม่ได้ ฐานไม่ได้ยึดกับพื้นจึงรับแรงถอนไม่ได้');
   if (!(fc > 0 && fcf > 0 && gam > 0 && LF > 0 && mu >= 0 && cov > 0 && FSo > 0 && FSs > 0)) err.push('ค่าวัสดุและเกณฑ์ต้องมากกว่า 0');
-  if (!err.length && (col.cx > (fr ? g.bt : g.B) || col.cy > (fr ? g.lt : g.L))) err.push('เสาใหญ่กว่าหลังฐาน กรุณาเพิ่มขนาดหลังฐานหรือลดขนาดเสา');
+  if (!err.length && (col.cx > (fr ? g.bt : g.B) || col.cy > (fr ? g.lt : g.L))) err.push('เสาใหญ่กว่าหลังฐาน ให้ขยายหลังฐานหรือลดขนาดเสา');
   if (err.length) { R = { err, g, col }; renderErr(); return; }
-  if (col.px > (fr ? g.bt : g.B) || col.py > (fr ? g.lt : g.L)) warn.push('แผ่นฐานที่จัดให้อัตโนมัติใหญ่กว่าหลังฐาน');
+  if (col.px > (fr ? g.bt : g.B) || col.py > (fr ? g.lt : g.L)) warn.push('Base Plate ในรูปใหญ่กว่าหลังฐาน');
 
   const ps = pieces(g), H = ps[ps.length - 1].z1, V = ps.reduce((a, p) => a + p.V, 0), W = V * gam, N = P + W, A = g.B * g.L;
   const Mby = My + Hx * H, Mbx = Mx + Hy * H, ex = Mby / N, ey = Mbx / N;      // My tips along X, Mx tips along Y
@@ -458,7 +458,7 @@ function calc() {
     ['ความสูงฐานรวม', `${fmt(H, 1)} cm`, '≥ 20 cm', H >= 20],
     ['ความสูง / ด้านแคบเฉลี่ย', fmt(slender, 2), '≤ 3', slender <= 3],
     ['เหล็กกันร้าว', `DB${st.db} @ ${len(st.s)} cm`, `ρ ≥ 0.0018, s ≤ ${fmt(st.smax)} cm`, st.ok]];
-  if (ct && ct.ratio < .5) warn.push(`ฐานสัมผัสพื้นเพียง ${fmt(ct.ratio * 100, 0)}% ของพื้นที่`);
+  if (ct && ct.ratio < .5) warn.push(`ฐานสัมผัสพื้นแค่ ${fmt(ct.ratio * 100, 0)}% ของพื้นที่`);
   R = { err, warn, g, col, ps, H, V, W, N, A, P, Mx, My, Hx, Hy, Mbx, Mby, ex, ey, FSx, FSy, FSsl, FSo, FSs, Hr, mu, kern, ct, qmax, S, ft, v1, fc, fcf, gam, LF, slender, st, ck, ok: ck.every(c => c[3]) };
   render();
 }
@@ -468,9 +468,9 @@ const TYPE = { solid: 'สี่เหลี่ยมตัน', frustum: 'พ�
 const colName = c => `${FAM.find(f => f[0] === c.fam)[1]} ${c.name}`;
 const failed = () => R.ck.filter(c => !c[3]).map(c => c[0]).join(', ');
 function renderErr() {
-  $('verdict').className = 'verdict f'; $('verdict').innerHTML = 'ข้อมูลไม่ถูกต้อง' + R.err.map(e => `<div>${e}</div>`).join('');
+  $('verdict').className = 'verdict f'; $('verdict').innerHTML = 'ข้อมูลที่กรอกใช้ไม่ได้' + R.err.map(e => `<div>${e}</div>`).join('');
   ['sumBody', 'detail', 'figQ', 'qNote', 'colRef'].forEach(i => { $(i).innerHTML = ''; });
-  $('calcBook').innerHTML = `<p>ข้อมูลไม่ถูกต้อง: ${R.err.join(', ')}</p>`;
+  $('calcBook').innerHTML = `<p>ข้อมูลที่กรอกใช้ไม่ได้: ${R.err.join(', ')}</p>`;
   if (window._draw3D) window._draw3D();
 }
 function sections() {      // [title, ref, [[symbol, expression, …]], note]
@@ -481,46 +481,46 @@ function sections() {      // [title, ref, [[symbol, expression, …]], note]
       : ['V<sub>2</sub>', 'H<sub>2</sub>/6 · (A<sub>ล่าง</sub> + 4A<sub>กลาง</sub> + A<sub>บน</sub>)', `${len(p.z1 - p.z0)}/6 × (${fmt(p.b0 * p.l0)} + 4×${fmt((p.b0 + p.b1) * (p.l0 + p.l1) / 4)} + ${fmt(p.b1 * p.l1)}) / 10<sup>6</sup>`, `${fmt(p.V / 1e6, 4)} m³`]),
     ['W', 'γ·V', `${fmt(R.gam * 1e6)} × ${fmt(R.V / 1e6, 4)}`, `${fmt(R.W)} kg`], ['N', 'P + W', `${fmt(R.P)} + ${fmt(R.W)}`, `${fmt(R.N)} kg`],
     ['ΣM<sub>y</sub>', 'M<sub>y</sub> + H<sub>x</sub>·H', `${m(R.My)} + ${fmt(R.Hx)} × ${fmt(R.H / 100, 2)}`, `${m(R.Mby)} kg-m`], ['ΣM<sub>x</sub>', 'M<sub>x</sub> + H<sub>y</sub>·H', `${m(R.Mx)} + ${fmt(R.Hy)} × ${fmt(R.H / 100, 2)}`, `${m(R.Mbx)} kg-m`],
-    ['e<sub>x</sub>', 'ΣM<sub>y</sub> / N', `${fmt(R.ex, 2)} cm`], ['e<sub>y</sub>', 'ΣM<sub>x</sub> / N', `${fmt(R.ey, 2)} cm`]], 'H คือความสูงฐานรวม · ΣM<sub>y</sub> ทำให้พลิกไปทางแนว X และ ΣM<sub>x</sub> ไปทางแนว Y']);
+    ['e<sub>x</sub>', 'ΣM<sub>y</sub> / N', `${fmt(R.ex, 2)} cm`], ['e<sub>y</sub>', 'ΣM<sub>x</sub> / N', `${fmt(R.ey, 2)} cm`]], 'H = ความสูงฐานรวม · ΣM<sub>y</sub> พลิกตามแนว X, ΣM<sub>x</sub> พลิกตามแนว Y']);
   const fs = (s, D, d, n, M, F) => M ? [s, `N·(${d}/2) / |ΣM<sub>${n}</sub>|`, `${fmt(R.N)} × ${fmt(D / 200, 3)} / ${m(Math.abs(M))}`, fmt(F, 2)] : [s, '∞ (ไม่มีโมเมนต์)'];
   out.push(['เสถียรภาพ (แรงใช้งาน)', '', [fs('FS<sub>X</sub>', g.B, 'B', 'y', R.Mby, R.FSx), fs('FS<sub>Y</sub>', g.L, 'L', 'x', R.Mbx, R.FSy),
-    R.Hr ? ['FS<sub>ไถล</sub>', 'μN / √(H<sub>x</sub>² + H<sub>y</sub>²)', `${fmt(R.mu, 2)} × ${fmt(R.N)} / ${fmt(R.Hr)}`, fmt(R.FSsl, 2)] : ['FS<sub>ไถล</sub>', '∞ (ไม่มีแรงแนวนอน)']], `ต้องการ FS พลิกคว่ำ ≥ ${fmt(R.FSo, 2)} และ FS ไถล ≥ ${fmt(R.FSs, 2)}`]);
-  const q = [['k', '6|e<sub>x</sub>|/B + 6|e<sub>y</sub>|/L', `${fmt(R.kern, 3)} ${full ? '≤ 1 สัมผัสเต็มพื้นที่' : '> 1 ฐานเผยอบางส่วน'}`]];
+    R.Hr ? ['FS<sub>ไถล</sub>', 'μN / √(H<sub>x</sub>² + H<sub>y</sub>²)', `${fmt(R.mu, 2)} × ${fmt(R.N)} / ${fmt(R.Hr)}`, fmt(R.FSsl, 2)] : ['FS<sub>ไถล</sub>', '∞ (ไม่มีแรงแนวนอน)']], `เกณฑ์ FS พลิกคว่ำ ≥ ${fmt(R.FSo, 2)} และ FS ไถล ≥ ${fmt(R.FSs, 2)}`]);
+  const q = [['k', '6|e<sub>x</sub>|/B + 6|e<sub>y</sub>|/L', `${fmt(R.kern, 3)} ${full ? '≤ 1 สัมผัสเต็มฐาน' : '> 1 ฐานยกบางส่วน'}`]];
   if (ct) {
     if (full) q.push(['q<sub>max</sub>', 'N/A · (1 + k)', `${fmt(R.N)}/${fmt(R.A)} × (1 + ${fmt(R.kern, 3)})`, `${fmt(R.qmax, 3)} ksc`]);
-    else { const f = R.N / R.A, t = (v, s) => `${v < 0 ? '−' : '+'} ${fmt(Math.abs(v), 5)}${s}`; q.push(['q(x, y)', `${fmt(ct.p[0] * f, 4)} ${t(ct.p[1] * f / g.B, 'x')} ${t(ct.p[2] * f / g.L, 'y')} ≥ 0`], ['q<sub>max</sub>', 'q ที่มุมกดมากสุด', `${fmt(R.qmax, 3)} ksc`]); }
+    else { const f = R.N / R.A, t = (v, s) => `${v < 0 ? '−' : '+'} ${fmt(Math.abs(v), 5)}${s}`; q.push(['q(x, y)', `${fmt(ct.p[0] * f, 4)} ${t(ct.p[1] * f / g.B, 'x')} ${t(ct.p[2] * f / g.L, 'y')} ≥ 0`], ['q<sub>max</sub>', 'q ที่มุมที่กดมากสุด', `${fmt(R.qmax, 3)} ksc`]); }
     q.push(['A<sub>c</sub>/A', `${fmt(ct.ratio * 100, 1)}% (ส่วนที่สัมผัสพื้น)`], ['q<sub>u</sub>', 'LF·q<sub>max</sub>', `${fmt(R.LF, 2)} × ${fmt(R.qmax, 3)}`, `${fmt(S.qu, 2)} ksc`]);
   }
   q.push(['φB<sub>n</sub>/A', "φ·0.85·min(f<sub>c</sub>')", `0.60 × 0.85 × ${fmt(Math.min(R.fc, R.fcf))}`, `${fmt(S.qcap, 1)} ksc`]);
-  out.push(['แรงกดใต้ฐาน', 'ACI 318-19 14.5.6', q, !ct ? 'แรงลัพธ์อยู่นอกฐาน ฐานพลิก จึงหาแรงกดไม่ได้' : full ? '' : 'สัมประสิทธิ์ของ q(x, y) ได้จากสมดุล ΣN, ΣM<sub>x</sub>, ΣM<sub>y</sub> โดยพื้นรับแรงดึงไม่ได้ x, y เป็น cm วัดจากกึ่งกลางฐาน']);
+  out.push(['แรงกดใต้ฐาน', 'ACI 318-19 14.5.6', q, !ct ? 'แรงลัพธ์ตกนอกฐาน ฐานพลิก หาแรงกดไม่ได้' : full ? '' : 'หา q(x, y) จากสมดุล ΣN, ΣM<sub>x</sub>, ΣM<sub>y</sub> โดยไม่ให้พื้นรับแรงดึง · x, y (cm) วัดจากกลางฐาน']);
   const z = S.hz, k = [["φf<sub>t</sub>", "φ·0.42·√f<sub>c</sub>' (MPa)", `0.60 × 0.42 × √${fmt(R.fc * KSC, 2)} MPa`, `${fmt(z.cap, 2)} ksc`],
     ['f<sub>t,u</sub>', 'M<sub>uy</sub>/S<sub>y</sub> + M<sub>ux</sub>/S<sub>x</sub> − P<sub>u</sub>/A<sub>g</sub>', `${fmt(z.m1)}/${fmt(z.Sx)} + ${fmt(z.m2)}/${fmt(z.Sy)} − ${fmt(z.Nu)}/${fmt(z.b * z.l)}`, `${fmt(z.ten, 2)} ksc (ที่ z = ${fmt(z.z, 1)} cm ขนาด ${len(z.b)} × ${len(z.l)} cm)`],
     ['อัดร่วมดัด', 'P<sub>u</sub>/φP<sub>n</sub> + M<sub>u</sub>/φM<sub>n</sub>', `${fmt(S.hc.com, 3)} (ที่ z = ${fmt(S.hc.z, 1)} cm)`]];
   if (S.fl) k.push(['M<sub>u</sub> ปีกฐาน', 'LF·(∫q·s dA − โมเมนต์น้ำหนักปีก)', `${m(S.fl.Mu)} kg-m (${where(S.fl)} ลึก ${fmt(S.fl.h, 1)} cm)`], ['φM<sub>n</sub>', 'φ·f<sub>t</sub>·S<sub>m</sub>', `${fmt(z.cap, 2)} × ${fmt(S.fl.Sm)} / 100`, `${m(S.fl.cap)} kg-m`]);
   if (S.sh) k.push(['V<sub>u</sub> ทางเดียว', 'LF·|∫q dA − W<sub>ปีก</sub>|', `${fmt(S.sh.Vu)} kg (${where(S.sh)})`], ['φV<sub>n</sub>', "φ·0.11·√f<sub>c</sub>'·A<sub>หน้าตัด</sub>", `0.60 × ${fmt(R.v1, 2)} × ${fmt(S.sh.A)}`, `${fmt(S.sh.cap)} kg`]);
   if (S.pu) k.push(['V<sub>u</sub> ทะลุ', 'LF·∫q dA นอกเส้นรอบรูป', `${fmt(S.pu.Vu)} kg`], ['φV<sub>n</sub>', "φ·min[0.11(1+2/β), 0.22]·√f<sub>c</sub>'·b<sub>o</sub>h", `${fmt(S.pu.cap)} kg (b<sub>o</sub> = ${fmt(S.pu.bo, 1)}, h = ${fmt(S.pu.h, 1)} cm)`]);
-  out.push(['กำลังคอนกรีตแบบไม่นับเหล็กเสริม', 'ACI 318-19 บทที่ 14, φ = 0.60', k, 's คือระยะจากหน้าตัดที่ตรวจ · ตรวจทุกระดับความสูงและทุกระยะจากหน้าเสาถึงขอบฐาน แสดงเฉพาะจุดวิกฤต' + (ct && !S.sh ? ' · หน้าตัดเฉือนทางเดียวที่ระยะ h จากหน้าเสาอยู่นอกฐาน' : '') + (ct && !S.pu ? ' · เส้นรอบรูปเฉือนทะลุอยู่นอกฐาน' : '')]);
+  out.push(['กำลังคอนกรีต (ไม่คิดเหล็กเสริม)', 'ACI 318-19 บทที่ 14, φ = 0.60', k, 's = ระยะจากหน้าตัดที่เช็ค · ไล่เช็คตลอดความสูงและจากหน้าเสาถึงขอบฐาน แสดงเฉพาะจุดวิกฤต' + (ct && !S.sh ? ' · เฉือนทางเดียวที่ระยะ h จากหน้าเสา หน้าตัดตกนอกฐาน' : '') + (ct && !S.pu ? ' · เฉือนทะลุ เส้นรอบรูปตกนอกฐาน' : '')]);
   const bars = M => `แนว X ${M.nx} เส้น, แนว Y ${M.ny} เส้น`, part = i => st.verts.length > 1 ? (i ? ' พีระมิด' : ' ฐานล่าง') : '', e = [];
   [['X', st.AgX, st.rX, st.AsX], ['Y', st.AgY, st.rY, st.AsY]].forEach(v => e.push([`A<sub>s</sub> แนว ${v[0]}`, '0.0018·A<sub>g</sub>', `0.0018 × ${fmt(v[1])}`, `${a(v[2])} (ใช้ ${a(v[3])})`]));
   st.verts.forEach((v, i) => e.push([`A<sub>s</sub> แนวตั้ง${part(i)}`, '0.0018·A<sub>เฉลี่ย</sub>', `0.0018 × ${fmt(v.Aavg)}`, `${a(v.req)} (ใช้ ${v.n}-DB${st.db} = ${a(v.As)})`]));
   e.push(['ตะแกรงล่าง', bars(st.mats[0])], ['ตะแกรงบน', bars(st.mats[1])]); if (st.mats[2]) e.push(['ตะแกรงบนฐานล่าง', bars(st.mats[2])]);
   e.push(['ปลอกรอบฐาน', `${st.nl} ชั้น`], ['ระยะเรียงสูงสุด', 'min(5h, 45 cm)', `${fmt(st.smax)} cm (ใช้ ${len(st.s)} cm)`]);
-  out.push(['เหล็กเสริมกันร้าวขั้นต่ำ', 'ACI 318-19 24.4.3', e, (st.fit ? '' : 'ฐานเล็กเกินไปสำหรับระยะหุ้มที่กำหนด · ') + 'นำอัตราส่วนเหล็กกันร้าวของแผ่นพื้นมาใช้เป็นเกณฑ์ทั้ง 3 ทิศทาง']);
+  out.push(['เหล็กเสริมกันร้าวขั้นต่ำ', 'ACI 318-19 24.4.3', e, (st.fit ? '' : 'ฐานเล็กไป ใส่เหล็กตามระยะหุ้มนี้ไม่ได้ · ') + '0.0018 เป็นเหล็กกันร้าวของพื้น นำมาใช้กับฐานทั้ง 3 ทิศทาง']);
   return out;
 }
-const ASSUME = ['พื้นแข็งเกร็ง ไม่ทรุดและไม่แอ่น แรงกดใต้ฐานกระจายเป็นระนาบและไม่มีแรงดึง', 'ฐานวางบนพื้นโดยไม่ยึดกับพื้น ความมั่นคงมาจาก P และน้ำหนักฐาน', 'ตัวคูณแรง LF คูณ P โมเมนต์ แรงแนวนอน และน้ำหนักฐานเท่ากันทั้งหมด', 'ไม่ได้ตรวจเสา แผ่นฐาน สลักเกลียว แรงกดเฉพาะที่ใต้แผ่นฐาน และกำลังของแผ่นพื้นด้านล่าง'];
+const ASSUME = ['พื้นใต้ฐานเป็น rigid ไม่ทรุดไม่แอ่น แรงกดใต้ฐานกระจายเป็นเส้นตรง ไม่มีแรงดึง', 'ฐานวางบนพื้น ไม่ได้ยึด ต้านพลิกด้วย P กับน้ำหนักฐาน', 'LF คูณทุกแรงเท่ากัน ทั้ง P โมเมนต์ แรงแนวนอน และน้ำหนักฐาน', 'ยังไม่ได้เช็คเสา, Base Plate, Bolt, แรงกดเฉพาะที่ใต้ Base Plate และกำลังของพื้นที่รองรับฐาน'];
 function render() {
   const { warn, ck, ok, ct, col } = R;
   $('verdict').className = 'verdict ' + (ok ? 'p' : 'f');
   $('verdict').innerHTML = (ok ? '✔ ผ่านทุกรายการ' : `✘ ไม่ผ่าน: ${failed()}`) + warn.map(w => `<div>⚠ ${w}</div>`).join('');
-  $('colRef').innerHTML = `${colName(col)} · แผ่นฐาน ${fmt(col.px * 10)}×${fmt(col.py * 10)}×10 mm · 4-M${col.bolt}`;
+  $('colRef').innerHTML = `${colName(col)} · Base Plate ${fmt(col.px * 10)}×${fmt(col.py * 10)}×10 mm · 4-M${col.bolt}`;
   const rows = ck.map(c => `<tr><td class="l">${c[0]}</td><td class="r">${c[1]}</td><td class="r">${c[2]}</td><td class="c ${c[3] ? 'ok' : 'ng'}">${c[3] ? 'ผ่าน' : 'ไม่ผ่าน'}</td></tr>`).join('');
   $('sumBody').innerHTML = rows;
   const secs = sections();
   $('detail').innerHTML = secs.map((s, i) => `<div class="dsec"><h3>${i + 1}. ${s[0]}<span>${s[1]}</span></h3>${s[2].map(e => `<div class="calc-line"><span class="k">${e[0]}</span><span>= ${e.slice(1, -1).concat(`<b>${e[e.length - 1]}</b>`).join(' = ')}</span></div>`).join('')}${s[3] ? `<div class="note" style="margin-top:3px">${s[3]}</div>` : ''}</div>`).join('')
     + `<div class="note">ขอบเขตการคำนวณ: ${ASSUME.join(' · ')}</div>`;
   drawQ($('figQ'), false);
-  $('qNote').innerHTML = ct ? `จุดสีเหลืองคือตำแหน่งแรงลัพธ์ N = ${fmt(R.N)} kg · q<sub>max</sub> = ${fmt(R.qmax, 3)} ksc · สัมผัสพื้น ${fmt(ct.ratio * 100, 1)}%${ct.ratio < .9999 ? ' ส่วนสีเทาคือบริเวณที่เผยอ' : ''}` : '<span class="ng">แรงลัพธ์อยู่นอกฐาน ฐานพลิก</span>';
+  $('qNote').innerHTML = ct ? `จุดเหลือง = ตำแหน่งแรงลัพธ์ N = ${fmt(R.N)} kg · q<sub>max</sub> = ${fmt(R.qmax, 3)} ksc · ฐานสัมผัสพื้น ${fmt(ct.ratio * 100, 1)}%${ct.ratio < .9999 ? ' · สีเทา = ส่วนที่ยกจากพื้น' : ''}` : '<span class="ng">แรงลัพธ์ตกนอกฐาน ฐานพลิก</span>';
   book(rows, secs);
   if (window._draw3D) window._draw3D();
 }
@@ -540,7 +540,7 @@ function drawQ(svg, light) {
   o += `<rect x="${X(-g.B / 2)}" y="${Y(g.L / 2)}" width="${w}" height="${h}" fill="none" stroke="${t}" stroke-width="1.4"/><path d="M${X(0)} ${Y(g.L / 2)}V${Y(-g.L / 2)}M${X(-g.B / 2)} ${Y(0)}H${X(g.B / 2)}" stroke="${dim}" stroke-dasharray="4 3" fill="none"/>`;
   o += `<path d="M${X(g.B / 6)} ${Y(0)}L${X(0)} ${Y(g.L / 6)}L${X(-g.B / 6)} ${Y(0)}L${X(0)} ${Y(-g.L / 6)}Z" fill="none" stroke="${t}" stroke-dasharray="2 2"/>`;
   if (ct) o += `<circle cx="${X(ex)}" cy="${Y(ey)}" r="5" fill="#f5c842" stroke="#000"/>`;
-  o += T(X(g.B / 2) + 8, Y(0) + 4, '+X', dim, 'start') + T(X(0), Y(g.L / 2) - 18, '+Y', dim) + T(200, Y(-g.L / 2) + 34, `B = ${len(g.B)} cm · L = ${len(g.L)} cm · เส้นประข้าวหลามตัด = kern`, dim, 'middle', 10);
+  o += T(X(g.B / 2) + 8, Y(0) + 4, '+X', dim, 'start') + T(X(0), Y(g.L / 2) - 18, '+Y', dim) + T(200, Y(-g.L / 2) + 34, `B = ${len(g.B)} cm · L = ${len(g.L)} cm · เส้นประ = kern`, dim, 'middle', 10);
   svg.innerHTML = o;
 }
 function book(rows, secs) {
@@ -550,12 +550,12 @@ function book(rows, secs) {
   const t2 = L('แรงกด', 'P', fmt(R.P), 'kg') + L('โมเมนต์', 'M<sub>x</sub> / M<sub>y</sub>', `${fmt(R.Mx / 100, 1)} / ${fmt(R.My / 100, 1)}`, 'kg-m') + L('แรงแนวนอน', 'H<sub>x</sub> / H<sub>y</sub>', `${fmt(R.Hx)} / ${fmt(R.Hy)}`, 'kg') + L('กำลังคอนกรีต ฐาน / พื้น', "f<sub>c</sub>'", `${fmt(R.fc)} / ${fmt(R.fcf)}`, 'ksc') + L('น้ำหนักคอนกรีต', 'γ', fmt(R.gam * 1e6), 'kg/m³') + L('สัมประสิทธิ์แรงเสียดทาน', 'μ', fmt(R.mu, 2)) + L('ตัวคูณแรง', 'LF', fmt(R.LF, 2)) + L('ระยะหุ้ม', '', len(R.st.cov), 'cm');
   const eq = e => `<div class="rp-eq">${e.slice(1).map((x, k) => `<div class="rp-l">${k ? '' : e[0]}</div><div class="rp-e">=</div><div class="rp-x">${k === e.length - 2 ? `<b>${x}</b>` : x}</div>`).join('')}</div>`;
   const h = `<div class="rp-c2t"><div>${hd(1, 'ขนาดฐาน')}<table class="rp-tb">${head}${t1}</table></div><div>${hd(2, 'แรงใช้งานและวัสดุ')}<table class="rp-tb">${head}${t2}</table></div></div>`
-    + `<div class="rp-figs"><div class="rp-fig"><img class="im3a" alt="">ฐาน เสา (cm) และแรงใช้งาน</div><div class="rp-fig"><img class="im3b" alt="">เหล็กเสริม DB${R.st.db} @ ${len(R.st.s)} cm</div></div><div class="rp-nt"><b>หมายเหตุ: แรงวาดไว้ที่ปลายบนของเสาเพื่อให้ดูง่าย การคำนวณใช้แรงที่ระดับหลังฐาน ไม่รวมโมเมนต์จาก H × ความสูงเสา<br>Base Plate, Bolt และ Nut เป็นเพียงการแสดงภาพเท่านั้น ยังไม่ได้พิจารณาออกแบบ</b></div>`
+    + `<div class="rp-figs"><div class="rp-fig"><img class="im3a" alt="">ขนาดฐาน (cm) และแรงใช้งาน</div><div class="rp-fig"><img class="im3b" alt="">เหล็กเสริม DB${R.st.db} @ ${len(R.st.s)} cm</div></div><div class="rp-nt"><b>หมายเหตุ: เขียนแรงไว้ที่ปลายเสา แต่คำนวณที่หลังฐาน ยังไม่รวมโมเมนต์จาก H × ความสูงเสา<br>Base Plate, Bolt และ Nut เป็นเพียงการแสดงภาพเท่านั้น ยังไม่ได้พิจารณาออกแบบ</b></div>`
     + `<div class="rp-c2t rp-keep"><div>${hd(3, 'สรุปผลการตรวจ')}<table class="rp-tb"><tr><th>รายการ</th><th>ค่า</th><th>เกณฑ์</th><th>ผล</th></tr>${rows}</table></div><div class="rp-fig"><svg id="figQP" viewBox="0 0 400 400" style="width:78mm"></svg>แรงกดใต้ฐาน (ksc)<div class="rp-ov" style="text-align:left">${R.ok ? 'ผ่านทุกรายการ' : 'ไม่ผ่าน: ' + failed()}${R.warn.length ? ' · ' + R.warn.join(' · ') : ''}</div></div></div>`
     + secs.map((s, i) => hd(i + 4, s[0], s[1]) + `<div class="rp-bd">${s[2].map(eq).join('')}</div>${s[3] ? `<div class="rp-nt">${s[3]}</div>` : ''}`).join('')
     + hd(secs.length + 4, 'ขอบเขตการคำนวณ') + ASSUME.map(a => `<div class="rp-nt">• ${a}</div>`).join('');
   $('calcBook').innerHTML = `<table class="rp-pg"><thead><tr><td><div class="rp-hd"><div><div class="rp-ttl">FREESTANDING COLUMN BASE — ฐานเสาแบบตั้งพื้น</div><div class="rp-st">RIGID FLOOR · NO TENSION CONTACT · ACI 318-19 CHAPTER 14</div></div><div class="rp-hr">${date}<br>CivilToolsKit — Automated Calculation</div></div></td></tr></thead>`
-    + `<tfoot><tr><td><div class="rp-ft">COLUMN BASE — CivilToolsKit · พิมพ์ ${date} · เอกสารนี้สร้างโดยโปรแกรม โปรดตรวจสอบโดยวิศวกรผู้ควบคุม</div></td></tr></tfoot><tbody><tr><td>${h}</td></tr></tbody></table>`;
+    + `<tfoot><tr><td><div class="rp-ft">COLUMN BASE — CivilToolsKit · พิมพ์ ${date} · คำนวณด้วยโปรแกรม วิศวกรต้องตรวจสอบก่อนนำไปใช้</div></td></tr></tfoot><tbody><tr><td>${h}</td></tr></tbody></table>`;
   drawQ($('figQP'), true);
 }
 
@@ -573,7 +573,7 @@ fillFam(); fillSize(); calc();
 let THREE, OrbitControls;
 const $ = id => document.getElementById(id), host = $('scene');
 try { THREE = await import('three'); ({ OrbitControls } = await import('three/addons/controls/OrbitControls.js')); }
-catch (e) { host.innerHTML = '<div style="color:#fff;padding:24px;text-align:center">รูป 3 มิติต้องใช้อินเทอร์เน็ต (โหลด Three.js ไม่ได้) ผลคำนวณยังใช้ได้ตามปกติ</div>'; throw e; }
+catch (e) { host.innerHTML = '<div style="color:#fff;padding:24px;text-align:center">โหลดรูป 3 มิติไม่ได้ ต้องต่ออินเทอร์เน็ต ส่วนผลคำนวณใช้ได้ปกติ</div>'; throw e; }
 
 // model in cm; three.js x = X, y = up, z = −Y
 const DARK = { con: 0xaab2bf, edge: 0x1b2230, steel: 0x3f7fc4, plate: 0x8fa3ba, bolt: 0xe0b040, dim: 0x7fe3f5, txt: '#ffffff', halo: 'rgba(15,17,23,.85)', bar: 0xf0883e, vert: 0xf5c842, hoop: 0x22d3ee, load: 0xff5a5f, ltxt: '#ff9a9d' };
