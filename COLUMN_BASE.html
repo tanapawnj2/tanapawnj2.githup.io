@@ -136,7 +136,7 @@ sub{bottom:-.3em}sup{top:-.4em}
 .dsec{margin-bottom:14px}.dsec h3{font-size:13px;color:var(--blue);border-bottom:1px solid var(--border);padding-bottom:3px;margin-bottom:5px;display:flex;gap:10px}
 .dsec h3 span{margin-left:auto;font-size:10px;font-weight:400;color:rgba(255,255,255,.6)}
 .rp-tb .ok{color:#166534!important}.rp-tb .ng{color:#b91c1c!important}
-.rp-figs{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:end;break-inside:avoid}.rp-keep{break-inside:avoid;align-items:center}
+.rp-figs{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:end;break-inside:avoid}.rp-figs img{width:74mm}.rp-keep{break-inside:avoid;align-items:center}
 @media screen and (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}#scene{height:420px}}
 </style>
 <script type="importmap">
@@ -209,9 +209,9 @@ sub{bottom:-.3em}sup{top:-.4em}
   <div class="sec-block" id="blk3d">
     <div class="sec-hdr"><span class="sec-tag tag-blue">3D</span><span class="sec-title">รูป 3 มิติ (หน่วย cm)</span><span class="sec-ref" id="colRef"></span></div>
     <div class="sec-body">
-      <div class="sc-tools"><label><input type="checkbox" id="shDim" checked> เส้นบอกขนาด</label><label><input type="checkbox" id="shBar"> เหล็กเสริม</label><button type="button" id="resetV">มุมเริ่มต้น</button></div>
+      <div class="sc-tools"><label><input type="checkbox" id="shDim" checked> เส้นบอกขนาด</label><label><input type="checkbox" id="shLd" checked> แรงกระทำ</label><label><input type="checkbox" id="shBar"> เหล็กเสริม</label><button type="button" id="resetV">มุมเริ่มต้น</button></div>
       <div class="scene-wrap"><div id="scene"></div></div>
-      <div class="note">ลากเพื่อหมุน ใช้ล้อเมาส์หรือสองนิ้วเพื่อซูม ความสูงเสาในรูปตัดให้พอดีภาพ ไม่ใช่ความสูงจริง</div>
+      <div class="note">ลากเพื่อหมุน ใช้ล้อเมาส์หรือสองนิ้วเพื่อซูม ความสูงเสาในรูปตัดให้พอดีภาพ ไม่ใช่ความสูงจริง<br>ลูกศรสีแดงคือแรงใช้งานที่กรอก หัวลูกศรชี้ทิศที่แรงกระทำ ตัวเลขเป็นขนาดไม่ติดเครื่องหมาย ความยาวลูกศรไม่ได้วาดตามสเกล และไม่แสดงแรงที่เป็น 0<br><b>แรงวาดไว้ที่ปลายบนของเสาเพื่อให้ดูง่าย การคำนวณใช้แรงที่ระดับหลังฐาน ไม่รวมโมเมนต์จาก H × ความสูงเสา</b><br><b>หมายเหตุ: Base Plate, Bolt และ Nut เป็นเพียงการแสดงภาพเท่านั้น ยังไม่ได้พิจารณาออกแบบ</b></div>
     </div>
   </div>
   <div class="two" id="blkRes">
@@ -550,7 +550,7 @@ function book(rows, secs) {
   const t2 = L('แรงกด', 'P', fmt(R.P), 'kg') + L('โมเมนต์', 'M<sub>x</sub> / M<sub>y</sub>', `${fmt(R.Mx / 100, 1)} / ${fmt(R.My / 100, 1)}`, 'kg-m') + L('แรงแนวนอน', 'H<sub>x</sub> / H<sub>y</sub>', `${fmt(R.Hx)} / ${fmt(R.Hy)}`, 'kg') + L('กำลังคอนกรีต ฐาน / พื้น', "f<sub>c</sub>'", `${fmt(R.fc)} / ${fmt(R.fcf)}`, 'ksc') + L('น้ำหนักคอนกรีต', 'γ', fmt(R.gam * 1e6), 'kg/m³') + L('สัมประสิทธิ์แรงเสียดทาน', 'μ', fmt(R.mu, 2)) + L('ตัวคูณแรง', 'LF', fmt(R.LF, 2)) + L('ระยะหุ้ม', '', len(R.st.cov), 'cm');
   const eq = e => `<div class="rp-eq">${e.slice(1).map((x, k) => `<div class="rp-l">${k ? '' : e[0]}</div><div class="rp-e">=</div><div class="rp-x">${k === e.length - 2 ? `<b>${x}</b>` : x}</div>`).join('')}</div>`;
   const h = `<div class="rp-c2t"><div>${hd(1, 'ขนาดฐาน')}<table class="rp-tb">${head}${t1}</table></div><div>${hd(2, 'แรงใช้งานและวัสดุ')}<table class="rp-tb">${head}${t2}</table></div></div>`
-    + `<div class="rp-figs"><div class="rp-fig"><img class="im3a" alt="">ฐานและเสา (cm)</div><div class="rp-fig"><img class="im3b" alt="">เหล็กเสริม DB${R.st.db} @ ${len(R.st.s)} cm</div></div>`
+    + `<div class="rp-figs"><div class="rp-fig"><img class="im3a" alt="">ฐาน เสา (cm) และแรงใช้งาน</div><div class="rp-fig"><img class="im3b" alt="">เหล็กเสริม DB${R.st.db} @ ${len(R.st.s)} cm</div></div><div class="rp-nt"><b>หมายเหตุ: แรงวาดไว้ที่ปลายบนของเสาเพื่อให้ดูง่าย การคำนวณใช้แรงที่ระดับหลังฐาน ไม่รวมโมเมนต์จาก H × ความสูงเสา<br>Base Plate, Bolt และ Nut เป็นเพียงการแสดงภาพเท่านั้น ยังไม่ได้พิจารณาออกแบบ</b></div>`
     + `<div class="rp-c2t rp-keep"><div>${hd(3, 'สรุปผลการตรวจ')}<table class="rp-tb"><tr><th>รายการ</th><th>ค่า</th><th>เกณฑ์</th><th>ผล</th></tr>${rows}</table></div><div class="rp-fig"><svg id="figQP" viewBox="0 0 400 400" style="width:78mm"></svg>แรงกดใต้ฐาน (ksc)<div class="rp-ov" style="text-align:left">${R.ok ? 'ผ่านทุกรายการ' : 'ไม่ผ่าน: ' + failed()}${R.warn.length ? ' · ' + R.warn.join(' · ') : ''}</div></div></div>`
     + secs.map((s, i) => hd(i + 4, s[0], s[1]) + `<div class="rp-bd">${s[2].map(eq).join('')}</div>${s[3] ? `<div class="rp-nt">${s[3]}</div>` : ''}`).join('')
     + hd(secs.length + 4, 'ขอบเขตการคำนวณ') + ASSUME.map(a => `<div class="rp-nt">• ${a}</div>`).join('');
@@ -576,15 +576,15 @@ try { THREE = await import('three'); ({ OrbitControls } = await import('three/ad
 catch (e) { host.innerHTML = '<div style="color:#fff;padding:24px;text-align:center">รูป 3 มิติต้องใช้อินเทอร์เน็ต (โหลด Three.js ไม่ได้) ผลคำนวณยังใช้ได้ตามปกติ</div>'; throw e; }
 
 // model in cm; three.js x = X, y = up, z = −Y
-const DARK = { con: 0xaab2bf, edge: 0x1b2230, floor: 0x3a4354, steel: 0x3f7fc4, plate: 0x8fa3ba, bolt: 0xe0b040, dim: 0x7fe3f5, txt: '#ffffff', halo: 'rgba(15,17,23,.85)', bar: 0xf0883e, vert: 0xf5c842, hoop: 0x22d3ee };
-const LIGHT = { con: 0xd3d7dd, edge: 0x30363f, floor: 0xeceff3, steel: 0x4a7fb5, plate: 0x8c9aab, bolt: 0xb58517, dim: 0x1a365d, txt: '#12233d', halo: 'rgba(255,255,255,.9)', bar: 0xc2560c, vert: 0xa67c00, hoop: 0x0e7490 };
+const DARK = { con: 0xaab2bf, edge: 0x1b2230, steel: 0x3f7fc4, plate: 0x8fa3ba, bolt: 0xe0b040, dim: 0x7fe3f5, txt: '#ffffff', halo: 'rgba(15,17,23,.85)', bar: 0xf0883e, vert: 0xf5c842, hoop: 0x22d3ee, load: 0xff5a5f, ltxt: '#ff9a9d' };
+const LIGHT = { con: 0xd3d7dd, edge: 0x30363f, steel: 0x4a7fb5, plate: 0x8c9aab, bolt: 0xb58517, dim: 0x1a365d, txt: '#12233d', halo: 'rgba(255,255,255,.9)', bar: 0xc2560c, vert: 0xa67c00, hoop: 0x0e7490, load: 0xc81e1e, ltxt: '#b01212' };
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); host.appendChild(renderer.domElement);
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 1, 20000), ctl = new OrbitControls(camera, renderer.domElement);
 ctl.enableDamping = true; ctl.dampingFactor = .12;
 scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa3b5, 1.5));
 const sun = new THREE.DirectionalLight(0xffffff, 1.9); sun.position.set(3, 6, 4.5); scene.add(sun);
-let grp = new THREE.Group(), key = ''; scene.add(grp);
+let grp = new THREE.Group(), key = '', lkey = ''; scene.add(grp);
 const V = (x, y, z) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0);
 
 function colShape(col) {       // depth along x, mm → cm
@@ -611,8 +611,6 @@ function build(R, C, o) {
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); geo.computeVertexNormals(); G.add(new THREE.Mesh(geo, cm));
     [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(e => rod(V(...v[e[0]]), V(...v[e[1]]), lineR * .8, em, 5));
   });
-  // floor
-  const fl = new THREE.Mesh(new THREE.BoxGeometry(g.B + S, S * .04, g.L + S), mat(C.floor)); fl.position.y = -S * .02 - .05; edges(fl); G.add(fl);
   // steel column, 10 mm base plate, 4 bolts with nut and washer
   const hc = Math.max(S * .5, Math.max(col.d, col.b) * .16), cg = new THREE.Group();
   const cmsh = new THREE.Mesh(new THREE.ExtrudeGeometry(colShape(col), { depth: hc, bevelEnabled: false, curveSegments: 16 }), mat(C.steel, { metalness: .25, roughness: .5, side: THREE.DoubleSide }));
@@ -651,20 +649,20 @@ function build(R, C, o) {
       });
     });
   }
+  const label = (s, p, col, ax = .5) => {
+    const c = document.createElement('canvas'), x = c.getContext('2d'), fn = '600 56px "IBM Plex Sans",Arial,sans-serif'; x.font = fn;
+    c.width = Math.ceil(x.measureText(s).width) + 30; c.height = 76; x.font = fn; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = 12;
+    x.strokeStyle = C.halo; x.strokeText(s, c.width / 2, 40); x.fillStyle = col || C.txt; x.fillText(s, c.width / 2, 40);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })), h = S * (o.big || .075); sp.scale.set(h * c.width / 76, h, 1); sp.center.x = ax; sp.position.copy(p); sp.renderOrder = 10; G.add(sp);
+  };
+  const tip = (p, u, l, m, w = .28) => { const c = new THREE.Mesh(new THREE.ConeGeometry(l * w, l, 16), m); c.position.copy(p).addScaledVector(u, -l / 2); c.quaternion.setFromUnitVectors(UP, u); G.add(c); };
   // dimension lines
   if (o.dims) {
     const dm = new THREE.MeshBasicMaterial({ color: C.dim }), f = v => String(+v.toFixed(1));
-    const label = (s, p) => {
-      const c = document.createElement('canvas'), x = c.getContext('2d'), fn = '600 56px "IBM Plex Sans",Arial,sans-serif'; x.font = fn;
-      c.width = Math.ceil(x.measureText(s).width) + 30; c.height = 76; x.font = fn; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = 12;
-      x.strokeStyle = C.halo; x.strokeText(s, c.width / 2, 40); x.fillStyle = C.txt; x.fillText(s, c.width / 2, 40);
-      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })), h = S * (o.big || .075); sp.scale.set(h * c.width / 76, h, 1); sp.position.copy(p); sp.renderOrder = 10; G.add(sp);
-    };
-    const tip = (p, u, l) => { const c = new THREE.Mesh(new THREE.ConeGeometry(l * .28, l, 12), dm); c.position.copy(p).addScaledVector(u, -l / 2); c.quaternion.setFromUnitVectors(UP, u); G.add(c); };
     const dim = (a, e, dir, off, s) => {
       const p = a.clone().addScaledVector(dir, off), q = e.clone().addScaledVector(dir, off), u = q.clone().sub(p).normalize(), l = Math.min(S * .035, p.distanceTo(q) * .3);
-      rod(p, q, lineR, dm); tip(q, u, l); tip(p, u.clone().negate(), l);
+      rod(p, q, lineR, dm); tip(q, u, l, dm); tip(p, u.clone().negate(), l, dm);
       [[a, p], [e, q]].forEach(([w, t]) => rod(w.clone().addScaledVector(dir, S * .012), t.clone().addScaledVector(dir, S * .02), lineR * .6, dm));
       label(s, p.clone().add(q).multiplyScalar(.5).addScaledVector(dir, S * .06));
     };
@@ -675,15 +673,36 @@ function build(R, C, o) {
     const vd = (z0, z1, off, s) => dim(V(-hb, z0, hl), V(-hb, z1, hl), lf, off, s);
     if (combo) { vd(0, g.H1, o1, `H₁ = ${f(g.H1)}`); vd(g.H1, H, o1, `H₂ = ${f(g.H2)}`); vd(0, H, o1 + S * .34, `H = ${f(H)}`); } else vd(0, H, o1, `${g.type === 'solid' ? 'H₁' : 'H₂'} = ${f(H)}`);
     const ox = V(-hb - S * .42, .2, hl + S * .38), al = S * .17;                   // axes on the floor
-    [['+X', rt], ['+Y', V(0, 0, -1)]].forEach(([s, u]) => { const e = ox.clone().addScaledVector(u, al); rod(ox, e, lineR * 1.5, dm); tip(e, u, S * .04); label(s, e.clone().addScaledVector(u, S * .06)); });
+    [['+X', rt], ['+Y', V(0, 0, -1)]].forEach(([s, u]) => { const e = ox.clone().addScaledVector(u, al); rod(ox, e, lineR * 1.5, dm); tip(e, u, S * .04, dm); label(s, e.clone().addScaledVector(u, S * .06)); });
+  }
+  // applied loads: the arrow shows the direction, the label the magnitude
+  if (o.loads) {
+    const lm = new THREE.MeshBasicMaterial({ color: C.load }), w = S * .0075, hd = S * .06, n = (v, d, u) => `${(+Math.abs(v).toFixed(d)).toLocaleString('en-US')} ${u}`;
+    const arrow = (a, e) => { const u = e.clone().sub(a).normalize(); rod(a, e.clone().addScaledVector(u, -hd * .9), w, lm, 12); tip(e, u, hd, lm, .36); };
+    // every load is drawn at the top end of the column (the calculation takes them at the top of the base)
+    const top = H + 1 + hc, hx = (col.rot ? col.b : col.d) / 20, hy = (col.rot ? col.d : col.b) / 20;       // half sizes of the column
+    if (R.P) { arrow(V(0, top + S * .44, 0), V(0, top, 0)); label(`P = ${n(R.P, 1, 'kg')}`, V(0, top + S * .5, 0), C.ltxt); }
+    // +Hx → +X, +Hy → +Y
+    const push = (v, a, e, s, p, ax) => { if (!v) return; arrow(...(v > 0 ? [a, e] : [e, a])); label(s, p, C.ltxt, ax); };
+    push(R.Hx, V(-hx - S * .42, top, 0), V(-hx, top, 0), `Hx = ${n(R.Hx, 1, 'kg')}`, V(-hx - S * .3, top - S * .07, 0), .5);
+    push(R.Hy, V(0, top, -hy), V(0, top, -hy - S * .42), `Hy = ${n(R.Hy, 1, 'kg')}`, V(0, top, -hy - S * .44), 0);
+    // moments: the upper side of the arc moves to +X for +My and to +Y for +Mx
+    const arc = (v, q, side, lp, s, ax) => {
+      if (!v) return;
+      const A = 1.3, at = t => V(0, top, 0).addScaledVector(side, Math.sin(t) * q * Math.sign(v)).addScaledVector(UP, Math.cos(t) * q), N = 40, end = A - hd * .8 / q;
+      for (let i = 0; i < N; i++) rod(at(-A + (end + A) * i / N), at(-A + (end + A) * (i + 1.15) / N), w, lm, 10);
+      tip(at(A), at(A).sub(at(end)).normalize(), hd, lm, .36); label(s, lp, C.ltxt, ax);
+    };
+    arc(R.My, S * .2, V(1, 0, 0), V(-S * .2, top + S * .15, 0), `My = ${n(R.My / 100, 2, 'kg-m')}`, 1);
+    arc(R.Mx, S * .27, V(0, 0, -1), V(0, top + S * .2, -S * .27), `Mx = ${n(R.Mx / 100, 2, 'kg-m')}`, 0);
   }
   return G;
 }
 function kill(G) { G.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); }
-function frame(cam, G, target) {        // centre the model and fit it in the view
-  const dir = V(.62, .5, 1).normalize(), tv = Math.tan(cam.fov * Math.PI / 360), th = tv * cam.aspect, r = V(0, 1, 0).cross(dir).normalize(), u = dir.clone().cross(r), pts = [];
+function frame(cam, G, target, from) {        // centre the model and fit it in the view
+  const dir = (from || V(.62, .5, 1)).normalize(), tv = Math.tan(cam.fov * Math.PI / 360), th = tv * cam.aspect, r = V(0, 1, 0).cross(dir).normalize(), u = dir.clone().cross(r), pts = [];
   G.updateMatrixWorld(true);
-  G.traverse(o => { if (!o.isMesh && !o.isSprite) return; o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox, m = o.isSprite ? new THREE.Matrix4().makeBasis(r.clone().multiplyScalar(o.scale.x), u.clone().multiplyScalar(o.scale.y), dir).setPosition(o.position) : o.matrixWorld;
+  G.traverse(o => { if (!o.isMesh && !o.isSprite) return; o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox, m = o.isSprite ? new THREE.Matrix4().makeBasis(r.clone().multiplyScalar(o.scale.x), u.clone().multiplyScalar(o.scale.y), dir).setPosition(o.position.clone().addScaledVector(r, (.5 - o.center.x) * o.scale.x)) : o.matrixWorld;
     for (let i = 0; i < 8; i++) pts.push(V(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(m)); });
   const c = new THREE.Box3().setFromPoints(pts).getCenter(V(0, 0, 0)); let dist = 1;
   for (let k = 0; k < 12; k++) {
@@ -695,21 +714,22 @@ function frame(cam, G, target) {        // centre the model and fit it in the vi
 const ready = () => { const r = window._R(); return r && !r.err.length ? r : null; };
 let timer;
 window._draw3D = () => {
-  const r = ready(); scene.remove(grp); kill(grp); grp = r ? build(r, DARK, { dims: $('shDim').checked, bars: $('shBar').checked, big: host.clientWidth < 600 ? .105 : 0 }) : new THREE.Group(); scene.add(grp);
+  const r = ready(); scene.remove(grp); kill(grp); grp = r ? build(r, DARK, { dims: $('shDim').checked, bars: $('shBar').checked, loads: $('shLd').checked, big: host.clientWidth < 600 ? .105 : 0 }) : new THREE.Group(); scene.add(grp);
   if (!r) return;
-  const k = JSON.stringify([r.g, r.col.d]); if (k !== key) { key = k; frame(camera, grp, ctl.target); ctl.update(); }
+  const k = JSON.stringify([r.g, r.col.d]), v = JSON.stringify($('shLd').checked && [r.P, r.Mx, r.My, r.Hx, r.Hy].map(x => !!x));
+  if (k !== key || v !== lkey) { frame(camera, grp, ctl.target, k === key ? camera.position.clone().sub(ctl.target) : null); key = k; lkey = v; ctl.update(); }   // loads only: keep the user's angle
   clearTimeout(timer); timer = setTimeout(window._snap3D, 500);
 };
 window._snap3D = () => {                // light pictures for the printed sheet
   clearTimeout(timer); const r = ready(); if (!r) return;
   const w = host.clientWidth, h = host.clientHeight, pr = renderer.getPixelRatio(), cam = new THREE.PerspectiveCamera(32, 1.12, 1, 20000);
   scene.remove(grp); renderer.setPixelRatio(1); renderer.setSize(1120, 1000, false); renderer.setClearColor(0xffffff, 1);
-  [['.im3a', { dims: true, bars: false, big: .095 }], ['.im3b', { dims: false, bars: true }]].forEach(([s, o]) => {
+  [['.im3a', { dims: true, bars: false, loads: true, big: .095 }], ['.im3b', { dims: false, bars: true }]].forEach(([s, o]) => {
     const G = build(r, LIGHT, o), im = document.querySelector(s); scene.add(G); frame(cam, G); renderer.render(scene, cam); if (im) im.src = renderer.domElement.toDataURL('image/png'); scene.remove(G); kill(G);
   });
   renderer.setClearColor(0, 0); renderer.setPixelRatio(pr); renderer.setSize(w || 600, h || 540); scene.add(grp); renderer.render(scene, camera);
 };
-$('shDim').addEventListener('change', window._draw3D); $('shBar').addEventListener('change', window._draw3D);
+$('shDim').addEventListener('change', window._draw3D); $('shBar').addEventListener('change', window._draw3D); $('shLd').addEventListener('change', window._draw3D);
 $('resetV').addEventListener('click', () => { frame(camera, grp, ctl.target); ctl.update(); });
 let lw = 0, lh = 0;
 (function loop() {
