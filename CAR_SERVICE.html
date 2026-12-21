@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="th"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Service — บันทึกเปลี่ยนน้ำมันรถ</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1117;--bg2:#161b25;--bg3:#1c2333;--bg4:#222c3c;--border:#2a3650;--border2:#334166;--blue:#4a90d9;--blue2:#2563a8;
+  --green:#4ade80;--yellow:#f5c842;--red:#ff8f8f;--mono:'IBM Plex Mono',monospace;--sans:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:#fff;font-size:14px;line-height:1.5}
+.hdr{background:linear-gradient(135deg,#0d1520,#1a2540);border-bottom:1px solid var(--border2);padding:0 20px;display:flex;align-items:center;gap:14px;height:52px;position:sticky;top:0;z-index:100}
+.hdr-logo{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--blue);letter-spacing:.12em;border:1px solid var(--blue2);padding:3px 9px;border-radius:3px;white-space:nowrap}
+.hdr-title{font-family:var(--mono);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:900px;margin:0 auto;padding:18px 14px 40px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:14px}
+.card h2{font-size:13px;color:var(--blue);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h2 span{margin-left:auto;font-size:11px;font-weight:400;color:rgba(255,255,255,.55)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input,select,button{font-family:var(--sans);font-size:14px}
+input,select{background:var(--bg3);border:1px solid var(--border);color:#fff;border-radius:5px;padding:8px 10px;min-width:0}
+input:focus,select:focus{outline:none;border-color:var(--blue)}
+input[type=number]{text-align:right}
+.btn{background:var(--bg3);color:#fff;border:1px solid var(--border2);border-radius:5px;padding:8px 14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue2);border-color:var(--blue)}
+.btn.sm{padding:5px 10px;font-size:12px}
+.btn.del{color:var(--red)}
+#car{flex:1 1 180px}
+.odo{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.odo input{width:170px;font-size:20px;font-weight:700;font-family:var(--mono)}
+.muted{color:rgba(255,255,255,.55);font-size:12px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.item{background:var(--bg3);border:1px solid var(--border);border-left:4px solid var(--green);border-radius:6px;padding:12px}
+.item.soon{border-left-color:var(--yellow)}.item.over{border-left-color:var(--red)}.item.none{border-left-color:#667}
+.item h3{font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.item h3 .tag{margin-left:auto;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;background:rgba(74,222,128,.15);color:var(--green)}
+.item.soon .tag{background:rgba(245,200,66,.15);color:var(--yellow)}.item.over .tag{background:rgba(255,143,143,.15);color:var(--red)}.item.none .tag{background:rgba(255,255,255,.08);color:#bbb}
+.big{font-family:var(--mono);font-size:22px;font-weight:700;margin:2px 0}
+.item.ok .big{color:var(--green)}.item.soon .big{color:var(--yellow)}.item.over .big{color:var(--red)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:12.5px;margin:8px 0}
+.kv b{font-family:var(--mono);font-weight:600;text-align:right}
+.edit{display:none;grid-template-columns:auto 1fr;gap:6px 8px;align-items:center;font-size:12.5px;margin:8px 0}
+.item.ed .edit{display:grid}.item.ed .kv{display:none}
+.edit input{width:100%;padding:6px 8px}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--border);padding:7px 6px;text-align:left}
+th{color:var(--blue);font-size:11px;font-weight:600}
+td.n{text-align:right;font-family:var(--mono)}
+.empty{text-align:center;color:rgba(255,255,255,.5);padding:20px}
+.banner{border-radius:6px;padding:9px 12px;margin-bottom:14px;font-size:13px;border:1px solid}
+.banner.warn{color:var(--yellow);border-color:#8a6d16;background:rgba(245,200,66,.08)}
+.banner.ok{color:var(--green);border-color:#166534;background:rgba(22,101,52,.15)}
+#saveState{font-size:11px;margin-left:auto;color:rgba(255,255,255,.55)}
+@media (max-width:600px){.hdr{padding:0 10px;gap:8px}.hdr-logo{display:none}input,select{font-size:16px}.odo input{width:100%;flex:1 1 100%}}
+</style>
+<script type="module" src="site-nav.js"></script>
+</head>
+<body>
+<div class="hdr"><div class="hdr-logo">CAR SERVICE</div><div class="hdr-title">บันทึกเปลี่ยนน้ำมันรถ</div><span id="saveState"></span></div>
+<div class="wrap">
+  <div id="banner"></div>
+  <div class="card">
+    <h2>รถ<span id="who"></span></h2>
+    <div class="row">
+      <select id="car"></select>
+      <button class="btn" id="addCar">+ เพิ่มรถ</button>
+      <button class="btn" id="renCar">แก้ชื่อ</button>
+      <button class="btn del" id="delCar">ลบรถ</button>
+    </div>
+  </div>
+  <div id="app" style="display:none">
+    <div class="card">
+      <h2>เลขไมล์ปัจจุบัน<span id="odoDate"></span></h2>
+      <div class="odo"><input id="odo" type="number" min="0" inputmode="numeric" placeholder="0"><span>km</span><button class="btn pri" id="saveOdo">บันทึกเลขไมล์</button></div>
+      <div class="muted" style="margin-top:6px">กรอกเลขไมล์ล่าสุดเพื่อดูว่าเหลืออีกกี่ km ถึงรอบเปลี่ยน</div>
+    </div>
+    <div class="card">
+      <h2>รายการเปลี่ยนถ่าย<span>ระยะเปลี่ยนแก้ได้ ให้ใช้ตามคู่มือรถ</span></h2>
+      <div class="items" id="items"></div>
+      <div class="row" style="margin-top:12px"><input id="newItem" placeholder="เพิ่มรายการ เช่น ไส้กรองอากาศ" style="flex:1 1 200px"><button class="btn" id="addItem">+ เพิ่มรายการ</button></div>
+    </div>
+    <div class="card">
+      <h2>ประวัติการเปลี่ยน</h2>
+      <table><thead><tr><th>วันที่</th><th>รายการ</th><th style="text-align:right">เลขไมล์ (km)</th><th></th></tr></thead><tbody id="hist"></tbody></table>
+    </div>
+  </div>
+  <div id="noCar" class="card empty" style="display:none">ยังไม่มีรถ กด "+ เพิ่มรถ" เพื่อเริ่มบันทึก</div>
+</div>
+
+<script type="module">
+const $ = id => document.getElementById(id);
+const km = v => isFinite(v) && v !== null && v !== '' ? Math.round(v).toLocaleString('en-US') : '—';
+const today = () => new Date().toISOString().slice(0, 10);
+const thDate = s => s ? new Date(s + 'T00:00:00').toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+const uid8 = () => Math.random().toString(36).slice(2, 10);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const SOON = 1000;          // km ก่อนถึงรอบที่ขึ้นสีเหลือง
+const DEFAULT_ITEMS = () => [
+  { id: uid8(), name: 'น้ำมันเครื่อง', every: 10000, lastKm: null, lastDate: '' },
+  { id: uid8(), name: 'น้ำมันเกียร์', every: 40000, lastKm: null, lastDate: '' }];
+
+/* ── ที่เก็บข้อมูล: Firestore carlog/{uid} ของผู้ที่ล็อกอิน และสำเนาในเครื่องไว้ใช้ตอนต่อคลาวด์ไม่ได้ ── */
+let data = { cars: [], sel: '' }, store;
+function localStore(key) {
+  return { load: async () => JSON.parse(localStorage.getItem(key) || 'null'), save: async d => localStorage.setItem(key, JSON.stringify(d)), cloud: false };
+}
+async function cloudStore() {
+  const base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  const { initializeApp, getApps, getApp } = await import(base + 'firebase-app.js');
+  const { getAuth, onAuthStateChanged } = await import(base + 'firebase-auth.js');
+  const { getFirestore, doc, getDoc, setDoc } = await import(base + 'firebase-firestore.js');
+  const cfg = { apiKey: 'AIzaSyBKhes9uVB7tFATNChmYJtkSGXtoV8pGoI', authDomain: 'civiltoolskit.firebaseapp.com', projectId: 'civiltoolskit',
+    storageBucket: 'civiltoolskit.firebasestorage.app', messagingSenderId: '108662763128', appId: '1:108662763128:web:864248bfaf2fd27c52878d' };
+  const app = getApps().length ? getApp() : initializeApp(cfg), auth = getAuth(app), db = getFirestore(app);
+  const user = await new Promise(res => onAuthStateChanged(auth, u => { if (u) res(u); }));   // ไม่ได้ล็อกอิน site-nav.js จะพาไปหน้า login
+  $('who').textContent = user.email || '';
+  const ref = doc(db, 'carlog', user.uid), cache = localStore('carlog:' + user.uid);
+  return {
+    cloud: true,
+    load: async () => { try { const s = await getDoc(ref); return s.exists() ? s.data() : await cache.load(); } catch (e) { warn(e); return cache.load(); } },
+    save: async d => { await cache.save(d); try { await setDoc(ref, d); return true; } catch (e) { warn(e); return false; } }
+  };
+}
+function warn(e) {
+  console.warn(e);
+  $('banner').innerHTML = `<div class="banner warn">บันทึกขึ้นคลาวด์ไม่ได้ (${esc(e.code || e.message || e)}) ข้อมูลเก็บไว้ในเครื่องนี้ก่อน เปิดเครื่องอื่นจะยังไม่เห็น</div>`;
+}
+let saving = Promise.resolve();
+function save() {
+  $('saveState').textContent = 'กำลังบันทึก…';
+  saving = saving.then(() => store.save(data)).then(ok => { $('saveState').textContent = ok === false ? 'บันทึกในเครื่อง' : 'บันทึกแล้ว'; if (ok) $('banner').innerHTML = ''; });
+}
+
+/* ── หน้าจอ ── */
+const car = () => data.cars.find(c => c.id === data.sel);
+function status(c, it) {
+  if (it.lastKm === null || it.lastKm === '' || !(it.every > 0)) return { cls: 'none', tag: 'ยังไม่มีข้อมูล', left: null, next: null };
+  const next = +it.lastKm + +it.every, left = c.odo !== null && c.odo !== '' ? next - c.odo : null;
+  if (left === null) return { cls: 'none', tag: 'กรอกเลขไมล์', left, next };
+  return left < 0 ? { cls: 'over', tag: 'เกินรอบ', left, next } : left <= SOON ? { cls: 'soon', tag: 'ใกล้ถึงรอบ', left, next } : { cls: 'ok', tag: 'ปกติ', left, next };
+}
+function render() {
+  $('car').innerHTML = data.cars.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  const c = car(); $('app').style.display = c ? '' : 'none'; $('noCar').style.display = c ? 'none' : '';
+  ['renCar', 'delCar'].forEach(i => $(i).disabled = !c);
+  if (!c) return;
+  $('car').value = c.id; $('odo').value = c.odo ?? ''; $('odoDate').textContent = c.odoDate ? 'อัปเดต ' + thDate(c.odoDate) : '';
+  $('items').innerHTML = c.items.map(it => {
+    const s = status(c, it), leftTxt = s.left === null ? '—' : s.left < 0 ? `เกิน ${km(-s.left)} km` : `อีก ${km(s.left)} km`;
+    return `<div class="item ${s.cls}" data-id="${it.id}">
+      <h3>${esc(it.name)}<span class="tag">${s.tag}</span></h3>
+      <div class="big">${leftTxt}</div>
+      <div class="kv"><span>เปลี่ยนล่าสุดที่</span><b>${km(it.lastKm)} km</b><span>วันที่</span><b>${thDate(it.lastDate)}</b>
+        <span>เปลี่ยนทุก</span><b>${km(it.every)} km</b><span>ครั้งถัดไปที่</span><b>${km(s.next)} km</b></div>
+      <div class="edit"><span>ชื่อรายการ</span><input data-f="name" value="${esc(it.name)}">
+        <span>เปลี่ยนล่าสุดที่ (km)</span><input data-f="lastKm" type="number" min="0" inputmode="numeric" value="${it.lastKm ?? ''}">
+        <span>วันที่เปลี่ยน</span><input data-f="lastDate" type="date" value="${it.lastDate || ''}">
+        <span>เปลี่ยนทุก (km)</span><input data-f="every" type="number" min="0" inputmode="numeric" value="${it.every ?? ''}"></div>
+      <div class="acts"><button class="btn sm pri" data-a="done">เปลี่ยนแล้ววันนี้</button><button class="btn sm" data-a="edit">แก้ไข</button><button class="btn sm del" data-a="del">ลบ</button></div></div>`;
+  }).join('');
+  const h = c.items.flatMap(it => (c.hist || []).filter(x => x.item === it.id).map(x => ({ ...x, name: it.name })))
+    .concat((c.hist || []).filter(x => !c.items.some(it => it.id === x.item)).map(x => ({ ...x, name: x.name || '(ลบรายการแล้ว)' })))
+    .sort((a, b) => b.date.localeCompare(a.date) || b.km - a.km);
+  $('hist').innerHTML = h.length ? h.map(x => `<tr><td>${thDate(x.date)}</td><td>${esc(x.name)}</td><td class="n">${km(x.km)}</td><td style="text-align:right"><button class="btn sm del" data-h="${x.id}">ลบ</button></td></tr>`).join('')
+    : '<tr><td colspan="4" class="empty">ยังไม่มีประวัติ</td></tr>';
+}
+const num = v => v === '' || v === null ? null : Math.max(0, +v);
+
+$('car').addEventListener('change', () => { data.sel = $('car').value; save(); render(); });
+$('addCar').addEventListener('click', () => {
+  const name = (prompt('ชื่อรถหรือทะเบียน', 'รถคันที่ ' + (data.cars.length + 1)) || '').trim(); if (!name) return;
+  const c = { id: uid8(), name, odo: null, odoDate: '', items: DEFAULT_ITEMS(), hist: [] }; data.cars.push(c); data.sel = c.id; save(); render();
+});
+$('renCar').addEventListener('click', () => { const c = car(), n = (prompt('ชื่อรถหรือทะเบียน', c.name) || '').trim(); if (n) { c.name = n; save(); render(); } });
+$('delCar').addEventListener('click', () => {
+  const c = car(); if (!confirm(`ลบ "${c.name}" และประวัติทั้งหมดของรถคันนี้? ลบแล้วกู้คืนไม่ได้`)) return;
+  data.cars = data.cars.filter(x => x !== c); data.sel = data.cars[0]?.id || ''; save(); render();
+});
+$('saveOdo').addEventListener('click', () => { const c = car(), v = num($('odo').value); if (v === null) return; c.odo = v; c.odoDate = today(); save(); render(); });
+$('odo').addEventListener('keydown', e => { if (e.key === 'Enter') $('saveOdo').click(); });
+$('addItem').addEventListener('click', () => {
+  const n = $('newItem').value.trim(); if (!n) return;
+  car().items.push({ id: uid8(), name: n, every: null, lastKm: null, lastDate: '' }); $('newItem').value = ''; save(); render();
+  $('items').lastElementChild.classList.add('ed');
+});
+$('items').addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const box = b.closest('.item'), c = car(), it = c.items.find(x => x.id === box.dataset.id), a = b.dataset.a;
+  if (a === 'edit') {
+    if (!box.classList.contains('ed')) { box.classList.add('ed'); b.textContent = 'เสร็จ'; return; }
+    box.querySelectorAll('[data-f]').forEach(i => { const f = i.dataset.f; it[f] = f === 'lastKm' || f === 'every' ? num(i.value) : i.value.trim() || (f === 'name' ? it.name : ''); });
+    save(); render();
+  } else if (a === 'done') {
+    let v = c.odo; if (v === null || v === '') { v = num(prompt('เลขไมล์ตอนเปลี่ยน (km)', '')); if (v === null) return; c.odo = v; c.odoDate = today(); }
+    if (!confirm(`บันทึกว่าเปลี่ยน${it.name}ที่ ${km(v)} km วันนี้?`)) return;
+    it.lastKm = v; it.lastDate = today(); (c.hist ||= []).push({ id: uid8(), item: it.id, name: it.name, km: v, date: it.lastDate }); save(); render();
+  } else if (a === 'del') {
+    if (!confirm(`ลบรายการ "${it.name}"? ประวัติที่บันทึกไว้ยังอยู่`)) return;
+    c.items = c.items.filter(x => x !== it); save(); render();
+  }
+});
+$('hist').addEventListener('click', e => {
+  const b = e.target.closest('button[data-h]'); if (!b || !confirm('ลบประวัติรายการนี้?')) return;
+  const c = car(); c.hist = c.hist.filter(x => x.id !== b.dataset.h); save(); render();
+});
+
+// ทดสอบในเครื่อง (file:// หรือ ?local) ใช้เฉพาะที่เก็บในเครื่อง
+store = location.protocol === 'file:' || /[?&]local\b/.test(location.search) ? localStore('carlog:local') : await cloudStore().catch(e => { warn(e); return localStore('carlog:local'); });
+data = Object.assign({ cars: [], sel: '' }, await store.load() || {});
+if (!car()) data.sel = data.cars[0]?.id || '';
+render();
+</script>
+</body></html>
