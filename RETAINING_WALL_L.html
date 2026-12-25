@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="th"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retaining Wall — กำแพงกันดินตัว L</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1117;--bg2:#161b25;--bg3:#1c2333;--bg4:#222c3c;
+  --border:#2a3650;--border2:#334166;
+  --text:#ffffff;
+  --blue:#4a90d9;--blue2:#2563a8;
+  --orange:#f0883e;--red:#e05252;--green:#4ade80;
+  --yellow:#f5c842;--purple:#a78bfa;--cyan:#22d3ee;
+  --mono:'IBM Plex Mono',monospace;
+  --sans:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:13px;line-height:1.5}
+sub,sup{font-size:.72em;font-weight:600;line-height:0;position:relative;vertical-align:baseline}
+sub{bottom:-.3em}sup{top:-.4em}
+.hdr{background:linear-gradient(135deg,#0d1520,#1a2540);border-bottom:1px solid var(--border2);
+  padding:0 24px;display:flex;align-items:center;gap:14px;height:52px;position:sticky;top:0;z-index:100}
+.hdr-logo{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--blue);letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid var(--blue2);padding:3px 9px;border-radius:3px;white-space:nowrap}
+.hdr-title{font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);flex-shrink:0}
+.btn-print{background:#2563a8;color:#fff;border:1px solid #4a90d9;border-radius:4px;font-family:var(--mono);
+  font-size:10px;font-weight:600;letter-spacing:.1em;padding:6px 14px;cursor:pointer;text-transform:uppercase;margin-left:auto}
+.btn-print:hover{background:#4a90d9}
+.layout{display:flex;align-items:flex-start}
+.sidebar{width:360px;min-width:360px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);
+  position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sidebar::-webkit-scrollbar{width:4px}.sidebar::-webkit-scrollbar-thumb{background:var(--border2)}
+.main{flex:1;min-width:0;max-width:1500px;padding:20px}
+.sg{border-bottom:1px solid var(--border);padding:12px 14px}
+.sg-title{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sg-title::after{content:'';flex:1;height:1px;background:var(--border2)}
+.inp-row{display:flex;align-items:center;margin-bottom:7px;gap:6px}
+.inp-row .lbl{font-size:12px;width:110px;flex-shrink:0;font-weight:500}
+.inp-row .sym{font-size:11px;width:12px;text-align:center;flex-shrink:0;color:rgba(255,255,255,.5)}
+.inp-row input,.inp-row select{flex:1;min-width:0;background:var(--bg3);border:1px solid var(--border);color:#fff;
+  font-size:13px;font-weight:600;padding:5px 10px;border-radius:4px;text-align:center;font-family:var(--sans)}
+.inp-row select{text-align:left}
+.inp-row select optgroup{color:#9fb0c8;font-style:normal}.inp-row select option{color:#fff}
+.inp-row input:focus,.inp-row select:focus{outline:none;border-color:var(--blue);background:var(--bg4)}
+.inp-row .unit{font-size:11px;color:rgba(255,255,255,.6);width:40px;flex-shrink:0}
+.inp-hint{font-size:10px;color:rgba(255,255,255,.45);margin:-2px 0 6px;line-height:1.45}
+/* section blocks */
+.sec-block{border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:14px;background:var(--bg2)}
+.sec-hdr{background:var(--bg3);border-bottom:1px solid var(--border);padding:7px 14px;display:flex;align-items:center;gap:10px}
+.sec-tag{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:2px 7px;border-radius:2px}
+.tag-blue{background:var(--blue2)}.tag-orange{background:#b45309}.tag-green{background:#166534}.tag-teal{background:#0f766e}
+.sec-title{font-size:12px;font-weight:600}
+.sec-ref{margin-left:auto;font-size:10px;color:rgba(255,255,255,.6)}
+.sec-body{padding:14px}
+.top-grid{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:14px}
+.fig-box{background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:6px}
+.fig-box svg{display:block;width:100%;height:auto}
+.calc-line{font-size:12.5px;padding:3px 0;display:flex;gap:8px;flex-wrap:wrap}
+.calc-line .k{color:rgba(255,255,255,.75);min-width:170px}
+.calc-line b{color:var(--yellow);font-weight:700}
+.res-tbl{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px}
+.res-tbl th,.res-tbl td{border-bottom:1px solid var(--border);padding:7px 10px;text-align:right}
+.res-tbl th{background:var(--bg3);color:var(--blue);font-size:10px;font-weight:600}
+.res-tbl td.l,.res-tbl th.l{text-align:left;font-family:var(--sans)}
+.res-tbl td.c,.res-tbl th.c{text-align:center}
+.res-tbl td.big{color:var(--cyan);font-weight:700;font-size:14px}
+.res-tbl td.dim{color:rgba(255,255,255,.55)}
+.res-tbl tr.main td{background:rgba(37,99,168,.12)}
+.note{font-size:11px;color:rgba(255,255,255,.55);line-height:1.6;margin-top:10px}
+.warn{color:var(--orange)}
+/* printed calc book: light for white paper; hidden on screen, shown in print */
+#calcBook{display:none;background:#fff;color:#1f2937;font-family:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif;font-size:10.5px;line-height:1.85}
+.rp-pg{width:100%;border-collapse:collapse}.rp-pg>thead>tr>td,.rp-pg>tfoot>tr>td,.rp-pg>tbody>tr>td{padding:0}
+.rp-pg>thead{display:table-header-group}.rp-pg>tfoot{display:table-footer-group}
+.rp-pg>thead>tr>td{padding:0 0 3mm}.rp-pg>tfoot>tr>td{padding:3mm 0 0}
+.rp-hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.6px solid #1a365d;padding-bottom:3px}
+.rp-ttl{font-size:17px;font-weight:600;color:#1a365d;line-height:1.15}
+.rp-st{font-size:7.5px;color:#8a94a6;letter-spacing:.04em}
+.rp-hr{text-align:right;font-size:8px;color:#555;line-height:1.5}
+.rp-ft{border-top:.6px solid #ccc;font-size:7px;color:#999;text-align:center;padding-top:2px}
+.rp-h{display:flex;align-items:baseline;gap:10px;font-size:14px;font-weight:600;color:#5b3cc4;border-bottom:1px solid #1a365d;margin:12px 0 6px;padding-bottom:1px;break-after:avoid}
+.rp-c2t .rp-h{margin-top:0}
+.rp-hr2{margin-left:auto;font-size:8px;font-weight:400;color:#7b8494}
+.rp-bd{padding:0 2px;column-count:2;column-gap:7mm;column-rule:.5px solid #e5e7eb}
+.rp-c2t{display:grid;grid-template-columns:1fr 1fr;gap:7mm;align-items:start}
+.rp-eq{display:grid;grid-template-columns:30% 10px 1fr;column-gap:3px;margin:0 0 3px;break-inside:avoid}
+.rp-l{text-align:right}.rp-e{text-align:center;color:#666}.rp-x{overflow-wrap:anywhere}.rp-x b{color:#111}
+.rp-sub{font-weight:600;margin:4px 0 2px;break-after:avoid}
+.rp-nt{font-size:8.5px;color:#7b8494;margin:0 0 3px;break-inside:avoid}
+.rp-tb{width:100%;border-collapse:collapse;font-size:10px;line-height:1.5;margin:2px 0 6px}
+.rp-tb th,.rp-tb td{border:1px solid #d5dde8;padding:3px 7px;text-align:center}
+.rp-tb th{background:#eef3f8;color:#1a365d;font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp-tb td.l{text-align:left}.rp-tb td.r{text-align:right}.rp-tb tr{break-inside:avoid}
+.rp-fig{break-inside:avoid;text-align:center;font-size:9px;color:#555}.rp-fig svg,.rp-fig img{display:block;margin:0 auto;max-width:100%;height:auto}
+.rp-ov{border:1.2px solid #1a365d;background:#eef3f8;color:#1a365d;padding:5px 10px;font-size:11px;font-weight:600;margin-top:6px;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  .hdr,.sidebar,.btn-print,.ctk-nav{display:none!important}
+  body{background:#fff!important;color:#1f2937!important}
+  .layout{display:block}.main{padding:0;max-width:none}
+  .main>*:not(#calcBook){display:none!important}
+  #calcBook{display:block}
+}
+/* ── มือถือ: เรียงเป็นแนวเดียว ใช้คู่กับ mobile-tabs.js (บนคอมไม่มีผล) ── */
+@media screen and (max-width:900px){
+  .hdr{padding:0 10px;gap:8px}
+  .hdr-logo{display:none}
+  .hdr-title{font-size:13px;min-width:0}
+  .hdr-dot{display:none}
+  .btn-print{padding:6px 10px;white-space:nowrap}
+  .layout{display:block}
+  .sidebar{width:auto;min-width:0;position:static;height:auto;overflow:visible;border-right:none}
+  .main{padding:10px}
+  .top-grid{grid-template-columns:1fr}
+  .sec-hdr{flex-wrap:wrap}
+  .sec-ref{margin-left:0}
+  .calc-line .k{min-width:0}
+  .inp-row input,.inp-row select{font-size:16px}
+  .res-tbl{font-size:11px}.res-tbl th,.res-tbl td{padding:6px 5px}
+  .tbl-scroll{overflow-x:auto}
+}
+
+.scene-wrap{background:var(--bg);border:1px solid var(--border);border-radius:4px;overflow:hidden}
+#scene{height:540px;touch-action:none;cursor:grab}#scene canvas{display:block}
+.sc-tools{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:12px}
+.sc-tools label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.sc-tools button{background:var(--bg3);color:#fff;border:1px solid var(--border2);border-radius:4px;padding:5px 12px;font:600 12px var(--sans);cursor:pointer}
+.two{display:grid;grid-template-columns:minmax(280px,440px) minmax(0,1fr);gap:14px}
+.ok{color:var(--green)!important;font-weight:700}.ng{color:#ff8f8f!important;font-weight:700}
+.verdict{border-radius:5px;padding:9px 14px;font-weight:700;font-size:14px;margin-bottom:14px;border:1px solid}
+.verdict.p{color:var(--green);border-color:#166534;background:rgba(22,101,52,.18)}.verdict.f{color:#ff8f8f;border-color:#8f2b2b;background:rgba(224,82,82,.14)}
+.verdict div{font-weight:500;font-size:12px;color:#fff}
+.dsec{margin-bottom:14px}.dsec h3{font-size:13px;color:var(--blue);border-bottom:1px solid var(--border);padding-bottom:3px;margin-bottom:5px;display:flex;gap:10px}
+.dsec h3 span{margin-left:auto;font-size:10px;font-weight:400;color:rgba(255,255,255,.6)}
+.rp-tb .ok{color:#166534!important}.rp-tb .ng{color:#b91c1c!important}
+.rp-figs{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:end;break-inside:avoid}.rp-figs img{width:74mm}.rp-keep{break-inside:avoid;align-items:center}
+@media screen and (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}#scene{height:420px}}
+/* retaining wall */
+.btn-s{width:100%;background:var(--bg3);color:#fff;border:1px solid var(--border2);border-radius:4px;padding:7px 10px;font:600 12px var(--sans);cursor:pointer;margin-bottom:6px}
+.btn-s:hover{border-color:var(--blue)}
+.inp-row .lbl label{display:flex;gap:5px;align-items:center;cursor:pointer}.inp-row .lbl input{flex:none;padding:0}
+.inp-row input:disabled{opacity:.35}
+.lay{border:1px solid var(--border);border-radius:5px;padding:8px;margin-bottom:8px;background:var(--bg)}
+.lay input,.lay select{background:var(--bg3);border:1px solid var(--border);color:#fff;border-radius:4px;padding:4px 6px;font:600 12px var(--sans);min-width:0;width:100%}
+.lay-t{display:grid;grid-template-columns:1fr 92px 30px;gap:6px;margin-bottom:6px}
+.lay-t button{background:none;border:1px solid var(--border);color:#ff8f8f;border-radius:4px;cursor:pointer}.lay-t button:disabled{opacity:.25;cursor:default}
+.lay-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.lay-g label{font-size:11px;color:rgba(255,255,255,.8)}.lay-g i{font-style:normal;font-size:9px;color:rgba(255,255,255,.45)}.lay-g input{text-align:center}
+.two.eq{grid-template-columns:1fr 1fr}.res-tbl td.rf{font-size:10.5px;color:rgba(255,255,255,.55)}
+.verdict.w{color:var(--orange);border-color:#b45309;background:rgba(180,83,9,.14)}
+.rp-tb .warn{color:#b45309!important;font-weight:700}.rp-tb td.rf{font-size:8.5px;color:#666;text-align:left}
+#calcBook .warn{color:#b45309}
+@media screen and (max-width:900px){.two.eq{grid-template-columns:minmax(0,1fr)}.lay input,.lay select{font-size:16px}#blkFig .fig-box{overflow-x:auto}#figS{min-width:620px}}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="site-nav.js"></script>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-logo">RETAINING WALL</div>
+  <div class="hdr-title">L-Shaped RC Retaining Wall</div>
+  <button class="btn-print" id="btn-print">⎙ Print</button>
+  <div class="hdr-dot" style="margin-left:12px"></div>
+</div>
+<div class="layout">
+<div class="sidebar">
+  <div class="sg">
+    <div class="sg-title">ฐานราก</div>
+    <div class="inp-row"><span class="lbl">แบบฐาน</span><span class="sym"></span><select id="mode"><option value="soil">วางบนดิน</option><option value="pile">บนเสาเข็ม</option></select><span class="unit"></span></div>
+  </div>
+  <div class="sg">
+    <div class="sg-title">รูปร่าง</div>
+    <div class="inp-row"><span class="lbl">ความหนาบน</span><span class="sym">=</span><input id="tt" type="number" value="25" step="5"><span class="unit">cm</span></div>
+    <div class="inp-row"><span class="lbl">ความหนาล่าง</span><span class="sym">=</span><input id="tb" type="number" value="40" step="5"><span class="unit">cm</span></div>
+    <div class="inp-row"><span class="lbl">ด้านที่เอียง</span><span class="sym"></span><select id="batter"><option value="front">ด้านหน้า</option><option value="back">ด้านติดดิน</option></select><span class="unit"></span></div>
+    <div class="inp-row"><span class="lbl">ความหนาฐาน</span><span class="sym">=</span><input id="hb" type="number" value="45" step="5"><span class="unit">cm</span></div>
+    <div class="inp-row"><span class="lbl">ฐานใต้ดินถม</span><span class="sym">=</span><input id="heel" type="number" value="3" step="0.05"><span class="unit">m</span></div>
+    <div class="inp-row"><span class="lbl">ฐานยื่นหน้า</span><span class="sym">=</span><input id="toe" type="number" value="0" step="0.05" min="0"><span class="unit">m</span></div>
+    <div class="m-soil"><button class="btn-s" id="auto">หาความยาวฐานใต้ดินถมสั้นสุดที่ผ่าน</button><div class="inp-hint" id="autoMsg">ดูพลิกคว่ำ เลื่อนไถล และแรงดันใต้ฐาน ปรับทีละ 5 cm</div>
+    <div class="inp-row"><span class="lbl">เดือยใต้ฐาน</span><span class="sym"></span><select id="key"><option value="0">ไม่มี</option><option value="1">มี</option></select><span class="unit"></span></div>
+    <div class="m-key">
+      <div class="inp-row"><span class="lbl">ห่างขอบหน้า</span><span class="sym">=</span><input id="kx" type="number" value="1.5" step="0.05"><span class="unit">m</span></div>
+      <div class="inp-row"><span class="lbl">ความกว้างเดือย</span><span class="sym">=</span><input id="kw" type="number" value="35" step="5"><span class="unit">cm</span></div>
+      <div class="inp-row"><span class="lbl">ความลึกเดือย</span><span class="sym">=</span><input id="kd" type="number" value="40" step="5"><span class="unit">cm</span></div>
+    </div></div>
+  </div>
+  <div class="sg">
+    <div class="sg-title">ระดับ (EL.)</div>
+    <div class="inp-row"><span class="lbl">ยอดกำแพง</span><span class="sym">=</span><input id="elTop" type="number" value="3" step="0.1"><span class="unit">m</span></div>
+    <div class="inp-row"><span class="lbl">ดินด้านหลัง</span><span class="sym">=</span><input id="elR" type="number" value="3" step="0.1"><span class="unit">m</span></div>
+    <div class="inp-row"><span class="lbl">ดินด้านหน้า</span><span class="sym">=</span><input id="elF" type="number" value="0" step="0.1"><span class="unit">m</span></div>
+    <div class="inp-row"><span class="lbl">ใต้ฐาน</span><span class="sym">=</span><input id="elBase" type="number" value="-1" step="0.1"><span class="unit">m</span></div>
+    <div class="inp-row"><span class="lbl"><label><input type="checkbox" id="hasR" checked> น้ำด้านหลัง</label></span><span class="sym">=</span><input id="wR" type="number" value="0" step="0.1"><span class="unit">m</span></div>
+    <div class="inp-row"><span class="lbl"><label><input type="checkbox" id="hasF" checked> น้ำด้านหน้า</label></span><span class="sym">=</span><input id="wF" type="number" value="-0.5" step="0.1"><span class="unit">m</span></div>
+    <div class="inp-row"><span class="lbl">ดินหน้าอาจถูกขุด</span><span class="sym">=</span><input id="exc" type="number" value="0" step="0.1" min="0"><span class="unit">m</span></div>
+    <div class="inp-hint">ระดับน้ำด้านหน้าใช้กับดินใต้ฐานด้วย ถ้าน้ำอยู่ต่ำกว่าฐานก็กรอกได้</div>
+  </div>
+  <div class="sg">
+    <div class="sg-title">ชั้นดินด้านหลัง (จากบนลงล่าง)</div>
+    <div id="rear"></div><button class="btn-s" data-add="rear">+ เพิ่มชั้น</button>
+    <div class="inp-hint" style="margin-top:6px">ต้องลงถึงใต้ฐาน · เว้น K ว่างไว้ โปรแกรมคิดแบบ Rankine จาก φ′ · c′ ไม่ได้นำมาลดแรงดัน</div>
+  </div>
+  <div class="sg">
+    <div class="sg-title">ชั้นดินด้านหน้าและใต้ฐาน</div>
+    <div id="front"></div><button class="btn-s" data-add="front">+ เพิ่มชั้น</button>
+    <div class="inp-hint" style="margin-top:6px">เริ่มจากผิวดินด้านหน้า ลงไปใต้ฐานอย่างน้อยเท่าความกว้างฐาน ถ้าใช้เสาเข็มให้กรอกลึกเลยปลายเข็ม · เว้น S<sub>u</sub> ว่างไว้จะใช้ 6.5N kPa เหมือนหน้า Pile Capacity</div>
+  </div>
+  <div class="sg">
+    <div class="sg-title">น้ำหนักบรรทุกบนดินหลัง</div>
+    <div class="inp-row"><span class="lbl">q ถาวร</span><span class="sym">=</span><input id="qD" type="number" value="0" step="0.1" min="0"><span class="unit">t/m²</span></div>
+    <div class="inp-row"><span class="lbl">q จร</span><span class="sym">=</span><input id="qL" type="number" value="1" step="0.1" min="0"><span class="unit">t/m²</span></div>
+  </div>
+  <div class="sg m-soil">
+    <div class="sg-title">ดินใต้ฐาน</div>
+    <div class="inp-row"><span class="lbl">ผิวสัมผัส</span><span class="sym"></span><select id="face"></select><span class="unit"></span></div>
+    <div class="inp-row"><span class="lbl">tan δ</span><span class="sym">=</span><input id="tand" type="number" value="0.45" step="0.05"><span class="unit"></span></div>
+    <div class="inp-row"><span class="lbl">C<sub>a</sub> ดินเหนียว</span><span class="sym">=</span><input id="Ca" type="number" value="" step="0.1" placeholder="จาก Su"><span class="unit">t/m²</span></div>
+    <div class="inp-row"><span class="lbl">กำลังรับน้ำหนัก</span><span class="sym"></span><select id="qaMode"><option value="calc">คำนวณจากชั้นดิน</option><option value="user">กรอกค่าที่ยอมให้</option></select><span class="unit"></span></div>
+    <div class="inp-row m-qa"><span class="lbl">q ที่ยอมให้</span><span class="sym">=</span><input id="qa" type="number" value="15" step="1"><span class="unit">t/m²</span></div>
+    <div class="inp-row"><span class="lbl">แรงต้านดินหน้า</span><span class="sym"></span><select id="passive"><option value="0">ไม่นับ</option><option value="1">นับ</option></select><span class="unit"></span></div>
+    <div class="inp-row"><span class="lbl">FS พลิกคว่ำ</span><span class="sym">=</span><input id="FSo" type="number" value="1.5" step="0.1"><span class="unit"></span></div>
+    <div class="inp-row"><span class="lbl">FS เลื่อนไถล</span><span class="sym">=</span><input id="FSs" type="number" value="1.5" step="0.1"><span class="unit"></span></div>
+    <div class="inp-row"><span class="lbl">FS เมื่อนับดินต้าน</span><span class="sym">=</span><input id="FSp" type="number" value="2" step="0.1"><span class="unit"></span></div>
+    <div class="inp-row"><span class="lbl">FS กำลังดิน</span><span class="sym">=</span><input id="FSb" type="number" value="3" step="0.1"><span class="unit"></span></div>
+    <div class="inp-hint">tan δ และ C<sub>a</sub> ตั้งต้นเป็นค่าต่ำของช่วงใน DM 7.2 ตาราง 4-1 · มีเดือยใช้เกณฑ์ FS เมื่อนับดินต้าน</div>
+  </div>
+  <div class="sg m-pile">
+    <div class="sg-title">เสาเข็ม</div>
+    <div class="inp-row"><span class="lbl">หน้าตัด</span><span class="sym"></span><select id="shape"><option value="square">สี่เหลี่ยมตัน</option><option value="round">กลม</option><option value="custom">กรอกเอง เช่น ตัวไอ</option></select><span class="unit"></span></div>
+    <div class="inp-row"><span class="lbl">กว้างหรือ Ø</span><span class="sym">=</span><input id="pb" type="number" value="30" step="1"><span class="unit">cm</span></div>
+    <div class="inp-row m-cus"><span class="lbl">พื้นที่ปลาย</span><span class="sym">=</span><input id="pA" type="number" value="570" step="10"><span class="unit">cm²</span></div>
+    <div class="inp-row m-cus"><span class="lbl">เส้นรอบรูป</span><span class="sym">=</span><input id="pP" type="number" value="154" step="1"><span class="unit">cm</span></div>
+    <div class="inp-row"><span class="lbl">แต่ละแถวห่างขอบหน้า</span><span class="sym">=</span><input id="px" type="text" value="0.4, 2.3"><span class="unit">m</span></div>
+    <div class="inp-row"><span class="lbl">ห่างตามแนวกำแพง</span><span class="sym">=</span><input id="ps" type="number" value="1.5" step="0.1"><span class="unit">m</span></div>
+    <div class="inp-row"><span class="lbl">ความยาวเข็ม</span><span class="sym">=</span><input id="pL" type="number" value="" step="0.5" placeholder="หาให้"><span class="unit">m</span></div>
+    <div class="inp-row"><span class="lbl">φM<sub>n</sub> ของเข็ม</span><span class="sym">=</span><input id="pM" type="number" value="" step="0.5" placeholder="ยังไม่กรอก"><span class="unit">t·m</span></div>
+    <div class="inp-row"><span class="lbl">α ดินเหนียว</span><span class="sym"></span><select id="alpha"><option value="tomlinson">Tomlinson</option><option value="holmberg">Holmberg (กรุงเทพฯ)</option></select><span class="unit"></span></div>
+    <div class="inp-row"><span class="lbl">FS แรงกด</span><span class="sym">=</span><input id="FSc" type="number" value="2.5" step="0.1"><span class="unit"></span></div>
+    <div class="inp-row"><span class="lbl">FS แรงถอน</span><span class="sym">=</span><input id="FSt" type="number" value="3" step="0.1"><span class="unit"></span></div>
+    <div class="inp-hint">ความยาวนับจากใต้ฐาน · เว้นว่างไว้โปรแกรมไล่หาทีละ 0.5 m · φM<sub>n</sub> ดูจากหน้า PILE DESIGN หรือผู้ผลิต</div>
+  </div>
+  <div class="sg">
+    <div class="sg-title">คอนกรีตและเหล็ก</div>
+    <div class="inp-row"><span class="lbl">f′<sub>c</sub></span><span class="sym">=</span><input id="fc" type="number" value="240" step="10"><span class="unit">ksc</span></div>
+    <div class="inp-row"><span class="lbl">f<sub>y</sub></span><span class="sym">=</span><input id="fy" type="number" value="4000" step="100"><span class="unit">ksc</span></div>
+    <div class="inp-row"><span class="lbl">γ คอนกรีต</span><span class="sym">=</span><input id="gc" type="number" value="2.4" step="0.05"><span class="unit">t/m³</span></div>
+    <div class="inp-row"><span class="lbl">หุ้มกำแพงด้านดิน</span><span class="sym">=</span><input id="covS" type="number" value="5" step="0.5"><span class="unit">cm</span></div>
+    <div class="inp-row"><span class="lbl">หุ้มบนฐาน</span><span class="sym">=</span><input id="covT" type="number" value="5" step="0.5"><span class="unit">cm</span></div>
+    <div class="inp-row"><span class="lbl">หุ้มใต้ฐาน</span><span class="sym">=</span><input id="covB" type="number" value="7.5" step="0.5"><span class="unit">cm</span></div>
+    <div id="bars"></div>
+    <div class="inp-hint">ระยะเรียงเลือกอัตโนมัติได้ โปรแกรมหาให้พอทั้งโมเมนต์ เหล็กขั้นต่ำ และระยะห่างสูงสุด</div>
+    <button class="btn-s" id="reset">ล้างกลับเป็นค่าตั้งต้น</button>
+  </div>
+</div>
+
+<div class="main">
+  <div id="verdict" class="verdict p"></div>
+  <div class="sec-block" id="blk3d"><div class="sec-hdr"><span class="sec-tag tag-blue">3D</span><span class="sec-title">รูป 3 มิติ</span><span class="sec-ref">ลากเพื่อหมุน · ล้อเมาส์หรือสองนิ้วเพื่อซูม</span></div>
+    <div class="sec-body"><div class="sc-tools"><label><input type="checkbox" id="shSoil" checked> ดินและน้ำ</label><label><input type="checkbox" id="shLd" checked> แรงใช้งาน</label><label><input type="checkbox" id="shBar"> เหล็กเสริม</label><label><input type="checkbox" id="shDim" checked> ขนาด</label><button id="resetV">มุมเริ่มต้น</button></div>
+      <div class="scene-wrap"><div id="scene"></div></div><div class="note" id="note3d"></div></div></div>
+  <div class="sec-block" id="blkFig"><div class="sec-hdr"><span class="sec-tag tag-blue">Section</span><span class="sec-title">รูปหน้าตัดและแรงใช้งาน</span><span class="sec-ref">ตามสัดส่วนจริง · ต่อความยาว 1 m</span></div>
+    <div class="sec-body"><div class="fig-box"><svg id="figS" class="f"></svg></div><div class="note" id="figNote"></div></div></div>
+  <div class="sec-block" id="blkRes"><div class="sec-hdr"><span class="sec-tag tag-orange">Summary</span><span class="sec-title">สรุปผลการตรวจ</span></div><div class="sec-body"><div class="tbl-scroll"><table class="res-tbl"><thead><tr><th class="l">รายการ</th><th>ค่า</th><th>เกณฑ์</th><th>อัตราส่วน</th><th class="c">ผล</th><th class="l">ที่มา</th></tr></thead><tbody id="sumBody"></tbody></table></div>
+    <div class="note"><b class="warn">โปรแกรมไม่ได้ตรวจเรื่องต่อไปนี้</b> <span id="notChk"></span></div></div></div>
+  <div class="two eq" id="blkRc">
+    <div class="sec-block"><div class="sec-hdr"><span class="sec-tag tag-teal">Rebar</span><span class="sec-title">การวางเหล็ก</span></div><div class="sec-body"><div class="fig-box"><svg id="figR" class="f"></svg></div><div class="note" id="rbNote"></div></div></div>
+    <div class="sec-block"><div class="sec-hdr"><span class="sec-tag tag-teal">M / V</span><span class="sec-title">โมเมนต์และแรงเฉือน (คูณตัวคูณแรงแล้ว)</span></div><div class="sec-body"><div class="fig-box"><svg id="figM" class="f"></svg></div></div></div>
+  </div>
+  <div class="sec-block" id="blkPile"><div class="sec-hdr"><span class="sec-tag tag-blue">Pile</span><span class="sec-title">กำลังเสาเข็มกับความยาว</span></div><div class="sec-body"><div class="fig-box"><svg id="figP" class="f"></svg></div><div class="note" id="pNote"></div></div></div>
+  <div class="sec-block" id="blkCalc"><div class="sec-hdr"><span class="sec-tag tag-green">Calc</span><span class="sec-title">รายการคำนวณ</span></div><div class="sec-body" id="detail"></div></div>
+  <div id="calcBook"></div>
+</div>
+</div>
+<script src="retaining-wall-calc.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id), KEY = 'retainWallL.v1';
+const val = id => { const s = String($(id).value).trim(); return s === '' ? NaN : +s; };
+const fmt = (v, d = 2) => v === Infinity ? '∞' : isFinite(v) ? v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const FACE = [['หินแข็ง', .7], ['กรวดสะอาด ทรายหยาบ', .55], ['ทรายละเอียดถึงปานกลาง ทรายปนตะกอน', .45], ['ทรายละเอียด ทรายปนตะกอนหรือดินเหนียว', .35], ['ตะกอนทราย ตะกอนไม่เหนียว', .3], ['ดินเหนียวแข็งมาก', .4], ['ดินเหนียวแข็งปานกลางถึงแข็ง', .3]];
+const BARS = [['S', 'กำแพงด้านดิน', 16], ['H', 'ฐานบน', 16], ['T', 'ฐานล่าง', 12], ['D', 'กันร้าว', 12], ['K', 'เดือย', 12]];
+$('face').innerHTML = '<option value="">กรอก tan δ เอง</option>' + FACE.map((f, i) => `<option value="${i}">${f[0]}</option>`).join(''); $('face').value = '2';
+$('bars').innerHTML = BARS.map(b => `<div class="inp-row${b[0] === 'K' ? ' m-key' : ''}"><span class="lbl">${b[1]}</span><span class="sym"></span><select id="d${b[0]}">${[10, 12, 16, 20, 25, 28, 32].map(d => `<option value="${d}"${d === b[2] ? ' selected' : ''}>DB${d}</option>`).join('')}</select><select id="s${b[0]}"><option value="0">@ อัตโนมัติ</option>${[10, 12.5, 15, 17.5, 20, 22.5, 25, 27.5, 30].map(s => `<option value="${s}">@ ${s} cm</option>`).join('')}</select></div>`).join('');
+$('notChk').textContent = RW.NOT_CHECKED.join(' · ');
+const DEF = { rear: [{ name: 'ทรายถม', type: 'sand', h: 4, g: 1.8, gsat: 2, phi: 30, K: '' }], front: [{ name: 'ทรายแน่นปานกลาง', type: 'sand', h: 20, g: 1.8, gsat: 2, phi: 33, c: 0, su: '', N: '' }] };
+let LAY = JSON.parse(JSON.stringify(DEF)), R = null;
+const IDS = [...document.querySelectorAll('.sidebar input[id],.sidebar select[id]')].map(e => e.id), DEFV = {};
+IDS.forEach(i => { DEFV[i] = $(i).type === 'checkbox' ? $(i).checked : $(i).value; });
+const setV = o => IDS.forEach(i => { if (o && i in o) { if ($(i).type === 'checkbox') $(i).checked = !!o[i]; else $(i).value = o[i]; } });
+
+/* ══ soil layer cards ══ */
+const FLD = { h: ['หนา', 'm', .1], g: ['γ', 't/m³', .05], gsat: ['γ<sub>sat</sub>', 't/m³', .05], phi: ['φ′', '°', 1], c: ['c′', 't/m²', .1], su: ['S<sub>u</sub>', 't/m²', .1], N: ['N', '', 1], K: ['K', '', .05] };
+function drawLayers() {
+  ['rear', 'front'].forEach(k => {
+    $(k).innerHTML = LAY[k].map((l, i) => {
+      const f = k === 'rear' ? ['h', 'g', 'gsat', 'phi', 'K'] : l.type === 'clay' ? ['h', 'g', 'gsat', 'phi', 'c', 'su', 'N'] : ['h', 'g', 'gsat', 'phi', 'c'];
+      return `<div class="lay" data-k="${k}" data-i="${i}"><div class="lay-t"><input data-f="name" value="${esc(l.name)}" aria-label="ชื่อชั้นดิน"><select data-f="type" aria-label="ชนิดดิน"><option value="sand"${l.type === 'sand' ? ' selected' : ''}>ทราย</option><option value="clay"${l.type === 'clay' ? ' selected' : ''}>ดินเหนียว</option></select><button data-del title="ลบชั้นนี้"${LAY[k].length < 2 ? ' disabled' : ''}>✕</button></div><div class="lay-g">${f.map(n => `<label>${FLD[n][0]}${FLD[n][1] ? ` <i>${FLD[n][1]}</i>` : ''}<input type="number" data-f="${n}" step="${FLD[n][2]}" value="${esc(l[n])}"${n === 'K' ? ' placeholder="Rankine"' : ''}></label>`).join('')}</div></div>`;
+    }).join('');
+  });
+}
+document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => { const a = LAY[b.dataset.add]; a.push({ ...a[a.length - 1], name: `ชั้นที่ ${a.length + 1}` }); drawLayers(); calc(); }));
+['rear', 'front'].forEach(k => {
+  $(k).addEventListener('input', e => { const c = e.target.closest('.lay'), f = e.target.dataset.f; if (!c || !f) return; LAY[k][+c.dataset.i][f] = e.target.value; if (f === 'type') drawLayers(); calc(); });
+  $(k).addEventListener('click', e => { if (!('del' in e.target.dataset) || LAY[k].length < 2) return; LAY[k].splice(+e.target.closest('.lay').dataset.i, 1); drawLayers(); calc(); });
+});
+
+/* ══ inputs ══ */
+function read() {
+  const n = (v, d = NaN) => v === '' || v == null ? d : +v, cm = id => val(id) / 100, base = val('elBase'), pile = $('mode').value === 'pile';
+  const layer = k => LAY[k].map(l => ({ name: esc(l.name) || 'ไม่ระบุชื่อ', type: l.type, h: n(l.h), g: n(l.g), gsat: n(l.gsat), phi: n(l.phi), c: k === 'rear' ? 0 : n(l.c, 0), su: k === 'front' && l.type === 'clay' ? n(l.su, 0) : 0, N: k === 'front' && l.type === 'clay' ? n(l.N, 0) : 0, K: k === 'rear' ? n(l.K, 0) : 0 }));
+  const bar = k => ({ db: +$('d' + k).value, s: +$('s' + k).value });
+  const I = { mode: $('mode').value, elBase: base, elTop: val('elTop'), elF: val('elF'), elR: val('elR'), wF: $('hasF').checked ? val('wF') : base - 1000, wR: $('hasR').checked ? val('wR') : base - 1000, exc: n($('exc').value, 0), qD: n($('qD').value, 0), qL: n($('qL').value, 0), gc: val('gc'),
+    g: { tt: cm('tt'), tb: cm('tb'), hb: cm('hb'), heel: val('heel'), toe: n($('toe').value, 0), batter: $('batter').value, key: !pile && $('key').value === '1', kx: val('kx'), kw: cm('kw'), kd: cm('kd') },
+    rear: layer('rear'), front: layer('front'), tand: val('tand'), qaMode: $('qaMode').value, qa: val('qa'), passive: !pile && $('passive').value === '1', FSo: val('FSo'), FSs: val('FSs'), FSp: val('FSp'), FSb: val('FSb'), FSc: val('FSc'), FSt: val('FSt'),
+    fc: val('fc'), fy: val('fy'), covS: val('covS'), covT: val('covT'), covB: val('covB'), barS: bar('S'), barH: bar('H'), barT: bar('T'), barD: bar('D'), barK: bar('K'),
+    pile: { shape: $('shape').value, b: cm('pb'), A: val('pA') / 1e4, per: cm('pP'), x: $('px').value.split(/[,\s]+/).filter(Boolean).map(Number), s: val('ps'), L: n($('pL').value, 0), Mn: n($('pM').value, 0), alpha: $('alpha').value } };
+  let e = I.elF - I.exc, d = I.elF, b = null; for (const l of I.front) { d -= l.h; if (d < base - 1e-6) { b = l; break; } }
+  I.caAuto = $('Ca').value.trim() === ''; I.Ca = I.caAuto ? (b && b.type === 'clay' ? RW.adhesion(RW.suOf(b)) : 0) : val('Ca');
+  return I;
+}
+function calc() {
+  const pile = $('mode').value === 'pile', vis = (c, on) => document.querySelectorAll('.' + c).forEach(e => { e.style.display = on ? '' : 'none'; });
+  vis('m-soil', !pile); vis('m-pile', pile); vis('m-key', !pile && $('key').value === '1'); vis('m-qa', $('qaMode').value === 'user'); vis('m-cus', $('shape').value === 'custom'); $('wR').disabled = !$('hasR').checked; $('wF').disabled = !$('hasF').checked;
+  try { const o = {}; IDS.forEach(i => { o[i] = $(i).type === 'checkbox' ? $(i).checked : $(i).value; }); localStorage.setItem(KEY, JSON.stringify({ v: o, l: LAY })); } catch (e) {}
+  try { R = RW.run(read()); } catch (e) { console.error(e); R = { err: ['คำนวณไม่สำเร็จ ลองตรวจค่าที่กรอก (' + esc(e.message) + ')'] }; }
+  render();
+}
+
+/* ══ drawing ══ */
+const COL = l => l ? { t: '#1a2233', d: '#556', con: '#d3d7dd', ce: '#30363f', sand: '#f3e6c4', clay: '#dcd3c8', water: '#2563a8', wf: 'rgba(37,99,168,.12)', earth: '#c2560c', q: '#6d28d9', w: '#166534', bar: '#c2560c', bar2: '#2563a8', grid: '#cfd6e0', cap: '#b91c1c' }
+  : { t: '#fff', d: 'rgba(255,255,255,.65)', con: '#7d8796', ce: '#dfe5ee', sand: '#4a4128', clay: '#443a36', water: '#5ab0ff', wf: 'rgba(74,144,217,.18)', earth: '#f0883e', q: '#a78bfa', w: '#4ade80', bar: '#f0883e', bar2: '#22d3ee', grid: '#2a3650', cap: '#ff8f8f' };
+const FONT = 'font-family="IBM Plex Sans Thai,IBM Plex Sans,sans-serif"';
+const T = (x, y, s, c, a = 'middle', z = 13, h) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" text-anchor="${a}" font-size="${z}" ${FONT}${h ? ` stroke="${h}" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round"` : ''}>${s}</text>`;
+const P = (p, f, s, w = 1, x = '') => `<path d="M${p.map(v => v.map(u => u.toFixed(1)).join(' ')).join('L')}${f !== 'none' ? 'Z' : ''}" fill="${f}" stroke="${s}" stroke-width="${w}" ${x}/>`;
+function arrow(x0, y0, x1, y1, c, w = 2) { const a = Math.atan2(y1 - y0, x1 - x0), h = 9, q = s => [x1 - h * Math.cos(a + s), y1 - h * Math.sin(a + s)]; return P([[x0, y0], [x1 - 5 * Math.cos(a), y1 - 5 * Math.sin(a)]], 'none', c, w) + P([[x1, y1], q(.4), q(-.4)], c, c, .5); }
+const outline = (I, G) => { const s = [[G.xf(G.elT), G.elT], [G.xf(I.elTop), I.elTop], [G.xr(I.elTop), I.elTop], [G.xr(G.elT), G.elT], [G.B, G.elT], [G.B, G.elB]]; if (I.g.key) s.push([I.g.kx + I.g.kw, G.elB], [I.g.kx + I.g.kw, G.elB - I.g.kd], [I.g.kx, G.elB - I.g.kd], [I.g.kx, G.elB]); s.push([0, G.elB], [0, G.elT]); return s; };
+
+function figSection(svg, light) {
+  const { I, G } = R, c = COL(light), s0 = R.sts[0], F = s0.L.F, RR = s0.L.R, H = s0.L.H, piles = I.mode === 'pile', bg = light ? '#fff' : '#0f1117', wall = I.elTop - G.elB;
+  const left = Math.max(1.1, wall * .3), rt = wall * .28, low = Math.max(I.g.key ? I.g.kd : 0, wall * (piles ? .5 : .16)), sc = Math.min(560 / (left + G.B + rt), 430 / (wall + low)), top = 74, dw = 150;
+  const x0 = (900 - 2 * dw - (left + G.B + rt) * sc) / 2 + left * sc + 30, X = x => x0 + x * sc, Y = e => top + (I.elTop - e) * sc, xl = X(-left), xr = X(G.B + rt), yb = Y(G.elB - low), elB = G.elB - low; let o = '';
+  const rect = (a, b, t, q, f) => { if (t - q > 1e-6) o += `<rect x="${a.toFixed(1)}" y="${Y(t).toFixed(1)}" width="${(b - a).toFixed(1)}" height="${((t - q) * sc).toFixed(1)}" fill="${f}"/>`; };
+  // soil: rear above the base, front layers below it
+  RR.L.forEach((l, i) => { const q = Math.max(l.bot, G.elB); rect(X(G.xr(I.elTop)), xr, l.top, q, c[l.type]); if (i && l.top > G.elB) o += P([[X(G.toe + G.tb), Y(l.top)], [xr, Y(l.top)]], 'none', c.d, .8, 'stroke-dasharray="5 4"'); });
+  F.L.forEach((l, i) => { const t = l.top, q = Math.max(l.bot, elB); rect(xl, X(0), t, q, c[l.type]); rect(X(0), X(G.toe), t, Math.max(q, G.elB), c[l.type]); rect(X(0), xr, Math.min(t, G.elB), q, c[l.type]); if (i && t > elB) o += P([[xl, Y(t)], [t > G.elB ? X(0) : xr, Y(t)]], 'none', c.d, .8, 'stroke-dasharray="5 4"'); });
+  // pressures behind the heel: water next to the heel, then earth
+  const wm = Math.max(.01, RR.u(G.elB), F.u(G.elB)), seg = [...H.seg.earth], pe = s => { const k = RW.layerKa(s.l) * (I.qD + I.qL); return [s.pa + k, s.pb + k]; }, em = Math.max(.01, ...seg.flatMap(pe)), pw = 105, k = pw / Math.max(em, wm);
+  const xe = xr + 14; if (I.wF > G.elB || F.elG > G.elB) o += '';
+  if (I.wR > G.elB) o += `<rect x="${X(G.xr(I.wR)).toFixed(1)}" y="${Y(I.wR).toFixed(1)}" width="${(xr - X(G.xr(I.wR))).toFixed(1)}" height="${((I.wR - G.elB) * sc).toFixed(1)}" fill="${c.wf}"/>`;
+  { const w = Math.min(I.wF, F.elW); if (w > elB) o += `<rect x="${xl}" y="${Y(w).toFixed(1)}" width="${(X(0) - xl).toFixed(1)}" height="${((w - elB) * sc).toFixed(1)}" fill="${c.wf}"/>`; if (w > G.elT && G.toe > 0) o += `<rect x="${X(0)}" y="${Y(w)}" width="${X(G.xf(G.elT)) - X(0)}" height="${(w - G.elT) * sc}" fill="${c.wf}"/>`; }
+  if (piles) { const u = R.pile.use, b = I.pile.b * sc; I.pile.x.forEach((x, i) => { const y1 = Math.min(yb, Y(G.elB - u.Lp)); o += P([[X(x) - b / 2, Y(G.elB)], [X(x) + b / 2, Y(G.elB)], [X(x) + b / 2, y1], [X(x) - b / 2, y1]], c.con, c.ce, 1.2) + T(X(x), y1 + 17, `${fmt(Math.max(...R.pile.ax.map(a => a[i])), 1)} t`, c.w, 'middle', 13, bg); }); }
+  o += P(outline(I, G).map(p => [X(p[0]), Y(p[1])]), c.con, c.ce, 1.6);
+  o += P([[xl, Y(F.elG)], [X(F.elG > G.elT ? G.xf(F.elG) : 0), Y(F.elG)]], 'none', c.t, 2) + P([[X(G.xr(I.elR)), Y(I.elR)], [xr, Y(I.elR)]], 'none', c.t, 2);
+  // surcharge
+  const q = I.qD + I.qL; if (q > 0) { const a = X(G.xr(I.elR)) + 6, n = Math.max(3, Math.round((xr - a) / 34)); for (let i = 0; i <= n; i++) o += arrow(a + (xr - a - 4) * i / n, Y(I.elR) - 26, a + (xr - a - 4) * i / n, Y(I.elR) - 2, c.q, 1.3); o += P([[a, Y(I.elR) - 26], [xr - 4, Y(I.elR) - 26]], 'none', c.q, 1.3) + T((a + xr) / 2, Y(I.elR) - 33, `q = ${fmt(I.qD)} + ${fmt(I.qL)} t/m²`, c.q); }
+  // water levels
+  const wl = (el, x, a, n) => { if (el < elB || el > I.elTop + 1) return; o += P([[x - 9, Y(el) - 11], [x + 9, Y(el) - 11], [x, Y(el)]], 'none', c.water, 1.6, 'stroke-linejoin="round"') + T(x + (a === 'start' ? 13 : -13), Y(el) - 3, `${n} ${fmt(el)}`, c.water, a, 12, bg); };
+  if (I.wF > elB) o += P([[xl, Y(I.wF)], [X(I.wF > G.elT ? G.xf(I.wF) : 0), Y(I.wF)]], 'none', c.water, 1.4); if (I.wR > G.elB) o += P([[X(I.wR > G.elT ? G.xr(I.wR) : G.B), Y(I.wR)], [xr, Y(I.wR)]], 'none', c.water, 1.4);
+  wl(I.wF, xl + 16, 'start', 'น้ำ'); wl(I.wR, xr - 16, 'end', 'น้ำ');
+  // pressure diagrams
+  const ax = (x, p, col) => { const pts = [[x, Y(p[0].a)]]; p.forEach(s => pts.push([x + s.pa * k, Y(s.a)], [x + s.pb * k, Y(s.b)])); pts.push([x, Y(p[p.length - 1].b)]); return P(pts, col + '33', col, 1.4); };
+  const pr = seg.map(s => { const v = pe(s); return { ...s, pa: v[0], pb: v[1] }; }), PE = s0.soilF, ya = Y(G.elB + s0.soilM / PE); o += ax(xe, pr, c.earth) + arrow(xe + pw * .95, ya, xe + 4, ya, c.earth, 2.6) + T(xe + pw + 2, ya + 4, `${fmt(PE)} t`, c.earth, 'start', 14, bg) + T(xe, Y(G.elB) + 17, `ดิน + q  ${fmt(pr[pr.length - 1].pb)} t/m²`, c.earth, 'start', 12, bg);
+  if (H.wR.F > 0) { const y = Y(G.elB + H.wR.M / H.wR.F); o += ax(xe, H.seg.wR, c.water) + T(xe + pw + 2, Math.max(y, ya + 17) + 4, `น้ำ ${fmt(H.wR.F)} t`, c.water, 'start', 13, bg); }
+  if (H.wF.F > 0) { const x = xl - 14, p = H.seg.wF[0]; o += P([[x, Y(p.a)], [x - p.pb * k, Y(p.b)], [x, Y(p.b)]], c.water + '33', c.water, 1.4) + T(x, Y(G.elB) + 17, `น้ำ ${fmt(H.wF.F)} t`, c.water, 'end', 12, bg); }
+  // weights at their centroids
+  s0.L.W.filter(w => w.n !== 'น้ำหนักบรรทุกจร' && w.n !== 'น้ำหนักบรรทุกถาวร' && w.n !== 'เดือย').forEach(w => { const e = w.n === 'กำแพง' ? G.elT + G.hs * .62 : w.n === 'ฐาน' ? G.elT - G.hb * .05 : G.elT + G.hs * .3, y = Y(e), l = w.n === 'ฐาน' ? Math.min(20, G.hb * sc * .55) : 30; if (w.n === 'ดินบนฐานด้านหน้า') return; o += arrow(X(w.x), y, X(w.x), y + l, c.w, 2.2) + (w.n === 'ฐาน' ? T(X(w.x) + 9, y + l * .5 + 6, `${fmt(w.w)} t`, light ? '#14532d' : '#0b3b1c', 'start', 12) : T(X(w.x) + (w.n === 'กำแพง' ? 0 : 9), w.n === 'กำแพง' ? y - 7 : y + 13, `${fmt(w.w)} t`, c.w, w.n === 'กำแพง' ? 'middle' : 'start', 13, bg)); });
+  // base pressure, governing case
+  let yq = yb;
+  if (!piles) { const b = R.wB; if (b) { const h = 62 / b.q.qmax, y = Y(G.elB - (I.g.key ? I.g.kd : 0)) + 10; o += P([[X(b.q.a), y], [X(b.q.b), y], [X(b.q.b), y + b.q.q(b.q.b) * h], [X(b.q.a), y + b.q.q(b.q.a) * h]], c.w + '33', c.w, 1.5); const xm = b.q.q(b.q.a) >= b.q.q(b.q.b) ? b.q.a : b.q.b; o += T(X(b.q.a) - 6, y + 26, fmt(b.q.q(b.q.a)), c.w, 'end', 13, bg) + T(X(b.q.b) + 6, y + 26, fmt(b.q.q(b.q.b)), c.w, 'start', 13, bg); o += arrow(X(b.x0), y + 88, X(b.x0), y + 4, c.t, 2.4) + T(X(b.x0), y + 103, `N = ${fmt(b.N)} t ที่ x = ${fmt(b.x0)} m`, c.t, 'middle', 13, bg); yq = y + 108; } else { yq = yb + 24; o += T(X(G.B / 2), yq - 4, 'แรงลัพธ์อยู่นอกฐาน', c.cap, 'middle', 14, bg); } } else yq = yb + 24;
+  // levels and dimensions
+  const lv = (e, x, n) => T(x, Y(e) - 5, `${n} EL. ${fmt(e)}`, c.t, 'start', 12, bg); o += lv(F.elG, xl + 2, 'ดินหน้า'); o += T(xr - 2, Y(I.elR) + 15, `ดินหลัง EL. ${fmt(I.elR)}`, c.t, 'end', 12, bg) + T(X(G.xf(I.elTop)) - 6, Y(I.elTop) + 10, `EL. ${fmt(I.elTop)}`, c.t, 'end', 12, bg) + T(X(0) - 6, Y(G.elB) - 4, `EL. ${fmt(G.elB)}`, c.t, 'end', 12, bg);
+  const yd = yq + 14, dim = (a, b, y, s) => { if (b - a < 1e-6) return ''; return P([[X(a), y], [X(b), y]], 'none', c.d, 1) + P([[X(a), y - 4], [X(a), y + 4]], 'none', c.d, 1) + P([[X(b), y - 4], [X(b), y + 4]], 'none', c.d, 1) + T((X(a) + X(b)) / 2, y + 15, s, c.t, 'middle', 12); };
+  o += dim(0, G.toe, yd, fmt(G.toe)) + dim(G.toe, G.toe + G.tb, yd, fmt(G.tb)) + dim(G.toe + G.tb, G.B, yd, fmt(G.heel)) + dim(0, G.B, yd + 24, `B = ${fmt(G.B)} m`);
+  svg.setAttribute('viewBox', `${Math.floor(Math.min(0, xl - 14 - (H.seg.wF.length ? H.seg.wF[0].pb * k : 0) - 40))} 0 ${900 - Math.floor(Math.min(0, xl - 14 - (H.seg.wF.length ? H.seg.wF[0].pb * k : 0) - 40))} ${Math.ceil(yd + 50)}`); svg.innerHTML = o;
+}
+function barPaths({ I, G, rc: r }) {      // bar centre lines in the section, used by the 2D and 3D drawings
+  const m = v => v / 100, d = v => v / 1000, hk = b => 12 * d(b), top = I.elTop - .05, xs = e => G.xr(e) - m(I.covS) - d(I.barS.db) / 2, xf = e => G.xf(e) + .05, xi = xs(G.elT);
+  const eB = G.elB + m(I.covB) + d(I.barS.db) / 2, eT = G.elT - m(I.covT) - d(I.barH.db) / 2, eb = G.elB + m(I.covB) + d(I.barT.db) / 2 + d(I.barS.db) + .012, dots = [];
+  for (let e = G.elT + .08; e < top - .02; e += m(r.temp.stem.s)) dots.push([xs(e) - .02, e], [xf(e) + .02, e]);
+  for (let x = .1; x < G.B - .05; x += m(r.temp.base.s)) dots.push([x, eT - .025], [x, eb + .025]);
+  const a = I.g.kx + .05, b = I.g.kx + I.g.kw - .05, q = G.elB - I.g.kd + m(I.covB);
+  return { xs, eb, eT, dots, stem: [[xs(top) - Math.min(.12, G.tt / 2), top], [xs(top), top], [xi, G.elT], [xi, eB], [Math.max(.05, xi - hk(I.barS.db)), eB]],      // tail towards the front
+    top: [[G.B - .05, eT], [.05, eT], [.05, Math.max(eB, eT - hk(I.barH.db))]], bot: [[.05, eb], [G.B - .05, eb]], front: [[xf(top), top], [xf(G.elT), G.elT], [xf(G.elT), eB + .03]], key: I.g.key ? [[a, eT], [a, q], [b, q], [b, eT]] : null };
+}
+function figRebar(svg, light) {
+  const { I, G, rc: r } = R, c = COL(light), bg = light ? '#fff' : '#0f1117', H = I.elTop - G.elB + (I.g.key ? I.g.kd : 0), sc = Math.min(330 / G.B, 440 / H), x0 = (620 - G.B * sc) / 2 - 10, X = x => x0 + x * sc, Y = e => 24 + (I.elTop - e) * sc, bp = barPaths(R), { xs, eb, eT } = bp; let o = P(outline(I, G).map(p => [X(p[0]), Y(p[1])]), light ? '#eceff3' : '#2b3038', c.ce, 1.4);
+  const ln = (p, col, w = 2.6) => P(p.map(v => [X(v[0]), Y(v[1])]), 'none', col, w, 'stroke-linejoin="round" stroke-linecap="round"');
+  o += ln(bp.stem, c.bar, 3.2) + ln(bp.top, c.bar, 3.2) + ln(bp.bot, c.bar2) + ln(bp.front, c.bar2) + (bp.key ? ln(bp.key, c.bar2) : '') + bp.dots.map(p => `<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="2.6" fill="${c.t}"/>`).join('');
+  const call = (x, e, tx, ty, s, col, a) => P([[X(x), Y(e)], [tx, ty]], 'none', col, .9) + T(tx + (a === 'end' ? -4 : 4), ty + 4, s, col, a, 13, bg), S = f => `DB${f.db} @ ${+f.s.toFixed(1)}`, right = X(G.xr(G.elT)) + 38, D = t => `DB${I.barD.db} @ ${+t.s.toFixed(1)} 2 หน้า`;
+  o += call(xs(G.elT + G.hs * .45), G.elT + G.hs * .45, right, Y(G.elT + G.hs * .55), S(r.sf), c.bar, 'start') + T(right + 4, Y(G.elT + G.hs * .55) + 20, 'เหล็กหลักกำแพง ด้านดิน', c.d, 'start', 11) + call(xs(G.elT + G.hs * .75), G.elT + G.hs * .75, right, Y(G.elT + G.hs * .85), D(r.temp.stem), c.t, 'start') + T(right + 4, Y(G.elT + G.hs * .85) + 20, 'เหล็กนอนกำแพง', c.d, 'start', 11);
+  const yb = Y(G.elB - (I.g.key ? I.g.kd : 0)); o += call(G.B * .8, eT, X(G.B * .8), Y(G.elT) - 24, `บน ${S(r.hf)}`, c.bar, 'middle') + call(G.B * .3, eb, X(G.B * .3), yb + 14, '', c.bar2, 'middle') + T(X(G.B * .3), yb + 28, `ล่าง ${S(r.bf)}`, c.bar2, 'middle', 13) + T(X(G.B * .78), yb + 28, `ตามยาว ${D(r.temp.base)}`, c.t, 'middle', 12);
+  svg.setAttribute('viewBox', `0 0 620 ${Math.ceil(yb + 40)}`); svg.innerHTML = o;
+}
+function figMV(svg, light) {
+  const { I, G, rc: r } = R, c = COL(light); let o = '';
+  const panel = (y0, ttl, xs, fs, xl, caps) => { const x0 = 58, w = 520, h = 120, all = fs.flatMap(f => f.v).concat(caps.map(k => k.v), 0), hi = Math.max(...all), lo = Math.min(...all), s = h / (hi - lo || 1), X = v => x0 + w * (v - xs[0]) / (xs[xs.length - 1] - xs[0]), Y = v => y0 + 22 + (hi - v) * s; let p = T(x0, y0 + 8, ttl, c.t, 'start', 13) + T(x0 + w, y0 + 8, fs.map(f => `${f.n} ${fmt(Math.max(...f.v.map(Math.abs)))}`).join(' '), fs[0].c, 'end', 13) + P([[x0, Y(0)], [x0 + w, Y(0)]], 'none', c.d, 1);
+    caps.forEach(k => { p += P([[x0, Y(k.v)], [x0 + w, Y(k.v)]], 'none', c.cap, 1.2, 'stroke-dasharray="6 4"') + T(x0 + w, Y(k.v) + (k.v < 0 ? -5 : 14), `${k.n} ${fmt(Math.abs(k.v))}`, c.cap, 'end', 12); });
+    fs.forEach(f => { p += P([[X(xs[0]), Y(0)], ...xs.map((x, i) => [X(x), Y(f.v[i])]), [X(xs[xs.length - 1]), Y(0)]], f.c + '2e', f.c, 1.8); });
+    return p + T(x0, y0 + h + 38, xl[0], c.d, 'start', 11) + T(x0 + w, y0 + h + 38, xl[1], c.d, 'end', 11); };
+  o += panel(8, 'กำแพง: โมเมนต์ (t·m/m) เทียบกับกำลังที่รอยต่อฐาน', r.stem.map(s => s.y), [{ n: 'M', v: r.stem.map(s => s.M), c: c.earth }], ['หลังฐาน', `ยอดกำแพง ${fmt(G.hs)} m`], [{ n: 'φMn', v: r.sf.phiMn }]);
+  const xs = [], a = G.toe + G.tb, k = r.hc; for (let i = 0; i <= 60; i++) xs.push(a + G.heel * i / 60); const v = xs.map(k.heel), kv = r.hv.c, vv = xs.map(x => kv.heel(x).v);
+  o += panel(186, 'ฐานใต้ดินถม: โมเมนต์ (t·m/m) บวก = ดึงด้านบน', xs, [{ n: 'M', v: v.map(q => q.m), c: c.earth }], ['ผิวกำแพงด้านดิน', 'ปลายฐาน'], [{ n: 'φMn บน', v: r.hf.phiMn }]) + panel(364, 'ฐานใต้ดินถม: แรงเฉือน (t/m)', xs, [{ n: 'V', v: vv, c: c.water }], ['ผิวกำแพงด้านดิน', 'ปลายฐาน'], [{ n: 'φVc', v: -Math.min(...vv) > Math.max(...vv) ? -r.hv.cap : r.hv.cap }]);
+  o += T(320, 550, `โมเมนต์ฐานใช้กรณี ${k.n} · แรงเฉือนใช้กรณี ${kv.n}`, c.d, 'middle', 11); svg.setAttribute('viewBox', '0 0 620 562'); svg.innerHTML = o;
+}
+function figPile(svg, light) {
+  const c = COL(light), p = R.pile, a = p.all, x0 = 60, w = 780, h = 260, y0 = 20, Lm = a[a.length - 1].Lp, hi = Math.max(p.max, p.T, ...a.map(v => v.Qa)) * 1.08, X = v => x0 + w * v / Lm, Y = v => y0 + h * (1 - v / hi); let o = '';
+  for (let i = 0; i <= 5; i++) o += P([[x0, Y(hi * i / 5)], [x0 + w, Y(hi * i / 5)]], 'none', c.grid, .8) + T(x0 - 6, Y(hi * i / 5) + 4, fmt(hi * i / 5, 0), c.d, 'end', 11);
+  const st = Math.max(1, Math.ceil(Lm / 12)); for (let v = 0; v <= Lm; v += st) o += T(X(v), y0 + h + 17, v, c.d, 'middle', 11); o += T(x0 + w / 2, y0 + h + 36, 'ความยาวเข็มใต้ฐาน (m)', c.d, 'middle', 12) + T(x0 - 6, 12, 't/ต้น', c.d, 'end', 11);
+  const L = a[a.length - 1], line = (f, col, n) => P(a.map(v => [X(v.Lp), Y(f(v))]), 'none', col, 2.4) + T(X(L.Lp) - 4, Y(f(L)) + (n === 'แรงถอนที่ยอมให้' || f(L) > hi * .85 ? 22 : -8), n, col, 'end', 13); o += line(v => v.Qa, c.earth, 'แรงกดที่ยอมให้') + line(v => v.Ta, c.water, 'แรงถอนที่ยอมให้');
+  o += P([[x0, Y(p.max)], [x0 + w, Y(p.max)]], 'none', c.cap, 1.4, 'stroke-dasharray="6 4"') + T(x0 + 6, Y(p.max) - 6, `แรงกดที่เกิด ${fmt(p.max)} t`, c.cap, 'start', 13); if (p.T > 0) o += P([[x0, Y(p.T)], [x0 + w, Y(p.T)]], 'none', c.q, 1.4, 'stroke-dasharray="6 4"') + T(x0 + 6, Y(p.T) - 6, `แรงถอนที่เกิด ${fmt(p.T)} t`, c.q, 'start', 13);
+  o += P([[X(p.use.Lp), y0], [X(p.use.Lp), y0 + h]], 'none', c.t, 1.4) + T(X(p.use.Lp) + 5, y0 + h - 8, `ใช้ ${fmt(p.use.Lp, 1)} m`, c.t, 'start', 13); svg.setAttribute('viewBox', `0 0 860 ${y0 + h + 46}`); svg.innerHTML = o;
+}
+
+/* ══ calculation steps: [title, ref, [[symbol, expression…]], note] ══ */
+function sections() {
+  const { I, G, sts, rc: r } = R, out = [], f = fmt, piles = I.mode === 'pile', a = sts[0], H = a.L.H, cn = s => s.caseB ? 'น้ำหนักจรอยู่เฉพาะหลังปลายฐาน' : 'น้ำหนักจรเต็มพื้นที่', pr = (x, d = 2) => x < 0 ? `(${f(x, d)})` : f(x, d);
+  out.push(['แรงดันดินหลังกำแพง', 'DM สมการ 4-3, 4-6 น. 212', H.seg.earth.map(s => [`${s.l.name} EL. ${f(s.a)} ถึง ${f(s.b)}`, 'K·(σ′<sub>z</sub> + q)', `${f(RW.layerKa(s.l), 3)} × (${f(s.pa / RW.layerKa(s.l))} ถึง ${f(s.pb / RW.layerKa(s.l))} + ${f(I.qD + I.qL)})`, `${f(s.pa + RW.layerKa(s.l) * (I.qD + I.qL))} ถึง ${f(s.pb + RW.layerKa(s.l) * (I.qD + I.qL))} t/m²`]).concat([
+    ['P<sub>ดิน</sub>', 'จาก σ′<sub>z</sub>', `${f(H.earth.F)} t โมเมนต์ ${f(H.earth.M)} t·m`], ['P<sub>q</sub>', 'จากน้ำหนักบรรทุก', `${f(H.qD.F + H.qL.F)} t โมเมนต์ ${f(H.qD.M + H.qL.M)} t·m`],
+    ['P<sub>น้ำ</sub>', 'หลัง − หน้า', `${f(H.wR.F)} − ${f(H.wF.F)}`, `${f(a.wF)} t โมเมนต์ ${f(a.wM)} t·m`], ['U แรงลอยตัว', '(u<sub>หน้า</sub> + u<sub>หลัง</sub>)/2·B', `(${f(a.L.uF)} + ${f(a.L.uR)})/2 × ${f(G.B)}`, `${f(a.L.U)} t โมเมนต์ ${f(a.L.MU)} t·m`]]), 'คิดที่ระนาบดิ่งปลายฐานใต้ดินถม โมเมนต์รอบระดับใต้ฐาน ไม่นำ c′ มาลดแรงดัน']);
+  out.push(['น้ำหนักกดและโมเมนต์รอบขอบหน้า', '', a.L.W.map(w => [w.n, 'W·x', `${f(w.w)} × ${f(w.x, 3)}`, `${f(w.w * w.x)} t·m`]).concat([['รวม', `ΣW = ${f(a.W)} t, ΣW·x = ${f(a.MW)} t·m`]]), sts[1] ? `กรณีน้ำหนักจรอยู่เฉพาะหลังปลายฐาน ตัดน้ำหนักบรรทุกจรออกจากตารางนี้ ΣW = ${f(sts[1].W)} t` : '']);
+  if (!piles) {
+    const o = R.wO, s = R.wS, g = s.slG, b = R.wB;
+    out.push(['พลิกคว่ำ', 'DM 4-5.1.2 น. 254', [['M<sub>พลิก</sub>', 'ดินและ q + น้ำ + แรงลอยตัว', `${f(o.soilM)} + ${f(Math.max(0, o.wM))} + ${f(o.L.MU)}`, `${f(o.Mo)} t·m`], ['M<sub>ต้าน</sub>', o.wM < 0 ? 'ΣW·x + น้ำหน้า' : 'ΣW·x', `${f(o.Mr)} t·m`], ['FS', 'M<sub>ต้าน</sub> / M<sub>พลิก</sub>', `${f(o.Mr)} / ${f(o.Mo)}`, `${f(o.FOT)} (เกณฑ์ ${f(I.FSo)})`]], `กรณีที่ควบคุม: ${cn(o)}`]);
+    const q = [['N′', 'ΣW − U', `${f(s.W)} − ${f(s.L.U)}`, `${f(s.N)} t`], ['แรงผลัก', 'ดินและ q + น้ำ', `${f(s.soilF)} + ${pr(s.wF)}`, `${f(s.PH)} t`]];
+    s.sl.forEach(v => { const w = s.sl.length > 1 ? (v.un ? ' ระยะสั้น' : ' ระยะยาว') : ''; q.push(v.un ? ['T' + w, 'C<sub>a</sub>(B<sub>e</sub> − ab) + S<sub>u</sub>·ab', `${f(I.Ca)} × (${f(s.Be)} − ${f(v.ab)}) + ${f(v.su)} × ${f(v.ab)}`, `${f(v.T0)} t`] : ['T' + w, 'N′·tan δ', `${f(s.N)} × ${f(I.tand)}`, `${f(v.T0)} t`]); if (s.passiveUsed) q.push(['P<sub>p</sub>' + w, I.passive ? 'แรงต้านดินหน้าและเดือย' : 'แรงต้านเฉพาะช่วงลึกของเดือย', `${f(v.Pp)} t`]); q.push(['FS' + w, s.passiveUsed ? '(T + P<sub>p</sub>) / แรงผลัก' : 'T / แรงผลัก', `${f(v.T)} / ${f(s.PH)}`, `${f(v.FS)} (เกณฑ์ ${f(R.limS)})`]); });
+    out.push(['เลื่อนไถล', 'DM 4-5.1.3 น. 254–258', q, `กรณีที่ควบคุม: ${cn(s)}`]);
+    const z = b || o, p = [['x<sub>0</sub>', '(M<sub>ต้าน</sub> − M<sub>พลิก</sub>) / N′', `(${f(z.Mr)} − ${f(z.Mo)}) / ${f(z.N)}`, `${f(z.x0, 3)} m`], ['e', 'B/2 − x<sub>0</sub>', `${f(G.B / 2, 3)} − ${pr(z.x0, 3)}`, `${f(z.e, 3)} m (B/6 = ${f(G.B / 6, 3)} m)`]];
+    if (b) { p.push(b.q.full ? ['q<sub>max</sub>', 'N′/B + 6N′|e|/B²', `${f(b.N)}/${f(G.B)} × (1 + 6 × ${f(Math.abs(b.e), 3)}/${f(G.B)})`, `${f(b.q.qmax)} t/m²`] : ['q<sub>max</sub>', '2N′ / (3x)', `2 × ${f(b.N)} / ${f(b.q.b - b.q.a, 3)}`, `${f(b.q.qmax)} t/m²`]); if (b.q.full) p.push(['q<sub>min</sub>', 'N′/B − 6N′|e|/B²', `${f(Math.min(b.q.q0, b.q.q1))} t/m²`]); }
+    out.push(['แรงดันใต้ฐาน', 'DM สมการ 4-23 ถึง 4-26 น. 255', p, b ? `กรณีที่ควบคุม: ${cn(b)}` : 'แรงลัพธ์อยู่นอกฐาน หาแรงดันใต้ฐานไม่ได้']);
+    if (b && b.br.length) { const t = []; b.br.forEach(v => { const w = v.undr ? ' ระยะสั้น' : b.br.length > 1 ? ' ระยะยาว' : ''; t.push(['θ' + w, 'atan(H/N′)', `${f(v.th * 180 / Math.PI, 1)}°, B′ = ${f(v.Be, 3)} m, σ′<sub>zD</sub> = ${f(v.sD)} t/m²`]);
+      if (v.undr) t.push(['ตัวคูณ' + w, `N<sub>c</sub> 5.14, d<sub>c</sub> ${f(v.dc, 3)}, i<sub>c</sub> ${f(v.i, 3)}`], ['q<sub>ult</sub>' + w, 'S<sub>u</sub>N<sub>c</sub>d<sub>c</sub>i<sub>c</sub> + σ′<sub>zD</sub>i<sub>q</sub>', `${f(v.su)} × 5.14 × ${f(v.dc, 3)} × ${f(v.i, 3)} + ${f(v.sD)} × ${f(v.i, 3)}`, `${f(v.qult)} t/m²`]);
+      else t.push(['N<sub>c</sub>, N<sub>q</sub>, N<sub>γ</sub>' + w, `φ′ = ${f(v.phi, 1)}°`, `${f(v.Nc)}, ${f(v.Nq)}, ${f(v.Ng)}`], ['ตัวคูณ' + w, `d<sub>c</sub> ${f(v.dc, 3)}, d<sub>q</sub> = d<sub>γ</sub> ${f(v.d, 3)}, i<sub>c</sub> = i<sub>q</sub> ${f(v.i, 3)}, i<sub>γ</sub> ${f(v.ig, 3)}`], ['q<sub>ult</sub>' + w, 'c′N<sub>c</sub>d<sub>c</sub>i<sub>c</sub> + σ′<sub>zD</sub>N<sub>q</sub>d<sub>q</sub>i<sub>q</sub> + ½γ′B′N<sub>γ</sub>d<sub>γ</sub>i<sub>γ</sub>', `${f(v.c * v.Nc * v.dc * v.i)} + ${f(v.sD * v.Nq * v.d * v.i)} + ${f(.5 * v.gam * v.Be * v.Ng * v.d * v.ig)}`, `${f(v.qult)} t/m²`]); });
+      t.push(['q ที่ยอมให้', 'q<sub>ult</sub> / FS', `${f(b.qult)} / ${f(I.FSb)}`, `${f(b.qa)} t/m²`]); out.push(['กำลังรับน้ำหนักของดิน', 'DM สมการ 5-15, 5-17 ตาราง 5-6 น. 322, 328', t, `ใช้ชั้น "${b.base.name}" ชั้นเดียว`]); }
+  } else {
+    const p = R.pile, u = p.use, x = I.pile.x, n = x.length;
+    out.push(['แรงในเสาเข็มแต่ละแถว', '', sts.flatMap((s, i) => [[cn(s), `N′ = ${f(s.N)} t/m, โมเมนต์สุทธิ = ${f(s.Mr - s.Mo)} t·m/m`]].concat(x.map((v, j) => [`แถว ${j + 1} (x = ${f(v)} m)`, 's·(N′/n ± M·x/Σx²)', `${f(p.ax[i][j])} t/ต้น`]))), `ระยะเข็มตามแนวกำแพง s = ${f(I.pile.s)} m · ค่าลบคือแรงถอน · ไม่นับแรงเสียดทานและแรงแบกทานใต้ฐาน`]);
+    out.push(['กำลังแนวดิ่งของเข็ม', 'วิธีเดียวกับหน้า Pile Capacity', u.rows.map(v => [`${v.name} ${f(v.top - v.bot)} m`, v.type === 'sand' ? 'min[(1 − sin φ)·σ′<sub>v</sub>·tan(0.75φ), เพดาน]' : 'α·S<sub>u</sub>', v.type === 'sand' ? `σ′<sub>v</sub> = ${f(v.s)} t/m²` : `${f(v.a, 3)} × ${f(v.su)}`, `f<sub>s</sub> = ${f(v.fs)} t/m², Q = ${f(v.Q)} t`]).concat([['Q<sub>s</sub> + Q<sub>p</sub>', `${f(u.Qs)} + ${f(u.qp)} × ${f(u.S.A, 4)}`, `${f(u.Qult)} t`], ['แรงกดที่ยอมให้', '(Q<sub>s</sub> + Q<sub>p</sub>) / FS', `${f(u.Qult)} / ${f(I.FSc)}`, `${f(u.Qa)} t`], ['แรงถอนที่ยอมให้', 'Q<sub>s</sub> / FS', `${f(u.Qs)} / ${f(I.FSt)}`, `${f(u.Ta)} t`]]).concat(u.block ? [['กลุ่มเข็มทั้งก้อน', '2ΣS<sub>u</sub>·Δz + B<sub>g</sub>S<sub>u2</sub>N<sub>c</sub>', `S<sub>u2</sub> = ${f(u.block.su2)}, N<sub>c</sub> = ${f(u.block.Nc)}`, `${f(u.block.R)} t/m`]] : []), `ความยาวเข็ม ${f(u.Lp, 1)} m นับจากใต้ฐาน · f<sub>s</sub> ของทรายใช้ σ′<sub>v</sub> ที่กลางชั้นเต็ม แม้ปลายเข็มอยู่กลางชั้น เหมือนหน้า Pile Capacity ถ้าชั้นทรายหนาให้แบ่งเป็นชั้นย่อย`]);
+    out.push(['แรงด้านข้างของเข็ม (Broms)', 'DM สมการ 6-55 ถึง 6-65 น. 490–493', [['P<sub>t,ult</sub>', '(1.5H<sub>คงที่</sub> + 2.0H<sub>จร</sub>)·s/n', `(1.5 × ${f(p.HD)} + 2.0 × ${f(p.HL)}) × ${f(I.pile.s)}/${n}`, `${f(p.Pu)} t/ต้น`], ['ตัวลดของกลุ่ม', `${f(p.pmAvg, 3)} (ระยะแถว/b = ${f(p.ratio, 1)})`]].concat(p.br.filter(Boolean).flatMap(v => v.clay ? [[v.layer, `S<sub>u</sub>* = ${f(v.s)} t/m², f = ${f(v.f)} m, g = ${f(v.g)} m`], ['Z', '1.5b + f + g', `${f(v.Z)} m, M<sub>max</sub> = ${f(v.M)} t·m`]] : [[v.layer, `φ′* = ${f(v.ph, 1)}°, K<sub>P</sub> = ${f(v.K)}, f = ${f(v.f)} m`], ['Z', '√[2P / (bγ′K<sub>P</sub>)]', `${f(v.Z)} m, M<sub>max</sub> = ${f(v.M)} t·m`]])), 'หัวเข็มหมุนได้ ลดกำลังดินเหลือ 0.75 วิธีนี้ใช้กับเข็มสั้นในดินชนิดเดียว จึงคิดแยกทุกชั้นในช่วง 10b ใต้ฐานแล้วใช้ค่าที่แย่สุด']);
+  }
+  const fl = (n, x) => [[`${n} d`, 'h − ระยะหุ้ม − d<sub>b</sub>/2', `${f(x.h, 1)} − ${f(x.cov, 1)} − ${f(x.db / 20, 1)}`, `${f(x.d, 1)} cm`], ['A<sub>s</sub> ที่ต้องการ', 'max(จาก M<sub>u</sub>, 0.0018bh)', `max(${f(x.Asr)}, ${f(x.Asmin)})`, `${f(Math.max(x.Asr, x.Asmin))} cm²/m`], ['ใช้', `DB${x.db} @ ${+x.s.toFixed(1)} cm`, `${f(x.As)} cm²/m`], ['φM<sub>n</sub>', '0.9A<sub>s</sub>f<sub>y</sub>(d − a/2)', `0.9 × ${f(x.As)} × ${f(I.fy, 0)} × (${f(x.d, 1)} − ${f(x.a)}/2)`, `${f(x.phiMn)} t·m ≥ ${f(x.Mu)} t·m`], ['ε<sub>t</sub>', '0.003(d − c)/c', `${f(x.et, 4)} (ต้องไม่น้อยกว่า ${f(x.etmin, 4)})`], ['s สูงสุด', 'min(3h, 45.7 cm, ตาราง 24.3.2)', `${f(x.smax, 1)} cm`]];
+  const e0 = r.stem[0], v2 = d => ['φV<sub>c</sub>', "0.75 × 2√f′<sub>c</sub>·b·d (psi)", `d = ${f(d, 1)} cm`];
+  out.push(['กำแพง', 'ACI 318-25 ข้อ 13.3.6 น. 214', [['M<sub>u</sub>', '1.6(ดิน + q + น้ำหลัง) − 0.9 น้ำหน้า', `${f(e0.M)} t·m/m`], ['V<sub>u</sub>', 'ที่หลังฐาน', `${f(e0.V)} t/m`]].concat(fl('กำแพง', r.sf), [[...v2(r.sv.d), `${f(r.sv.cap)} t ≥ ${f(r.sv.V)} t`], ['ของอลงฐาน l<sub>dh</sub>', 'ตาม 25.4.3', `${f(r.dev.S.need, 1)} cm (มี ${f(r.dev.S.have, 1)} cm)`], ['ระยะทาบ', '1.3l<sub>d</sub> ตาม 25.5.2.1', `${f(r.dev.lap, 0)} cm`]]), 'ระยะทาบถือว่าเหล็กห่างกันไม่น้อยกว่า 2d<sub>b</sub>']);
+  const vt = (n, x, d) => [[`V<sub>u</sub> ${n}`, x.c ? x.c.n : '', `${f(x.V)} t/m (φV<sub>c</sub> = ${f(x.cap)} t/m)`]];
+  out.push(['ฐาน', piles ? 'ACI 318-25 ข้อ 13.4.6 น. 220–221' : 'ACI 318-25 ข้อ 13.2.6 น. 209', r.cs.map(c => [c.n, `N<sub>u</sub> = ${f(c.N)} t, ${c.off ? 'แรงลัพธ์หลุดฐาน ไม่หักแรงดันดิน' : `x<sub>0</sub> = ${f(c.x0)} m`}, M<sub>u</sub> = ${f(c.h.m)} t·m`]).concat(fl('เหล็กบน', r.hf), fl('เหล็กล่าง', r.bf), vt('ฐานใต้ดินถม', r.hv), I.g.toe > 0 ? vt('ฐานยื่นหน้า', r.tv) : [], piles ? [['เฉือนทะลุที่เข็ม', `b<sub>o</sub> = ${f(r.pun.b0, 1)} cm, d = ${f(r.pun.d, 1)} cm`, `${f(r.pun.P)} t (φV<sub>c</sub> = ${f(r.pun.cap)} t)`]] : [], [['เหล็กกันร้าวฐาน', '0.0018A<sub>g</sub> สองหน้ารวมกัน', `${f(r.temp.base.As)} cm²/m`, `DB${I.barD.db} @ ${+r.temp.base.s.toFixed(1)} cm (${f(r.temp.base.p)} cm²/m)`], ['เหล็กกันร้าวกำแพง', '0.0018A<sub>g</sub> สองหน้ารวมกัน', `${f(r.temp.stem.As)} cm²/m`, `DB${I.barD.db} @ ${+r.temp.stem.s.toFixed(1)} cm (${f(r.temp.stem.p)} cm²/m)`]]), 'M<sub>u</sub> และ V<sub>u</sub> เป็นค่ามากสุดตลอดความยาวฐานใต้ดินถม M<sub>u</sub> บวกคือดึงด้านบนฐาน']);
+  if (R.key) out.push(['เดือยใต้ฐาน', 'ACI 318-25 ข้อ 22.3, 22.5', [['แรงดันดินต้าน', 'DM รูป 4-29', `${f(R.key.keyF)} t ห่างใต้ฐาน ${f(R.key.keyArm)} m`], ['M<sub>u</sub>', '1.6P·แขน', `${f(r.kf.Mu)} t·m`]].concat(fl('เดือย', r.kf), [['V<sub>u</sub>', '1.6P', `${f(r.kv.V)} t (φV<sub>c</sub> = ${f(r.kv.cap)} t)`]]), '']);
+  return out;
+}
+const ASSUME = ['คิดต่อความยาวกำแพง 1 m ดินหลังกำแพงผิวราบ แรงดันแบบ Rankine ไม่คิดแรงเสียดทานระหว่างดินกับกำแพง', 'แรงลอยตัวใต้ฐานเปลี่ยนเป็นเส้นตรงจากด้านหน้าไปด้านหลัง และนับเป็นฝั่งแรงพลิก', 'ตัวคูณแรงของดิน น้ำ และน้ำหนักจรใช้ 1.6 น้ำหนักคงที่ใช้ 1.2, 1.4 หรือ 0.9 เลือกค่าที่แย่กว่า', 'ความยาวเข็ม กำลังเข็ม และค่าดินต้องยืนยันด้วยรายงานเจาะสำรวจและการทดสอบเข็ม'];
+
+/* ══ output ══ */
+function render() {
+  const bad = R.err.length > 0; ['blk3d', 'blkFig', 'blkRes', 'blkRc', 'blkCalc'].forEach(i => { $(i).style.display = bad ? 'none' : ''; }); $('blkPile').style.display = !bad && R.pile ? '' : 'none';
+  if (window._draw3D) window._draw3D();
+  if (bad) { $('verdict').className = 'verdict f'; $('verdict').innerHTML = 'ข้อมูลที่กรอกใช้ไม่ได้' + R.err.map(e => `<div>${e}</div>`).join(''); ['sumBody', 'detail', 'figS', 'figR', 'figM', 'figP'].forEach(i => { $(i).innerHTML = ''; }); $('calcBook').innerHTML = `<p>ข้อมูลที่กรอกใช้ไม่ได้: ${R.err.join(', ')}</p>`; return; }
+  const { I, checks, warn, fail, na } = R, u = a => [...new Set(a.map(c => c.n))].join(', ');
+  $('verdict').className = 'verdict ' + (fail.length ? 'f' : na.length ? 'w' : 'p');
+  $('verdict').innerHTML = (fail.length ? `✘ ไม่ผ่าน: ${u(fail)}` : na.length ? '✔ ผ่านทุกข้อที่ตรวจได้' : '✔ ผ่านทุกรายการที่ตรวจ') + (na.length ? `<div>ยังไม่ได้ตรวจ: ${u(na)}</div>` : '') + warn.map(w => `<div>⚠ ${w}</div>`).join('');
+  let g = ''; const rows = checks.map(c => (c.g !== g ? `<tr class="main"><td class="l" colspan="6"><b>${g = c.g}</b></td></tr>` : '') + `<tr><td class="l">${c.n}</td><td class="r">${c.v}</td><td class="r">${c.l}</td><td class="r">${c.ok === null ? '—' : fmt(c.r)}</td><td class="c ${c.ok === null ? 'warn' : c.ok ? 'ok' : 'ng'}">${c.ok === null ? 'ไม่ได้ตรวจ' : c.ok ? 'ผ่าน' : 'ไม่ผ่าน'}</td><td class="l rf">${c.ref}</td></tr>`).join('');
+  $('sumBody').innerHTML = rows; const secs = sections();
+  $('detail').innerHTML = secs.map((s, i) => `<div class="dsec"><h3>${i + 1}. ${s[0]}<span>${s[1]}</span></h3>${s[2].map(e => `<div class="calc-line"><span class="k">${e[0]}</span><span>${e.slice(1, -1).filter(Boolean).concat(`<b>${e[e.length - 1]}</b>`).join(' = ')}</span></div>`).join('')}${s[3] ? `<div class="note" style="margin-top:3px">${s[3]}</div>` : ''}</div>`).join('') + `<div class="note">${ASSUME.join('<br>')}</div>`;
+  $('figNote').innerHTML = (I.mode === 'pile' ? 'ค่าใต้เข็มคือแรงกดต่อต้นที่มากสุด' + (R.pile.use.Lp > 0 ? ` เข็มยาว ${fmt(R.pile.use.Lp, 1)} m ในรูปตัดให้สั้น` : '') : 'แรงดันใต้ฐาน (t/m²) เป็นกรณีที่ควบคุม') + ' · แรงด้านข้างเป็นกรณีน้ำหนักจรเต็มพื้นที่ · สีน้ำตาลเข้มคือชั้นดินเหนียว';
+  $('note3d').innerHTML = 'แสดงกำแพงช่วงหนึ่ง ตัดดินส่วนหน้าออกให้เห็นหน้าตัด ความยาวลูกศรไม่ตามสเกล' + (I.mode === 'pile' ? ' เข็มที่ยาวกว่ารูปถูกตัดให้สั้น' : '') + ' · เปิดเหล็กเสริม: ส้ม = เหล็กหลัก ฟ้า = เหล็กอีกด้าน เหลือง = เหล็กตามยาว';
+  $('rbNote').innerHTML = `<b class="warn">มุมด้านในระหว่างกำแพงกับฐานถูกดันให้ถ่างออก</b> เหล็กหลักทั้งสองเส้นต้องงอไขว้กันในรอยต่อตามรูป และควรใส่เหล็กทแยงที่มุมใน ซึ่งโปรแกรมไม่ได้คำนวณให้ · ระยะทาบเหล็กกำแพง ${fmt(R.rc.dev.lap, 0)} cm`;
+  figSection($('figS')); figRebar($('figR')); figMV($('figM')); if (R.pile) { figPile($('figP')); $('pNote').innerHTML = R.pile.good ? `ความยาวสั้นสุดที่ผ่านคือ ${fmt(R.pile.good.Lp, 1)} m${R.pile.gov ? ` ข้อที่ควบคุมคือ${R.pile.gov}` : ''}` : 'ยังหาความยาวที่ผ่านไม่ได้ในช่วงข้อมูลดินที่กรอก'; }
+  book(rows, secs);
+}
+function book(rows, secs) {
+  const { I, G } = R, date = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' }), piles = I.mode === 'pile', wt = v => v < I.elBase - 900 ? 'ไม่มี' : `EL. ${fmt(v)}`;
+  const L = (n, v, u) => `<tr><td class="l">${n}</td><td class="r">${v}</td><td>${u || '—'}</td></tr>`, hd = (k, t, r) => `<h2 class="rp-h">${k}. ${t}${r ? `<span class="rp-hr2">${r}</span>` : ''}</h2>`, head = '<tr><th>รายการ</th><th>ค่า</th><th>หน่วย</th></tr>';
+  const t1 = L('ฐานราก', piles ? 'บนเสาเข็ม' : 'วางบนดิน') + L('ความหนากำแพง บน / ล่าง', `${fmt(G.tt * 100, 0)} / ${fmt(G.tb * 100, 0)}`, 'cm') + L('ความหนาฐาน', fmt(G.hb * 100, 0), 'cm') + L('ฐานใต้ดินถม / ยื่นหน้า', `${fmt(G.heel)} / ${fmt(G.toe)}`, 'm') + (I.g.key ? L('เดือย กว้าง × ลึก (ห่างขอบหน้า)', `${fmt(I.g.kw * 100, 0)} × ${fmt(I.g.kd * 100, 0)} (${fmt(I.g.kx)} m)`, 'cm') : '') + L('EL. ยอดกำแพง / ใต้ฐาน', `${fmt(I.elTop)} / ${fmt(I.elBase)}`, 'm') + L('EL. ดินหลัง / ดินหน้า', `${fmt(I.elR)} / ${fmt(I.elF)}`, 'm') + (I.exc > 0 ? L('ดินหน้าอาจถูกขุด', fmt(I.exc), 'm') : '') + L('น้ำหลัง / น้ำหน้า', `${wt(I.wR)} / ${wt(I.wF)}`, 'm');
+  const t2 = L('f′<sub>c</sub> / f<sub>y</sub>', `${fmt(I.fc, 0)} / ${fmt(I.fy, 0)}`, 'ksc') + L('γ คอนกรีต', fmt(I.gc), 't/m³') + L('ระยะหุ้ม กำแพง / บนฐาน / ใต้ฐาน', `${fmt(I.covS, 1)} / ${fmt(I.covT, 1)} / ${fmt(I.covB, 1)}`, 'cm') + L('q ถาวร / จร', `${fmt(I.qD)} / ${fmt(I.qL)}`, 't/m²') + (piles ? L('เสาเข็ม', I.pile.shape === 'custom' ? `กว้าง ${fmt(I.pile.b * 100, 0)} A ${fmt(I.pile.A * 1e4, 0)} cm²` : `${I.pile.shape === 'round' ? 'Ø' : '□'} ${fmt(I.pile.b * 100, 0)}`, 'cm') + L('แถวเข็มห่างขอบหน้า', I.pile.x.map(v => fmt(v)).join(', '), 'm') + L('ระยะเข็มตามแนวกำแพง', fmt(I.pile.s), 'm') + L('FS แรงกด / แรงถอน', `${fmt(I.FSc)} / ${fmt(I.FSt)}`) : L('tan δ / C<sub>a</sub>', `${fmt(I.tand)} / ${fmt(I.Ca)}`, '— / t/m²') + L('FS พลิกคว่ำ / เลื่อนไถล / กำลังดิน', `${fmt(I.FSo)} / ${fmt(R.limS)} / ${fmt(I.FSb)}`));
+  const soil = (n, a, elv) => { let e = elv; return a.map(l => { const t = e; e -= l.h; return `<tr><td>${n}</td><td class="l">${l.name}</td><td>${l.type === 'sand' ? 'ทราย' : 'ดินเหนียว'}</td><td>${fmt(t)} ถึง ${fmt(e)}</td><td>${fmt(l.g)}</td><td>${fmt(l.gsat)}</td><td>${fmt(l.phi, 1)}</td><td>${n === 'หลัง' ? '—' : fmt(l.c)}</td><td>${RW.suOf(l) > 0 ? fmt(RW.suOf(l)) : '—'}</td><td>${n === 'หลัง' ? fmt(RW.layerKa(l), 3) : '—'}</td></tr>`; }).join(''); };
+  const eq = e => `<div class="rp-eq">${e.slice(1).filter(Boolean).map((x, k, a) => `<div class="rp-l">${k ? '' : e[0]}</div><div class="rp-e">${k ? '=' : ''}</div><div class="rp-x">${k === a.length - 1 ? `<b>${x}</b>` : x}</div>`).join('')}</div>`;
+  const h = `<div class="rp-c2t"><div>${hd(1, 'ขนาดและระดับ')}<table class="rp-tb">${head}${t1}</table></div><div>${hd(2, 'วัสดุและน้ำหนักบรรทุก')}<table class="rp-tb">${head}${t2}</table></div></div>`
+    + hd(3, 'ชั้นดิน') + `<table class="rp-tb"><tr><th>ฝั่ง</th><th>ชั้น</th><th>ชนิด</th><th>EL. (m)</th><th>γ</th><th>γ<sub>sat</sub></th><th>φ′ (°)</th><th>c′</th><th>S<sub>u</sub></th><th>K</th></tr>${soil('หลัง', I.rear, I.elR)}${soil('หน้า', I.front, I.elF)}</table><div class="rp-nt">γ หน่วย t/m³ · c′ และ S<sub>u</sub> หน่วย t/m²</div>`
+    + `<div class="rp-fig"><svg id="figSP" style="width:150mm"></svg>หน้าตัดและแรงใช้งานต่อความยาว 1 m</div>`
+    + hd(4, 'สรุปผลการตรวจ') + `<table class="rp-tb"><tr><th>รายการ</th><th>ค่า</th><th>เกณฑ์</th><th>อัตราส่วน</th><th>ผล</th><th>ที่มา</th></tr>${rows}</table>${R.warn.map(w => `<div class="rp-nt">⚠ ${w}</div>`).join('')}<div class="rp-ov">ไม่ได้ตรวจ: ${RW.NOT_CHECKED.join(' · ')}</div>`
+    + `<div class="rp-figs" style="margin-top:4mm"><div class="rp-fig"><svg id="figRP" style="width:88mm"></svg>การวางเหล็ก</div><div class="rp-fig"><svg id="figMP" style="width:88mm"></svg>โมเมนต์และแรงเฉือน</div></div><div class="rp-nt">${$('rbNote').innerHTML}</div>` + (piles ? `<div class="rp-fig"><svg id="figPP" style="width:140mm"></svg>กำลังเสาเข็มกับความยาว</div>` : '')
+    + secs.map((s, i) => hd(i + 5, s[0], s[1]) + `<div class="rp-bd">${s[2].map(eq).join('')}</div>${s[3] ? `<div class="rp-nt">${s[3]}</div>` : ''}`).join('') + hd(secs.length + 5, 'ข้อกำหนดการคำนวณ') + ASSUME.map(a => `<div class="rp-nt">• ${a}</div>`).join('') + '<div class="rp-nt">• DM = UFS 3-220-20 (DM 7.2) มี.ค. 2026 · ACI = ACI 318-25 · เลขหน้าคือหน้าในไฟล์ PDF</div>';
+  $('calcBook').innerHTML = `<table class="rp-pg"><thead><tr><td><div class="rp-hd"><div><div class="rp-ttl">L-SHAPED RETAINING WALL — กำแพงกันดิน คสล. ตัว L</div><div class="rp-st">ACI 318-25 · UFS 3-220-20 (DM 7.2)</div></div><div class="rp-hr">${date}<br>CivilToolsKit</div></div></td></tr></thead><tfoot><tr><td><div class="rp-ft">RETAINING WALL — CivilToolsKit · พิมพ์ ${date} · คำนวณด้วยโปรแกรม วิศวกรต้องตรวจสอบก่อนนำไปใช้</div></td></tr></tfoot><tbody><tr><td>${h}</td></tr></tbody></table>`;
+  figSection($('figSP'), true); figRebar($('figRP'), true); figMV($('figMP'), true); if (piles) figPile($('figPP'), true);
+}
+
+/* ══ events ══ */
+document.querySelectorAll('.sidebar input[id],.sidebar select[id]').forEach(e => e.addEventListener('input', () => { if (e.id === 'face' && e.value !== '') $('tand').value = FACE[+e.value][1]; if (e.id === 'tand') $('face').value = ''; if (e.id !== 'heel') $('autoMsg').className = 'inp-hint'; calc(); }));
+$('auto').addEventListener('click', () => { const I = read(), a = RW.autoHeel(I), m = $('autoMsg'); if (a.heel) { $('heel').value = a.heel; m.textContent = `ได้ ${fmt(a.heel)} m`; m.className = 'inp-hint'; calc(); } else { m.innerHTML = `ไล่ถึง ${fmt(a.max)} m แล้วยังไม่ผ่าน ติดที่ ${a.why.join(', ')} ลองใส่เดือยหรือใช้เสาเข็ม`; m.className = 'inp-hint warn'; } });
+$('reset').addEventListener('click', () => { if (!confirm('ล้างค่าที่กรอกทั้งหมด?')) return; setV(DEFV); LAY = JSON.parse(JSON.stringify(DEF)); drawLayers(); calc(); });
+$('btn-print').addEventListener('click', () => window.print());
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) { setV(s.v); if (s.l && ['rear', 'front'].every(k => Array.isArray(s.l[k]) && s.l[k].length)) LAY = s.l; } } catch (e) {}
+drawLayers(); calc();
+</script>
+<script type="module">
+let THREE, OrbitControls;
+const host = $('scene');
+try { THREE = await import('three'); ({ OrbitControls } = await import('three/addons/controls/OrbitControls.js')); }
+catch (e) { host.innerHTML = '<div style="color:#fff;padding:24px;text-align:center">โหลดรูป 3 มิติไม่ได้ ต้องต่ออินเทอร์เน็ต ส่วนผลคำนวณใช้ได้ปกติ</div>'; throw e; }
+
+// model in m: x = distance from the front edge, y = elevation, z = along the wall; the near end is cut away to show the section
+const C = { con: 0xaab2bf, edge: 0x1b2230, sand: 0xb89a5a, clay: 0x7d6455, water: 0x3b9cff, main: 0xf0883e, sec: 0x22d3ee, dist: 0xf5c842, earth: 0xff7a2f, q: 0xa78bfa, up: 0x4ade80, dim: 0x7fe3f5 };
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); host.appendChild(renderer.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, .1, 1000), ctl = new OrbitControls(camera, renderer.domElement); ctl.enableDamping = true; ctl.dampingFactor = .12;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa3b5, 1.5)); const sun = new THREE.DirectionalLight(0xffffff, 1.9); sun.position.set(-4, 7, 6); scene.add(sun);
+let grp = new THREE.Group(), key = ''; scene.add(grp);
+const V = (x, y, z) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0);
+
+function build(r, o) {
+  const GR = new THREE.Group(), { I, G, rc } = r, piles = I.mode === 'pile', wall = I.elTop - G.elB, F = r.sts[0].L.F, H = r.sts[0].L.H, np = piles ? Math.max(2, Math.ceil(2.4 / I.pile.s)) : 0, len = piles ? np * I.pile.s : Math.max(2.4, wall * .75), z0 = len / 2, zc = z0 - len * .42, S = Math.max(wall, G.B, len);
+  const low = G.elB - (piles ? Math.min(r.pile.use.Lp, wall * .8) : Math.max(I.g.key ? I.g.kd + .2 : 0, wall * .22)), xl = -Math.max(.8, wall * .3), xr = G.B + wall * .3;
+  const mat = (c, x = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .8, metalness: .05, ...x }), flat = c => new THREE.MeshBasicMaterial({ color: c });
+  const rod = (a, b, q, m, n = 8) => { const d = b.clone().sub(a), h = d.length(); if (h < 1e-6) return; const k = new THREE.Mesh(new THREE.CylinderGeometry(q, q, h, n), m); k.position.copy(a).addScaledVector(d, .5); k.quaternion.setFromUnitVectors(UP, d.normalize()); GR.add(k); };
+  const tip = (p, u, l, m) => { const k = new THREE.Mesh(new THREE.ConeGeometry(l * .32, l, 14), m); k.position.copy(p).addScaledVector(u, -l / 2); k.quaternion.setFromUnitVectors(UP, u); GR.add(k); };
+  const arrow = (a, b, m, w = S * .004, hd = S * .028) => { const u = b.clone().sub(a), L = u.length(); if (L < 1e-3) return; u.normalize(); const h = Math.min(hd, L * .6); rod(a, b.clone().addScaledVector(u, -h * .9), w, m); tip(b, u, h, m); };
+  const prism = (pts, za, zb, m, edge) => {      // extrude a section polygon from z = za to zb
+    const s = new THREE.Shape(); pts.forEach((p, i) => i ? s.lineTo(p[0], p[1]) : s.moveTo(p[0], p[1]));
+    const k = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: zb - za, bevelEnabled: false }), m); k.position.z = za; if (edge) k.add(new THREE.LineSegments(new THREE.EdgesGeometry(k.geometry, 25), new THREE.LineBasicMaterial({ color: edge }))); GR.add(k); return k;
+  };
+  const label = (s, p, col, ax = .5) => {
+    const c = document.createElement('canvas'), x = c.getContext('2d'), fn = '600 52px "IBM Plex Sans Thai","IBM Plex Sans",Arial,sans-serif'; x.font = fn; c.width = Math.ceil(x.measureText(s).width) + 30; c.height = 84; x.font = fn; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = 12;
+    x.strokeStyle = 'rgba(15,17,23,.88)'; x.strokeText(s, c.width / 2, 45); x.fillStyle = col; x.fillText(s, c.width / 2, 45); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    const k = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })), h = S * o.big; k.scale.set(h * c.width / 84, h, 1); k.center.x = ax; k.position.copy(p); k.renderOrder = 10; GR.add(k);
+  };
+  // concrete
+  prism(outline(I, G), -z0, z0, mat(C.con, o.bars ? { transparent: true, opacity: .2, depthWrite: false } : {}), o.bars ? C.con : C.edge);
+  if (piles) for (const x of I.pile.x) for (let i = 0; i < np; i++) {
+    const h = G.elB - low, k = new THREE.Mesh(I.pile.shape === 'round' ? new THREE.CylinderGeometry(I.pile.b / 2, I.pile.b / 2, h, 28) : new THREE.BoxGeometry(I.pile.b, h, I.pile.b), mat(0x8f99a8)); k.position.set(x, (G.elB + low) / 2, (i - (np - 1) / 2) * I.pile.s); k.add(new THREE.LineSegments(new THREE.EdgesGeometry(k.geometry, 25), new THREE.LineBasicMaterial({ color: C.edge }))); GR.add(k);
+  }
+  // soil, far part only
+  if (o.soil) {
+    const put = (l, f) => { const m = mat(C[l.type], { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }); f(m, C.edge); }, e = 1e-4;
+    // one polygon per layer: outer side straight, inner side follows the concrete
+    const layer = (l, top, bot, xo, side) => {
+      const t = Math.min(l.top, top), q = Math.max(l.bot, bot); if (t - q < 1e-6) return;
+      const lv = [t, ...[G.elT, G.elB].filter(v => v < t - 1e-6 && v > q + 1e-6), q], p = [[xo, t]];
+      for (let i = 1; i < lv.length; i++) { const f = el => side(el, (lv[i - 1] + lv[i]) / 2); p.push([f(lv[i - 1]), lv[i - 1]], [f(lv[i]), lv[i]]); } p.push([xo, q]);
+      put(l, (m, k) => prism(p, -z0, zc, m, k));
+    };
+    r.sts[0].L.R.L.forEach(l => layer(l, I.elR, G.elB, xr, (el, m) => (m > G.elT ? G.xr(el) : G.B) + e));
+    F.L.forEach(l => layer(l, F.elG, low, xl, (el, m) => m > G.elT ? G.xf(el) - e : m > G.elB ? -e : xr));
+  }
+  // water: sheet over the soil part, reaching past the cut so its level can be read
+  const sheet = (a, b, el, s, lx, ax) => { if (el <= low || b - a < .02) return; const w = zc + z0 + len * .16, k = new THREE.Mesh(new THREE.BoxGeometry(b - a, .012, w), new THREE.MeshBasicMaterial({ color: C.water, transparent: true, opacity: .45, depthWrite: false })); k.position.set((a + b) / 2, el, -z0 + w / 2); GR.add(k); label(s, V(lx, el + S * .035, zc + len * .16), '#8cc8ff', ax); };
+  if (o.water) { if (I.wR > G.elB) sheet(I.wR > G.elT ? G.xr(I.wR) : G.B, xr, I.wR, `น้ำ EL. ${fmt(I.wR)}`, xr, 1); if (I.wF > low) sheet(xl, I.wF > G.elT ? G.xf(I.wF) : 0, I.wF, `น้ำ EL. ${fmt(I.wF)}`, xl, 0); }
+  // reinforcement, same bar paths as the 2D drawing
+  if (o.bars) {
+    const b = barPaths(r), q = d => Math.max(d / 2000, S * .003), run = (p, d, s, c, dz) => { const m = mat(c, { metalness: .3, roughness: .5 }), n = Math.floor((len - .1) / s), st = -n * s / 2; for (let i = 0; i <= n; i++) { const z = Math.max(-z0 + .03, Math.min(z0 - .03, st + i * s + dz)); for (let j = 1; j < p.length; j++) rod(V(p[j - 1][0], p[j - 1][1], z), V(p[j][0], p[j][1], z), q(d), m, 6); } };
+    run(b.stem, rc.sf.db, rc.sf.s / 100, C.main, 0); run(b.top, rc.hf.db, rc.hf.s / 100, C.main, .025); run(b.bot, rc.bf.db, rc.bf.s / 100, C.sec, -.025); run(b.front, I.barD.db, rc.temp.stem.s / 100, C.sec, 0); if (b.key) run(b.key, rc.kf.db, rc.kf.s / 100, C.sec, .05);
+    const m = mat(C.dist, { metalness: .3, roughness: .5 }); b.dots.forEach(p => rod(V(p[0], p[1], -z0 + .04), V(p[0], p[1], z0 - .04), q(I.barD.db), m, 6));
+  }
+  // service loads on the exposed end
+  if (o.loads) {
+    const z = z0 - len * .12, me = flat(C.earth), mw = flat(C.water), mq = flat(C.q), mu = flat(C.up), seg = H.seg.earth, q = I.qD + I.qL, pe = el => { const s = seg.find(v => el <= v.a + 1e-9 && el >= v.b - 1e-9); return s ? s.pa + (s.pb - s.pa) * (s.a - el) / (s.a - s.b) + RW.layerKa(s.l) * q : 0; }, R0 = r.sts[0].L.R;
+    const mx = Math.max(R0.u(G.elB), ...seg.map(s => Math.max(s.pa, s.pb) + RW.layerKa(s.l) * q), .01), k = wall * .26 / mx, n = 8, gap = .03;
+    for (let i = 0; i <= n; i++) { const el = I.elR + (G.elB - I.elR) * i / n; arrow(V(G.B + gap + pe(el) * k, el, z), V(G.B + gap, el, z), me); if (I.wR > el + 1e-6) arrow(V(G.B + gap + R0.u(el) * k, el, z - len * .13), V(G.B + gap, el, z - len * .13), mw); }
+    const st = r.sts[0], ye = G.elB + st.soilM / st.soilF; label(`ดิน + q ${fmt(st.soilF)} t/m`, V(G.B + wall * .3, ye, z), '#ffab7a', 0); if (H.wR.F > 0) label(`น้ำ ${fmt(H.wR.F)} t/m`, V(G.B + wall * .3, G.elB + H.wR.M / H.wR.F - S * .06, z), '#8cc8ff', 0);
+    if (q > 0) { const a = G.xr(I.elR) + .05, h = wall * .11; for (let i = 0; i <= 5; i++) for (let j = 0; j < 3; j++) { const x = a + (xr - a - .05) * i / 5, zz = -z0 + (zc + z0) * (j + .5) / 3; arrow(V(x, I.elR + h, zz), V(x, I.elR + .01, zz), mq, S * .003); } label(`q ${fmt(q)} t/m²`, V((a + xr) / 2, I.elR + h + S * .04, (zc - z0) / 2), '#c4b0ff'); }
+    if (!piles && r.wB) { const b = r.wB, h = wall * .2 / b.q.qmax, y = G.elB - .02, m = 9; for (let i = 0; i <= m; i++) { const x = G.B * i / m, v = b.q.q(x) * h; if (I.g.key && x > I.g.kx && x < I.g.kx + I.g.kw) continue; if (v > .01) arrow(V(x, y - v, z), V(x, y, z), mu); } label(`${fmt(b.q.q(0))} t/m²`, V(0, y - b.q.q(0) * h - S * .035, z), '#7cf0a4'); label(`${fmt(b.q.q(G.B))}`, V(G.B, y - b.q.q(G.B) * h - S * .035, z), '#7cf0a4'); }
+    if (piles) I.pile.x.forEach((x, i) => label(`${fmt(Math.max(...r.pile.ax.map(a => a[i])), 1)} t/ต้น`, V(x, low - S * .035, z0 - .1), '#7cf0a4'));
+  }
+  if (o.dims) {
+    const m = flat(C.dim), w = S * .0018, dim = (a, b, off, s, ax) => { const p = a.clone().add(off), q = b.clone().add(off), u = q.clone().sub(p).normalize(), l = Math.min(S * .022, p.distanceTo(q) * .3); rod(p, q, w, m); tip(q, u, l, m); tip(p, u.clone().negate(), l, m); rod(a, p, w * .6, m); rod(b, q, w * .6, m); label(s, p.add(q).multiplyScalar(.5).addScaledVector(off.clone().normalize(), S * .045), '#fff', ax); };
+    const y = piles ? G.elT : G.elB, z = z0, d = S * .12;
+    dim(V(0, y, z), V(G.B, y, z), V(0, 0, d * 1.5), `B = ${fmt(G.B)} m`); dim(V(0, G.elB, z), V(0, G.elT, z), V(-d * .8, 0, 0), `${fmt(G.hb)} m`, 1);
+    dim(V(G.xf(I.elTop), G.elB, z), V(G.xf(I.elTop), I.elTop, z), V(-d * 2.6 - G.xf(I.elTop), 0, 0), `${fmt(wall)} m`, 1); dim(V(G.xf(I.elTop), I.elTop, z), V(G.xr(I.elTop), I.elTop, z), V(0, d * .5, 0), `${fmt(G.tt)} m`);
+  }
+  return GR;
+}
+const kill = g => g.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
+function frame(dir) {                       // centre the model and fit it in the view
+  dir = (dir || V(-.62, .42, 1)).normalize(); const tv = Math.tan(camera.fov * Math.PI / 360), th = tv * camera.aspect, a = UP.clone().cross(dir).normalize(), u = dir.clone().cross(a), pts = []; grp.updateMatrixWorld(true);
+  grp.traverse(o => { if (o.isSprite) { [0, 1].forEach(i => pts.push(o.position.clone().addScaledVector(a, (i - o.center.x) * o.scale.x))); return; } if (!o.isMesh) return; o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox; for (let i = 0; i < 8; i++) pts.push(V(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(o.matrixWorld)); });
+  if (!pts.length) return; const c = new THREE.Box3().setFromPoints(pts).getCenter(V(0, 0, 0)); let D = 1;
+  for (let k = 0; k < 10; k++) { D = 0; const q = pts.map(p => { const d = p.clone().sub(c), v = [d.dot(a), d.dot(u), d.dot(dir)]; D = Math.max(D, v[2] + Math.abs(v[0]) / th, v[2] + Math.abs(v[1]) / tv); return v; }), mid = n => { const w = q.map(v => v[n] / (D - v[2])); return (Math.max(...w) + Math.min(...w)) / 2 * D; }; c.addScaledVector(a, mid(0)).addScaledVector(u, mid(1)); }
+  D *= 1.05; camera.position.copy(c).addScaledVector(dir, D); camera.near = D / 100; camera.far = D * 10; camera.updateProjectionMatrix(); ctl.target.copy(c); ctl.update();
+}
+const on = i => $(i).checked;
+window._draw3D = () => {
+  scene.remove(grp); kill(grp); grp = R && !R.err.length ? build(R, { soil: on('shSoil'), water: on('shSoil'), bars: on('shBar'), loads: on('shLd'), dims: on('shDim'), big: host.clientWidth < 600 ? .066 : .054 }) : new THREE.Group(); scene.add(grp);
+  if (!R || R.err.length) return;
+  const k = JSON.stringify([R.I.g, R.I.elBase, R.I.elTop, R.I.mode, R.I.pile.x, R.I.pile.s]); if (k !== key) { const first = !key; key = k; frame(first ? null : camera.position.clone().sub(ctl.target)); }   // keep the user's angle
+};
+['shSoil', 'shBar', 'shLd', 'shDim'].forEach(i => $(i).addEventListener('change', window._draw3D));
+$('resetV').addEventListener('click', () => frame());
+let lw = 0, lh = 0;
+(function loop() {
+  requestAnimationFrame(loop); const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+  if (w !== lw || h !== lh) { const re = Math.abs(w - lw) > 40; lw = w; lh = h; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); if (re) { key = ''; window._draw3D(); } }
+  ctl.update(); renderer.render(scene, camera);
+})();
+if (document.fonts) await document.fonts.ready;
+window._draw3D();
+</script>
+<script src="mobile-tabs.js"></script>
+<script>
+initMobileTabs({after:'.hdr', top:52, tabs:[
+  {label:'ข้อมูล', el:'.sidebar'},
+  {label:'รูป 3D', el:'#blk3d'},
+  {label:'หน้าตัด', el:'#blkFig'},
+  {label:'ผลตรวจ', el:['#blkRes','#blkPile']},
+  {label:'เหล็ก', el:'#blkRc'},
+  {label:'คำนวณ', el:'#blkCalc'}]});
+</script>
+<script src="print-cols.js"></script>
+</body></html>
